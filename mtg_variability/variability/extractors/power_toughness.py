@@ -10,6 +10,7 @@ from mtg_variability.variability.models import (
     VariationStatistics,
     VariantSpec,
 )
+from mtg_variability.variability.numbers import split_number
 from mtg_variability.variability.protocols import CardRecord
 
 
@@ -19,8 +20,9 @@ class PowerToughnessExtractor(BaseVariationExtractor):
     Values are preserved as strings because MTG supports both numeric and
     symbolic expressions, such as '*', 'X', and '1+*'.
 
-    Integer values are additionally summarized using numeric bounds.
-    Non-integer values are retained as special values.
+    Integer values (and ``x.5`` values, by their integer part) are summarized
+    using numeric bounds plus a ``half_values`` flag. Symbolic values are
+    retained as special values.
     """
 
     def __init__(
@@ -79,6 +81,7 @@ class PowerToughnessExtractor(BaseVariationExtractor):
 
         numeric_values: list[int] = []
         special_values: set[str] = set()
+        has_half = False
 
         for record in records:
             value = self._get_normalized_value(record, attribute)
@@ -89,12 +92,13 @@ class PowerToughnessExtractor(BaseVariationExtractor):
 
             counts[value] += 1
 
-            numeric_value = self._parse_integer(value)
+            split = self._split(value)
 
-            if numeric_value is None:
+            if split is None:
                 special_values.add(value)
             else:
-                numeric_values.append(numeric_value)
+                numeric_values.append(split.integer)
+                has_half = has_half or split.half
 
             example = self._get_normalized_value(
                 record,
@@ -102,8 +106,9 @@ class PowerToughnessExtractor(BaseVariationExtractor):
             )
             self._append_example(examples[value], example)
 
-        # Skip attributes that are constant and always present.
-        if len(counts) < 2 and missing_count == 0:
+        # Constant values are kept: an expansion whose creatures all share
+        # one power must still allow it in Phase 3 (single-card promos).
+        if not counts:
             return None
 
         variants = tuple(
@@ -124,6 +129,7 @@ class PowerToughnessExtractor(BaseVariationExtractor):
             special_values=tuple(
                 sorted(special_values, key=lambda value: (value.casefold(), value))
             ),
+            half_values=True if has_half else None,
         )
 
         return VariationPointSpec(
@@ -136,10 +142,10 @@ class PowerToughnessExtractor(BaseVariationExtractor):
         )
 
     @staticmethod
-    def _parse_integer(value: str) -> int | None:
-        """Parse an integer value, returning None for symbolic values."""
+    def _split(value: str):
+        """Split numbers into integer part and half; symbolic -> None."""
         try:
-            return int(value)
+            return split_number(value)
         except ValueError:
             return None
 

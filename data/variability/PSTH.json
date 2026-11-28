@@ -1,0 +1,294 @@
+{
+  "expansion_code": "PSTH",
+  "expansion_name": "Stronghold Promos",
+  "schema_version": 1,
+  "total_cards": 1,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 1,
+      "variants": [
+        {
+          "examples": [
+            "Revenant"
+          ],
+          "name": "normal",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 1,
+          "variants": [
+            {
+              "examples": [
+                "Revenant"
+              ],
+              "name": "Creature",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:creature",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Revenant"
+                  ],
+                  "name": "Spirit",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 1
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 1
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "power",
+      "source_attributes": [
+        "power"
+      ],
+      "statistics": {
+        "special_values": [
+          "*"
+        ]
+      },
+      "total_observations": 1,
+      "variants": [
+        {
+          "examples": [
+            "Revenant"
+          ],
+          "name": "*",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "toughness",
+      "source_attributes": [
+        "toughness"
+      ],
+      "statistics": {
+        "special_values": [
+          "*"
+        ]
+      },
+      "total_observations": 1,
+      "variants": [
+        {
+          "examples": [
+            "Revenant"
+          ],
+          "name": "*",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "black",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 1
+          },
+          "total_observations": 1,
+          "variants": [
+            {
+              "examples": [
+                "Revenant"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 4,
+            "numeric_minimum": 4
+          },
+          "total_observations": 1,
+          "variants": [
+            {
+              "examples": [
+                "Revenant"
+              ],
+              "name": "4",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 1
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 5,
+        "numeric_minimum": 5
+      },
+      "total_observations": 1,
+      "variants": [
+        {
+          "examples": [
+            "Revenant"
+          ],
+          "name": "5",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 1,
+          "variants": [
+            {
+              "examples": [
+                "Revenant"
+              ],
+              "name": "Flying",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Revenant"
+                  ],
+                  "name": "Characteristic-defining",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 1
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 1
+    }
+  ]
+}

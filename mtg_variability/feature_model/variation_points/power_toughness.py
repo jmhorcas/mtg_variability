@@ -24,13 +24,14 @@ from mtg_variability.feature_model.variation_points.numeric import (
 )
 
 
+from mtg_variability.feature_model import naming  # noqa: E402
+
+
 class PowerToughnessVariationPointBuilder:
     """Build the combined PowerToughness feature model."""
 
-    PROPERTY_DOCUMENTATION = {
-        "Power": "Amount of damage a creature deals in combat.",
-        "Toughness": "Amount of damage a creature can sustain before dying.",
-    }
+    def __init__(self, outlier_policy=None) -> None:
+        self._outlier_policy = outlier_policy
 
     def build(
         self,
@@ -70,12 +71,7 @@ class PowerToughnessVariationPointBuilder:
         property_feature.add_attribute(
             Attribute("gameplay", default_value=True)
         )
-        property_feature.add_attribute(
-            Attribute(
-                "doc",
-                default_value=self.PROPERTY_DOCUMENTATION[property_name],
-            )
-        )
+
 
         alternatives: list[Feature] = []
         constraints = []
@@ -92,13 +88,15 @@ class PowerToughnessVariationPointBuilder:
 
             numeric_specification = {
                 "name": f"{property_name} value",
+                "variants": variation_point.get("variants", []),
                 "statistics": {
                     "numeric_minimum": numeric_minimum,
                     "numeric_maximum": numeric_maximum,
+                    "half_values": statistics.get("half_values"),
                 },
             }
 
-            numeric_model = NumericVariationPointBuilder().build(
+            numeric_model = NumericVariationPointBuilder(self._outlier_policy).build(
                 numeric_specification
             )
             alternatives.append(numeric_model.root)
@@ -123,11 +121,17 @@ class PowerToughnessVariationPointBuilder:
                 continue
 
             seen_special_values.add(value)
-            label = "Star" if value == "*" else value
-            special_feature = Feature(f"{property_name} {label}")
+            special_feature = Feature(
+                naming.special_value_name(property_name, value)
+            )
             special_feature.add_attribute(
                 Attribute("value", default_value=value)
             )
+            if "*" in value:
+                # Rule 208.2: power/toughness that includes a star.
+                special_feature.add_attribute(
+                    Attribute("rule", default_value="208.2")
+                )
             alternatives.append(special_feature)
 
         if not alternatives:

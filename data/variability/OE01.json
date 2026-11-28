@@ -1,0 +1,483 @@
+{
+  "expansion_code": "OE01",
+  "expansion_name": "Archenemy: Nicol Bolas Schemes",
+  "schema_version": 1,
+  "total_cards": 20,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 20,
+      "variants": [
+        {
+          "examples": [
+            "Because I Have Willed It",
+            "Behold My Grandeur",
+            "Bow to My Command"
+          ],
+          "name": "scheme",
+          "occurrences": 20
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 19,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 3,
+        "minimum_cardinality": 3
+      },
+      "total_observations": 20,
+      "variants": [
+        {
+          "examples": [
+            "Behold My Grandeur"
+          ],
+          "name": "B",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Behold My Grandeur"
+          ],
+          "name": "R",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Behold My Grandeur"
+          ],
+          "name": "U",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 0
+          },
+          "total_observations": 20,
+          "variants": [
+            {
+              "examples": [
+                "Because I Have Willed It",
+                "Bow to My Command",
+                "My Forces Are Innumerable"
+              ],
+              "name": "Ongoing",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 20,
+          "variants": [
+            {
+              "examples": [
+                "Because I Have Willed It",
+                "Behold My Grandeur",
+                "Bow to My Command"
+              ],
+              "name": "Scheme",
+              "occurrences": 20
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 20
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 20,
+      "variants": [
+        {
+          "examples": [
+            "Because I Have Willed It",
+            "Behold My Grandeur",
+            "Bow to My Command"
+          ],
+          "name": "0",
+          "occurrences": 20
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 1
+              },
+              "total_observations": 20
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "trigger_condition",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 20,
+              "variants": [
+                {
+                  "examples": [
+                    "Behold My Grandeur",
+                    "Choose Your Demise",
+                    "Delight in the Hunt"
+                  ],
+                  "name": "Chaos or planar event",
+                  "occurrences": 16
+                },
+                {
+                  "examples": [
+                    "Because I Have Willed It",
+                    "Bow to My Command",
+                    "My Forces Are Innumerable"
+                  ],
+                  "name": "Beginning of end step",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "My Laughter Echoes"
+                  ],
+                  "name": "Other trigger",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 20,
+              "variants": [
+                {
+                  "examples": [
+                    "Because I Have Willed It",
+                    "Bow to My Command",
+                    "My Forces Are Innumerable"
+                  ],
+                  "name": "Abandon",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Because I Have Willed It",
+                    "Know Evil",
+                    "Power Without Equal"
+                  ],
+                  "name": "Cast",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Choose Your Demise",
+                    "Know Evil",
+                    "The Mighty Will Fall"
+                  ],
+                  "name": "Choose",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Delight in the Hunt",
+                    "For Each of You, a Gift",
+                    "My Forces Are Innumerable"
+                  ],
+                  "name": "Create",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Power Without Equal",
+                    "This World Belongs to Me",
+                    "When Will You Learn?"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Every Dream a Nightmare",
+                    "Power Without Equal",
+                    "This World Belongs to Me"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Behold My Grandeur",
+                    "Choose Your Demise",
+                    "A Reckoning Approaches"
+                  ],
+                  "name": "Reveal",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "My Forces Are Innumerable",
+                    "No One Will Hear Your Cries",
+                    "Pay Tribute to Me"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Power Without Equal",
+                    "What's Yours Is Now Mine"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Choose Your Demise",
+                    "A Reckoning Approaches"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Behold My Grandeur"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "There Is No Refuge"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Make Yourself Useful"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Every Dream a Nightmare"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "When Will You Learn?"
+                  ],
+                  "name": "Exile",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "What's Yours Is Now Mine"
+                  ],
+                  "name": "Gain control",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Make Yourself Useful"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "The Mighty Will Fall"
+                  ],
+                  "name": "Lose life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "This World Belongs to Me"
+                  ],
+                  "name": "Play",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Delight in the Hunt"
+                  ],
+                  "name": "Prevent damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Know Evil"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Behold My Grandeur"
+                  ],
+                  "name": "Search",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Behold My Grandeur"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "What's Yours Is Now Mine"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "triggered_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 20
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Because I Have Willed It"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Bow to My Command"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Bow to My Command"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 18,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 20
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 20
+    }
+  ]
+}

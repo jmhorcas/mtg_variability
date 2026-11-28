@@ -1,0 +1,336 @@
+"""Check that generated feature models cover the observed cards.
+
+The goal of Phase 3 is an *abstraction*: every observed configuration must
+belong to the configuration space (soundness w.r.t. the data), while extra
+configurations are tolerated. This module measures the first property by
+encoding each card as a full configuration and asking Z3 whether the model
+accepts it.
+"""
+
+from __future__ import annotations
+
+import ast
+import csv
+import re
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from flamapy.metamodels.configuration_metamodel.models.configuration import (
+    Configuration,
+)
+from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Feature,
+    FeatureModel,
+)
+from flamapy.metamodels.z3_metamodel.operations import (
+    Z3SatisfiableConfiguration,
+)
+from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
+
+from mtg_variability.feature_model import naming
+from mtg_variability.variability.legacy_types import canonical_card_type
+from mtg_variability.variability.numbers import split_number
+from mtg_variability.variability.text_rules import TextRuleClassifier
+
+CardRecord = Mapping[str, str]
+
+_SUPERTYPES = {"Basic", "Legendary", "Ongoing", "Snow", "World"}
+_MANA_SYMBOL = re.compile(r"\{([^}]*)\}")
+_EXACT_SYMBOLS = {
+    "W": "White Mana", "U": "Blue Mana", "B": "Black Mana",
+    "R": "Red Mana", "G": "Green Mana", "C": "Colorless Mana",
+    "S": "Snow Mana",
+}
+
+
+def _as_list(raw: str | None) -> list[str]:
+    if not raw or not raw.strip():
+        return []
+    try:
+        value = ast.literal_eval(raw)
+    except (ValueError, SyntaxError):
+        return [raw.strip()]
+    return [str(v) for v in value] if isinstance(value, (list, tuple)) else [str(value)]
+
+
+class CardConfigurationEncoder:
+    """Translate a card record into a full configuration of a model."""
+
+    def __init__(
+        self,
+        model: FeatureModel,
+        classifier: TextRuleClassifier | None = None,
+    ) -> None:
+        self._model = model
+        self._classifier = classifier
+        self._features = {f.name: f for f in model.get_features()}
+
+    def encode(self, record: CardRecord) -> dict[str, bool | int | float]:
+        selected: set[str] = set()
+        values: dict[str, int | float] = {}
+
+        self._type_line(record, selected)
+        self._colors(record, selected)
+        self._mana(record, selected, values)
+        self._power_toughness(record, selected, values)
+        self._text_rules(record, selected, values)
+
+        layout = (record.get("layout") or "").strip()
+        if layout in self._features:
+            selected.add(layout)
+
+        self._close(selected)
+
+        # Closed-world configuration: the Z3 plugin treats absent features
+        # as *unconstrained*, so every Boolean feature is given explicitly.
+        # Numerical features are only given when selected.
+        configuration: dict[str, bool | int | float] = {}
+        for name, feature in self._features.items():
+            if feature.is_numerical():
+                if name in selected:
+                    configuration[name] = values.get(name, 0)
+            else:
+                configuration[name] = name in selected
+        return configuration
+
+    # -- helpers -----------------------------------------------------------
+
+    def _pick(self, name: str, owner: str | None = None) -> str | None:
+        if name in self._features:
+            return name
+        if owner and f"{name} ({owner})" in self._features:
+            return f"{name} ({owner})"
+        return None
+
+    def _type_line(self, record: CardRecord, selected: set[str]) -> None:
+        line = record.get("type") or ""
+        left, _, _ = line.partition("—")
+        words = [canonical_card_type(w) for w in left.split()]
+        card_types = [w for w in words if w not in _SUPERTYPES]
+
+        for word in words:
+            name = self._pick(word, "Card Type" if word not in _SUPERTYPES else "Supertypes")
+            if name:
+                selected.add(name)
+
+        subtypes = _as_list(record.get("subtypes"))
+        for subtype in subtypes:
+            for owner in card_types:
+                name = self._pick(subtype, owner)
+                if name:
+                    selected.add(name)
+                    break
+
+    def _colors(self, record: CardRecord, selected: set[str]) -> None:
+        for column, point in (("colors", "colors"), ("color_identity", "color_identity")):
+            for symbol in _as_list(record.get(column)):
+                name = naming.color_variant_name(point, symbol)
+                if name in self._features:
+                    selected.add(name)
+
+    def _mana(
+        self,
+        record: CardRecord,
+        selected: set[str],
+        values: dict[str, int | float],
+    ) -> None:
+        cmc = (record.get("cmc") or "").strip()
+        if cmc and "Mana Value" in self._features:
+            split = split_number(cmc)
+            if split is not None:
+                self._assign("Mana Value", split.integer, split.half, selected, values)
+
+        cost = (record.get("mana_cost") or "").strip()
+        if not cost or "Mana Cost" not in self._features:
+            return
+
+        selected.add("Mana Cost")
+        parts: dict[str, int] = {}
+        for symbol in _MANA_SYMBOL.findall(cost):
+            if symbol.isdigit():
+                key, amount = "Generic Mana", int(symbol)
+            elif symbol in _EXACT_SYMBOLS:
+                key, amount = _EXACT_SYMBOLS[symbol], 1
+            elif symbol in {"X", "Y", "Z"}:
+                key, amount = "Variable Mana", 1
+            elif symbol.endswith("/P") and len(symbol) == 3:
+                key, amount = "Phyrexian Mana", 1
+            else:
+                key, amount = "Hybrid Mana", 1
+            parts[key] = parts.get(key, 0) + amount
+
+        # Every component of the cost exists once the cost exists (0 if absent).
+        for component in self._features["Mana Cost"].get_children():
+            self._assign(
+                component.name, parts.get(component.name, 0), False, selected, values
+            )
+
+    def _power_toughness(
+        self,
+        record: CardRecord,
+        selected: set[str],
+        values: dict[str, int | float],
+    ) -> None:
+        for label, column in (("Power", "power"), ("Toughness", "toughness")):
+            raw = (record.get(column) or "").strip()
+            if not raw:
+                continue
+            try:
+                split = split_number(raw)
+            except ValueError:
+                split = None
+            if split is not None:
+                self._assign(f"{label} value", split.integer, split.half, selected, values)
+                continue
+            special = naming.special_value_name(label, raw)
+            if special in self._features:
+                selected.add(special)
+
+    def _text_rules(
+        self,
+        record: CardRecord,
+        selected: set[str],
+        values: dict[str, int | float],
+    ) -> None:
+        if self._classifier is None:
+            return
+        text = (record.get("text") or "").strip()
+        if not text:
+            return
+
+        profile = self._classifier.classify(
+            text, record.get("name", ""), record.get("type", "")
+        )
+
+        def pick(name: str) -> str | None:
+            if name in self._features:
+                return name
+            alternative = naming.text_collision_name(name)
+            return alternative if alternative in self._features else None
+
+        for group, variants in (
+            ("keyword_abilities", profile.keywords),
+            ("ability_words", profile.ability_words),
+        ):
+            for variant in variants:
+                name = pick(variant)
+                if name:
+                    selected.add(name)
+
+        for category, ability in profile.categories.items():
+            selected.add(naming.text_point_name(category))
+            count = naming.text_point_name(f"{category}_count")
+            self._assign(count, ability.count, False, selected, values)
+            for group, variants in ability.groups.items():
+                for variant in variants:
+                    name = pick(naming.text_variant_name(group, variant))
+                    if name:
+                        selected.add(name)
+
+    def _assign(
+        self,
+        base: str,
+        value: int,
+        half: bool,
+        selected: set[str],
+        values: dict[str, int | float],
+    ) -> None:
+        """Select the leaf that carries ``value`` for numeric feature ``base``.
+
+        Plain numeric features are their own leaf. Features split into
+        ``Standard``/``Outlier`` use the outlier leaf when the value falls
+        outside the regular range (``core_range`` attribute).
+        """
+        feature = self._features.get(base)
+        if feature is None:
+            return
+
+        target = base
+        if not feature.is_numerical():
+            target = f"{base} Standard"
+            outlier = f"{base} Outlier"
+            if outlier in self._features and not self._in_core(outlier, value):
+                target = outlier
+            if target not in self._features:
+                return
+
+        selected.add(target)
+        values[target] = value
+        if half and f"{target} Half" in self._features:
+            selected.add(f"{target} Half")
+
+    def _in_core(self, outlier: str, value: int) -> bool:
+        for attribute in self._features[outlier].get_attributes():
+            if attribute.name == "core_range":
+                low, high = str(attribute.default_value).split("..")
+                return int(low) <= value <= int(high)
+        return False
+
+    def _close(self, selected: set[str]) -> None:
+        """Add ancestors and mandatory single-child descendants."""
+        for name in list(selected):
+            feature: Feature | None = self._features[name]
+            while feature is not None:
+                selected.add(feature.name)
+                feature = feature.parent
+
+        changed = True
+        while changed:
+            changed = False
+            for name in list(selected):
+                for relation in self._features[name].get_relations():
+                    if relation.card_min == 1 and len(relation.children) == 1:
+                        child = relation.children[0].name
+                        if child not in selected:
+                            selected.add(child)
+                            changed = True
+                    elif relation.card_min >= 1 and relation.children:
+                        # Group feature without chosen child (e.g. empty
+                        # subtypes) is represented by the group being absent.
+                        pass
+
+
+@dataclass
+class CoverageReport:
+    """Outcome of checking observed cards against a model."""
+
+    total: int = 0
+    accepted: int = 0
+    rejected_examples: list[str] = field(default_factory=list)
+
+    @property
+    def ratio(self) -> float:
+        return self.accepted / self.total if self.total else 1.0
+
+
+def check_coverage(
+    model: FeatureModel,
+    records: Iterable[CardRecord],
+    *,
+    max_examples: int = 10,
+    classifier: TextRuleClassifier | None = None,
+) -> CoverageReport:
+    """Count how many cards are valid configurations of ``model``."""
+    z3_model = FmToZ3(model).transform()
+    encoder = CardConfigurationEncoder(model, classifier)
+    report = CoverageReport()
+
+    for record in records:
+        report.total += 1
+        configuration = Configuration(encoder.encode(record))
+        operation = Z3SatisfiableConfiguration()
+        operation.set_configuration(configuration)
+
+        if operation.execute(z3_model).get_result():
+            report.accepted += 1
+        elif len(report.rejected_examples) < max_examples:
+            report.rejected_examples.append(record.get("name", "<unnamed>"))
+
+    return report
+
+
+def read_cards(path: Path) -> Iterator[CardRecord]:
+    """Read one expansion CSV."""
+    with path.open(encoding="utf-8", newline="") as handle:
+        yield from csv.DictReader(handle)

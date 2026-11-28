@@ -86,8 +86,11 @@ class TestManaCostExtractor:
         assert _find_variant(green, "0").occurrences == 1
         assert _find_variant(green, "1").occurrences == 1
 
+        # Constant but non-zero components are kept: Phase 3 needs them to
+        # relate the mana value to the cost.
         for color in ("white", "blue", "black", "red"):
-            assert color not in {point.name for point in root.child_points}
+            point = _find_child(root, color)
+            assert [v.name for v in point.variants] == ["1"]
 
     def test_extracts_colorless_mana(self, extractor):
         records = [
@@ -134,7 +137,7 @@ class TestManaCostExtractor:
     def test_extracts_variable_symbols(self, extractor, symbol):
         records = [
             {"name": "Card A", "manaCost": f"{{{symbol}}}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -154,7 +157,7 @@ class TestManaCostExtractor:
     def test_extracts_hybrid_symbols(self, extractor, symbol):
         records = [
             {"name": "Card A", "manaCost": f"{{{symbol}}}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -169,7 +172,7 @@ class TestManaCostExtractor:
     def test_hybrid_symbols_do_not_increment_individual_colors(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{W/U}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -189,7 +192,7 @@ class TestManaCostExtractor:
     def test_extracts_phyrexian_symbols(self, extractor, symbol):
         records = [
             {"name": "Card A", "manaCost": f"{{{symbol}}}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -204,7 +207,7 @@ class TestManaCostExtractor:
     def test_extracts_hybrid_phyrexian_symbols(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{R/W/P}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -219,7 +222,7 @@ class TestManaCostExtractor:
     def test_extracts_phyrexian_hybrid_combinations(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{W/P}{R/W/P}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -237,7 +240,7 @@ class TestManaCostExtractor:
     def test_extracts_special_phyrexian_symbol_h(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{H}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -277,29 +280,31 @@ class TestManaCostExtractor:
         assert _find_variant(point, "1").occurrences == 1
         assert _find_variant(point, "3").occurrences == 1
 
-    def test_empty_mana_cost_is_valid_zero_cost(self, extractor):
+    def test_empty_mana_cost_means_no_mana_cost(self, extractor):
+        """Rule 202.1b: lands and similar cards have no mana cost."""
         records = [
             {"name": "Card A", "manaCost": ""},
             {"name": "Card B", "manaCost": "{R}"},
+            {"name": "Card C", "manaCost": "{R}{R}"},
         ]
 
         root = _extract_root(extractor, records)
         red = _find_child(root, "red")
 
-        assert _find_variant(red, "0").occurrences == 1
+        assert root.missing_observations == 1
         assert _find_variant(red, "1").occurrences == 1
+        assert _find_variant(red, "2").occurrences == 1
 
-    def test_whitespace_mana_cost_is_valid_zero_cost(self, extractor):
+    def test_whitespace_mana_cost_means_no_mana_cost(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "   "},
             {"name": "Card B", "manaCost": "{R}"},
+            {"name": "Card C", "manaCost": "{R}{R}"},
         ]
 
         root = _extract_root(extractor, records)
-        red = _find_child(root, "red")
 
-        assert _find_variant(red, "0").occurrences == 1
-        assert _find_variant(red, "1").occurrences == 1
+        assert root.missing_observations == 1
 
     def test_missing_mana_cost_is_counted(self, extractor):
         records = [
@@ -312,7 +317,7 @@ class TestManaCostExtractor:
 
         assert root.total_observations == 3
         assert root.missing_observations == 2
-        assert root.child_points == ()
+        assert [p.name for p in root.child_points] == ["red"]
 
     def test_missing_cost_is_not_treated_as_zero_cost(self, extractor):
         records = [
@@ -324,12 +329,22 @@ class TestManaCostExtractor:
 
         assert root.total_observations == 2
         assert root.missing_observations == 1
-        assert root.child_points == ()
+        assert [p.name for p in root.child_points] == ["red"]
+
+    def test_always_zero_component_is_not_a_variation_point(self, extractor):
+        records = [
+            {"name": "Card A", "manaCost": "{R}"},
+            {"name": "Card B", "manaCost": "{R}{R}"},
+        ]
+
+        root = _extract_root(extractor, records)
+
+        assert {p.name for p in root.child_points} == {"red"}
 
     def test_unknown_symbol_is_preserved(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{Q}"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)
@@ -343,7 +358,7 @@ class TestManaCostExtractor:
     def test_malformed_text_is_not_silently_discarded(self, extractor):
         records = [
             {"name": "Card A", "manaCost": "{R"},
-            {"name": "Card B", "manaCost": ""},
+            {"name": "Card B", "manaCost": "{0}"},
         ]
 
         root = _extract_root(extractor, records)

@@ -34,6 +34,9 @@ class VariationStatistics:
     special_values: tuple[str, ...] = ()
     minimum_cardinality: int | None = None
     maximum_cardinality: int | None = None
+    half_values: bool | None = None
+    """True when values such as 2.5 are observed. The numeric bounds then
+    refer to the integer part and Phase 3 adds an optional "half" feature."""
 
     def __post_init__(self) -> None:
         """Validate and normalize statistical information."""

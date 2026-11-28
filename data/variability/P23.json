@@ -1,0 +1,805 @@
+{
+  "expansion_code": "P23",
+  "expansion_name": "Judge Gift Cards 2023",
+  "schema_version": 1,
+  "total_cards": 10,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Painter's Servant",
+            "Grindstone",
+            "Mycosynth Lattice"
+          ],
+          "name": "normal",
+          "occurrences": 10
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 5,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Swamp"
+          ],
+          "name": "B",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Forest"
+          ],
+          "name": "G",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Mountain"
+          ],
+          "name": "R",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Island"
+          ],
+          "name": "U",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Plains"
+          ],
+          "name": "W",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 0
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Basic",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Painter's Servant",
+                "Grindstone",
+                "Mycosynth Lattice"
+              ],
+              "name": "Artifact",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Painter's Servant"
+              ],
+              "name": "Creature",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Land",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 4,
+              "name": "subtypes:artifact",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 0
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Equipment",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:land",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Forest"
+                  ],
+                  "name": "Forest",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Island"
+                  ],
+                  "name": "Island",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mountain"
+                  ],
+                  "name": "Mountain",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Plains"
+                  ],
+                  "name": "Plains",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Swamp"
+                  ],
+                  "name": "Swamp",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:creature",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Painter's Servant"
+                  ],
+                  "name": "Scarecrow",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 10
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 10
+    },
+    {
+      "category": "functional",
+      "missing_observations": 9,
+      "name": "power",
+      "source_attributes": [
+        "power"
+      ],
+      "statistics": {
+        "numeric_maximum": 1,
+        "numeric_minimum": 1
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Painter's Servant"
+          ],
+          "name": "1",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 9,
+      "name": "toughness",
+      "source_attributes": [
+        "toughness"
+      ],
+      "statistics": {
+        "numeric_maximum": 3,
+        "numeric_minimum": 3
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Painter's Servant"
+          ],
+          "name": "3",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 5,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 6,
+            "numeric_minimum": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Grindstone",
+                "Retrofitter Foundry"
+              ],
+              "name": "1",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Painter's Servant"
+              ],
+              "name": "2",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Sword of War and Peace"
+              ],
+              "name": "3",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Mycosynth Lattice"
+              ],
+              "name": "6",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 5,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 10
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 6,
+        "numeric_minimum": 0
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "0",
+          "occurrences": 5
+        },
+        {
+          "examples": [
+            "Grindstone",
+            "Retrofitter Foundry"
+          ],
+          "name": "1",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Painter's Servant"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Sword of War and Peace"
+          ],
+          "name": "3",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Mycosynth Lattice"
+          ],
+          "name": "6",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 9,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Sword of War and Peace"
+              ],
+              "name": "Equip",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "trigger_condition",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Deals combat damage",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 9,
+          "name": "triggered_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 10
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 4,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Grindstone",
+                    "Retrofitter Foundry"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Grindstone",
+                    "Retrofitter Foundry"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Retrofitter Foundry"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Retrofitter Foundry"
+                  ],
+                  "name": "Create",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Grindstone"
+                  ],
+                  "name": "Mill",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Retrofitter Foundry"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 8,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 10
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 3,
+                "numeric_minimum": 1
+              },
+              "total_observations": 3
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 5,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 3,
+              "variants": [
+                {
+                  "examples": [
+                    "Painter's Servant",
+                    "Mycosynth Lattice"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Aura or equipment bonus",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mycosynth Lattice"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Modifies power and toughness",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mycosynth Lattice"
+                  ],
+                  "name": "Permission",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Protection or hexproof grant",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 7,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 10
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_effects_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Painter's Servant"
+                  ],
+                  "name": "As it enters",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 9,
+          "name": "replacement_effects",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 10
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 10
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Sword of War and Peace"
+          ],
+          "name": "Mythic",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Painter's Servant",
+            "Grindstone",
+            "Mycosynth Lattice"
+          ],
+          "name": "Rare",
+          "occurrences": 9
+        }
+      ]
+    },
+    {
+      "category": "presentation",
+      "missing_observations": 5,
+      "name": "watermark",
+      "source_attributes": [
+        "watermark"
+      ],
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Painter's Servant",
+            "Grindstone",
+            "Mycosynth Lattice"
+          ],
+          "name": "wotc",
+          "occurrences": 5
+        }
+      ]
+    }
+  ]
+}

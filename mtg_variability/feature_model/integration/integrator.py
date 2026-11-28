@@ -1,9 +1,10 @@
-
 """Feature model integration utilities."""
 
 from __future__ import annotations
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Attribute,
+    Constraint,
     Feature,
     FeatureModel,
     Relation,
@@ -11,7 +12,17 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
 
 
 class FeatureModelIntegrator:
-    """Replace template placeholders with generated feature models."""
+    """Replace template placeholders with generated sub-feature-models.
+
+    Policy (documented because it defines the abstraction):
+
+    * The template is authoritative about mandatory/optional. Observed data
+      can only *relax* a mandatory placeholder to optional (when some cards
+      lack the property); it never tightens an optional one. This keeps the
+      model a superset of the observed configurations.
+    * Expert annotations (``doc``, ``rule``...) placed on the placeholder are
+      preserved on the replacing root.
+    """
 
     def integrate(
         self,
@@ -44,11 +55,7 @@ class FeatureModelIntegrator:
                 f"Template does not contain a feature named '{target_name}'."
             )
 
-        if placeholder.name != variation_root.name:
-            raise ValueError(
-                f"Cannot replace '{placeholder.name}' with "
-                f"'{variation_root.name}'."
-            )
+        self._copy_attributes(placeholder, variation_root)
 
         if placeholder is template_model.root:
             variation_root.parent = None
@@ -66,26 +73,49 @@ class FeatureModelIntegrator:
             children[children.index(placeholder)] = variation_root
             relation.children = children
 
-            # Preserve the template's upper cardinality while deriving
-            # mandatory/optional status from the observations.
-            relation.card_min = 0 if missing_observations > 0 else 1
+            if missing_observations > 0:
+                relation.card_min = 0
 
             variation_root.parent = parent
             placeholder.parent = None
             root = template_model.root
 
-        constraints = [
-            *self._get_constraints(template_model),
-            *self._get_constraints(variation_model),
-        ]
+        return FeatureModel(
+            root,
+            [
+                *self._get_constraints(template_model),
+                *self._get_constraints(variation_model),
+            ],
+        )
 
-        return FeatureModel(root, constraints)
+    def prune(self, template_model: FeatureModel, feature_name: str) -> None:
+        """Remove a placeholder (and its group if it becomes empty)."""
+        feature = template_model.get_feature_by_name(feature_name)
+
+        if feature is None or feature.parent is None:
+            raise ValueError(f"Cannot prune feature '{feature_name}'.")
+
+        parent = feature.parent
+        relation = self._find_parent_relation(parent, feature)
+        relation.children = [c for c in relation.children if c is not feature]
+
+        if not relation.children:
+            parent.relations.remove(relation)
+
+        feature.parent = None
 
     @staticmethod
-    def _find_parent_relation(
-        parent: Feature,
-        child: Feature,
-    ) -> Relation:
+    def _copy_attributes(source: Feature, target: Feature) -> None:
+        existing = {attribute.name for attribute in target.get_attributes()}
+
+        for attribute in source.get_attributes():
+            if attribute.name not in existing:
+                target.add_attribute(
+                    Attribute(attribute.name, default_value=attribute.default_value)
+                )
+
+    @staticmethod
+    def _find_parent_relation(parent: Feature, child: Feature) -> Relation:
         """Find the relation connecting a parent and child feature."""
         for relation in parent.get_relations():
             if child in relation.children:
@@ -97,17 +127,5 @@ class FeatureModelIntegrator:
         )
 
     @staticmethod
-    def _get_constraints(model: FeatureModel) -> list:
-        """Retrieve the model's cross-tree constraints."""
-        getter = getattr(model, "get_constraints", None)
-
-        if callable(getter):
-            return list(getter())
-
-        for attribute in ("ctcs", "constraints"):
-            constraints = getattr(model, attribute, None)
-
-            if constraints is not None:
-                return list(constraints)
-
-        return []
+    def _get_constraints(model: FeatureModel) -> list[Constraint]:
+        return list(model.get_constraints())

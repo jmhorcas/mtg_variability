@@ -1,0 +1,95 @@
+"""Outliers of numeric features are modeled apart, as an alternative."""
+
+import pytest
+from flamapy.metamodels.configuration_metamodel.models.configuration import Configuration
+from flamapy.metamodels.z3_metamodel.operations import Z3SatisfiableConfiguration
+from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
+
+from fm_helpers import spec
+from mtg_variability.feature_model.builder import FeatureModelBuilder
+from mtg_variability.feature_model.outliers import (
+    NoOutliers,
+    OutlierSplit,
+    TukeyOutlierPolicy,
+)
+
+DISTRIBUTION = {0: 100, 1: 300, 2: 500, 3: 400, 4: 300, 5: 200, 6: 100, 7: 50, 8: 20,
+                15: 1, 1000000: 1}
+
+
+def test_tukey_splits_far_values():
+    assert TukeyOutlierPolicy().split(DISTRIBUTION) == OutlierSplit(0, 8, 15, 1000000)
+
+
+def test_no_outliers_in_a_compact_distribution():
+    assert TukeyOutlierPolicy().split({1: 50, 2: 50, 3: 50}) is None
+
+
+def test_frequent_far_values_are_a_mode_not_outliers():
+    assert TukeyOutlierPolicy().split({1: 100, 2: 100, 3: 100, 30: 40}) is None
+
+
+def test_zero_iqr_reports_no_outliers():
+    """Rare variants of an almost-constant feature are not outliers."""
+    assert TukeyOutlierPolicy().split({0: 990, 1: 5, 2: 3, 3: 2}) is None
+
+
+def test_policy_arguments_are_validated():
+    with pytest.raises(ValueError):
+        TukeyOutlierPolicy(k=0)
+
+
+def _mana_value(weights):
+    return {
+        "name": "mana_value", "category": "functional", "total_observations": sum(weights.values()),
+        "missing_observations": 0,
+        "variants": [{"name": str(v), "occurrences": w} for v, w in weights.items()],
+        "statistics": {"numeric_minimum": min(weights), "numeric_maximum": max(weights)},
+    }
+
+
+def _accepts(model, selected):
+    config = {f.name: False for f in model.get_features() if not f.is_numerical()}
+    config.update(selected)
+    op = Z3SatisfiableConfiguration()
+    op.set_configuration(Configuration(config))
+    return op.execute(FmToZ3(model).transform()).get_result()
+
+
+BASE = {"MTG Card": True, "Type Line": True, "Layout": True, "Colors": True,
+        "Color Identity": True, "Mana Value": True}
+
+
+def test_outliers_become_an_alternative_feature(template):
+    model = FeatureModelBuilder(template).build(spec(_mana_value(DISTRIBUTION)))
+    group = model.get_feature_by_name("Mana Value")
+
+    assert group.is_abstract
+    assert {c.name for c in group.get_children()} == {
+        "Mana Value Standard", "Mana Value Outlier",
+    }
+    relation = group.get_relations()[0]
+    assert (relation.card_min, relation.card_max) == (1, 1)
+    outlier = {a.name: a.default_value for a in
+               model.get_feature_by_name("Mana Value Outlier").get_attributes()}
+    assert outlier["core_range"] == "0..8"
+
+
+def test_regular_and_outlier_ranges_do_not_overlap(template):
+    model = FeatureModelBuilder(template).build(spec(_mana_value(DISTRIBUTION)))
+
+    assert _accepts(model, {**BASE, "Mana Value Standard": 5})
+    assert _accepts(model, {**BASE, "Mana Value Outlier": 1000000})
+    assert not _accepts(model, {**BASE, "Mana Value Standard": 15})   # outside regular
+    assert not _accepts(model, {**BASE, "Mana Value Outlier": 5})     # inside regular
+    assert not _accepts(model, {**BASE, "Mana Value Standard": 2, "Mana Value Outlier": 20})
+
+
+def test_disabling_outliers_keeps_a_single_integer(template):
+    model = FeatureModelBuilder(template, outlier_policy=NoOutliers()).build(
+        spec(_mana_value(DISTRIBUTION))
+    )
+
+    feature = model.get_feature_by_name("Mana Value")
+    assert feature.is_numerical()
+    assert model.get_feature_by_name("Mana Value Outlier") is None

@@ -93,7 +93,7 @@ class TestPowerToughnessExtractor:
 
         assert {variant.name for variant in point.variants} == {"1", "2"}
 
-    def test_does_not_create_point_for_constant_power(self, extractor):
+    def test_keeps_point_for_constant_power(self, extractor):
         records = [
             {"name": "Card A", "power": "2", "toughness": "2"},
             {"name": "Card B", "power": "2", "toughness": "3"},
@@ -101,10 +101,10 @@ class TestPowerToughnessExtractor:
 
         points = extractor.extract(records)
 
-        assert "power" not in {point.name for point in points}
-        assert "toughness" in {point.name for point in points}
+        # Constants are kept so Phase 3 can represent them (single-card sets).
+        assert {"power", "toughness"} <= {point.name for point in points}
 
-    def test_does_not_create_point_for_constant_toughness(self, extractor):
+    def test_keeps_point_for_constant_toughness(self, extractor):
         records = [
             {"name": "Card A", "power": "2", "toughness": "3"},
             {"name": "Card B", "power": "3", "toughness": "3"},
@@ -112,10 +112,9 @@ class TestPowerToughnessExtractor:
 
         points = extractor.extract(records)
 
-        assert "power" in {point.name for point in points}
-        assert "toughness" not in {point.name for point in points}
+        assert {"power", "toughness"} <= {point.name for point in points}
 
-    def test_does_not_create_points_when_both_attributes_are_constant(
+    def test_keeps_points_when_both_attributes_are_constant(
         self,
         extractor,
     ):
@@ -124,7 +123,7 @@ class TestPowerToughnessExtractor:
             {"name": "Card B", "power": "2", "toughness": "3"},
         ]
 
-        assert extractor.extract(records) == ()
+        assert {p.name for p in extractor.extract(records)} == {"power", "toughness"}
 
     def test_missing_values_are_counted(self, extractor):
         records = [

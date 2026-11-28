@@ -1,0 +1,559 @@
+{
+  "expansion_code": "SS1",
+  "expansion_name": "Signature Spellbook: Jace",
+  "schema_version": 1,
+  "total_cards": 8,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 8,
+      "variants": [
+        {
+          "examples": [
+            "Jace Beleren",
+            "Blue Elemental Blast",
+            "Brainstorm"
+          ],
+          "name": "normal",
+          "occurrences": 8
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 0
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Jace Beleren"
+              ],
+              "name": "Legendary",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Threads of Disloyalty"
+              ],
+              "name": "Enchantment",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Blue Elemental Blast",
+                "Brainstorm",
+                "Counterspell"
+              ],
+              "name": "Instant",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Jace Beleren"
+              ],
+              "name": "Planeswalker",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:enchantment",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Threads of Disloyalty"
+                  ],
+                  "name": "Aura",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:planeswalker",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Jace Beleren"
+                  ],
+                  "name": "Jace",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 8
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 8
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "blue",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 1
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Blue Elemental Blast",
+                "Brainstorm",
+                "Gifts Ungiven"
+              ],
+              "name": "1",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Jace Beleren",
+                "Counterspell",
+                "Threads of Disloyalty"
+              ],
+              "name": "2",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 3,
+            "numeric_minimum": 0
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Blue Elemental Blast",
+                "Brainstorm",
+                "Counterspell"
+              ],
+              "name": "0",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Jace Beleren",
+                "Negate",
+                "Threads of Disloyalty"
+              ],
+              "name": "1",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Gifts Ungiven"
+              ],
+              "name": "3",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 8
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 4,
+        "numeric_minimum": 1
+      },
+      "total_observations": 8,
+      "variants": [
+        {
+          "examples": [
+            "Blue Elemental Blast",
+            "Brainstorm",
+            "Mystical Tutor"
+          ],
+          "name": "1",
+          "occurrences": 3
+        },
+        {
+          "examples": [
+            "Counterspell",
+            "Negate"
+          ],
+          "name": "2",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Jace Beleren",
+            "Threads of Disloyalty"
+          ],
+          "name": "3",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Gifts Ungiven"
+          ],
+          "name": "4",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 7,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Threads of Disloyalty"
+              ],
+              "name": "Enchant",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 3,
+                "numeric_minimum": 3
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Jace Beleren"
+                  ],
+                  "name": "Loyalty cost",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Jace Beleren"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jace Beleren"
+                  ],
+                  "name": "Mill",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 7,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 8
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Threads of Disloyalty"
+                  ],
+                  "name": "Control change",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 7,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 8
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 6
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 6,
+              "variants": [
+                {
+                  "examples": [
+                    "Blue Elemental Blast",
+                    "Gifts Ungiven"
+                  ],
+                  "name": "Choose",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Counterspell",
+                    "Negate"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Gifts Ungiven",
+                    "Mystical Tutor"
+                  ],
+                  "name": "Reveal",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Gifts Ungiven",
+                    "Mystical Tutor"
+                  ],
+                  "name": "Search",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Gifts Ungiven",
+                    "Mystical Tutor"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Brainstorm"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Brainstorm"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 2,
+          "name": "spell_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 8
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 8
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 8,
+      "variants": [
+        {
+          "examples": [
+            "Jace Beleren"
+          ],
+          "name": "Mythic",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Blue Elemental Blast",
+            "Brainstorm",
+            "Counterspell"
+          ],
+          "name": "Rare",
+          "occurrences": 7
+        }
+      ]
+    }
+  ]
+}

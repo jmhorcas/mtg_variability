@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Attribute,
     Feature,
     FeatureModel,
     Relation,
@@ -20,16 +21,24 @@ from mtg_variability.feature_model.variation_points.base import (
 )
 
 
+from mtg_variability.feature_model.variation_points.cardinality import group_relation
+
+
 class TypeVariationPointBuilder(VariationPointBuilder):
     """Build the MTG type hierarchy, associating subtypes with card types."""
 
+    ROOT_NAME = "Type Line"
+    SHARED_SUBTYPE_RULES = {"spell": "205.3k"}
     SUPERTYPES_NAME = "Supertypes"
     CARD_TYPES_NAME = "Card Types"
 
     def supports(self, variation_point: VariationPoint) -> bool:
         """Check whether the variation point represents the MTG type system."""
         name = variation_point.get("name")
-        return isinstance(name, str) and name.strip().lower() == "type"
+        return isinstance(name, str) and name.strip().lower() in {
+            "type",
+            "type line",
+        }
 
     def build(self, variation_point: VariationPoint) -> FeatureModel:
         """Build the Type feature model from its hierarchical specification."""
@@ -44,27 +53,42 @@ class TypeVariationPointBuilder(VariationPointBuilder):
         card_types = points.get("card_types")
         subtypes = points.get("subtypes")
 
-        if supertypes is None or card_types is None:
-            raise ValueError(
-                "Type requires both supertypes and card_types."
-            )
+        if card_types is None:
+            raise ValueError("Type requires card_types.")
 
-        root = Feature("Type", is_abstract=True)
+        root = Feature(self.ROOT_NAME, is_abstract=True)
+        self._used_names = {self.ROOT_NAME, self.SUPERTYPES_NAME, self.CARD_TYPES_NAME}
 
-        supertypes_group = self._build_value_group(
-            supertypes,
-            "Supertypes",
-        )
-        root.add_relation(Relation(root, [supertypes_group], 0, 1))
+        self._annotate(root, "Card type line: supertypes, card types and subtypes.", "205")
+
+        # An expansion may print no supertype at all (nothing to model).
+        if supertypes is not None and supertypes.get("variants"):
+            supertypes_group = self._build_value_group(supertypes, "Supertypes")
+            self._annotate(supertypes_group, "Supertypes appear before the card types.", "205.4")
+            root.add_relation(Relation(root, [supertypes_group], 0, 1))
 
         card_types_group, card_type_features = self._build_card_types(card_types)
 
+        self._annotate(card_types_group, "Card types define the main rules of an object.", "205.2")
         root.add_relation(Relation(root, [card_types_group], 1, 1))
 
         if subtypes is not None:
-            self._attach_subtypes(card_type_features, subtypes)
+            self._attach_subtypes(root, card_type_features, subtypes)
 
         return FeatureModel(root)
+
+    _used_names: set[str]
+
+    @staticmethod
+    def _annotate(feature: Feature, doc: str, rule: str) -> None:
+        # ``doc`` is filled later from the Comprehensive Rules text.
+        feature.add_attribute(Attribute("rule", default_value=rule))
+
+    def _unique(self, name: str, owner: str) -> str:
+        """Make a subtype name globally unique (UVL names are global)."""
+        candidate = name if name not in self._used_names else f"{name} ({owner})"
+        self._used_names.add(candidate)
+        return candidate
 
     def _build_card_types(
         self,
@@ -84,20 +108,20 @@ class TypeVariationPointBuilder(VariationPointBuilder):
             if key in features:
                 raise ValueError(f"Duplicate card type '{name}'.")
 
-            feature = Feature(name)
+            feature = Feature(self._unique(name, "Card Type"))
             features[key] = feature
             children.append(feature)
 
         minimum, maximum = self._get_cardinality(variation_point)
 
-        group.add_relation(
-            Relation(group, children, minimum, maximum)
-        )
+        relation, _ = group_relation(group, children, minimum, maximum)
+        group.add_relation(relation)
 
         return group, features
 
     def _attach_subtypes(
         self,
+        root: Feature,
         card_type_features: Mapping[str, Feature],
         subtypes_container: Mapping[str, Any],
     ) -> None:
@@ -124,37 +148,51 @@ class TypeVariationPointBuilder(VariationPointBuilder):
 
             card_type = card_type_features.get(card_type_name)
 
-            if card_type is None:
-                raise ValueError(
-                    f"Subtype group '{source_name}' has no corresponding "
-                    f"card type in Card Types."
-                )
-
             variants = self._get_variants(subtype_point)
 
             if not variants:
                 continue
 
-            group_name = f"{card_type.name} subtypes"
+            # Some subtype lists are shared by several card types (rule
+            # 205.3k: "spell types" of instants and sorceries). They have no
+            # single owner: the group hangs from the type line and a
+            # constraint (see constraints.rules) ties it to its card types.
+            owner = card_type if card_type is not None else root
+
+            # Creature subtypes are also valid for kindreds (rule 205.3m):
+            # when the expansion has kindred/tribal cards the group cannot
+            # belong to Creature alone.
+            if card_type_name == "creature" and (
+                "kindred" in card_type_features or "tribal" in card_type_features
+            ):
+                owner = root
+            label = card_type.name if card_type else card_type_name.title()
+            group_name = f"{label} subtypes"
             group = Feature(group_name, is_abstract=True)
 
             subtype_features = [
-                Feature(validate_feature_name(variant.get("name")))
+                Feature(self._unique(validate_feature_name(variant.get("name")), label))
                 for variant in variants
             ]
+            self._annotate(
+                group, f"Subtypes of {label}.", self.SHARED_SUBTYPE_RULES.get(card_type_name, "205.3")
+            )
 
             minimum, maximum = self._get_cardinality(subtype_point)
 
-            group.add_relation(
-                Relation(group, subtype_features, minimum, maximum)
+            relation, optional_group = group_relation(
+                group, subtype_features, minimum, maximum
             )
+            group.add_relation(relation)
 
             missing = self._get_missing_observations(subtype_point)
-            group_minimum = 0 if missing > 0 else 1
-
-            card_type.add_relation(
-                Relation(card_type, [group], group_minimum, 1)
+            # A group hanging from the type line (shared subtypes) applies only
+            # to some cards: it is always optional.
+            group_minimum = (
+                0 if missing > 0 or optional_group or owner is root else 1
             )
+
+            owner.add_relation(Relation(owner, [group], group_minimum, 1))
 
     def _build_value_group(
         self,
@@ -166,15 +204,14 @@ class TypeVariationPointBuilder(VariationPointBuilder):
         variants = self._get_variants(variation_point)
 
         children = [
-            Feature(validate_feature_name(variant.get("name")))
+            Feature(self._unique(validate_feature_name(variant.get("name")), group_name))
             for variant in variants
         ]
 
         minimum, maximum = self._get_cardinality(variation_point)
 
-        group.add_relation(
-            Relation(group, children, minimum, maximum)
-        )
+        relation, _ = group_relation(group, children, minimum, maximum)
+        group.add_relation(relation)
 
         return group
 

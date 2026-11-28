@@ -18,6 +18,9 @@ from mtg_variability.feature_model.variation_points.base import (
 )
 
 
+from mtg_variability.feature_model.variation_points.cardinality import group_relation
+
+
 class MultivalueVariationPointBuilder:
     """Build feature models for multivalued variation points."""
 
@@ -114,8 +117,7 @@ class MultivalueVariationPointBuilder:
             feature_names.add(name)
             value_features.append(Feature(name))
 
-        root.add_relation(
-            Relation(root, value_features, minimum, maximum)
-        )
+        relation, _ = group_relation(root, value_features, minimum, maximum)
+        root.add_relation(relation)
 
         return FeatureModel(root)

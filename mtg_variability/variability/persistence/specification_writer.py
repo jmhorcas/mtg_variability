@@ -6,13 +6,34 @@ import os
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 from mtg_variability.variability.models import VariabilitySpecification
 
 
+def compact(value: Any) -> Any:
+    """Recursively drop ``None`` values and empty containers.
+
+    Empty ``metadata``, ``child_points``, ``examples`` or null statistics add
+    noise to the specification without carrying information. Consumers must
+    therefore treat every optional key as absent-by-default.
+    """
+    if isinstance(value, dict):
+        compacted = {key: compact(item) for key, item in value.items()}
+        return {
+            key: item
+            for key, item in compacted.items()
+            if item is not None and item != {} and item != []
+        }
+
+    if isinstance(value, (list, tuple)):
+        return [compact(item) for item in value]
+
+    return value
+
+
 class JSONSpecificationWriter:
-    """Persist variability specifications as deterministic JSON files."""
+    """Persist variability specifications as deterministic, compact JSON."""
 
     SCHEMA_VERSION: Final[int] = 1
 
@@ -33,9 +54,14 @@ class JSONSpecificationWriter:
 
         destination = Path(path)
 
+        data = asdict(specification)
+        # ``variation_points`` is a required key: keep it even when empty.
+        points = [compact(point) for point in data.pop("variation_points")]
+
         payload = {
             "schema_version": self.SCHEMA_VERSION,
-            **asdict(specification),
+            **compact(data),
+            "variation_points": points,
         }
 
         destination.parent.mkdir(parents=True, exist_ok=True)

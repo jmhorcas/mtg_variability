@@ -21,8 +21,9 @@ class ManaCostExtractor(BaseVariationExtractor):
     costs are summed, while hybrid, Phyrexian and other special symbols are
     counted separately and retain their exact symbol representation.
 
-    An empty mana cost is treated as a valid zero-cost value. A missing or
-    null attribute is treated as missing data.
+    An empty mana cost means that the card has *no* mana cost (rule 202.1b,
+    e.g. lands). It is not the same as a cost of {0}, and it is counted as a
+    missing observation so that Phase 3 can make "Mana Cost" optional.
     """
 
     _SYMBOL_PATTERN = re.compile(r"\{([^{}]+)\}")
@@ -87,12 +88,12 @@ class ManaCostExtractor(BaseVariationExtractor):
         # First pass: parse costs and discover every dimension.
         for record in records:
             raw_cost = record.get(self._attribute)
+            cost = "" if raw_cost is None else str(raw_cost).strip()
 
-            if raw_cost is None:
+            if not cost:
                 missing_count += 1
                 continue
 
-            cost = str(raw_cost).strip()
             components = self._parse_cost(cost)
             dimensions.update(components)
 
@@ -266,8 +267,10 @@ class ManaCostExtractor(BaseVariationExtractor):
             ):
                 examples[value].append(example)
 
-        # A constant component does not represent a variation point.
-        if len(counts) < 2:
+        # A component that is always 0 carries no information. A constant but
+        # non-zero component (every card costs {1}) must be kept: Phase 3
+        # relates it to the mana value and its bounds must include it.
+        if len(counts) < 2 and set(counts) <= {0}:
             return None
 
         variants = tuple(

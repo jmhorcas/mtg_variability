@@ -31,6 +31,7 @@ class CategoricalExtractor(BaseVariationExtractor):
         example_attribute: str = "name",
         max_examples: int = 3,
         category: VariabilityCategory | str = VariabilityCategory.FUNCTIONAL,
+        keep_constant: bool = False,
     ) -> None:
         """Initialize the categorical extractor.
 
@@ -39,6 +40,9 @@ class CategoricalExtractor(BaseVariationExtractor):
             example_attribute: Attribute used to obtain example card names.
             max_examples: Maximum number of examples stored per variant.
             category: Semantic category assigned to the variation point.
+            keep_constant: Emit a variation point even when the attribute
+                has a single value and is never missing. Useful when the
+                observed domain must be preserved for Phase 3 (e.g. layout).
 
         Raises:
             ValueError: If an attribute name is empty, max_examples
@@ -76,6 +80,7 @@ class CategoricalExtractor(BaseVariationExtractor):
         self._example_attribute = normalized_example_attribute
         self._max_examples = max_examples
         self._category = normalized_category
+        self._keep_constant = keep_constant
 
     @property
     def name(self) -> str:
@@ -122,7 +127,9 @@ class CategoricalExtractor(BaseVariationExtractor):
 
         # A constant attribute is relevant when some records lack it.
         if not occurrences or (
-            len(occurrences) == 1 and missing_count == 0
+            len(occurrences) == 1
+            and missing_count == 0
+            and not self._keep_constant
         ):
             return ()
 

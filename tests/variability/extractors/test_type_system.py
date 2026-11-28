@@ -788,3 +788,18 @@ def test_extractor_preserves_constant_card_types(
     assert creature.occurrences == 2
     assert card_types.statistics.minimum_cardinality == 1
     assert card_types.statistics.maximum_cardinality == 1
+
+
+def test_legacy_card_type_words_map_to_current_types(taxonomy: MTGTaxonomy) -> None:
+    """Tribal/Summon/Interrupt must not leave a card without card types."""
+    parser = TypeLineParser(taxonomy)
+    known = {c.casefold() for c in taxonomy.card_types}
+
+    for line, expected in (
+        ("Summon Wolf", "Creature"),
+        ("Interrupt", "Instant"),
+        ("Tribal Instant — Goblin", "Kindred"),
+    ):
+        if expected.casefold() not in known:
+            continue  # the small test taxonomy does not define every type
+        assert expected in parser.parse(line).card_types, line

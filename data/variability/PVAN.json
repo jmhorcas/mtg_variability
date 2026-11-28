@@ -1,0 +1,547 @@
+{
+  "expansion_code": "PVAN",
+  "expansion_name": "Vanguard Series",
+  "schema_version": 1,
+  "total_cards": 32,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 32,
+      "variants": [
+        {
+          "examples": [
+            "Ertai",
+            "Gerrard",
+            "Karn"
+          ],
+          "name": "vanguard",
+          "occurrences": 32
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 32,
+          "variants": [
+            {
+              "examples": [
+                "Ertai",
+                "Gerrard",
+                "Karn"
+              ],
+              "name": "Vanguard",
+              "occurrences": 32
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 32
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 32,
+      "variants": [
+        {
+          "examples": [
+            "Ertai",
+            "Gerrard",
+            "Karn"
+          ],
+          "name": "0",
+          "occurrences": 32
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 8
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "trigger_condition",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 8,
+              "variants": [
+                {
+                  "examples": [
+                    "Crovax",
+                    "Greven il-Vec",
+                    "Ashnod"
+                  ],
+                  "name": "Deals damage",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Gerrard",
+                    "Starke"
+                  ],
+                  "name": "Beginning of draw step",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Gerrard",
+                    "Starke"
+                  ],
+                  "name": "Draws a card",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Volrath"
+                  ],
+                  "name": "Cards change zone",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Rofellos"
+                  ],
+                  "name": "Dies",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Volrath"
+                  ],
+                  "name": "Is put into a graveyard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sisay"
+                  ],
+                  "name": "Taps for mana",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 8,
+              "variants": [
+                {
+                  "examples": [
+                    "Gerrard",
+                    "Starke",
+                    "Rofellos"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Greven il-Vec",
+                    "Ashnod"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Starke",
+                    "Volrath"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sisay"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Crovax"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Greven il-Vec"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 24,
+          "name": "triggered_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 32
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 9
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 9,
+              "variants": [
+                {
+                  "examples": [
+                    "Eladamri",
+                    "Oracle",
+                    "Sidar Kondo"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Barrin",
+                    "Takara",
+                    "Xantcha"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 3
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 9,
+              "variants": [
+                {
+                  "examples": [
+                    "Takara",
+                    "Urza"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Barrin",
+                    "Gix"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sliver Queen, Brood Mother"
+                  ],
+                  "name": "Create",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Eladamri"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sidar Kondo"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Xantcha"
+                  ],
+                  "name": "Regenerate",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gix"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Oracle"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 23,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 32
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 13
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 13,
+              "variants": [
+                {
+                  "examples": [
+                    "Ertai",
+                    "Maraxus",
+                    "Tahngarth"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Ertai",
+                    "Maraxus",
+                    "Tahngarth"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Ertai",
+                    "Tahngarth",
+                    "Orim"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Maraxus",
+                    "Multani",
+                    "Serra"
+                  ],
+                  "name": "Modifies power and toughness",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Karn",
+                    "Titania"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Tawnos",
+                    "Titania"
+                  ],
+                  "name": "Permission",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Hanna"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ertai"
+                  ],
+                  "name": "Protection or hexproof grant",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Squee"
+                  ],
+                  "name": "Reveal or information",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 19,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 32
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_effects_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Mirri",
+                    "Mishra"
+                  ],
+                  "name": "Instead",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Mishra"
+                  ],
+                  "name": "Would event",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 30,
+          "name": "replacement_effects",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 32
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 32
+    }
+  ]
+}

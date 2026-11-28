@@ -90,18 +90,32 @@ def test_serializes_nested_dataclasses(
         {
             "name": "Common",
             "occurrences": 1,
-            "child_points": [],
             "examples": ["Card A"],
-            "metadata": {},
         },
         {
             "name": "Rare",
             "occurrences": 1,
-            "child_points": [],
             "examples": ["Card B"],
-            "metadata": {},
         },
     ]
+
+
+def test_output_omits_empty_containers_and_null_statistics(
+    writer: JSONSpecificationWriter,
+    specification: VariabilitySpecification,
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "specification.json"
+
+    writer.write(specification, path)
+
+    rarity = json.loads(path.read_text(encoding="utf-8"))[
+        "variation_points"
+    ][0]
+
+    assert "metadata" not in rarity
+    assert "child_points" not in rarity
+    assert "statistics" not in rarity
 
 
 def test_preserves_unicode(
@@ -223,3 +237,20 @@ def test_returns_destination_path(
 
     assert isinstance(result, Path)
     assert result == path
+
+
+def test_empty_variation_points_key_is_preserved(
+    writer: JSONSpecificationWriter,
+    tmp_path: Path,
+) -> None:
+    empty = VariabilitySpecification(
+        expansion_code="EMP",
+        expansion_name="Empty",
+        total_cards=1,
+        variation_points=(),
+    )
+    path = tmp_path / "empty.json"
+
+    writer.write(empty, path)
+
+    assert json.loads(path.read_text(encoding="utf-8"))["variation_points"] == []

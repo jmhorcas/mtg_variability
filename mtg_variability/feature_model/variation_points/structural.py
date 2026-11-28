@@ -36,7 +36,7 @@ class StructuralVariationPointBuilder(VariationPointBuilder):
         """Check whether the variation point is a generic structural point."""
         name = str(variation_point.get("name", "")).strip().casefold()
 
-        return name != "type" and bool(variation_point.get("child_points"))
+        return name not in {"type", "type line"} and bool(variation_point.get("child_points"))
 
     def build(self, variation_point: VariationPoint) -> FeatureModel:
         """Build a structural feature model recursively."""

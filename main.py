@@ -1,72 +1,64 @@
-import sys
+"""Orchestrator for the MTG variability pipeline.
+
+The phases are independent (each reads the files written by the previous
+one), so any subset can be run::
+
+    python main.py                    # phases 2 and 3 (offline)
+    python main.py --phases 1 2 3     # include the download
+    python main.py --phases 3 --validate
+"""
+
+from __future__ import annotations
+
+import argparse
 import logging
+import sys
+from collections.abc import Sequence
 from pathlib import Path
 
-from mtg_variability.extraction.download_pipeline import DownloadPipeline
-from mtg_variability.variability.variant_pipeline import VariantExtractionPipeline
-from mtg_variability.variability.extractors.base import IFeatureExtractor
-from mtg_variability.variability.extractors.power_toughness import PowerExtractor, ToughnessExtractor
-from mtg_variability.variability.extractors.type_system import TypeSystemExtractor
-from mtg_variability.variability.variant_pipeline import VariantExtractionPipeline
-
+from mtg_variability.config import PipelineConfig
 
 logger = logging.getLogger("mtg_variability_pipeline")
 
 
-def configure_logging() -> None:
-    for stream in (sys.stdout, sys.stderr):
-        reconfigure = getattr(stream, "reconfigure", None)
-        if reconfigure is not None:
-            reconfigure(encoding="utf-8", errors="replace")
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)-7s | %(message)s",
-        datefmt="%H:%M:%S",
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--config", type=Path, default=Path("config.toml"))
+    parser.add_argument(
+        "--phases", type=int, nargs="+", choices=(1, 2, 3), default=[2, 3],
+        help="Phases to run (default: 2 3; phase 1 needs network access).",
     )
-
-
-def _build_extractors() -> list[IFeatureExtractor]:
-    """Instantiates the Phase 2 feature extractors."""
-    return [
-        TypeSystemExtractor(),
-        PowerExtractor(),
-        ToughnessExtractor(),
-    ]
-
-def main() -> int:
-    configure_logging()
-    data_path = Path("data")
-    uvl_output_path = Path("uvl_models/generated")
-    inspect_reports_dir = data_path / "inspection_reports"
-
-    # --- FASE 1: Descarga desde mtgsdk (I/O de Red - Opcional si ya tienes los CSVs) ---
-    # logger.info("=== Executing Phase 1: Downloading Cards ===")
-    # downloader = DownloadPipeline(data_path)
-    # failed_sets = downloader.run()
-    # if failed_sets:
-    #     logger.warning("⚠️ Phase 1 completed with failures in: %s", ", ".join(failed_sets))
-
-    # --- FASE 2: Extracción de Variantes (Offline - Lee CSVs y genera .dat) ---
-    logger.info("\n=== Executing Phase 2: Local Variant Extraction ===")
-    extractors = _build_extractors()
-    variant_pipeline = VariantExtractionPipeline(
-        extractors=extractors,
-        data_dir=data_path,
-        inspect_reports_dir=inspect_reports_dir,
-        print_reports=False,
+    parser.add_argument(
+        "--validate", action="store_true",
+        help="After phase 3, check that models accept every observed card.",
     )
-    feature_models = variant_pipeline.run()
+    args = parser.parse_args(argv)
 
-    # --- FASE 3: Generación de Modelos UVL (Flamapy - Lee .dat y genera .uvl) ---
-    # logger.info("\n=== Executing Phase 3: UVL Model Generation ===")
-    # uvl_pipeline = UVLGenerationPipeline(
-    #     data_dir=data_path, 
-    #     output_dir=uvl_output_path,
-    #     template_path=Path("uvl_models/templates/base.uvl")
-    # )
-    # uvl_pipeline.run()
+    config = PipelineConfig.from_toml(args.config)
+    config.configure_logging()
 
-    logger.info("\n🎉 ¡Pipeline finished successfully!")
+    if 1 in args.phases:
+        from phase1_download import run_phase1
+
+        if run_phase1(config):
+            logger.error("Phase 1 finished with failed expansions.")
+            return 1
+
+    if 2 in args.phases:
+        from phase2_variability import run_phase2
+
+        if run_phase2(config=config, expansion_code=None):
+            logger.error("Phase 2 finished with failed expansions.")
+            return 1
+
+    if 3 in args.phases:
+        from phase3_featuremodel import run_phase3, validate_outputs
+
+        paths = run_phase3(config_path=args.config)
+        if args.validate and not validate_outputs(config, paths):
+            logger.error("Some observed cards are not covered by the models.")
+            return 1
+
     return 0
 
 

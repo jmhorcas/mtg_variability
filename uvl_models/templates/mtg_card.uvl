@@ -1,0 +1,16 @@
+features
+    "MTG Card" {gameplay true, rule '109.3'}
+        mandatory
+            "Type Line" {abstract, gameplay true, rule '205'}
+            "Mana Value" {gameplay true, rule '202.3'}
+            Layout {gameplay true}
+            Colors {abstract, gameplay true, rule '105.1'}
+            "Color Identity" {abstract, gameplay true, rule '903.4'}
+        optional
+            "Mana Cost" {abstract, gameplay true, rule '202.1'}
+            "Color Indicator" {abstract, gameplay true, rule '204.1'}
+            PowerToughness {abstract, gameplay true, rule '208.1'}
+            "Text Rules" {abstract, gameplay true, rule '113.3'}
+            Rarity {gameplay false}
+            Border {gameplay false}
+            Watermark {gameplay false}

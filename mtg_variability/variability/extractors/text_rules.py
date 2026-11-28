@@ -1,0 +1,191 @@
+"""Extractor for the variability of rules text (abilities)."""
+
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from collections.abc import Sequence
+
+from mtg_variability.variability.extractors.base import BaseVariationExtractor
+from mtg_variability.variability.models import (
+    VariabilityCategory,
+    VariantSpec,
+    VariationPointSpec,
+    VariationStatistics,
+)
+from mtg_variability.variability.protocols import CardRecord
+from mtg_variability.variability.text_rules.classifier import (
+    CATEGORIES,
+    GROUPS,
+    TextProfile,
+    TextRuleClassifier,
+)
+
+POINT_NAME = "text_rules"
+
+
+class TextRulesExtractor(BaseVariationExtractor):
+    """Discover ability categories and their patterns (Comprehensive Rules 113).
+
+    Produces one hierarchical point ``text_rules``::
+
+        text_rules
+          keyword_abilities           multi-valued (rule 702)
+          ability_words               multi-valued (rule 207.2c)
+          triggered_abilities         optional, with
+            triggered_abilities_count   number of such abilities in a card
+            trigger_condition           multi-valued patterns
+            triggered_effect            multi-valued patterns
+          activated_abilities / static_abilities / replacement_effects /
+          spell_abilities             analogous
+
+    A category is optional when some card lacks it; counts and pattern groups
+    only describe the cards that have the category.
+    """
+
+    def __init__(
+        self,
+        classifier: TextRuleClassifier,
+        *,
+        text_attribute: str = "text",
+        type_attribute: str = "type",
+        name_attribute: str = "name",
+        max_examples: int = 3,
+    ) -> None:
+        self._classifier = classifier
+        self._text_attribute = text_attribute
+        self._type_attribute = type_attribute
+        self._name_attribute = name_attribute
+        self._max_examples = max_examples
+
+    @property
+    def name(self) -> str:
+        return POINT_NAME
+
+    def _extract(self, records: Sequence[CardRecord]) -> Sequence[VariationPointSpec]:
+        total = len(records)
+        profiles: list[tuple[str, TextProfile]] = []
+        without_text = 0
+
+        for record in records:
+            text = self._get_normalized_value(record, self._text_attribute)
+            card = self._get_normalized_value(record, self._name_attribute)
+
+            if not text:
+                without_text += 1
+                continue
+
+            profiles.append(
+                (
+                    card,
+                    self._classifier.classify(
+                        text, card, self._get_normalized_value(record, self._type_attribute)
+                    ),
+                )
+            )
+
+        if not profiles:
+            return ()
+
+        children: list[VariationPointSpec] = []
+
+        for point, getter in (
+            ("keyword_abilities", lambda p: p.keywords),
+            ("ability_words", lambda p: p.ability_words),
+        ):
+            child = self._multi(point, [(c, getter(p)) for c, p in profiles], total)
+            if child is not None:
+                children.append(child)
+
+        for category in CATEGORIES:
+            child = self._category(category, profiles, total)
+            if child is not None:
+                children.append(child)
+
+        if not children:
+            return ()
+
+        return (
+            VariationPointSpec(
+                name=POINT_NAME,
+                source_attributes=(self._text_attribute,),
+                child_points=tuple(children),
+                total_observations=total,
+                missing_observations=without_text,
+                category=VariabilityCategory.FUNCTIONAL,
+            ),
+        )
+
+    # -- builders ----------------------------------------------------------
+
+    def _category(
+        self,
+        category: str,
+        profiles: list[tuple[str, TextProfile]],
+        total: int,
+    ) -> VariationPointSpec | None:
+        having = [(c, p.categories[category]) for c, p in profiles if category in p.categories]
+
+        if not having:
+            return None
+
+        counts = [a.count for _, a in having]
+        count_point = VariationPointSpec(
+            name=f"{category}_count",
+            source_attributes=(self._text_attribute,),
+            total_observations=len(having),
+            statistics=VariationStatistics(
+                numeric_minimum=min(counts), numeric_maximum=max(counts)
+            ),
+        )
+        group_points = [count_point]
+
+        for group in GROUPS[category]:
+            point = self._multi(
+                group, [(c, a.groups.get(group, set())) for c, a in having], len(having)
+            )
+            if point is not None:
+                group_points.append(point)
+
+        return VariationPointSpec(
+            name=category,
+            source_attributes=(self._text_attribute,),
+            child_points=tuple(group_points),
+            total_observations=total,
+            missing_observations=total - len(having),
+        )
+
+    def _multi(
+        self,
+        name: str,
+        observations: list[tuple[str, set[str]]],
+        total: int,
+    ) -> VariationPointSpec | None:
+        occurrences: Counter[str] = Counter()
+        examples: dict[str, list[str]] = defaultdict(list)
+        sizes: list[int] = []
+
+        for card, variants in observations:
+            if not variants:
+                continue
+            sizes.append(len(variants))
+            for variant in variants:
+                occurrences[variant] += 1
+                if card and len(examples[variant]) < self._max_examples:
+                    examples[variant].append(card)
+
+        if not occurrences:
+            return None
+
+        return VariationPointSpec(
+            name=name,
+            source_attributes=(self._text_attribute,),
+            variants=tuple(
+                VariantSpec(name=v, occurrences=n, examples=tuple(examples[v]))
+                for v, n in sorted(occurrences.items(), key=lambda item: (-item[1], item[0]))
+            ),
+            total_observations=total,
+            missing_observations=total - len(sizes),
+            statistics=VariationStatistics(
+                minimum_cardinality=min(sizes), maximum_cardinality=max(sizes)
+            ),
+        )

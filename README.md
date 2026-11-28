@@ -1,114 +1,80 @@
-# 🃏 MTG Feature Model Generator & Variability Analysis
+# MTG Variability: Software Product Line analysis of Magic: The Gathering
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![Flamapy](https://img.shields.io/badge/Flamapy-Feature%20Models-orange.svg)](https://github.com/flamapy/flamapy)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Formal variability analysis of MTG cards with Software Product Line
+engineering. Cards are *products*; the output is a dataset of **UVL feature
+models** (one per expansion plus a global one) ready for Flamapy / Z3.
 
-> A modular, production-grade Python pipeline designed to extract **Magic: The Gathering (MTG)** card data historically and automate the generation of **Feature Models (UVL)** using **Flamapy**, enabling software product line engineering and evolutionary analysis of game design spaces.
+> Why every design choice was made: [`doc/DESIGN_DECISIONS.md`](doc/DESIGN_DECISIONS.md).
 
----
+## Phases
 
-## 🏗️ Architecture
-
-The system follows a strict **Separation of Concerns** principle and is decoupled into three independent, offline-capable phases:
-
-1. **Phase 1 (Network Extraction):** Connects to the `mtgsdk` API with exponential backoff retries and atomic writes, caching raw expansion metadata and card products into clean CSV files.
-2. **Phase 2 (Variant Transformation):** Operates completely offline, reading local CSVs, cleaning properties, and aggregating distinct feature variations into `.dat` variant files per expansion.
-3. **Phase 3 (UVL Generation):** Applies the **Strategy Pattern** via a `VariationManager` and a polymorphic registry to inject expansion-specific variants and numerical AST range constraints into a static base feature model template, producing independent `.uvl` models.
-
-```text
-[ Phase 1: Download ]        [ Phase 2: Variants ]        [ Phase 3: UVL Generation ]
-MTG API ──(Atomic CSVs)──> Local Products ──(Aggregate)──> .dat Files ──(Flamapy)──> .uvl Models
-```
-
----
-
-## 📁 Repository Structure
-
-```text
-mtg_project/
-├── data/                       # Local data cache (auto-generated)
-│   ├── expansions/             # Expansion metadata CSVs
-│   ├── products/               # Unique card collection CSVs per expansion
-│   └── variants/               # Aggregated property variants (.dat files)
-│
-├── uvl_models/                 # Feature Models
-│   ├── templates/
-│   │   └── base.uvl            # Static base feature model template (input)
-│   └── generated/              # Output UVL models per expansion (auto-generated)
-│
-├── mtg_variability/            # Source code package
-│   ├── extraction/
-│   │   ├── api_client.py       # API connection & retry logic
-│   │   ├── download_pipeline.py# Phase 1: Network extraction pipeline
-│   │   ├── variant_pipeline.py # Phase 2: Local variant extraction pipeline
-│   │   └── transformers.py     # Pure transformation & data cleaning functions
-│   │
-│   └── uvl_generator/
-│       ├── manager.py          # VariationManager (Registry Pattern)
-│       ├── pipeline.py         # Phase 3: UVL generation pipeline
-│       ├── uvl_utils.py        # AST range constraints & feature group helpers
-│       └── strategies/         # Polymorphic variation injection strategies
-│           ├── base_strategy.py
-│           ├── alternative_strategy.py
-│           └── combat_stat_strategy.py
-│
-├── main.py                     # Global orchestration entrypoint
-└── requirements.txt            # Project dependencies
-```
-
----
-
-## ⚙️ Installation & Setup
-
-### 1. Prerequisites
-
-Ensure you have Python 3.10+ installed on your system.
-
-### 2. Clone the Repository & Setup Environment
+| Phase | Entry point | Input | Output |
+|-------|-------------|-------|--------|
+| 1. Data | `phase1_download.py` | MTGSDK API | `data/cards/*.csv` (one per expansion) |
+| 2. Variability | `phase2_variability.py` | CSVs + Comprehensive Rules | `data/variability/<CODE>.json` |
+| 3. Feature models | `phase3_featuremodel.py` | JSON + expert template | `uvl_models/generated/<CODE>.uvl`, `ALL_EXPANSIONS.uvl` |
 
 ```bash
-# Clone the repository
-git clone https://github.com/your-username/mtg-variability-analysis.git
-cd mtg-variability-analysis
-
-# Create and activate a virtual environment (recommended)
-python -m venv venv
-# On Windows:
-venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
+pip install -r requirements.txt          # flamapy 2.9.0.dev0 + Z3 plugin
+python main.py                           # phases 2 and 3 (offline, ~1 min)
+python main.py --phases 3 --validate     # + Z3 coverage check
+python phase3_featuremodel.py --expansion LEA --validate
+python phase3_featuremodel.py --include-categories functional collection
+python phase3_featuremodel.py --no-outliers          # or --outlier-k 2.5
+python -m pytest
 ```
 
----
+`config.toml` holds the paths (cards, JSON, templates, taxonomy and the
+Comprehensive Rules text file).
 
-## 🚀 How to Run
+## What a model contains
 
-All data directories and output folders will be automatically created upon execution. Make sure your static base model template is placed at `uvl_models/templates/base.uvl`.
-
-Run the full end-to-end pipeline using the root orchestrator:
-
-```bash
-python main.py
+```
+MTG Card
+  Type Line          supertypes / card types / subtypes (rule 205)
+  Mana Value         Integer (+ optional "Half"; outliers apart)
+  Layout, Colors, Color Identity
+  [Mana Cost]        one Integer per component (Generic, White, ... Hybrid)
+  [Color Indicator]
+  [PowerToughness]   Integer + optional Half, or alternatives: Star,
+                     1 Plus Star, 2 Plus Star, Star Plus 1, 7 Minus Star ...
+  [Text Rules]       keyword abilities, ability words and, per category
+                     (triggered / activated / static / replacement / spell):
+                     a count plus groups of patterns (trigger condition,
+                     activation cost, effects...)
+  [Rarity, Border, Watermark]   only with --include-categories
 ```
 
-### Execution Phases inside `main.py`
+Features carry `gameplay` (true/false), `rule` (Comprehensive Rules number)
+and `doc` (the official excerpt of that rule). Cross-tree constraints derive
+from the rules (mana value vs. cost, creature <=> power/toughness, colors in
+the color identity...).
 
-- **Phase 1 (Download):** Fetches card datasets from the remote API and caches them locally as CSVs. (Can be toggled off if local CSVs already exist).
-- **Phase 2 (Variants):** Processes local CSVs offline to generate distinct variant distribution files (`.dat`).
-- **Phase 3 (UVL Generation):** Parses variant files, applies the strategy registry, and exports valid Feature Models (`.uvl`) to `uvl_models/generated/`.
+## Layout
 
----
+```
+mtg_variability/
+  rules/             Comprehensive Rules parser (excerpts, keywords 701/702)
+  variability/       phase 2: extractors (Strategy + registry), text_rules/
+                     (classifier + pattern catalogs), persistence
+  feature_model/     phase 3: builder, variation_points/, constraints/,
+                     integration/, documentation, outliers, merging,
+                     naming, validation
+uvl_models/templates/mtg_card.uvl   expert template (legacy drafts: legacy/)
+scripts/benchmark_cardinality_groups.py   Z3 cost of [a..b] groups
+doc/DESIGN_DECISIONS.md
+```
 
-## 🔬 Reproducibility & Research Note
+## Validation status
 
-Thanks to the local caching mechanism, once Phase 1 has been executed, subsequent executions of Phases 2 and 3 operate 100% offline, ensuring full reproducibility for software engineering research and longitudinal design space evolution analysis.
+Every generated model is satisfiable in Z3 and accepts the observed cards
+(`--validate` encodes each card as a closed-world configuration). Last full
+run: 773/773 models satisfiable; 23,536 of 23,539 sampled cards (up to 60 per
+expansion) covered. The three exceptions are listed in the design document.
 
----
+## Flamapy 3.0
 
-## 📄 License
-
-This project is licensed under the terms of the MIT License.
+Large `[a..b]` groups are relaxed to `or` today because flamapy-z3 2.9 is
+exponential on them. See the migration notes in
+`mtg_variability/feature_model/variation_points/cardinality.py`
+(`RELAX_LARGE_GROUPS`).

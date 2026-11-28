@@ -1,0 +1,351 @@
+{
+  "expansion_code": "SLU",
+  "expansion_name": "Secret Lair: Ultimate Edition",
+  "schema_version": 1,
+  "total_cards": 26,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Barkchannel Pathway // Tidechannel Pathway",
+            "Blightstep Pathway // Searstep Pathway",
+            "Branchloft Pathway // Boulderloft Pathway"
+          ],
+          "name": "modal_dfc",
+          "occurrences": 20
+        },
+        {
+          "examples": [
+            "Marsh Flats",
+            "Scalding Tarn",
+            "Verdant Catacombs"
+          ],
+          "name": "normal",
+          "occurrences": 6
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 6,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 2,
+        "minimum_cardinality": 2
+      },
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Blightstep Pathway // Searstep Pathway",
+            "Brightclimb Pathway // Grimclimb Pathway",
+            "Clearwater Pathway // Murkwater Pathway"
+          ],
+          "name": "B",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Barkchannel Pathway // Tidechannel Pathway",
+            "Branchloft Pathway // Boulderloft Pathway",
+            "Cragcrown Pathway // Timbercrown Pathway"
+          ],
+          "name": "G",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Blightstep Pathway // Searstep Pathway",
+            "Cragcrown Pathway // Timbercrown Pathway",
+            "Needleverge Pathway // Pillarverge Pathway"
+          ],
+          "name": "R",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Barkchannel Pathway // Tidechannel Pathway",
+            "Clearwater Pathway // Murkwater Pathway",
+            "Hengegate Pathway // Mistgate Pathway"
+          ],
+          "name": "U",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Branchloft Pathway // Boulderloft Pathway",
+            "Brightclimb Pathway // Grimclimb Pathway",
+            "Hengegate Pathway // Mistgate Pathway"
+          ],
+          "name": "W",
+          "occurrences": 8
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 26,
+          "variants": [
+            {
+              "examples": [
+                "Marsh Flats",
+                "Scalding Tarn",
+                "Verdant Catacombs"
+              ],
+              "name": "Land",
+              "occurrences": 26
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 26
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Marsh Flats",
+            "Scalding Tarn",
+            "Verdant Catacombs"
+          ],
+          "name": "0",
+          "occurrences": 26
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 3,
+                "numeric_minimum": 1
+              },
+              "total_observations": 26
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 26,
+              "variants": [
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 26
+                },
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Pay life",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Blast Zone"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 26,
+              "variants": [
+                {
+                  "examples": [
+                    "Barkchannel Pathway // Tidechannel Pathway",
+                    "Barkchannel Pathway // Tidechannel Pathway",
+                    "Blightstep Pathway // Searstep Pathway"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 21
+                },
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Search",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Marsh Flats",
+                    "Scalding Tarn",
+                    "Verdant Catacombs"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Blast Zone"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Blast Zone"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 26
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_effects_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Blast Zone"
+                  ],
+                  "name": "Enters with counters",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 25,
+          "name": "replacement_effects",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 26
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 26
+    }
+  ]
+}

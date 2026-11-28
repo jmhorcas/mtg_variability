@@ -6,6 +6,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 import re
 
+from mtg_variability.variability.legacy_types import LEGACY_CARD_TYPES
 from mtg_variability.variability.extractors.base import BaseVariationExtractor
 from mtg_variability.variability.models import VariationPointSpec, VariantSpec, VariationStatistics
 from mtg_variability.variability.protocols import CardRecord
@@ -56,6 +57,12 @@ class TypeLineParser:
             value.casefold(): value
             for value in taxonomy.card_types
         }
+
+        for legacy, current in LEGACY_CARD_TYPES.items():
+            if current.casefold() in self._card_types:
+                self._card_types.setdefault(
+                    legacy, self._card_types[current.casefold()]
+                )
 
         self._subtypes_by_category = {
             category: {

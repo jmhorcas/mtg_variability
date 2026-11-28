@@ -1,0 +1,295 @@
+{
+  "expansion_code": "G00",
+  "expansion_name": "Judge Gift Cards 2000",
+  "schema_version": 1,
+  "total_cards": 2,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Counterspell",
+            "Vampiric Tutor"
+          ],
+          "name": "normal",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "colors",
+      "source_attributes": [
+        "colors"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Vampiric Tutor"
+          ],
+          "name": "B",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Counterspell"
+          ],
+          "name": "U",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Vampiric Tutor"
+          ],
+          "name": "B",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Counterspell"
+          ],
+          "name": "U",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Counterspell",
+                "Vampiric Tutor"
+              ],
+              "name": "Instant",
+              "occurrences": 2
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 2
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "black",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 0
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Counterspell"
+              ],
+              "name": "0",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Vampiric Tutor"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "blue",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Vampiric Tutor"
+              ],
+              "name": "0",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Counterspell"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 2
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 2,
+        "numeric_minimum": 1
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Vampiric Tutor"
+          ],
+          "name": "1",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Counterspell"
+          ],
+          "name": "2",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Counterspell"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Vampiric Tutor"
+                  ],
+                  "name": "Lose life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Vampiric Tutor"
+                  ],
+                  "name": "Search",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Vampiric Tutor"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "spell_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 2
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 2
+    }
+  ]
+}

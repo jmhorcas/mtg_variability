@@ -11,12 +11,16 @@ from pathlib import Path
 from typing import Sequence
 
 from mtg_variability.config import PipelineConfig
+from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.variability.text_rules import TextRuleClassifier
 from mtg_variability.utils.timer import Timer
 from mtg_variability.variability.extractors import (
     CategoricalExtractor,
     ExtractorRegistry,
     ManaCostExtractor,
     MultiValueExtractor,
+    NumericExtractor,
+    TextRulesExtractor,
     PowerToughnessExtractor,
     TypeSystemExtractor,
 )
@@ -127,6 +131,7 @@ def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
         CategoricalExtractor(
             attribute="layout",
             category="functional",
+            keep_constant=True,
         )
     )
     registry.register(
@@ -142,6 +147,19 @@ def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
     registry.register(
         ManaCostExtractor(attribute="mana_cost")
     )
+    registry.register(
+        NumericExtractor(attribute="cmc", point_name="mana_value")
+    )
+
+    if config.comprehensive_rules_path is not None:
+        rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
+        registry.register(
+            TextRulesExtractor(
+                TextRuleClassifier(
+                    rules.keyword_abilities(), rules.keyword_actions()
+                )
+            )
+        )
 
     # Collection variability.
     registry.register(

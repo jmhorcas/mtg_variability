@@ -1,0 +1,120 @@
+"""Mapping from Phase 2 names to UVL feature names.
+
+Centralised here so the builder, the variation-point strategies and the
+constraint rules agree on every name (single source of truth).
+"""
+
+from __future__ import annotations
+
+import re
+
+COLORS = ("White", "Blue", "Black", "Red", "Green")
+
+COLOR_SYMBOLS = {
+    "W": "White", "U": "Blue", "B": "Black", "R": "Red", "G": "Green",
+}
+
+TOP_LEVEL = {
+    "type": "Type Line",
+    "layout": "Layout",
+    "colors": "Colors",
+    "color_identity": "Color Identity",
+    "color_indicator": "Color Indicator",
+    "mana_cost": "Mana Cost",
+    "mana_value": "Mana Value",
+    "power": "Power",
+    "toughness": "Toughness",
+    "rarity": "Rarity",
+    "border": "Border",
+    "watermark": "Watermark",
+    "text_rules": "Text Rules",
+}
+
+COLOR_PREFIX = {
+    "colors": "Color",
+    "color_identity": "Color Identity",
+    "color_indicator": "Color Indicator",
+}
+
+POWER_TOUGHNESS = "PowerToughness"
+
+
+def top_level_name(source: str) -> str:
+    """Feature name of a top-level variation point."""
+    return TOP_LEVEL.get(source.strip(), source.strip())
+
+
+def color_variant_name(source_point: str, symbol: str) -> str:
+    """Feature name of a color variant, e.g. ``Color Identity White``."""
+    text = symbol.strip()
+    # Some expansions list "B", others "Black": normalize both spellings.
+    color = COLOR_SYMBOLS.get(text.upper()) or (
+        text.capitalize() if text.capitalize() in COLORS else text
+    )
+    prefix = COLOR_PREFIX.get(source_point, top_level_name(source_point))
+    return f"{prefix} {color}"
+
+
+def mana_component_name(source: str) -> str:
+    """Feature name of a mana-cost component, e.g. ``White Mana``."""
+    words = [w for w in re.split(r"[_:/\s]+", source.strip()) if w]
+    head = " ".join(w.capitalize() if w.islower() else w for w in words)
+    return f"{head} Mana" if len(words) == 1 or "symbol" not in source else head
+
+
+_SPECIAL_TOKENS = (
+    ("*", " Star "),
+    ("+", " Plus "),
+    ("-", " Minus "),
+    ("\u00b2", " Squared "),
+    ("\u221e", " Infinity "),
+    ("?", " Unknown "),
+)
+
+
+def special_value_name(prefix: str, raw: str) -> str:
+    """Feature name of a symbolic value, e.g. ``Power 1 Plus Star``.
+
+    ``*`` -> Star, ``1+*`` -> 1 Plus Star, ``*+1`` -> Star Plus 1,
+    ``7-*`` -> 7 Minus Star, ``\u221e`` -> Infinity, ``?`` -> Unknown.
+    """
+    text = raw.strip()
+    for token, word in _SPECIAL_TOKENS:
+        text = text.replace(token, word)
+    return " ".join([prefix, *text.split()])
+
+
+# --- text rules ------------------------------------------------------------
+
+# Effects appear in three groups; a prefix keeps feature names unique
+# ("Triggered Destroy", "Activated Destroy", "Spell Destroy").
+TEXT_EFFECT_PREFIX = {
+    "triggered_effect": "Triggered",
+    "activated_effect": "Activated",
+    "spell_effect": "Spell",
+}
+
+TEXT_GROUPS_ABSTRACT = True
+
+
+def snake_to_title(source: str) -> str:
+    """``triggered_abilities_count`` -> ``Triggered Abilities Count``."""
+    if "_" not in source and source[:1].isupper():
+        return source
+    return " ".join(word.capitalize() for word in source.split("_") if word)
+
+
+def text_point_name(source: str) -> str:
+    """Feature name of a point inside the text-rules subtree."""
+    return TOP_LEVEL.get(source, snake_to_title(source))
+
+
+def text_variant_name(group: str, variant: str) -> str:
+    """Feature name of a variant of a text-rules group."""
+    prefix = TEXT_EFFECT_PREFIX.get(group)
+    return f"{prefix} {variant}" if prefix else variant
+
+
+def text_collision_name(name: str) -> str:
+    """Alternative name when a text variant collides with another feature."""
+    return f"{name} (Ability)"

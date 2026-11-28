@@ -26,6 +26,7 @@ class PipelineConfig:
     print_reports: bool = False
     logging_level: str = "INFO"
     logging_file: Path | None = None
+    comprehensive_rules_path: Path | None = None
 
     @classmethod
     def from_toml(cls, config_path: Path) -> PipelineConfig:
@@ -88,8 +89,16 @@ class PipelineConfig:
             "uvl_output_dir",
         )
         uvl_template_path = resolve_path(
-            paths.get("uvl_template_path", "uvl_models/templates/base.uvl"),
+            paths.get("uvl_template_path", "uvl_models/templates/mtg_card.uvl"),
             "uvl_template_path",
+        )
+
+        rules_value = paths.get(
+            "comprehensive_rules_path",
+            "mtg_variability/data/MagicCompRules 20261106.txt",
+        )
+        comprehensive_rules_path = resolve_path(
+            rules_value, "comprehensive_rules_path"
         )
 
         inspect_reports = inspection.get("inspect_reports", False)
@@ -132,6 +141,7 @@ class PipelineConfig:
             print_reports=print_reports,
             logging_level=logging_level,
             logging_file=logging_file,
+            comprehensive_rules_path=comprehensive_rules_path,
         )
 
     @staticmethod
