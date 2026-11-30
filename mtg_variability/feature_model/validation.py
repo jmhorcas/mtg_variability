@@ -28,7 +28,7 @@ from flamapy.metamodels.z3_metamodel.operations import (
 )
 from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
 
-from mtg_variability.feature_model import naming
+from mtg_variability.feature_model import naming, uvl_text
 from mtg_variability.variability.legacy_types import canonical_card_type
 from mtg_variability.variability.numbers import split_number
 from mtg_variability.variability.text_rules import TextRuleClassifier
@@ -66,7 +66,8 @@ class CardConfigurationEncoder:
         self._classifier = classifier
         self._features = {f.name: f for f in model.get_features()}
 
-    def encode(self, record: CardRecord) -> dict[str, bool | int | float]:
+    def selection(self, record: CardRecord) -> dict[str, bool | int]:
+        """Selected features of a card: ``{name: True | integer value}``."""
         selected: set[str] = set()
         values: dict[str, int | float] = {}
 
@@ -82,21 +83,32 @@ class CardConfigurationEncoder:
 
         self._close(selected)
 
-        # Closed-world configuration: the Z3 plugin treats absent features
-        # as *unconstrained*, so every Boolean feature is given explicitly.
-        # Numerical features are only given when selected.
+        return {
+            name: (values.get(name, 0) if self._features[name].is_numerical() else True)
+            for name in selected
+        }
+
+    def encode(self, record: CardRecord) -> dict[str, bool | int | float]:
+        """Closed-world configuration: every Boolean feature is explicit.
+
+        The Z3 plugin treats absent features as *unconstrained*, so every
+        Boolean feature is given explicitly. Numerical features are only
+        given when selected.
+        """
+        chosen = self.selection(record)
         configuration: dict[str, bool | int | float] = {}
         for name, feature in self._features.items():
             if feature.is_numerical():
-                if name in selected:
-                    configuration[name] = values.get(name, 0)
+                if name in chosen:
+                    configuration[name] = chosen[name]
             else:
-                configuration[name] = name in selected
+                configuration[name] = name in chosen
         return configuration
 
     # -- helpers -----------------------------------------------------------
 
     def _pick(self, name: str, owner: str | None = None) -> str | None:
+        name = uvl_text.feature_name(name)
         if name in self._features:
             return name
         if owner and f"{name} ({owner})" in self._features:
@@ -204,6 +216,7 @@ class CardConfigurationEncoder:
         )
 
         def pick(name: str) -> str | None:
+            name = uvl_text.feature_name(name)
             if name in self._features:
                 return name
             alternative = naming.text_collision_name(name)

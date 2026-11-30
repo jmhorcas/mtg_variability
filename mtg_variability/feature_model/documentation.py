@@ -17,6 +17,7 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
     FeatureModel,
 )
 
+from mtg_variability.feature_model import uvl_text
 from mtg_variability.rules import ComprehensiveRules
 
 RuleResolver = Callable[[Feature, ComprehensiveRules], "str | None"]
@@ -81,8 +82,17 @@ DEFAULT_RESOLVERS: tuple[RuleResolver, ...] = (card_type_rule, keyword_rule, eff
 
 
 def sanitize(text: str) -> str:
-    """Make text safe inside a UVL single-quoted string."""
-    return re.sub(r"\s+", " ", text.replace("'", "’")).strip()
+    """Make text safe inside a UVL single-quoted string (ASCII only)."""
+    return uvl_text.attribute_string(text)
+
+
+def strip_attributes(model: FeatureModel, names: Sequence[str]) -> None:
+    """Remove the given attributes (e.g. ``doc``, ``rule``) from every feature."""
+    unwanted = set(names)
+    for feature in model.get_features():
+        feature.attributes = [
+            a for a in feature.get_attributes() if a.name not in unwanted
+        ]
 
 
 class RuleDocumenter:

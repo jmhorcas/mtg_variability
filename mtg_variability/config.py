@@ -27,6 +27,8 @@ class PipelineConfig:
     logging_level: str = "INFO"
     logging_file: Path | None = None
     comprehensive_rules_path: Path | None = None
+    reports_dir: Path | None = None
+    analysis_dir: Path | None = None
 
     @classmethod
     def from_toml(cls, config_path: Path) -> PipelineConfig:
@@ -101,6 +103,13 @@ class PipelineConfig:
             rules_value, "comprehensive_rules_path"
         )
 
+        reports_dir = resolve_path(
+            paths.get("reports_dir", "data/reports"), "reports_dir"
+        )
+        analysis_dir = resolve_path(
+            paths.get("analysis_dir", "data/analysis"), "analysis_dir"
+        )
+
         inspect_reports = inspection.get("inspect_reports", False)
         print_reports = inspection.get("print_reports", False)
 
@@ -142,6 +151,8 @@ class PipelineConfig:
             logging_level=logging_level,
             logging_file=logging_file,
             comprehensive_rules_path=comprehensive_rules_path,
+            reports_dir=reports_dir,
+            analysis_dir=analysis_dir,
         )
 
     @staticmethod

@@ -1,5 +1,5 @@
 from flamapy.metamodels.fm_metamodel.transformations import UVLReader
 
 
-fm = UVLReader("data/cards/0001-LEA-Limited Edition Alpha.csv").transform()
+fm = UVLReader("uvl_models/generated/0001-LEA.uvl").transform()
 print(fm)

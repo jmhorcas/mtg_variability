@@ -86,11 +86,19 @@ def special_value_name(prefix: str, raw: str) -> str:
 
 # --- text rules ------------------------------------------------------------
 
-# Effects appear in three groups; a prefix keeps feature names unique
-# ("Triggered Destroy", "Activated Destroy", "Spell Destroy").
+# The same pattern name can appear in several groups ("Enters as a copy" is
+# both a static and a replacement pattern, "Destroy" an effect of triggered,
+# activated and spell abilities). Every pattern group therefore gets a fixed
+# prefix, so names are unique *by construction* and the builder and the
+# validator never have to guess which feature a variant maps to
+# ("Triggered Destroy", "Replacement Enters as a copy", "Cost Tap this permanent").
 TEXT_EFFECT_PREFIX = {
+    "trigger_condition": "Trigger",
     "triggered_effect": "Triggered",
+    "activation_cost": "Cost",
     "activated_effect": "Activated",
+    "static_pattern": "Static",
+    "replacement_pattern": "Replacement",
     "spell_effect": "Spell",
 }
 

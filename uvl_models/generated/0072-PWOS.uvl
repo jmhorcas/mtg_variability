@@ -1,0 +1,50 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										mandatory
+											Angel 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					normal 
+			Colors {abstract, gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+			"Color Identity" {abstract, gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+		optional
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+				mandatory
+					Integer "Generic Mana" 
+					Integer "White Mana" 
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+				mandatory
+					Power {abstract, gameplay true}
+						mandatory
+							Integer "Power value" 
+					Toughness {abstract, gameplay true}
+						mandatory
+							Integer "Toughness value" 
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				mandatory
+					"Keyword Abilities" {abstract}
+						[2]
+							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+constraints
+	"Generic Mana" => (("Generic Mana" >= 3) & ("Generic Mana" <= 3))
+	"White Mana" => (("White Mana" >= 2) & ("White Mana" <= 2))
+	"Mana Value" => (("Mana Value" >= 5) & ("Mana Value" <= 5))
+	"Power value" => (("Power value" >= 4) & ("Power value" <= 4))
+	"Toughness value" => (("Toughness value" >= 4) & ("Toughness value" <= 4))
+	"Mana Cost" => ("Mana Value" >= ("Generic Mana" + "White Mana"))
+	("Mana Cost" & normal) => ("Mana Value" == ("Generic Mana" + "White Mana"))
+	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	Creature => PowerToughness
+	PowerToughness => Creature
+	"Creature subtypes" => Creature

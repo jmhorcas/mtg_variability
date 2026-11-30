@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from mtg_variability.feature_model import uvl_text
+
 from collections.abc import Mapping
 from typing import Any, Protocol, runtime_checkable
 
@@ -28,7 +30,12 @@ def validate_feature_name(name: Any) -> str:
     if not isinstance(name, str) or not name.strip():
         raise ValueError("Feature names must be non-empty strings.")
 
-    return name.strip()
+    cleaned = uvl_text.feature_name(name)
+
+    if not cleaned:
+        raise ValueError(f"Feature name {name!r} is empty after sanitizing.")
+
+    return cleaned
 
 
 def get_statistics(variation_point: VariationPoint) -> Mapping[str, Any]:

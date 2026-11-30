@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MTG variability explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MTG variability explorer</h1>
+  <nav id="tabs">
+    <button data-tab="overview" class="on">Overview</button>
+    <button data-tab="evolution">Evolution</button>
+    <button data-tab="expansions">Expansions</button>
+    <button data-tab="points">Variation points</button>
+    <button data-tab="model">Feature model</button>
+    <button data-tab="glossary">Glossary</button>
+  </nav>
+</header>
+<main>
+  <section id="overview"></section>
+  <section id="evolution" hidden></section>
+  <section id="expansions" hidden></section>
+  <section id="points" hidden></section>
+  <section id="model" hidden></section>
+  <section id="glossary" hidden></section>
+</main>
+<script src="data/overview.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

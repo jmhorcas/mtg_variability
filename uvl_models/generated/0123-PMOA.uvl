@@ -1,0 +1,145 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Vanguard {rule '313', doc 'Vanguard is a card type seen only on nontraditional Magic cards. Only the Vanguard casual variant uses vanguard cards. See rule 902, "Vanguard."'}
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					vanguard 
+			Colors {abstract, gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+			"Color Identity" {abstract, gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+		optional
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				optional
+					"Ability Words" {abstract}
+						mandatory
+							Hellbent 
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract, observed_cardinality '1..3'}
+								or
+									"Trigger Beginning of upkeep" 
+									"Trigger Casts a spell" 
+									"Trigger Enters the battlefield" 
+									"Trigger Other trigger" 
+									"Trigger Dies" 
+									"Trigger Beginning of end step" 
+									"Trigger Deals combat damage" 
+									"Trigger Beginning of main phase" 
+									"Trigger Beginning of draw step" 
+									"Trigger Beginning of turn" 
+									"Trigger Counters change" 
+									"Trigger Draws a card" 
+									"Trigger End of combat" 
+							"Triggered Effect" {abstract, observed_cardinality '1..5'}
+								or
+									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Lose life" 
+									"Triggered Choose" 
+									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Draw" 
+									"Triggered Grant abilities" 
+									"Triggered Put onto battlefield or library" 
+									"Triggered Copy" 
+									"Triggered Deal damage" 
+									"Triggered Gain life" 
+									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Cast or play" 
+									"Triggered Other effect" 
+									"Triggered Put counters" 
+									"Triggered Add mana" 
+									"Triggered Additional turn or phase" 
+									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Becomes or animates" 
+									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Triggered Exchange" {rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
+									"Triggered Exile" 
+									"Triggered Gain control" 
+									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
+									"Triggered Pump" 
+									"Triggered Return to hand" 
+									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Vote or coin flip" 
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract, observed_cardinality '1..2'}
+								or
+									"Cost Mana payment" 
+									"Cost Sacrifice as a cost" 
+									"Cost Discard as a cost" 
+									"Cost Pay life" 
+									"Cost Tap this permanent" 
+									"Cost Return as a cost" 
+									"Cost Tap other permanents" 
+							"Activated Effect" {abstract, observed_cardinality '1..4'}
+								or
+									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Activated Copy" 
+									"Activated Deal damage" 
+									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Pump" 
+									"Activated Add mana" 
+									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Activated Cast or play" 
+									"Activated Choose" 
+									"Activated Draw" 
+									"Activated Grant abilities" 
+									"Activated Prevent damage" 
+									"Activated Put counters" 
+									"Activated Put onto battlefield or library" 
+									"Activated Return to hand" 
+									"Activated Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Activated Becomes or animates" 
+									"Activated Exile" 
+									"Activated Gain control" 
+									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Restrict" 
+									"Activated Return from graveyard" 
+									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract, observed_cardinality '1..5'}
+								or
+									"Static Affects other permanents" 
+									"Static Tribal lord" 
+									"Static Grants abilities" 
+									"Static Modifies power and toughness" 
+									"Static Conditional" 
+									"Static Mana or lands" 
+									"Static Restriction" 
+									"Static Cost modification" 
+									"Static Other static" 
+									"Static Alternative or additional cost" 
+									"Static Aura or equipment bonus" 
+									"Static Enters as a copy" 
+									"Static Permission" 
+									"Static Play restriction" 
+									"Static Reveal or information" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								[1..2]
+									"Replacement Instead" 
+									"Replacement Would event" 
+									"Replacement Skip" 
+constraints
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 3))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))

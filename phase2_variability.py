@@ -12,6 +12,7 @@ from typing import Sequence
 
 from mtg_variability.config import PipelineConfig
 from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.utils.expansion_files import index_of_csv, indexed_name
 from mtg_variability.variability.text_rules import TextRuleClassifier
 from mtg_variability.utils.timer import Timer
 from mtg_variability.variability.extractors import (
@@ -304,7 +305,9 @@ def run_phase2(
                     failed_expansions.append(code)
                     continue
 
-                output_path = config.variability_dir / f"{code}.json"
+                output_path = config.variability_dir / indexed_name(
+                    index_of_csv(input_path), code, "json"
+                )
 
                 _process_expansion(
                     pipeline=pipeline,

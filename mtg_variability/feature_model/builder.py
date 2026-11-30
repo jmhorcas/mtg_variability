@@ -11,12 +11,15 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
     FeatureModel,
 )
 
-from mtg_variability.feature_model import naming
+from mtg_variability.feature_model import naming, uvl_text
 from mtg_variability.feature_model.constraints import (
     ConstraintRule,
     default_rules,
 )
-from mtg_variability.feature_model.documentation import RuleDocumenter
+from mtg_variability.feature_model.documentation import (
+    RuleDocumenter,
+    strip_attributes,
+)
 from mtg_variability.feature_model.outliers import (
     OutlierPolicy,
     TukeyOutlierPolicy,
@@ -62,6 +65,7 @@ class FeatureModelBuilder:
         included_categories: Iterable[str] = DEFAULT_CATEGORIES,
         documenter: RuleDocumenter | None = None,
         outlier_policy: OutlierPolicy | None = None,
+        strip: Iterable[str] = (),
     ) -> None:
         self._template_model = template_model
         self._integrator = integrator or FeatureModelIntegrator()
@@ -78,6 +82,7 @@ class FeatureModelBuilder:
         self._rules = tuple(rules if rules is not None else default_rules())
         self._included = frozenset(included_categories)
         self._documenter = documenter
+        self._strip = tuple(strip)
 
     @staticmethod
     def _default_builders(outlier_policy: OutlierPolicy) -> tuple[Any, ...]:
@@ -126,8 +131,13 @@ class FeatureModelBuilder:
 
         self._abstract_text_groups(model)
 
+        # ``doc`` is derived from ``rule``: documenting happens first, then
+        # the attributes the user does not want in the output are removed.
         if self._documenter is not None:
             self._documenter.apply(model)
+
+        if self._strip:
+            strip_attributes(model, self._strip)
         return model
 
     # -- selection ---------------------------------------------------------
@@ -270,7 +280,9 @@ class FeatureModelBuilder:
             self._prepare_text(child, taken)
 
         for variant in point.get("variants", []):
-            name = naming.text_variant_name(group, variant["name"])
+            name = uvl_text.feature_name(
+                naming.text_variant_name(group, variant["name"])
+            )
             if name in taken:
                 name = naming.text_collision_name(name)
             taken.add(name)

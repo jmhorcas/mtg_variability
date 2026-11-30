@@ -12,7 +12,13 @@ models** (one per expansion plus a global one) ready for Flamapy / Z3.
 |-------|-------------|-------|--------|
 | 1. Data | `phase1_download.py` | MTGSDK API | `data/cards/*.csv` (one per expansion) |
 | 2. Variability | `phase2_variability.py` | CSVs + Comprehensive Rules | `data/variability/<CODE>.json` |
-| 3. Feature models | `phase3_featuremodel.py` | JSON + expert template | `uvl_models/generated/<CODE>.uvl`, `ALL_EXPANSIONS.uvl` |
+| 3. Feature models | `phase3_featuremodel.py` | JSON + expert template | `uvl_models/generated/<NNNN>-<CODE>.uvl`, `ALL_EXPANSIONS.uvl` |
+| 4. Analysis | `phase4_analysis.py` | UVL models + CSVs | `data/analysis/*.csv`, `summary.json` |
+| (figures) | `phase4_plots.py` | analysis CSVs | `data/analysis/figures/*.svg/.pdf` |
+| (web app) | `build_site.py` | everything above | `site/` (static, open `index.html`) |
+
+Files keep the Phase 1 order as a prefix (`0001-LEA.json`, `0001-LEA.uvl`), so
+sorting by name sorts by expansion order. Unprefixed files are still read.
 
 ```bash
 pip install -r requirements.txt          # flamapy 2.9.0.dev0 + Z3 plugin
@@ -21,11 +27,53 @@ python main.py --phases 3 --validate     # + Z3 coverage check
 python phase3_featuremodel.py --expansion LEA --validate
 python phase3_featuremodel.py --include-categories functional collection
 python phase3_featuremodel.py --no-outliers          # or --outlier-k 2.5
+python phase3_featuremodel.py --no-doc               # no 'doc' attribute
+python phase3_featuremodel.py --no-rule              # no 'rule' (and no 'doc')
+python phase3_featuremodel.py --no-compact           # one block per relation
+python phase3_featuremodel.py --verify-read          # re-read every file with UVLReader
+python phase3_featuremodel.py --validate-only --validate-sample 10 [--index-range 1 300]
+python phase3_featuremodel.py --validate-only --global-only --global-cards 1
+python phase4_analysis.py [--card-level] [--cumulative-step 10] [--z3-limit 2000]
+python phase4_plots.py [--x year|order] [--yscale log|linear] [--formats svg pdf png]
+python build_site.py && python -m http.server -d site   # or open site/index.html
 python -m pytest
 ```
 
 `config.toml` holds the paths (cards, JSON, templates, taxonomy and the
 Comprehensive Rules text file).
+
+## Output format and reports
+
+* UVL files are written with **compact relations** (`UVLWriter.set_compact_relations(True)`)
+  and are **pure ASCII** (see design notes: typographic quotes, dashes and `∞`
+  are transliterated; `"` and `.` never appear in feature names, `'` never in
+  attribute strings), so they read the same with any locale/encoding.
+* Timings measured with `utils.Timer` are stored in `data/reports/phase3_timings.csv`
+  and `phase4_timings.csv` (`phase,scope,step,seconds,details`; steps: load,
+  build, write, verify_read, validate, count_space, observe_cards...).
+
+## Phase 4 outputs (`data/analysis/`)
+
+Column names are self-explanatory and **every column is described** in
+`data_dictionary.csv` (also in the web app, *Glossary* tab, and as tooltips).
+Configuration-space sizes are **exact integers** (`model_space`) plus their
+`a x 10^b` form (`model_space_sci`) and `log10`.
+
+| File | Content |
+|------|---------|
+| `expansions.csv` | per expansion: cards, distinct configurations observed, novelty, cards sharing a configuration (%), card complexity, model size, model space, **% of the model space observed**, % of model features used, **% of validated cards accepted by the model**, and the cumulative model of expansions 1..k |
+| `variation_points.csv` | per variation point of the global model: structural space, **space counted with the Z3 plugin** (small points), observed distinct configurations, % observed, cards using it |
+| `variation_point_evolution.csv` | the same observed counts expansion by expansion (cumulative) |
+| `top_level_space.csv` | space of each top-level point per expansion |
+| `feature_first_seen.csv` | first expansion (and year) using each feature |
+| `cards.csv` | (`--card-level`) one row per card |
+| `summary.json`, `chart_descriptions.json` | global figures; title and explanation of every chart |
+
+The model space is the exact number of configurations allowed by the tree and
+by the numeric domains (**upper bound**: cross-tree constraints are not applied).
+The flamapy Z3 plugin enumerates configurations (~200 per second), so it counts
+small variation points *with* their constraints and cross-checks the counter
+(`z3_matches_structural`); the full model (10^400) is counted structurally.
 
 ## What a model contains
 
@@ -67,10 +115,14 @@ doc/DESIGN_DECISIONS.md
 
 ## Validation status
 
-Every generated model is satisfiable in Z3 and accepts the observed cards
-(`--validate` encodes each card as a closed-world configuration). Last full
-run: 773/773 models satisfiable; 23,536 of 23,539 sampled cards (up to 60 per
-expansion) covered. The three exceptions are listed in the design document.
+Every generated model is checked with the flamapy Z3 plugin
+(`Z3Satisfiable`, `Z3SatisfiableConfiguration`); each card is encoded as a
+closed-world configuration. Results are stored in
+`data/reports/phase3_validation.csv` (and feed Phase 4). Last run:
+773/773 models satisfiable; 5,419/5,420 sampled cards (10 per expansion)
+accepted by their own model; 605/610 by the global one. The only rejected
+cards have no recognizable card type (56 of 79,446 in the dataset: sticker
+sheets, Theros Hero cards, two Un-card oddities; see `doc/DESIGN_DECISIONS.md`).
 
 ## Flamapy 3.0
 

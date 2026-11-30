@@ -24,7 +24,7 @@ from mtg_variability.feature_model.variation_points.numeric import (
 )
 
 
-from mtg_variability.feature_model import naming  # noqa: E402
+from mtg_variability.feature_model import naming, uvl_text  # noqa: E402
 
 
 class PowerToughnessVariationPointBuilder:
@@ -125,7 +125,7 @@ class PowerToughnessVariationPointBuilder:
                 naming.special_value_name(property_name, value)
             )
             special_feature.add_attribute(
-                Attribute("value", default_value=value)
+                Attribute("value", default_value=uvl_text.ascii_text(value))
             )
             if "*" in value:
                 # Rule 208.2: power/toughness that includes a star.

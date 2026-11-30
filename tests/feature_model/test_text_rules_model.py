@@ -76,3 +76,23 @@ def test_pattern_groups_are_abstract(template):
 
     assert model.get_feature_by_name("Trigger Condition").is_abstract
     assert model.get_feature_by_name("Text Rules").is_abstract
+
+
+def test_same_pattern_name_in_two_groups_gets_distinct_features(template):
+    """'Enters as a copy' exists as static and as replacement pattern."""
+    text = {
+        "name": "text_rules", "category": "functional", "total_observations": 10,
+        "missing_observations": 0,
+        "child_points": [
+            _category("static_abilities", 2, [_multi("static_pattern", ["Enters as a copy", "Conditional"])]),
+            _category("replacement_effects", 2, [_multi("replacement_pattern", ["Enters as a copy", "Instead"])]),
+        ],
+    }
+    model = FeatureModelBuilder(template).build(spec(text))
+
+    static = model.get_feature_by_name("Static Enters as a copy")
+    replacement = model.get_feature_by_name("Replacement Enters as a copy")
+
+    assert static.parent.name == "Static Pattern"
+    assert replacement.parent.name == "Replacement Pattern"
+    assert not any("(Ability)" in f.name for f in model.get_features())

@@ -8,6 +8,8 @@ from pathlib import Path
 from typing import Any
 
 
+from mtg_variability.utils.expansion_files import find_prefixed, split_stem
+
 class SpecificationLoader:
     """Load Phase 2 variability specifications from JSON files.
 
@@ -54,9 +56,9 @@ class SpecificationLoader:
         ):
             raise ValueError("Invalid expansion code")
 
-        specification_path = (
-            self.specifications_dir / f"{expansion_code}.json"
-        )
+        specification_path = find_prefixed(
+            self.specifications_dir, expansion_code, "json"
+        ) or (self.specifications_dir / f"{expansion_code}.json")
 
         specification = self._load_file(specification_path)
 
@@ -98,10 +100,7 @@ class SpecificationLoader:
                 f"{self.specifications_dir}"
             )
 
-        return [
-            self._load_file(path)
-            for path in specification_files
-        ]
+        return [self._load_file(path) for path in specification_files]
 
     def _load_file(self, path: Path) -> dict[str, Any]:
         """Load and perform basic structural validation of a JSON file.
@@ -136,6 +135,11 @@ class SpecificationLoader:
                 f"Invalid variability specification in {path}: "
                 "expected a JSON object"
             )
+
+        # Phase 1 order is kept as a file-name prefix (0001-LEA.json).
+        index, _ = split_stem(path.stem)
+        if index is not None:
+            specification.setdefault("expansion_index", index)
 
         missing_fields = self.REQUIRED_FIELDS - specification.keys()
 

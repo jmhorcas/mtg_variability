@@ -85,9 +85,14 @@ activación, efectos (los nombres de acciones salen de CR 701), patrón estátic
    apóstrofos se sustituyen por `’` para no romper cadenas UVL. Las hojas que
    comparten regla con su grupo (subtipos, colores) no repiten el `doc`.
 3. **Nombres únicos y legibles** (UVL exige nombres globales): `Color White` /
-   `Color Identity White`, `White Mana`, efectos con prefijo de categoría
-   (`Triggered Destroy`, `Spell Destroy`), y sufijo ` (Ability)` o
-   ` (Creature)` ante colisiones. El builder valida unicidad.
+   `Color Identity White`, `White Mana`. Todos los patrones de texto llevan un
+   prefijo fijo por grupo (`Trigger Attacks`, `Cost Tap this permanent`,
+   `Triggered Destroy`, `Activated Destroy`, `Static Conditional`,
+   `Replacement Instead`, `Spell Destroy`), de modo que son únicos *por
+   construcción*. (Antes se resolvían colisiones con un sufijo; fue un error:
+   "Enters as a copy" existe como patrón estático y de reemplazo y el
+   validador elegía la feature equivocada.) Los subtipos con colisión usan
+   ` (Creature)` y las palabras clave ` (Ability)`. El builder valida unicidad.
 4. **P/T y mitades.** `Power value` es un Integer con una feature hija opcional
    `Power value Half`. Los valores simbólicos son **alternativas** del Integer
    (`Star`, `1 Plus Star`, `7 Minus Star`, `Star Squared`, `Infinity`...) con el
@@ -140,17 +145,137 @@ activación, efectos (los nombres de acciones salen de CR 701), patrón estátic
 
 `feature_model/validation.py` codifica cada carta (tipos, colores, coste,
 mana value, P/T, reglas textuales) como configuración de mundo cerrado y
-pregunta a Z3 si el modelo la acepta. Resultado de la última pasada completa
-(muestra de hasta 60 cartas por expansión): **773/773 modelos satisfacibles;
-23 536 de 23 539 cartas cubiertas**. Excepciones conocidas:
+pregunta a Z3 si el modelo la acepta. Todo se hace con el plugin Z3 de flamapy
+(`Z3Satisfiable`, `Z3SatisfiableConfiguration`) y los resultados se guardan en
+`data/reports/phase3_validation.csv` (también alimentan la Fase 4). Última
+pasada completa tras todos los cambios: **773/773 modelos satisfacibles**;
+5 419 de 5 420 cartas muestreadas (10 por expansión) aceptadas por su modelo, y
+605 de 610 (la primera carta de cada expansión) por el modelo global
+(traducido a Z3 una sola vez). Los fallos tienen una única causa: cartas sin
+ningún tipo de carta reconocible. En todo el dataset son **56 de 79 446
+(0,07 %)**: 48 hojas de *Stickers* (SUNF), 6 cartas *Hero* de Theros Hero's
+Path, un *Universewalker* promocional y *Atinlay Igpay* (UNH, "Eaturecray" en
+pig latin). No son tipos de la CR, así que la taxonomía no los incluye; se
+documentan en vez de ensuciar el modelo. (El caso de *Hypnotic Sprite // Mesmeric
+Glare* de una pasada anterior no se reprodujo.)
 
-- UNH, *Atinlay Igpay*: tipo "Eaturecray" (broma en pig latin), sin tipo
-  reconocible pero con P/T.
-- UGL, *B.F.M.*: criatura con parte de tipo/P/T anómala.
-- PMEI, *Hypnotic Sprite // Mesmeric Glare*: carta de aventura; no se llegó a
-  aislar la causa (la misma carta aislada sí es aceptada).
+## 7. Compatibilidad del UVL, orden de ficheros e informes
 
-## 7. Limitaciones y trabajo futuro
+- **UVL en ASCII puro.** Probando el lexer de UVL: dentro de un nombre entre
+  comillas solo fallan `"` y `.`; dentro de una cadena `'...'` solo `'`; un
+  identificador sin comillas solo admite letras, dígitos y `_`. Además hay
+  lectores que abren el fichero con la codificación del sistema (cp1252 ni
+  siquiera puede *escribir* `∞`). Por eso `uvl_text.py` transliteró: comillas y
+  apóstrofos tipográficos fuera, `–`/`—`→`-`, `²`→`^2`, `∞`→`infinity`, tildes
+  eliminadas, y los nombres de feature sin `"` ni `.`. El escritor
+  comprueba que el fichero resultante es ASCII y `--verify-read` lo relee con
+  `UVLReader` (y falla ante cualquier mensaje del lexer).
+- **Relaciones compactas** (`set_compact_relations(True)`) por defecto
+  (`--no-compact` para desactivar): menos bloques `mandatory` repetidos.
+- **`doc`/`rule` opcionales**: `--no-doc` y `--no-rule` (esta última también
+  elimina `doc`, que se deriva de `rule`). `gameplay` nunca se elimina.
+- **Orden de expansiones**: Fase 1 numera los CSV (`0001-LEA-...`); Fases 2 y 3
+  conservan ese índice como prefijo (`0001-LEA.json`, `0001-LEA.uvl`) y los
+  lectores aceptan también ficheros sin prefijo. El modelo global es
+  `ALL_EXPANSIONS.uvl`.
+- **Tiempos**: `TimingReport` (sobre `utils.Timer`) guarda una fila por paso y
+  expansión en `data/reports/phaseN_timings.csv`.
+
+## 8. Fase 4: análisis
+
+**Cifras y notación.** El tamaño del espacio es siempre un **entero exacto**
+(`model_space`, con cientos de dígitos), acompañado de su forma `a x 10^b`
+(`model_space_sci`) y de `log10`. Nunca se usan floats ni escalas implícitas.
+Las gráficas dibujan los números enormes por su exponente y rotulan los ejes
+como potencias de 10; la web y `phase4_plots.py --yscale` permiten alternar
+log10/lineal (lineal solo cuando los valores caben en un float, <10^300).
+Porcentajes: (1) del espacio del modelo que se observa (`a x 10^b %`; ~10^-394 %
+en el global, por construcción), (2) de features del modelo usadas por alguna
+carta, (3) de cartas validadas que el modelo acepta (Z3), y por punto de
+variación el porcentaje observado de su propio espacio.
+
+**Eje X.** Las gráficas de evolución usan el **año de lanzamiento** (marcas
+cada 5 años desde el primero y el último: 1993, 1998, ..., 2024); también hay
+modo "orden de la Fase 1". **Cabeceras**: todas las columnas tienen nombre
+descriptivo (`distinct_configurations_observed`, `indistinguishable_cards_pct`,
+`cumulative_model_space_log10`...) y `data_dictionary.csv` explica cada una;
+cada gráfica lleva su explicación (`chart_descriptions.json`, fuente única de
+la web y de las figuras).
+
+**Papel del plugin Z3 en el recuento.** `Z3ConfigurationsNumber` *enumera*
+las soluciones (~200/s), por lo que solo cuenta espacios pequeños; medido: 8, 100
+y 16 800 configuraciones coinciden exactamente con el contador estructural. Se
+usa para (a) contar cada punto de variación pequeño **incluyendo sus
+restricciones internas** (`model_space_with_constraints_z3`), (b) verificar el
+contador (`z3_matches_structural`, 13 de 13 puntos coinciden) y (c) toda la
+validez (§6). El modelo completo (10^400) solo admite el contador estructural.
+
+**Puntos de variación.** `variation_points.csv` analiza los 34 nodos con
+hijos hasta profundidad 3 (Type Line y sus grupos, Mana Cost, P/T y cada
+categoría de Text Rules con sus patrones): espacio del punto, configuraciones
+distintas observadas (la carta proyectada sobre el punto), % observado, % de
+cartas que lo usan y evolución acumulada por expansión.
+
+**Qué se mide y por qué.**
+
+1. *Espacio del modelo*: nº exacto de configuraciones permitidas por la
+   estructura en árbol y los dominios numéricos (DP sobre el árbol con enteros
+   grandes; el número de formas de elegir k hijos es un polinomio simétrico
+   elemental ponderado por el tamaño de cada subárbol). Es una **cota
+   superior**: contar con restricciones transversales es #SAT sobre enteros y
+   no es tratable. Sirve para comparar modelos y para ver *dónde* vive la
+   complejidad (`contributions.csv`).
+2. *Espacio observado*: cada carta se codifica como configuración del modelo
+   **global** (mismo vocabulario en todas las expansiones) y se cuentan las
+   configuraciones **distintas**. Las cartas que el modelo no distingue (todas
+   las Plains) cuentan una vez; `duplicate_ratio` y `max_multiplicity` lo
+   cuantifican. Así observado y modelo se comparan en la misma unidad.
+3. *Evolución*: la comparación por expansión está dominada por el tamaño de
+   la expansión (los promocionales hunden o disparan la gráfica). La medida
+   significativa es **acumulada**: modelo construido con la unión de las
+   expansiones 1..k (fusión incremental de especificaciones) frente a las
+   configuraciones distintas observadas en 1..k (`cum_*`, `--cumulative-step`).
+4. *Complejidad de carta*: nº de features seleccionadas, de habilidades y de
+   palabras clave por carta (media, mediana, p90).
+
+Con los datos actuales: 79 446 cartas, 28 717 nombres distintos y 27 053
+configuraciones distintas; el modelo global tiene un espacio estructural de
+~10^400 frente a ~10^4,4 observado. Casi todo (~10^248) viene de `Text Rules`,
+porque los patrones y subtipos se modelan como grupos `or` independientes
+(sección 4.6): el hueco no es un error, es la holgura de la abstracción, y es
+exactamente lo que se reducirá con grupos de cardinalidad exactos (flamapy 3.0)
+y más restricciones.
+
+**Gráficas.** `phase4_plots.py` (matplotlib, SVG/PDF vectoriales) y la web
+dibujan: espacio modelo vs observado (acumulado), crecimiento del modelo,
+configuraciones nuevas por expansión y acumuladas, ratio de duplicados,
+complejidad de carta, y reparto de la complejidad por feature. Recomendación:
+matplotlib para explorar (ya hecho) y, para el artículo, redibujar con
+**PGFPlots** leyendo los mismos CSV (tipografía de LaTeX, sin pasos
+intermedios); R/ggplot2 solo si ya lo usáis en el grupo. Otras gráficas
+útiles: línea temporal de aparición de features por grupo
+(`feature_first_seen.csv`), curva de rendimientos decrecientes de nuevas
+configuraciones, y un diagrama de la fracción de features del modelo usada por
+las cartas (`model_features_used_ratio`).
+
+## 9. Aplicación web
+
+`build_site.py` genera `site/`, una web **estática y sin dependencias** (sin
+CDN ni servidor; funciona abriendo `index.html` o con `python -m http.server`).
+Datos en `site/data/*.js` (los árboles se cargan bajo demanda); gráficos SVG
+propios con botones **SVG** (descarga) y **PDF** (diálogo de impresión del
+navegador), un botón por gráfica para **alternar eje log10/lineal** y, bajo cada
+una, su explicación. Pestañas: *Overview* (cifras y porcentajes), *Evolution*
+(años en el eje X u orden de la Fase 1), *Expansions* (tabla ordenable con
+tooltips de cada columna), *Variation points* (barras modelo vs observado por
+punto, tabla con el recuento Z3 y evolución del punto elegido), *Feature model*
+(árbol plegable con búsqueda, filtro `gameplay`, `rule`/`doc`, restricciones y
+métricas de la expansión) y *Glossary* (diccionario de datos). Se eligió
+estática sobre Flask porque los datos son fijos, es reproducible y publicable
+(p. ej. como material suplementario); si se quisieran consultas dinámicas, los
+CSV de la Fase 4 pueden servirse desde Flask sin cambiar la parte de gráficos.
+
+## 10. Limitaciones y trabajo futuro
 
 - La validación es muestreada; `--validate` en el script recorre todas las
   cartas del CSV, pero es lenta (~10-40 ms/carta).
@@ -160,4 +285,4 @@ pregunta a Z3 si el modelo la acepta. Resultado de la última pasada completa
 - Los nombres `Standard/Outlier` solo existen en modelos con outliers.
 - Con flamapy 3.0, cambiar `RELAX_LARGE_GROUPS` a `False` y repetir la
   validación.
-- Phase 4 (análisis de evolución y complejidad) sigue pendiente.
+- Contar el espacio *con* restricciones transversales (#SAT con enteros) sigue abierto; de momento se usa la cota estructural.

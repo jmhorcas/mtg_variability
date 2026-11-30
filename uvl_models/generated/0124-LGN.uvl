@@ -1,0 +1,245 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
+										or
+											Angel 
+											Assassin 
+											Avatar 
+											Beast 
+											Bird 
+											Cat 
+											Cleric 
+											Crab 
+											Demon 
+											Dinosaur 
+											Dragon 
+											Druid 
+											Elemental 
+											Elf 
+											Goat 
+											Goblin 
+											Horror 
+											Human 
+											Illusion 
+											Insect 
+											Knight 
+											Mercenary 
+											Minion 
+											Mutant 
+											Shapeshifter 
+											Sliver 
+											Soldier 
+											Specter 
+											Spirit 
+											Wall 
+											Warrior 
+											Wizard 
+											Zombie 
+				optional
+					Supertypes {abstract, rule '205.4', doc 'An object can have one or more supertypes. A cards supertypes are printed directly before its card types. The supertypes are basic, legendary, ongoing, snow, and world.'}
+						optional
+							Legendary 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					normal 
+			Colors {gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+				alternative
+					"Color Black" 
+					"Color Green" 
+					"Color Red" 
+					"Color Blue" 
+					"Color White" 
+			"Color Identity" {gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+				[1..2]
+					"Color Identity Black" 
+					"Color Identity Green" 
+					"Color Identity Red" 
+					"Color Identity Blue" 
+					"Color Identity White" 
+		optional
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+				mandatory
+					Integer "Black Mana" 
+					Integer "Blue Mana" 
+					Integer "Generic Mana" 
+					Integer "Green Mana" 
+					Integer "Red Mana" 
+					Integer "White Mana" 
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+				mandatory
+					Power {abstract, gameplay true}
+						mandatory
+							"Power value" {abstract}
+								alternative
+									Integer "Power value Standard" 
+									Integer "Power value Outlier" {outlier true, core_range '0..7'}
+					Toughness {abstract, gameplay true}
+						mandatory
+							"Toughness value" {abstract}
+								alternative
+									Integer "Toughness value Standard" 
+									Integer "Toughness value Outlier" {outlier true, core_range '0..7'}
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				optional
+					"Keyword Abilities" {abstract, observed_cardinality '1..6'}
+						or
+							Morph {rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
+							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Cycling {rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
+							Amplify {rule '702.38', doc 'Amplify is a static ability. "Amplify N" means "As this object enters, reveal any number of cards from your hand that share a creature type with it. This permanent enters with N +1/+1 counters on it for each card revealed this way. You cant reveal this card or any other cards that are entering the battlefield at the same time as this card."'}
+							Provoke {rule '702.39', doc 'Provoke is a triggered ability. "Provoke" means "Whenever this creature attacks, you may choose to have target creature defending player controls block this creature this combat if able. If you do, untap that creature."'}
+							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							"First Strike" {rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Defender {rule '702.3', doc 'Defender is a static ability.'}
+							"Double Strike" {rule '702.4', doc 'Double strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
+							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Reach {rule '702.17', doc 'Reach is a static ability.'}
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract, observed_cardinality '1..2'}
+								or
+									"Trigger Is turned face up" 
+									"Trigger Deals combat damage" 
+									"Trigger Enters the battlefield" 
+									"Trigger Cycles a card" 
+									"Trigger Beginning of upkeep" 
+									"Trigger Dies" 
+									"Trigger Attacks" 
+									"Trigger Blocks" 
+									"Trigger Beginning of turn" 
+									"Trigger Deals damage" 
+									"Trigger Is dealt damage" 
+									"Trigger Leaves the battlefield" 
+							"Triggered Effect" {abstract, observed_cardinality '1..5'}
+								or
+									"Triggered Pump" 
+									"Triggered Grant abilities" 
+									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Other effect" 
+									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Put onto battlefield or library" 
+									"Triggered Restrict" 
+									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Deal damage" 
+									"Triggered Draw" 
+									"Triggered Gain life" 
+									"Triggered Lose life" 
+									"Triggered Return to hand" 
+									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Choose" 
+									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Triggered Cast or play" 
+									"Triggered Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Exchange" {rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
+									"Triggered Exile" 
+									"Triggered Gain control" 
+									"Triggered Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Triggered Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Triggered Return from graveyard" 
+									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Untap" 
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract}
+								[1..3]
+									"Cost Mana payment" 
+									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" 
+									"Cost Tap other permanents" 
+									"Cost Exile as a cost" 
+									"Cost Pay life" 
+							"Activated Effect" {abstract, observed_cardinality '1..3'}
+								or
+									"Activated Pump" 
+									"Activated Deal damage" 
+									"Activated Add mana" 
+									"Activated Grant abilities" 
+									"Activated Other effect" 
+									"Activated Restrict" 
+									"Activated Becomes or animates" 
+									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Draw" 
+									"Activated Exile" 
+									"Activated Prevent damage" 
+									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Activated Choose" 
+									"Activated Gain life" 
+									"Activated Put onto battlefield or library" 
+									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Return to hand" 
+									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Activated Tap" 
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract, observed_cardinality '1..4'}
+								or
+									"Static Restriction" 
+									"Static Affects other permanents" 
+									"Static Modifies power and toughness" 
+									"Static Conditional" 
+									"Static Grants abilities" 
+									"Static Other static" 
+									"Static Cost modification" 
+									"Static Optional untap" 
+									"Static Permission" 
+									"Static Protection or hexproof grant" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								mandatory
+									"Replacement As it enters" 
+constraints
+	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 4))
+	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
+	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 7))
+	"Green Mana" => (("Green Mana" >= 0) & ("Green Mana" <= 3))
+	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 3))
+	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 3))
+	"Mana Value" => (("Mana Value" >= 1) & ("Mana Value" <= 10))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 3))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Power value Standard" => (("Power value Standard" >= 0) & ("Power value Standard" <= 7))
+	"Power value Outlier" => (("Power value Outlier" >= 13) & ("Power value Outlier" <= 13))
+	"Power value Outlier" => (("Power value Outlier" < 0) | ("Power value Outlier" > 7))
+	"Toughness value Standard" => (("Toughness value Standard" >= 0) & ("Toughness value Standard" <= 7))
+	"Toughness value Outlier" => (("Toughness value Outlier" >= 13) & ("Toughness value Outlier" <= 13))
+	"Toughness value Outlier" => (("Toughness value Outlier" < 0) | ("Toughness value Outlier" > 7))
+	"Mana Cost" => ("Mana Value" >= ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))
+	("Mana Cost" & normal) => ("Mana Value" == ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))
+	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	Creature => PowerToughness
+	PowerToughness => Creature
+	"Color White" => "Color Identity White"
+	("White Mana" > 0) => "Color Identity White"
+	"Color Blue" => "Color Identity Blue"
+	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Black" => "Color Identity Black"
+	("Black Mana" > 0) => "Color Identity Black"
+	"Color Red" => "Color Identity Red"
+	("Red Mana" > 0) => "Color Identity Red"
+	"Color Green" => "Color Identity Green"
+	("Green Mana" > 0) => "Color Identity Green"
+	"Creature subtypes" => Creature

@@ -1,0 +1,73 @@
+file,column,description
+expansions.csv,expansion_order,Position of the expansion in Phase 1 order (release order of the catalog).
+expansions.csv,expansion_code,Official set code (e.g. LEA = Limited Edition Alpha).
+expansions.csv,expansion_name,Name of the expansion.
+expansions.csv,release_date,"Release date (YYYY-MM-DD), empty if unknown."
+expansions.csv,release_year,Release year.
+expansions.csv,cards_in_expansion,"Number of printed cards (rows) of the expansion, reprints included."
+expansions.csv,distinct_card_names,Number of different card names in the expansion.
+expansions.csv,new_card_names,Card names that had not appeared in any earlier expansion.
+expansions.csv,distinct_configurations_observed,Number of different configurations of the feature model among the cards of the expansion. Cards that the model cannot tell apart (e.g. every basic Plains) share one configuration and count once.
+expansions.csv,new_configurations,Configurations of this expansion that no earlier expansion had (novelty).
+expansions.csv,cumulative_distinct_configurations,Distinct configurations observed in expansions 1..k (this one included).
+expansions.csv,indistinguishable_cards_pct,Percentage of the cards that repeat the configuration of another card of the same expansion: 100 * (1 - distinct configurations / cards).
+expansions.csv,most_repeated_configuration_count,How many cards of the expansion share the most frequent configuration (often basic lands).
+expansions.csv,most_repeated_configuration_example,A card with that most frequent configuration.
+expansions.csv,mean_features_per_card,"Average number of model features a card selects (variants, numeric values and counters): a measure of how complex a card is."
+expansions.csv,median_features_per_card,Median of features selected per card.
+expansions.csv,p90_features_per_card,90th percentile of features selected per card (complex end of the expansion).
+expansions.csv,mean_text_features_per_card,"Average number of selected features that belong to the rules text (keywords, ability patterns)."
+expansions.csv,mean_abilities_per_card,"Average number of abilities per card (triggered, activated, static, replacement and spell abilities)."
+expansions.csv,mean_keywords_per_card,Average number of different keyword abilities per card.
+expansions.csv,model_features,Number of features of the feature model of this expansion.
+expansions.csv,model_abstract_features,"Of those, abstract (purely structural) features."
+expansions.csv,model_numeric_features,"Of those, Integer features."
+expansions.csv,model_constraints,Cross-tree constraints of the model.
+expansions.csv,model_depth,Depth of the feature tree.
+expansions.csv,new_model_features,Features of this model that no earlier expansion's model had.
+expansions.csv,cumulative_model_features,Distinct features in the models of expansions 1..k.
+expansions.csv,model_space,"Exact number of configurations of the feature model of this expansion (integer), counting tree structure and numeric domains. Upper bound: cross-tree constraints are not applied."
+expansions.csv,model_space_sci,Same number written as a x 10^b.
+expansions.csv,model_space_log10,log10 of model_space (exponent b): useful to plot numbers with hundreds of digits.
+expansions.csv,observed_pct_of_model_space,"Share of the model's configuration space that is actually observed, in percent (a x 10^b %). Tiny by construction: the model is an abstraction that allows many unseen combinations."
+expansions.csv,model_features_used_pct,Percentage of the concrete (non-abstract) features of the model that at least one card of the expansion uses.
+expansions.csv,cards_accepted_by_model_pct,Percentage of the validated cards that are valid configurations of the model according to the Z3 plugin (from Phase 3 --validate; empty if not run).
+expansions.csv,model_satisfiable_z3,True if the Z3 plugin finds the model satisfiable (has at least one configuration).
+expansions.csv,cumulative_model_space,Exact configurations of the model built from the union of expansions 1..k (integer; empty when not computed for this k).
+expansions.csv,cumulative_model_space_sci,Same number written as a x 10^b.
+expansions.csv,cumulative_model_space_log10,log10 of the cumulative model space.
+expansions.csv,cumulative_observed_pct_of_model_space,Distinct configurations observed in 1..k as a percentage of the cumulative model space (a x 10^b %).
+top_level_space.csv,expansion_order,Position of the expansion in Phase 1 order.
+top_level_space.csv,expansion_code,Official set code.
+top_level_space.csv,release_year,Release year.
+top_level_space.csv,variation_point,"Top-level variation point of the feature model (Type Line, Mana Cost, Text Rules...)."
+top_level_space.csv,model_space,Exact number of configurations of that subtree (integer).
+top_level_space.csv,model_space_log10,log10 of model_space.
+top_level_space.csv,share_of_total_log10,Fraction of the model's total log10 space contributed by this point: where the complexity lives.
+variation_points.csv,variation_point,Path of the variation point in the feature tree (Parent > Child).
+variation_points.csv,depth,Depth in the tree (1 = direct child of MTG Card).
+variation_points.csv,group_kind,"How its children are combined: mandatory, optional, alternative (exactly one), or (one or more), [a..b] or mixed."
+variation_points.csv,concrete_features,Concrete (non-abstract) features under the point.
+variation_points.csv,model_space,"Exact configurations of the point in the global model (integer, tree structure + numeric domains)."
+variation_points.csv,model_space_sci,Same number as a x 10^b.
+variation_points.csv,model_space_log10,log10 of model_space.
+variation_points.csv,model_space_with_constraints_z3,Configurations counted by the flamapy Z3 plugin including the constraints internal to the point (only when small enough to enumerate).
+variation_points.csv,z3_matches_structural,True when the Z3 plugin count equals model_space: independent verification of the counter.
+variation_points.csv,observed_distinct_configurations,Different configurations of this point seen in all cards (the card projected on the point).
+variation_points.csv,observed_pct_of_model_space,Observed distinct configurations of the point as a percentage of its model space (a x 10^b %).
+variation_points.csv,cards_using_point,Cards that select the point (e.g. cards that have triggered abilities).
+variation_points.csv,cards_using_point_pct,Percentage of all cards that select the point.
+variation_points.csv,mean_features_when_used,"Average number of selected features inside the point, for the cards that use it."
+variation_point_evolution.csv,expansion_order,Position of the expansion in Phase 1 order.
+variation_point_evolution.csv,expansion_code,Official set code.
+variation_point_evolution.csv,release_year,Release year.
+variation_point_evolution.csv,variation_point,Path of the variation point.
+variation_point_evolution.csv,cards_using_point,Cards of the expansion that select the point.
+variation_point_evolution.csv,observed_distinct_in_expansion,Distinct configurations of the point among the cards of the expansion.
+variation_point_evolution.csv,cumulative_observed_distinct,Distinct configurations of the point observed in expansions 1..k.
+variation_point_evolution.csv,model_space_log10,log10 of the point's space in the model of this expansion (empty if the point does not exist there).
+feature_first_seen.csv,feature,Feature name.
+feature_first_seen.csv,first_expansion_order,Phase 1 position of the first expansion whose cards use the feature.
+feature_first_seen.csv,first_expansion_code,Code of that expansion.
+feature_first_seen.csv,first_release_date,Its release date.
+feature_first_seen.csv,first_release_year,Its release year.

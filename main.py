@@ -54,7 +54,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if 3 in args.phases:
         from phase3_featuremodel import run_phase3, validate_outputs
 
-        paths = run_phase3(config_path=args.config)
+        paths = run_phase3(args.config)
         if args.validate and not validate_outputs(config, paths):
             logger.error("Some observed cards are not covered by the models.")
             return 1
