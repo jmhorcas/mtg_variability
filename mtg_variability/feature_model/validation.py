@@ -29,6 +29,7 @@ from flamapy.metamodels.z3_metamodel.operations import (
 from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
 
 from mtg_variability.feature_model import naming, uvl_text
+from mtg_variability.variability.extractors.mana_cost import ManaCostExtractor
 from mtg_variability.variability.legacy_types import canonical_card_type
 from mtg_variability.variability.numbers import split_number
 from mtg_variability.variability.text_rules import TextRuleClassifier
@@ -64,6 +65,7 @@ class CardConfigurationEncoder:
     ) -> None:
         self._model = model
         self._classifier = classifier
+        self._cost_parser = ManaCostExtractor(attribute="mana_cost")
         self._features = {f.name: f for f in model.get_features()}
 
     def selection(self, record: CardRecord) -> dict[str, bool | int]:
@@ -126,13 +128,22 @@ class CardConfigurationEncoder:
             if name:
                 selected.add(name)
 
-        subtypes = _as_list(record.get("subtypes"))
-        for subtype in subtypes:
-            for owner in card_types:
-                name = self._pick(subtype, owner)
-                if name:
-                    selected.add(name)
+        # Subtypes come from the type line itself (the ``subtypes`` column is only
+        # informational): greedy match of multi-word subtypes ("Time Lord").
+        tokens = line.partition("\u2014")[2].split()
+        index = 0
+        while index < len(tokens):
+            for size in (3, 2, 1):
+                phrase = " ".join(tokens[index:index + size])
+                found = next(
+                    (n for n in (self._pick(phrase, owner) for owner in card_types) if n), None
+                )
+                if found:
+                    selected.add(found)
+                    index += size
                     break
+            else:
+                index += 1
 
     def _colors(self, record: CardRecord, selected: set[str]) -> None:
         for column, point in (("colors", "colors"), ("color_identity", "color_identity")):
@@ -158,19 +169,14 @@ class CardConfigurationEncoder:
             return
 
         selected.add("Mana Cost")
+        # Same parser as Phase 2: symbols are classified identically in the
+        # extraction and in the validation (no second, divergent heuristic).
         parts: dict[str, int] = {}
-        for symbol in _MANA_SYMBOL.findall(cost):
-            if symbol.isdigit():
-                key, amount = "Generic Mana", int(symbol)
-            elif symbol in _EXACT_SYMBOLS:
-                key, amount = _EXACT_SYMBOLS[symbol], 1
-            elif symbol in {"X", "Y", "Z"}:
-                key, amount = "Variable Mana", 1
-            elif symbol.endswith("/P") and len(symbol) == 3:
-                key, amount = "Phyrexian Mana", 1
-            else:
-                key, amount = "Hybrid Mana", 1
-            parts[key] = parts.get(key, 0) + amount
+        for key, amount in self._cost_parser.parse_cost(cost).items():
+            if ":" in key:           # per-symbol breakdowns are not modeled
+                continue
+            name = naming.mana_component_name(key)
+            parts[name] = parts.get(name, 0) + amount
 
         # Every component of the cost exists once the cost exists (0 if absent).
         for component in self._features["Mana Cost"].get_children():

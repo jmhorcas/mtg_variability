@@ -21,9 +21,11 @@ class DownloadPipeline:
         self,
         provider: CardDataProvider,
         repository: ExtractionRepository,
+        force: bool = False,
     ):
         self.provider = provider
         self.repository = repository
+        self.force = force      # download again even if the CSV already exists
 
     def run(self) -> ExtractionResult:
         logger.info("Starting MTG data extraction")
@@ -49,7 +51,7 @@ class DownloadPipeline:
                     expansion.code,
                 )
 
-                if self.repository.has_expansion(expansion, index):
+                if not self.force and self.repository.has_expansion(expansion, index):
                     logger.info("Already downloaded, skipping")
                     skipped += 1
                     continue

@@ -140,10 +140,11 @@ class TextRuleClassifier:
         # Longest name first and in a fixed order: replacing the short form
         # ("Karrthus") before the full name ("Karrthus, Tyrant of Jund")
         # would leave ", Tyrant of Jund" behind and break the trigger split.
-        names = sorted(
-            {card_name, card_name.split(",")[0]} - {""},
-            key=lambda n: (-len(n), n),
-        )
+        # Multi-face cards are named "Front // Back": every face name is replaced.
+        candidates = {card_name}
+        for face in card_name.split(" // "):
+            candidates.update({face.strip(), face.strip().split(",")[0]})
+        names = sorted(candidates - {""}, key=lambda n: (-len(n), n))
         for name in names:
             text = text.replace(name, "~")
 

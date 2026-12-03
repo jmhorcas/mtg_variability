@@ -122,6 +122,20 @@ def _merge_variation_point(
     _merge_statistics(target, source)
 
 
+# Points whose numeric components are *omitted* by Phase 2 when they are always
+# zero (a mana-cost component that never occurs in the expansion). For them an
+# absent component means "constant 0", so merging must lower its minimum to 0:
+# otherwise a component that is constant 1 in one expansion would force 1..1 in
+# the global model and reject every card without that symbol.
+ZERO_WHEN_ABSENT = frozenset({"mana_cost"})
+
+
+def _lower_minimum_to_zero(point: dict[str, Any]) -> None:
+    statistics = point.get("statistics")
+    if isinstance(statistics, dict) and statistics.get("numeric_minimum") is not None:
+        statistics["numeric_minimum"] = min(statistics["numeric_minimum"], 0)
+
+
 def _merge_child_points(
     target: dict[str, Any],
     source: Mapping[str, Any],
@@ -143,6 +157,8 @@ def _merge_child_points(
 
         if name not in children_by_name:
             copied = deepcopy(source_child)
+            if target.get("name") in ZERO_WHEN_ABSENT:
+                _lower_minimum_to_zero(copied)
             target_children.append(copied)
             children_by_name[name] = copied
         else:
@@ -150,6 +166,12 @@ def _merge_child_points(
                 children_by_name[name],
                 source_child,
             )
+
+    if target.get("name") in ZERO_WHEN_ABSENT:
+        present = {child.get("name") for child in source_children}
+        for child in target_children:
+            if child.get("name") not in present:
+                _lower_minimum_to_zero(child)
 
 
 def _merge_statistics(

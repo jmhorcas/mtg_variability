@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import logging
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +29,7 @@ class PipelineConfig:
     comprehensive_rules_path: Path | None = None
     reports_dir: Path | None = None
     analysis_dir: Path | None = None
+    scryfall: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_toml(cls, config_path: Path) -> PipelineConfig:
@@ -153,6 +154,7 @@ class PipelineConfig:
             comprehensive_rules_path=comprehensive_rules_path,
             reports_dir=reports_dir,
             analysis_dir=analysis_dir,
+            scryfall=dict(raw_config.get("scryfall", {})),
         )
 
     @staticmethod

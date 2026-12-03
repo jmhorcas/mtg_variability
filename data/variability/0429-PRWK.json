@@ -1,0 +1,273 @@
+{
+  "expansion_code": "PRWK",
+  "expansion_name": "GRN Ravnica Weekend",
+  "schema_version": 1,
+  "total_cards": 10,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Island",
+            "Swamp",
+            "Mountain"
+          ],
+          "name": "normal",
+          "occurrences": 10
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Swamp"
+          ],
+          "name": "B",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Forest"
+          ],
+          "name": "G",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Mountain"
+          ],
+          "name": "R",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Island"
+          ],
+          "name": "U",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Plains"
+          ],
+          "name": "W",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Island",
+                "Swamp",
+                "Mountain"
+              ],
+              "name": "Basic",
+              "occurrences": 10
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Island",
+                "Swamp",
+                "Mountain"
+              ],
+              "name": "Land",
+              "occurrences": 10
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:land",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 10,
+              "variants": [
+                {
+                  "examples": [
+                    "Forest"
+                  ],
+                  "name": "Forest",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Island"
+                  ],
+                  "name": "Island",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Mountain"
+                  ],
+                  "name": "Mountain",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Plains"
+                  ],
+                  "name": "Plains",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Swamp"
+                  ],
+                  "name": "Swamp",
+                  "occurrences": 2
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 10
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 10
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Island",
+            "Swamp",
+            "Mountain"
+          ],
+          "name": "0",
+          "occurrences": 10
+        }
+      ]
+    },
+    {
+      "category": "presentation",
+      "missing_observations": 0,
+      "name": "watermark",
+      "source_attributes": [
+        "watermark"
+      ],
+      "total_observations": 10,
+      "variants": [
+        {
+          "examples": [
+            "Mountain",
+            "Plains"
+          ],
+          "name": "boros",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Island",
+            "Swamp"
+          ],
+          "name": "dimir",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Swamp",
+            "Forest"
+          ],
+          "name": "golgari",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Island",
+            "Mountain"
+          ],
+          "name": "izzet",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Forest",
+            "Plains"
+          ],
+          "name": "selesnya",
+          "occurrences": 2
+        }
+      ]
+    }
+  ]
+}

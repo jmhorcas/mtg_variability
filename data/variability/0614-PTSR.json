@@ -1,0 +1,397 @@
+{
+  "expansion_code": "PTSR",
+  "expansion_name": "Time Spiral Remastered Promos",
+  "schema_version": 1,
+  "total_cards": 3,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Angel's Grace",
+            "Wheel of Fate",
+            "Swarmyard"
+          ],
+          "name": "normal",
+          "occurrences": 3
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 1,
+      "name": "colors",
+      "source_attributes": [
+        "colors"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Wheel of Fate"
+          ],
+          "name": "R",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Angel's Grace"
+          ],
+          "name": "W",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 1,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Wheel of Fate"
+          ],
+          "name": "R",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Angel's Grace"
+          ],
+          "name": "W",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Angel's Grace"
+              ],
+              "name": "Instant",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Swarmyard"
+              ],
+              "name": "Land",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Wheel of Fate"
+              ],
+              "name": "Sorcery",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 2,
+          "name": "white",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Angel's Grace"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 2,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 1,
+        "numeric_minimum": 0
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Wheel of Fate",
+            "Swarmyard"
+          ],
+          "name": "0",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Angel's Grace"
+          ],
+          "name": "1",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 1,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Angel's Grace"
+              ],
+              "name": "Split Second",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Wheel of Fate"
+              ],
+              "name": "Suspend",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 2
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Swarmyard"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Swarmyard"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Swarmyard"
+                  ],
+                  "name": "Regenerate",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 2,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 3
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Wheel of Fate"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Wheel of Fate"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Angel's Grace"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 1,
+          "name": "spell_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 3
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Wheel of Fate"
+          ],
+          "name": "Mythic",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Angel's Grace",
+            "Swarmyard"
+          ],
+          "name": "Rare",
+          "occurrences": 2
+        }
+      ]
+    }
+  ]
+}

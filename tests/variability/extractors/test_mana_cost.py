@@ -505,3 +505,16 @@ class TestManaCostExtractor:
             "2": 1,
             "3": 1,
         }
+
+def test_split_card_cost_separator_is_not_an_unknown_symbol(extractor):
+    """Scryfall gives split costs as "{1}{R} // {1}{U}" (Phase 1 format change)."""
+    records = [
+        {"name": "Fire // Ice", "manaCost": "{1}{R} // {1}{U}"},
+        {"name": "Bear", "manaCost": "{1}{G}"},
+    ]
+
+    root = _extract_root(extractor, records)
+    names = {p.name for p in root.child_points}
+
+    assert "other" not in names and "red" in names and "blue" in names
+    assert _find_variant(_find_child(root, "generic"), "2").occurrences == 1

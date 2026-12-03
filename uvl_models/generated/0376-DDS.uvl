@@ -1,0 +1,197 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						alternative
+							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
+										or
+											Barbarian 
+											Beast 
+											Chimera 
+											Cyclops 
+											Djinn 
+											Elf 
+											Giant 
+											Goblin 
+											Human 
+											Kraken 
+											Merfolk 
+											Minotaur 
+											Monk 
+											Shaman 
+											Spirit 
+											Treefolk 
+											Warrior 
+											Wizard 
+							Instant {rule '304', doc 'A player who has priority may cast an instant card from their hand. Casting an instant as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+							Land {rule '305', doc 'A player who has priority may play a land card from their hand during a main phase of their turn when the stack is empty. Playing a land is a special action; it doesnt use the stack (see rule 116). Rather, the player simply puts the land onto the battlefield. Since the land doesnt go on the stack, it is never a spell, and players cant respond to it with instants or activated abilities.'}
+								optional
+									"Land subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[0..1]
+											Forest 
+											Island 
+											Mountain 
+							Sorcery {rule '307', doc 'A player who has priority may cast a sorcery card from their hand during a main phase of their turn when the stack is empty. Casting a sorcery as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+				optional
+					Supertypes {abstract, rule '205.4', doc 'An object can have one or more supertypes. A cards supertypes are printed directly before its card types. The supertypes are basic, legendary, ongoing, snow, and world.'}
+						[0..1]
+							Basic 
+							Legendary 
+					"Spell subtypes" {abstract, rule '205.3k', doc 'Instants and sorceries share their lists of subtypes; these subtypes are called spell types. The spell types are Adventure, Arcane, Lesson, Omen, and Trap.'}
+						optional
+							Arcane 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					normal 
+		optional
+			Colors {gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+				[1..2]
+					"Color Green" 
+					"Color Red" 
+					"Color Blue" 
+			"Color Identity" {gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+				[1..2]
+					"Color Identity Green" 
+					"Color Identity Red" 
+					"Color Identity Blue" 
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+				mandatory
+					Integer "Blue Mana" 
+					Integer "Generic Mana" 
+					Integer "Green Mana" 
+					Integer "Hybrid Mana" 
+					Integer "Red Mana" 
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+				mandatory
+					Power {abstract, gameplay true}
+						alternative
+							Integer "Power value" 
+							"Power Star" {value '*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
+					Toughness {abstract, gameplay true}
+						mandatory
+							Integer "Toughness value" 
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				optional
+					"Keyword Abilities" {abstract, observed_cardinality '1..2'}
+						or
+							Flashback {rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
+							Storm {rule '702.40', doc 'Storm is a triggered ability that functions on the stack. "Storm" means "When you cast this spell, copy it for each other spell that was cast before it this turn. If the spell has any targets, you may choose new targets for any of the copies."'}
+							Suspend {rule '702.62', doc 'Suspend is a keyword that represents three abilities. The first is a static ability that functions while the card with suspend is in a players hand. The second and third are triggered abilities that function in the exile zone. "Suspend N-[cost]" means "If you could begin to cast this card by putting it onto the stack from your hand, you may pay [cost] and exile it with N time counters on it.'}
+							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Bloodthirst {rule '702.54', doc 'Bloodthirst is a static ability. "Bloodthirst N" means "If an opponent was dealt damage this turn, this permanent enters with N +1/+1 counters on it."'}
+							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Defender {rule '702.3', doc 'Defender is a static ability.'}
+							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Prowess {rule '702.108', doc 'Prowess is a triggered ability. "Prowess" means "Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn."'}
+							Reach {rule '702.17', doc 'Reach is a static ability.'}
+							Splice {rule '702.47', doc 'Splice is a static ability that functions while a card is in your hand. "Splice onto [quality] [cost]" means "You may reveal this card from your hand as you cast a [quality] spell.'}
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract}
+								alternative
+									"Trigger Enters the battlefield" 
+									"Trigger Casts a spell" 
+									"Trigger Attacks" 
+									"Trigger Deals combat damage" 
+							"Triggered Effect" {abstract, observed_cardinality '1..2'}
+								or
+									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Return to hand" 
+									"Triggered Add mana" 
+									"Triggered Gain life" 
+									"Triggered Grant abilities" 
+									"Triggered Pump" 
+									"Triggered Put counters" 
+									"Triggered Return from graveyard" 
+									"Triggered Deal damage" 
+									"Triggered Draw" 
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract}
+								[1..2]
+									"Cost Tap this permanent" 
+									"Cost Mana payment" 
+									"Cost Exile as a cost" 
+							"Activated Effect" {abstract}
+								[1..2]
+									"Activated Add mana" 
+									"Activated Grant abilities" 
+									"Activated Becomes or animates" 
+									"Activated Deal damage" 
+									"Activated Pump" 
+									"Activated Put counters" 
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract, observed_cardinality '1..2'}
+								or
+									"Static Affects other permanents" 
+									"Static Restriction" 
+									"Static Modifies power and toughness" 
+									"Static Characteristic-defining" 
+									"Static Conditional" 
+									"Static Cost modification" 
+									"Static Grants abilities" 
+									"Static Play restriction" 
+					"Spell Abilities" {abstract}
+						mandatory
+							Integer "Spell Abilities Count" 
+							"Spell Effect" {abstract, observed_cardinality '1..6'}
+								or
+									"Spell Deal damage" 
+									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Put onto battlefield or library" 
+									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Draw" 
+									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Spell Return to hand" 
+									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Exile" 
+									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Add mana" 
+									"Spell Additional turn or phase" 
+									"Spell Cast or play" 
+									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Grant abilities" 
+									"Spell Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
+									"Spell Pump" 
+									"Spell Put counters" 
+									"Spell Return from graveyard" 
+									"Spell Untap" 
+constraints
+	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 3))
+	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 7))
+	"Green Mana" => (("Green Mana" >= 0) & ("Green Mana" <= 3))
+	"Hybrid Mana" => (("Hybrid Mana" >= 0) & ("Hybrid Mana" <= 3))
+	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 2))
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 10))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Power value" => (("Power value" >= 1) & ("Power value" <= 6))
+	"Toughness value" => (("Toughness value" >= 1) & ("Toughness value" <= 7))
+	"Mana Cost" => ("Mana Value" >= ((("Blue Mana" + "Generic Mana") + "Green Mana") + "Red Mana"))
+	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	Creature => PowerToughness
+	PowerToughness => Creature
+	Land => ! "Mana Cost"
+	Basic => Land
+	"Color Blue" => "Color Identity Blue"
+	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Red" => "Color Identity Red"
+	("Red Mana" > 0) => "Color Identity Red"
+	"Color Green" => "Color Identity Green"
+	("Green Mana" > 0) => "Color Identity Green"
+	"Spell subtypes" => (Instant | Sorcery)
+	"Creature subtypes" => Creature

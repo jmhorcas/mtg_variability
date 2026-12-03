@@ -9,9 +9,13 @@ from typing import Any
 from mtg_variability.extraction.models import Card, Expansion
 
 
+# Column names consumed by Phase 2 (name, layout, mana_cost, cmc, colors,
+# color_identity, type, text, power, toughness, rarity, border, watermark...)
+# are the same as before the move from mtgsdk to Scryfall, so Phases 2-4 do not
+# change. Scryfall-specific columns (keywords, oracle_id, type_line_full...) are
+# added at the end.
 ALL_CARD_PROPERTIES = (
     "name",
-    "multiverse_id",
     "layout",
     "names",
     "mana_cost",
@@ -19,6 +23,7 @@ ALL_CARD_PROPERTIES = (
     "colors",
     "color_identity",
     "type",
+    "type_line_full",
     "supertypes",
     "subtypes",
     "rarity",
@@ -29,42 +34,36 @@ ALL_CARD_PROPERTIES = (
     "power",
     "toughness",
     "loyalty",
-    "variations",
     "watermark",
     "border",
-    "timeshifted",
     "hand",
     "life",
     "reserved",
     "release_date",
-    "starter",
-    "rulings",
-    "foreign_names",
-    "printings",
-    "original_text",
-    "original_type",
-    "legalities",
-    "source",
-    "image_url",
+    "keywords",
+    "produced_mana",
+    "games",
+    "frame",
+    "full_art",
+    "promo",
+    "digital",
+    "oracle_id",
     "set",
     "set_name",
+    "set_type",
     "id",
 )
 
 EXPANSION_PROPERTIES = (
     "code",
     "name",
-    "gatherer_code",
-    "old_code",
-    "magic_cards_info_code",
     "release_date",
-    "border",
-    "type",
     "block",
-    "online_only",
-    "booster",
-    "mkm_id",
-    "mkm_name",
+    "type",
+    "parent_set_code",
+    "digital",
+    "card_count",
+    "scryfall_id",
 )
 
 

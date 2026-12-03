@@ -16,6 +16,24 @@ analysis_dir = "data/analysis"
 uvl_output_dir = "uvl_models/generated"
 uvl_template_path = "uvl_models/templates/mtg_card.uvl"
 
+[scryfall]
+# Phase 1 data source. Scryfall asks to use the daily bulk files for large
+# downloads (no rate limit); "api" paginates /cards/search set by set.
+source = "bulk"                       # "bulk" | "api"
+# Scryfall blocks generic User-Agents: identify your application and give a contact.
+user_agent = "MTGVariability/1.0 (academic research)"
+contact = ""                          # e-mail or URL, appended to the User-Agent
+bulk_type = "default_cards"           # default_cards | all_cards
+cache_dir = "data/scryfall"
+bulk_max_age_hours = 24
+search_delay_seconds = 0.5            # /cards/search is limited to 2 requests/second
+request_delay_seconds = 0.1           # every other endpoint: 10 requests/second
+include_extras = true                 # planes, schemes, vanguards (CR card types); tokens are filtered separately
+include_tokens = false                # tokens, emblems, art series are not game cards
+include_digital = true                # Arena / MTGO-only cards
+exclude_set_types = ["token", "memorabilia"]
+languages = []                        # empty = any; e.g. ["en"]
+
 [inspection]
 inspect_reports = false
 print_reports = false

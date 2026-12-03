@@ -12,7 +12,7 @@ from typing import Sequence
 
 from mtg_variability.config import PipelineConfig
 from mtg_variability.rules import ComprehensiveRules
-from mtg_variability.utils.expansion_files import index_of_csv, indexed_name
+from mtg_variability.utils.expansion_files import index_of_csv, indexed_name, prune_stale
 from mtg_variability.variability.text_rules import TextRuleClassifier
 from mtg_variability.utils.timer import Timer
 from mtg_variability.variability.extractors import (
@@ -283,6 +283,7 @@ def run_phase2(
 
     failed_expansions: list[str] = []
     processed_expansions = 0
+    produced: set[str] = set()
 
     with Timer(
         message="Total variability analysis time",
@@ -318,6 +319,7 @@ def run_phase2(
                 )
 
                 processed_expansions += 1
+                produced.add(output_path.name)
 
             except Exception:
                 logger.exception(
@@ -325,6 +327,11 @@ def run_phase2(
                     code,
                 )
                 failed_expansions.append(code)
+
+    if expansion_code is None and produced:
+        removed = prune_stale(config.variability_dir, "json", produced)
+        if removed:
+            logger.info("Removed %d stale specifications (not in the current catalog)", len(removed))
 
     logger.info("=== Phase 2 summary ===")
     logger.info("Expansions found: %d", len(expansions))

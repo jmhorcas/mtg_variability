@@ -1,0 +1,276 @@
+{
+  "expansion_code": "PSS1",
+  "expansion_name": "BFZ Standard Series",
+  "schema_version": 1,
+  "total_cards": 5,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Canopy Vista",
+            "Cinder Glade",
+            "Prairie Stream"
+          ],
+          "name": "normal",
+          "occurrences": 5
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 2,
+        "minimum_cardinality": 2
+      },
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Smoldering Marsh",
+            "Sunken Hollow"
+          ],
+          "name": "B",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Canopy Vista",
+            "Cinder Glade"
+          ],
+          "name": "G",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Cinder Glade",
+            "Smoldering Marsh"
+          ],
+          "name": "R",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Prairie Stream",
+            "Sunken Hollow"
+          ],
+          "name": "U",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Canopy Vista",
+            "Prairie Stream"
+          ],
+          "name": "W",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 5,
+          "variants": [
+            {
+              "examples": [
+                "Canopy Vista",
+                "Cinder Glade",
+                "Prairie Stream"
+              ],
+              "name": "Land",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:land",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Canopy Vista",
+                    "Cinder Glade"
+                  ],
+                  "name": "Forest",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Prairie Stream",
+                    "Sunken Hollow"
+                  ],
+                  "name": "Island",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Cinder Glade",
+                    "Smoldering Marsh"
+                  ],
+                  "name": "Mountain",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Canopy Vista",
+                    "Prairie Stream"
+                  ],
+                  "name": "Plains",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Smoldering Marsh",
+                    "Sunken Hollow"
+                  ],
+                  "name": "Swamp",
+                  "occurrences": 2
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 5
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 5
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Canopy Vista",
+            "Cinder Glade",
+            "Prairie Stream"
+          ],
+          "name": "0",
+          "occurrences": 5
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 5
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Canopy Vista",
+                    "Cinder Glade",
+                    "Prairie Stream"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Canopy Vista",
+                    "Cinder Glade",
+                    "Prairie Stream"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 5
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 5
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 5
+    }
+  ]
+}

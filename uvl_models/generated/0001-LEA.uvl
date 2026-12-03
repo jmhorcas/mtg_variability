@@ -6,9 +6,13 @@ features
 					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
 						[1..2]
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								optional
+									"Artifact subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										optional
+											Book 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
+									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
 										or
 											Angel 
 											Archer 
@@ -61,6 +65,7 @@ features
 											Shapeshifter 
 											Skeleton 
 											Soldier 
+											Sorcerer 
 											Specter 
 											Spider 
 											Spirit 
@@ -187,11 +192,11 @@ features
 									"Triggered Draw" 
 									"Triggered Grant abilities" 
 									"Triggered Put onto battlefield or library" 
+									"Triggered Untap" 
 									"Triggered Choose" 
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
 									"Triggered Prevent damage" 
-									"Triggered Untap" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
@@ -213,17 +218,16 @@ features
 									"Activated Grant abilities" 
 									"Activated Becomes or animates" 
 									"Activated Put counters" 
+									"Activated Untap" 
 									"Activated Choose" 
 									"Activated Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 									"Activated Restrict" 
-									"Activated Untap" 
 									"Activated Additional turn or phase" 
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Cast or play" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Activated Draw" 
-									"Activated Other effect" 
 									"Activated Put onto battlefield or library" 
 									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
@@ -240,11 +244,10 @@ features
 									"Static Restriction" 
 									"Static Conditional" 
 									"Static Optional untap" 
-									"Static Other static" 
 									"Static Protection or hexproof grant" 
 									"Static Characteristic-defining" 
+									"Static Other static" 
 									"Static Permission" 
-									"Static Enters as a copy" 
 									"Static Control change" 
 									"Static Forced combat" 
 									"Static Mana or lands" 
@@ -254,13 +257,12 @@ features
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..4]
+								[1..3]
 									"Replacement Instead" 
 									"Replacement Would event" 
 									"Replacement As it enters" 
+									"Replacement Enters as a copy" 
 									"Replacement Skip" 
-									"Replacement Enters tapped" 
-									"Replacement Enters with counters" 
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 

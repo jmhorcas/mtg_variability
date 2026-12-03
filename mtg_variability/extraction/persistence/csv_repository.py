@@ -93,6 +93,8 @@ class CSVRepository:
         header: Sequence[str],
         rows: Iterable[Sequence[Any]],
     ) -> None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+
         with self._atomic_writer(path) as file:
             writer = csv.writer(file)
             writer.writerow(header)

@@ -245,6 +245,28 @@
           "child_points": [
             {
               "category": "functional",
+              "missing_observations": 46,
+              "name": "subtypes:artifact",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 0
+              },
+              "total_observations": 47,
+              "variants": [
+                {
+                  "examples": [
+                    "Jayemdae Tome"
+                  ],
+                  "name": "Book",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
               "missing_observations": 26,
               "name": "subtypes:enchantment",
               "source_attributes": [
@@ -335,7 +357,7 @@
                 "type"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 92,
@@ -718,6 +740,13 @@
                     "Benalish Hero"
                   ],
                   "name": "Soldier",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Prodigal Sorcerer"
+                  ],
+                  "name": "Sorcerer",
                   "occurrences": 1
                 },
                 {
@@ -1898,7 +1927,7 @@
                     "Paralyze"
                   ],
                   "name": "Other effect",
-                  "occurrences": 7
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -1961,6 +1990,14 @@
                 },
                 {
                   "examples": [
+                    "Paralyze",
+                    "Mana Vault"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Raging River"
                   ],
                   "name": "Choose",
@@ -1985,13 +2022,6 @@
                     "Power Leak"
                   ],
                   "name": "Prevent damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Paralyze"
-                  ],
-                  "name": "Untap",
                   "occurrences": 1
                 }
               ]
@@ -2172,6 +2202,15 @@
                 },
                 {
                   "examples": [
+                    "Instill Energy",
+                    "Ley Druid",
+                    "Basalt Monolith"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Nettling Imp",
                     "Illusionary Mask"
                   ],
@@ -2192,14 +2231,6 @@
                     "Clockwork Beast"
                   ],
                   "name": "Restrict",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Instill Energy",
-                    "Ley Druid"
-                  ],
-                  "name": "Untap",
                   "occurrences": 2
                 },
                 {
@@ -2242,13 +2273,6 @@
                     "Jayemdae Tome"
                   ],
                   "name": "Draw",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Basalt Monolith"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -2303,7 +2327,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 64
+              "total_observations": 63
             },
             {
               "category": "functional",
@@ -2316,7 +2340,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 64,
+              "total_observations": 63,
               "variants": [
                 {
                   "examples": [
@@ -2325,7 +2349,7 @@
                     "Castle"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 29
+                  "occurrences": 42
                 },
                 {
                   "examples": [
@@ -2343,7 +2367,7 @@
                     "Blue Ward"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 18
+                  "occurrences": 17
                 },
                 {
                   "examples": [
@@ -2383,15 +2407,6 @@
                 },
                 {
                   "examples": [
-                    "Conversion",
-                    "Lich",
-                    "Two-Headed Giant of Foriys"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Black Ward",
                     "Blue Ward",
                     "Green Ward"
@@ -2410,21 +2425,21 @@
                 },
                 {
                   "examples": [
+                    "Conversion",
+                    "Lich",
+                    "Living Lands"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Animate Wall",
                     "Fastbond",
                     "Instill Energy"
                   ],
                   "name": "Permission",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Clone",
-                    "Copy Artifact",
-                    "Vesuvan Doppelganger"
-                  ],
-                  "name": "Enters as a copy",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2468,7 +2483,7 @@
               ]
             }
           ],
-          "missing_observations": 231,
+          "missing_observations": 232,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2499,7 +2514,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 11,
@@ -2533,28 +2548,21 @@
                 },
                 {
                   "examples": [
+                    "Clone",
+                    "Copy Artifact",
+                    "Vesuvan Doppelganger"
+                  ],
+                  "name": "Enters as a copy",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Island Sanctuary",
                     "Stasis",
                     "Time Vault"
                   ],
                   "name": "Skip",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Nevinyrral's Disk",
-                    "Time Vault"
-                  ],
-                  "name": "Enters tapped",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Rock Hydra",
-                    "Clockwork Beast"
-                  ],
-                  "name": "Enters with counters",
-                  "occurrences": 2
                 }
               ]
             }

@@ -10,7 +10,7 @@ models** (one per expansion plus a global one) ready for Flamapy / Z3.
 
 | Phase | Entry point | Input | Output |
 |-------|-------------|-------|--------|
-| 1. Data | `phase1_download.py` | MTGSDK API | `data/cards/*.csv` (one per expansion) |
+| 1. Data | `phase1_download.py` | **Scryfall** (bulk data or API) | `data/cards/<NNNN>-<CODE>-<name>.csv` (one per expansion) |
 | 2. Variability | `phase2_variability.py` | CSVs + Comprehensive Rules | `data/variability/<CODE>.json` |
 | 3. Feature models | `phase3_featuremodel.py` | JSON + expert template | `uvl_models/generated/<NNNN>-<CODE>.uvl`, `ALL_EXPANSIONS.uvl` |
 | 4. Analysis | `phase4_analysis.py` | UVL models + CSVs | `data/analysis/*.csv`, `summary.json` |
@@ -22,6 +22,10 @@ sorting by name sorts by expansion order. Unprefixed files are still read.
 
 ```bash
 pip install -r requirements.txt          # flamapy 2.9.0.dev0 + Z3 plugin
+python phase1_download.py --limit-sets 3 # first trial: 3 sets (set [scryfall] contact in config.toml!)
+python phase1_download.py                # all sets, Scryfall bulk data (recommended)
+python phase1_download.py --source api   # /cards/search set by set (slower, 2 requests/s)
+python phase1_download.py --clean        # move data from the old mtgsdk download aside first
 python main.py                           # phases 2 and 3 (offline, ~1 min)
 python main.py --phases 3 --validate     # + Z3 coverage check
 python phase3_featuremodel.py --expansion LEA --validate
@@ -41,6 +45,37 @@ python -m pytest
 
 `config.toml` holds the paths (cards, JSON, templates, taxonomy and the
 Comprehensive Rules text file).
+
+## Phase 1: Scryfall
+
+`mtgsdk` is no longer maintained; Phase 1 now reads [Scryfall](https://scryfall.com/docs/api).
+
+* **Bulk data (default)**: Scryfall asks to use its daily bulk files for large
+  downloads. `default_cards` (~0.5 GB, every print) is downloaded once, streamed
+  and split into one small file per set (`data/scryfall/`). Scryfall now offers
+  it as JSON Lines (`jsonl_download_uri`); the older JSON array (`download_uri`)
+  and gzip are also understood. Files on
+  `*.scryfall.io` have no rate limit.
+* **API mode** (`--source api`): one paginated `/cards/search` per set
+  (`unique=prints`). Limits are enforced: 2 requests/s on search, 10/s elsewhere,
+  a 30 s wait after HTTP 429, and a descriptive `User-Agent` + `Accept` header
+  (Scryfall blocks generic ones: set `contact` in `[scryfall]`).
+* Sets are ordered by release date (ties by code) and numbered `0001`, `0002`...
+  Tokens/memorabilia sets, and tokens/emblems/art-series cards are excluded by
+  default; digital-only cards are kept. All of it is configurable in `[scryfall]`.
+* One row per card with the **same column names as before** (so Phases 2-4 do
+  not change) plus Scryfall columns (`keywords`, `oracle_id`, `type_line_full`,
+  `set_type`...). For multi-face cards (split, transform, modal, adventure...)
+  `type`, `mana_cost`, power/toughness and colors come from the card or, if
+  absent, from the **front face**; `text` joins the Oracle text of all faces.
+* If `data/cards` holds files from another source, Phase 1 refuses to mix them
+  (use `--clean`, which moves the old data and its derived outputs to
+  `data/backup_previous_source/`). Phases 2 and 3 remove stale files when they
+  rebuild everything.
+
+> The Scryfall code was tested with simulated responses (no network access
+> was available while writing it). Run `python phase1_download.py --limit-sets 3`
+> first.
 
 ## Output format and reports
 
@@ -114,6 +149,8 @@ doc/DESIGN_DECISIONS.md
 ```
 
 ## Validation status
+
+> The figures below, the models in `uvl_models/generated/`, `data/analysis/` and `site/` were produced from the **previous mtgsdk dataset**. Re-run the pipeline after downloading from Scryfall (`python phase1_download.py --clean && python main.py --phases 2 3 --validate`, then Phases 4/plots/site) to replace them.
 
 Every generated model is checked with the flamapy Z3 plugin
 (`Z3Satisfiable`, `Z3SatisfiableConfiguration`); each card is encoded as a

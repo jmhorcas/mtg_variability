@@ -1,0 +1,106 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[2]
+											Avatar 
+											Demon 
+											Halfling 
+											Horror 
+											Warrior 
+											Wizard 
+				optional
+					Supertypes {abstract, rule '205.4', doc 'An object can have one or more supertypes. A cards supertypes are printed directly before its card types. The supertypes are basic, legendary, ongoing, snow, and world.'}
+						mandatory
+							Legendary 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					normal 
+			Colors {gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+				[1..2]
+					"Color Black" 
+					"Color Red" 
+					"Color White" 
+			"Color Identity" {gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+				[1..2]
+					"Color Identity Black" 
+					"Color Identity Red" 
+					"Color Identity White" 
+		optional
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+				mandatory
+					Integer "Black Mana" 
+					Integer "Generic Mana" 
+					Integer "Red Mana" 
+					Integer "White Mana" 
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+				mandatory
+					Power {abstract, gameplay true}
+						mandatory
+							Integer "Power value" 
+					Toughness {abstract, gameplay true}
+						mandatory
+							Integer "Toughness value" 
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				mandatory
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract}
+								[1..2]
+									"Trigger Attacks" 
+									"Trigger Dies" 
+									"Trigger Casts a spell" 
+									"Trigger Enters the battlefield" 
+							"Triggered Effect" {abstract, observed_cardinality '1..4'}
+								or
+									"Triggered Put onto battlefield or library" 
+									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Choose" 
+									"Triggered Draw" 
+									"Triggered Pump" 
+									"Triggered Restrict" 
+									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+				optional
+					"Keyword Abilities" {abstract}
+						alternative
+							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								[2]
+									"Replacement Prevention" 
+									"Replacement Would event" 
+constraints
+	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
+	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 3))
+	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 1))
+	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 1))
+	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 5))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Power value" => (("Power value" >= 2) & ("Power value" <= 7))
+	"Toughness value" => (("Toughness value" >= 1) & ("Toughness value" <= 7))
+	"Mana Cost" => ("Mana Value" >= ((("Black Mana" + "Generic Mana") + "Red Mana") + "White Mana"))
+	("Mana Cost" & normal) => ("Mana Value" == ((("Black Mana" + "Generic Mana") + "Red Mana") + "White Mana"))
+	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	Creature => PowerToughness
+	PowerToughness => Creature
+	"Color White" => "Color Identity White"
+	("White Mana" > 0) => "Color Identity White"
+	"Color Black" => "Color Identity Black"
+	("Black Mana" > 0) => "Color Identity Black"
+	"Color Red" => "Color Identity Red"
+	("Red Mana" > 0) => "Color Identity Red"
+	"Creature subtypes" => Creature

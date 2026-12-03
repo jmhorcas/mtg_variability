@@ -41,3 +41,17 @@ def find_prefixed(directory: Path, code: str, extension: str) -> Path | None:
         return matches[0]
     plain = Path(directory) / f"{code}.{extension}"
     return plain if plain.is_file() else None
+
+
+def prune_stale(directory: Path, extension: str, keep: set[str]) -> list[str]:
+    """Delete ``*.extension`` files of ``directory`` that were not just produced.
+
+    After the expansion list changes (another data source, new sets) old files
+    would otherwise stay next to the new ones and be loaded as if current.
+    """
+    removed = []
+    for path in sorted(Path(directory).glob(f"*.{extension.lstrip('.')}")):
+        if path.name not in keep:
+            path.unlink()
+            removed.append(path.name)
+    return removed

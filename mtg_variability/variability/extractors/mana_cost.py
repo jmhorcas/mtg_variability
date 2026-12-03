@@ -148,6 +148,9 @@ class ManaCostExtractor(BaseVariationExtractor):
         """Parse a mana cost into independently counted dimensions."""
         components: Counter[str] = Counter()
 
+        # Split cards come as "{1}{R} // {1}{U}": the separator is not a symbol.
+        cost = cost.replace("//", " ")
+
         matches = list(self._SYMBOL_PATTERN.finditer(cost))
 
         for match in matches:
@@ -166,6 +169,10 @@ class ManaCostExtractor(BaseVariationExtractor):
             components[f"other_symbol:{remainder}"] += 1
 
         return components
+
+    def parse_cost(self, cost: str) -> Counter[str]:
+        """Public parser: the validator must classify symbols exactly like Phase 2."""
+        return self._parse_cost(cost)
 
     def _parse_symbol(
         self,

@@ -1,0 +1,608 @@
+{
+  "expansion_code": "PGPT",
+  "expansion_name": "Guildpact Promos",
+  "schema_version": 1,
+  "total_cards": 2,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Djinn Illuminatus",
+            "Gruul Guildmage"
+          ],
+          "name": "normal",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "colors",
+      "source_attributes": [
+        "colors"
+      ],
+      "statistics": {
+        "maximum_cardinality": 2,
+        "minimum_cardinality": 2
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "G",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus",
+            "Gruul Guildmage"
+          ],
+          "name": "R",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "U",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 2,
+        "minimum_cardinality": 2
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "G",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus",
+            "Gruul Guildmage"
+          ],
+          "name": "R",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "U",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Djinn Illuminatus",
+                "Gruul Guildmage"
+              ],
+              "name": "Creature",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:creature",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Djinn Illuminatus"
+                  ],
+                  "name": "Djinn",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Human",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Shaman",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 2
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 2
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "power",
+      "source_attributes": [
+        "power"
+      ],
+      "statistics": {
+        "numeric_maximum": 3,
+        "numeric_minimum": 2
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "3",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "toughness",
+      "source_attributes": [
+        "toughness"
+      ],
+      "statistics": {
+        "numeric_maximum": 5,
+        "numeric_minimum": 2
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "5",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 5,
+            "numeric_minimum": 0
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Gruul Guildmage"
+              ],
+              "name": "0",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Djinn Illuminatus"
+              ],
+              "name": "5",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "hybrid",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 2
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Djinn Illuminatus",
+                "Gruul Guildmage"
+              ],
+              "name": "2",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "hybrid_symbol:R/G",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Djinn Illuminatus"
+              ],
+              "name": "0",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Gruul Guildmage"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "hybrid_symbol:U/R",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Gruul Guildmage"
+              ],
+              "name": "0",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Djinn Illuminatus"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 2
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 7,
+        "numeric_minimum": 2
+      },
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "7",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 1,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Djinn Illuminatus"
+              ],
+              "name": "Flying",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 2
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gruul Guildmage"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 1,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 2
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Djinn Illuminatus"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Djinn Illuminatus"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 1,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 2
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 2
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "Rare",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "Uncommon",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "presentation",
+      "missing_observations": 0,
+      "name": "watermark",
+      "source_attributes": [
+        "watermark"
+      ],
+      "total_observations": 2,
+      "variants": [
+        {
+          "examples": [
+            "Gruul Guildmage"
+          ],
+          "name": "gruul",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Djinn Illuminatus"
+          ],
+          "name": "izzet",
+          "occurrences": 1
+        }
+      ]
+    }
+  ]
+}

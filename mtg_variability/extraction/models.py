@@ -8,6 +8,12 @@ class Expansion:
     code: str
     name: str
     release_date: str | None = None
+    block: str | None = None
+    type: str | None = None              # Scryfall set_type (core, expansion, masters...)
+    parent_set_code: str | None = None
+    digital: bool | None = None
+    card_count: int | None = None
+    scryfall_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

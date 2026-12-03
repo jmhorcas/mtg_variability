@@ -130,6 +130,13 @@ def run_phase3(
             _build_and_write(builder, merged, GLOBAL_NAME, f"{GLOBAL_NAME}.uvl", config, options)
         )
 
+    if options.expansion_code is None:
+        from mtg_variability.utils.expansion_files import prune_stale
+
+        removed = prune_stale(config.uvl_output_dir, "uvl", {p.name for p in output_paths})
+        if removed:
+            logger.info("Removed %d stale models (not in the current catalog)", len(removed))
+
     report_path = report.write_csv(config.reports_dir / "phase3_timings.csv")
     logger.info(
         "Phase 3 timings: build %.1fs, write %.1fs (%s)",

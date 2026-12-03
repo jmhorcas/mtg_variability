@@ -1,0 +1,549 @@
+{
+  "expansion_code": "PTSP",
+  "expansion_name": "Time Spiral Promos",
+  "schema_version": 1,
+  "total_cards": 3,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage",
+            "Sudden Shock",
+            "Lotus Bloom"
+          ],
+          "name": "normal",
+          "occurrences": 3
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 1,
+      "name": "colors",
+      "source_attributes": [
+        "colors"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage",
+            "Sudden Shock"
+          ],
+          "name": "R",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 1,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage",
+            "Sudden Shock"
+          ],
+          "name": "R",
+          "occurrences": 2
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 0
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Jaya Ballard, Task Mage"
+              ],
+              "name": "Legendary",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Lotus Bloom"
+              ],
+              "name": "Artifact",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Jaya Ballard, Task Mage"
+              ],
+              "name": "Creature",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Sudden Shock"
+              ],
+              "name": "Instant",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:creature",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Human",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Spellshaper",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 3
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "functional",
+      "missing_observations": 2,
+      "name": "power",
+      "source_attributes": [
+        "power"
+      ],
+      "statistics": {
+        "numeric_maximum": 2,
+        "numeric_minimum": 2
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage"
+          ],
+          "name": "2",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 2,
+      "name": "toughness",
+      "source_attributes": [
+        "toughness"
+      ],
+      "statistics": {
+        "numeric_maximum": 2,
+        "numeric_minimum": 2
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage"
+          ],
+          "name": "2",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 1,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Jaya Ballard, Task Mage",
+                "Sudden Shock"
+              ],
+              "name": "1",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 1,
+          "name": "red",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Sudden Shock"
+              ],
+              "name": "1",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Jaya Ballard, Task Mage"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 1,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 3,
+        "numeric_minimum": 0
+      },
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Lotus Bloom"
+          ],
+          "name": "0",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Sudden Shock"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage"
+          ],
+          "name": "3",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 1,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 3,
+          "variants": [
+            {
+              "examples": [
+                "Sudden Shock"
+              ],
+              "name": "Split Second",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Lotus Bloom"
+              ],
+              "name": "Suspend",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 3,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage",
+                    "Lotus Bloom"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Discard as a cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Lotus Bloom"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Lotus Bloom"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Jaya Ballard, Task Mage"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 1,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 3
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Sudden Shock"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 2,
+          "name": "spell_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 3
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 3
+    },
+    {
+      "category": "presentation",
+      "missing_observations": 0,
+      "name": "watermark",
+      "source_attributes": [
+        "watermark"
+      ],
+      "total_observations": 3,
+      "variants": [
+        {
+          "examples": [
+            "Jaya Ballard, Task Mage"
+          ],
+          "name": "colorpie",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Sudden Shock",
+            "Lotus Bloom"
+          ],
+          "name": "set",
+          "occurrences": 2
+        }
+      ]
+    }
+  ]
+}

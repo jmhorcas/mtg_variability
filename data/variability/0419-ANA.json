@@ -1,0 +1,964 @@
+{
+  "expansion_code": "ANA",
+  "expansion_name": "Arena New Player Experience",
+  "schema_version": 1,
+  "total_cards": 53,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "normal",
+          "occurrences": 53
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 47,
+      "name": "colors",
+      "source_attributes": [
+        "colors"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Rise from the Grave",
+            "Dismember",
+            "Mind Twist"
+          ],
+          "name": "B",
+          "occurrences": 3
+        },
+        {
+          "examples": [
+            "Shorecomber Crab",
+            "Echo of Eons"
+          ],
+          "name": "U",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Winds of Abandon"
+          ],
+          "name": "W",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 2,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Swamp",
+            "Rise from the Grave",
+            "Dismember"
+          ],
+          "name": "B",
+          "occurrences": 12
+        },
+        {
+          "examples": [
+            "Forest",
+            "Snow-Covered Forest"
+          ],
+          "name": "G",
+          "occurrences": 9
+        },
+        {
+          "examples": [
+            "Mountain",
+            "Snow-Covered Mountain"
+          ],
+          "name": "R",
+          "occurrences": 9
+        },
+        {
+          "examples": [
+            "Island",
+            "Shorecomber Crab",
+            "Echo of Eons"
+          ],
+          "name": "U",
+          "occurrences": 11
+        },
+        {
+          "examples": [
+            "Plains",
+            "Winds of Abandon",
+            "Snow-Covered Plains"
+          ],
+          "name": "W",
+          "occurrences": 10
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Basic",
+              "occurrences": 45
+            },
+            {
+              "examples": [
+                "Snow-Covered Plains",
+                "Snow-Covered Island",
+                "Snow-Covered Swamp"
+              ],
+              "name": "Snow",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Urza's Bauble"
+              ],
+              "name": "Artifact",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Shorecomber Crab"
+              ],
+              "name": "Creature",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Dismember"
+              ],
+              "name": "Instant",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Land",
+              "occurrences": 46
+            },
+            {
+              "examples": [
+                "Rise from the Grave",
+                "Echo of Eons",
+                "Mind Twist"
+              ],
+              "name": "Sorcery",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 1,
+              "name": "subtypes:land",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 0
+              },
+              "total_observations": 46,
+              "variants": [
+                {
+                  "examples": [
+                    "Forest",
+                    "Snow-Covered Forest"
+                  ],
+                  "name": "Forest",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Island",
+                    "Snow-Covered Island"
+                  ],
+                  "name": "Island",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Mountain",
+                    "Snow-Covered Mountain"
+                  ],
+                  "name": "Mountain",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Plains",
+                    "Snow-Covered Plains"
+                  ],
+                  "name": "Plains",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Swamp",
+                    "Snow-Covered Swamp"
+                  ],
+                  "name": "Swamp",
+                  "occurrences": 9
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:creature",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Shorecomber Crab"
+                  ],
+                  "name": "Crab",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 53
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 53
+    },
+    {
+      "category": "functional",
+      "missing_observations": 52,
+      "name": "power",
+      "source_attributes": [
+        "power"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Shorecomber Crab"
+          ],
+          "name": "0",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 52,
+      "name": "toughness",
+      "source_attributes": [
+        "toughness"
+      ],
+      "statistics": {
+        "numeric_maximum": 4,
+        "numeric_minimum": 4
+      },
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Shorecomber Crab"
+          ],
+          "name": "4",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "black",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Urza's Bauble",
+                "Echo of Eons"
+              ],
+              "name": "0",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Rise from the Grave",
+                "Mind Twist"
+              ],
+              "name": "1",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "blue",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Rise from the Grave",
+                "Urza's Bauble",
+                "Dismember"
+              ],
+              "name": "0",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Shorecomber Crab"
+              ],
+              "name": "1",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Echo of Eons"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 4,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Urza's Bauble",
+                "Mind Twist"
+              ],
+              "name": "0",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Dismember",
+                "Winds of Abandon"
+              ],
+              "name": "1",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Rise from the Grave",
+                "Echo of Eons"
+              ],
+              "name": "4",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "phyrexian",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Rise from the Grave",
+                "Urza's Bauble"
+              ],
+              "name": "0",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Dismember"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "phyrexian_symbol:B/P",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 2,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Rise from the Grave",
+                "Urza's Bauble"
+              ],
+              "name": "0",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Dismember"
+              ],
+              "name": "2",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "variable",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Rise from the Grave",
+                "Urza's Bauble"
+              ],
+              "name": "0",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Mind Twist"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "variable_symbol:X",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Rise from the Grave",
+                "Urza's Bauble"
+              ],
+              "name": "0",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Mind Twist"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 46,
+          "name": "white",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 1,
+            "numeric_minimum": 0
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Shorecomber Crab",
+                "Rise from the Grave",
+                "Urza's Bauble"
+              ],
+              "name": "0",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Winds of Abandon"
+              ],
+              "name": "1",
+              "occurrences": 1
+            }
+          ]
+        }
+      ],
+      "missing_observations": 46,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 53
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 6,
+        "numeric_minimum": 0
+      },
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "0",
+          "occurrences": 47
+        },
+        {
+          "examples": [
+            "Shorecomber Crab",
+            "Mind Twist"
+          ],
+          "name": "1",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Winds of Abandon"
+          ],
+          "name": "2",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Dismember"
+          ],
+          "name": "3",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Rise from the Grave"
+          ],
+          "name": "5",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Echo of Eons"
+          ],
+          "name": "6",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 51,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 53,
+          "variants": [
+            {
+              "examples": [
+                "Echo of Eons"
+              ],
+              "name": "Flashback",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Winds of Abandon"
+              ],
+              "name": "Overload",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Encroaching Wastes",
+                    "Urza's Bauble"
+                  ],
+                  "name": "Sacrifice as a cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Encroaching Wastes",
+                    "Urza's Bauble"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Encroaching Wastes"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 1
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Encroaching Wastes"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Encroaching Wastes"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Urza's Bauble"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Urza's Bauble"
+                  ],
+                  "name": "Reveal",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 51,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 53
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 5
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "spell_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Rise from the Grave",
+                    "Winds of Abandon"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Echo of Eons",
+                    "Winds of Abandon"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Mind Twist"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Echo of Eons"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Winds of Abandon"
+                  ],
+                  "name": "Exile",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Dismember"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Winds of Abandon"
+                  ],
+                  "name": "Search",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 48,
+          "name": "spell_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 53
+        }
+      ],
+      "missing_observations": 1,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 53
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 53,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "Common",
+          "occurrences": 46
+        },
+        {
+          "examples": [
+            "Echo of Eons",
+            "Mind Twist",
+            "Winds of Abandon"
+          ],
+          "name": "Rare",
+          "occurrences": 3
+        },
+        {
+          "examples": [
+            "Encroaching Wastes",
+            "Rise from the Grave",
+            "Urza's Bauble"
+          ],
+          "name": "Uncommon",
+          "occurrences": 4
+        }
+      ]
+    }
+  ]
+}

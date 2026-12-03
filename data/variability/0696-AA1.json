@@ -1,0 +1,696 @@
+{
+  "expansion_code": "AA1",
+  "expansion_name": "Arena Anthology 1",
+  "schema_version": 1,
+  "total_cards": 26,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Azorius Signet",
+            "Boros Signet",
+            "Champion's Helm"
+          ],
+          "name": "normal",
+          "occurrences": 26
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 6,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 2,
+        "minimum_cardinality": 2
+      },
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Dimir Signet",
+            "Golgari Signet",
+            "Orzhov Signet"
+          ],
+          "name": "B",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Golgari Signet",
+            "Gruul Signet",
+            "Selesnya Signet"
+          ],
+          "name": "G",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Boros Signet",
+            "Gruul Signet",
+            "Izzet Signet"
+          ],
+          "name": "R",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Azorius Signet",
+            "Dimir Signet",
+            "Izzet Signet"
+          ],
+          "name": "U",
+          "occurrences": 8
+        },
+        {
+          "examples": [
+            "Azorius Signet",
+            "Boros Signet",
+            "Orzhov Signet"
+          ],
+          "name": "W",
+          "occurrences": 8
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 26,
+          "variants": [
+            {
+              "examples": [
+                "Azorius Signet",
+                "Boros Signet",
+                "Champion's Helm"
+              ],
+              "name": "Artifact",
+              "occurrences": 26
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 20,
+              "name": "subtypes:artifact",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 0
+              },
+              "total_observations": 26,
+              "variants": [
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Darksteel Plate",
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Equipment",
+                  "occurrences": 6
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 26
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 26
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "generic",
+          "source_attributes": [
+            "mana_cost"
+          ],
+          "statistics": {
+            "numeric_maximum": 3,
+            "numeric_minimum": 2
+          },
+          "total_observations": 26,
+          "variants": [
+            {
+              "examples": [
+                "Azorius Signet",
+                "Boros Signet",
+                "Dimir Signet"
+              ],
+              "name": "2",
+              "occurrences": 20
+            },
+            {
+              "examples": [
+                "Champion's Helm",
+                "Darksteel Plate",
+                "Sword of Feast and Famine"
+              ],
+              "name": "3",
+              "occurrences": 6
+            }
+          ]
+        }
+      ],
+      "missing_observations": 0,
+      "name": "mana_cost",
+      "source_attributes": [
+        "mana_cost"
+      ],
+      "total_observations": 26
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 3,
+        "numeric_minimum": 2
+      },
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Azorius Signet",
+            "Boros Signet",
+            "Dimir Signet"
+          ],
+          "name": "2",
+          "occurrences": 20
+        },
+        {
+          "examples": [
+            "Champion's Helm",
+            "Darksteel Plate",
+            "Sword of Feast and Famine"
+          ],
+          "name": "3",
+          "occurrences": 6
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 20,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 26,
+          "variants": [
+            {
+              "examples": [
+                "Champion's Helm",
+                "Darksteel Plate",
+                "Sword of Feast and Famine"
+              ],
+              "name": "Equip",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Darksteel Plate"
+              ],
+              "name": "Indestructible",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 4
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "trigger_condition",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 4,
+              "variants": [
+                {
+                  "examples": [
+                    "Sword of Feast and Famine",
+                    "Sword of Light and Shadow",
+                    "Sword of Truth and Justice"
+                  ],
+                  "name": "Deals combat damage",
+                  "occurrences": 4
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "triggered_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 4,
+              "variants": [
+                {
+                  "examples": [
+                    "Sword of Light and Shadow",
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sword of War and Peace"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Truth and Justice"
+                  ],
+                  "name": "Proliferate",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Truth and Justice"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Light and Shadow"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Light and Shadow"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 22,
+          "name": "triggered_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 26
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 1
+              },
+              "total_observations": 20
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activation_cost",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 20,
+              "variants": [
+                {
+                  "examples": [
+                    "Azorius Signet",
+                    "Boros Signet",
+                    "Dimir Signet"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 20
+                },
+                {
+                  "examples": [
+                    "Azorius Signet",
+                    "Boros Signet",
+                    "Dimir Signet"
+                  ],
+                  "name": "Mana payment",
+                  "occurrences": 10
+                }
+              ]
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "activated_effect",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 20,
+              "variants": [
+                {
+                  "examples": [
+                    "Azorius Signet",
+                    "Boros Signet",
+                    "Dimir Signet"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 20
+                },
+                {
+                  "examples": [
+                    "Talisman of Conviction",
+                    "Talisman of Creativity",
+                    "Talisman of Curiosity"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 10
+                }
+              ]
+            }
+          ],
+          "missing_observations": 6,
+          "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 26
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 2,
+                "numeric_minimum": 1
+              },
+              "total_observations": 6
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 6,
+                "minimum_cardinality": 3
+              },
+              "total_observations": 6,
+              "variants": [
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Darksteel Plate",
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Darksteel Plate",
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Aura or equipment bonus",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Darksteel Plate",
+                    "Sword of Feast and Famine"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Sword of Feast and Famine",
+                    "Sword of Light and Shadow"
+                  ],
+                  "name": "Modifies power and toughness",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Champion's Helm",
+                    "Sword of Feast and Famine",
+                    "Sword of Light and Shadow"
+                  ],
+                  "name": "Protection or hexproof grant",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Champion's Helm"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 20,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 26
+        }
+      ],
+      "missing_observations": 0,
+      "name": "text_rules",
+      "source_attributes": [
+        "text"
+      ],
+      "total_observations": 26
+    },
+    {
+      "category": "collection",
+      "missing_observations": 0,
+      "name": "rarity",
+      "source_attributes": [
+        "rarity"
+      ],
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Sword of Feast and Famine",
+            "Sword of Light and Shadow",
+            "Sword of Truth and Justice"
+          ],
+          "name": "Mythic",
+          "occurrences": 4
+        },
+        {
+          "examples": [
+            "Champion's Helm",
+            "Darksteel Plate"
+          ],
+          "name": "Rare",
+          "occurrences": 2
+        },
+        {
+          "examples": [
+            "Azorius Signet",
+            "Boros Signet",
+            "Dimir Signet"
+          ],
+          "name": "Uncommon",
+          "occurrences": 20
+        }
+      ]
+    },
+    {
+      "category": "presentation",
+      "missing_observations": 16,
+      "name": "watermark",
+      "source_attributes": [
+        "watermark"
+      ],
+      "total_observations": 26,
+      "variants": [
+        {
+          "examples": [
+            "Azorius Signet"
+          ],
+          "name": "azorius",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Boros Signet"
+          ],
+          "name": "boros",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Dimir Signet"
+          ],
+          "name": "dimir",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Golgari Signet"
+          ],
+          "name": "golgari",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Gruul Signet"
+          ],
+          "name": "gruul",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Izzet Signet"
+          ],
+          "name": "izzet",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Orzhov Signet"
+          ],
+          "name": "orzhov",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Rakdos Signet"
+          ],
+          "name": "rakdos",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Selesnya Signet"
+          ],
+          "name": "selesnya",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Simic Signet"
+          ],
+          "name": "simic",
+          "occurrences": 1
+        }
+      ]
+    }
+  ]
+}

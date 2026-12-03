@@ -1,0 +1,97 @@
+"""Mapping of Scryfall objects to the project's columns."""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+
+import scryfall_fixtures as F  # noqa: E402
+
+from mtg_variability.extraction.scryfall.mapper import (  # noqa: E402
+    card_to_attributes, collector_key, expansion_order_key, is_game_card, set_to_expansion,
+)
+from mtg_variability.extraction.scryfall.options import ScryfallOptions  # noqa: E402
+from mtg_variability.transformers.transformers import ALL_CARD_PROPERTIES  # noqa: E402
+
+
+def test_every_csv_column_is_produced():
+    for sample in (F.SERRA_ANGEL, F.FIRE_ICE, F.DELVER, F.PLAINS):
+        assert set(card_to_attributes(sample)) == set(ALL_CARD_PROPERTIES)
+
+
+def test_single_faced_card_keeps_the_phase2_formats():
+    row = card_to_attributes(F.SERRA_ANGEL)
+
+    assert row["type"] == "Creature \u2014 Angel"
+    assert row["cmc"] == "5.0"                      # float text, like before
+    assert row["colors"] == "['W']"                 # python-list text
+    assert row["rarity"] == "Uncommon"
+    assert row["border"] == "black"
+    assert row["set"] == "LEA" and row["number"] == "40"
+    assert row["keywords"] == "['Flying', 'Vigilance']"
+
+
+def test_colorless_and_costless_values_are_empty_text():
+    row = card_to_attributes(F.PLAINS)
+
+    assert row["colors"] == "" and row["mana_cost"] == ""
+    assert row["supertypes"] == "['Basic']" and row["subtypes"] == "['Plains']"
+
+
+def test_split_card_keeps_combined_cost_and_joins_face_text():
+    row = card_to_attributes(F.FIRE_ICE)
+
+    assert row["mana_cost"] == "{1}{R} // {1}{U}" and row["cmc"] == "4.0"
+    assert row["type"] == "Instant" and row["type_line_full"] == "Instant // Instant"
+    assert "divided as you choose" in row["text"] and "Draw a card." in row["text"]
+    assert row["names"] == "['Fire', 'Ice']"
+
+
+def test_transform_card_takes_cost_and_power_from_the_front_face():
+    row = card_to_attributes(F.DELVER)
+
+    assert row["mana_cost"] == "{U}" and row["cmc"] == "1.0"
+    assert row["power"] == "1" and row["toughness"] == "1"
+    assert row["colors"] == "['U']"
+    assert row["type"] == "Creature \u2014 Human Wizard"
+    assert "transform Delver" in row["text"] and "Flying" in row["text"]
+
+
+def test_adventure_uses_the_creature_as_front_face():
+    row = card_to_attributes(F.BONECRUSHER)
+
+    assert row["type"] == "Creature \u2014 Giant" and row["mana_cost"] == "{2}{R}"
+    assert row["cmc"] == "3.0" and "Damage can't be prevented" in row["text"]
+
+
+def test_planeswalker_loyalty_vanguard_modifiers_and_half_mana():
+    assert card_to_attributes(F.JACE)["loyalty"] == "3"
+    vanguard = card_to_attributes(F.VANGUARD)
+    assert (vanguard["hand"], vanguard["life"]) == ("+1", "-1")
+    little = card_to_attributes(F.LITTLE_GIRL)
+    assert little["cmc"] == "0.5" and little["power"] == "1/2"
+
+
+def test_non_game_objects_and_digital_cards_are_filtered_by_options():
+    default = ScryfallOptions()
+
+    assert not is_game_card(F.TOKEN, default) and not is_game_card(F.ART, default)
+    assert is_game_card(F.SERRA_ANGEL, default) and is_game_card(F.DIGITAL, default)
+    assert not is_game_card(F.DIGITAL, ScryfallOptions(include_digital=False))
+    assert is_game_card(F.TOKEN, ScryfallOptions(include_tokens=True))
+    assert not is_game_card({**F.SERRA_ANGEL, "lang": "ja"}, ScryfallOptions(languages=("en",)))
+
+
+def test_set_mapping_upper_cases_codes_and_orders_chronologically():
+    expansions = sorted((set_to_expansion(s) for s in F.SETS), key=expansion_order_key)
+
+    assert [e.code for e in expansions][:3] == ["LEA", "PMEI", "TLEA"]   # same date: by code
+    assert expansions[0].type == "core" and expansions[0].card_count == 295
+    ymid = next(e for e in expansions if e.code == "YMID")
+    assert ymid.digital is True and ymid.parent_set_code == "MID"
+
+
+def test_collector_numbers_have_natural_order():
+    numbers = ["10", "2", "10a", "1", "\u2605"]
+
+    assert sorted(numbers, key=collector_key) == ["1", "2", "10", "10a", "\u2605"]

@@ -48,3 +48,38 @@ def test_merge_requires_at_least_one_specification():
 
     with pytest.raises(ValueError):
         merge_specifications([])
+
+
+def _cost(children):
+    return {
+        "expansion_code": "X", "expansion_name": "X", "total_cards": 3,
+        "variation_points": [{
+            "name": "mana_cost", "total_observations": 3, "missing_observations": 0,
+            "child_points": [
+                {"name": n, "total_observations": 3, "statistics": {"numeric_minimum": lo, "numeric_maximum": hi}}
+                for n, lo, hi in children
+            ],
+        }],
+    }
+
+
+def _children(merged):
+    point = merged["variation_points"][0]
+    return {c["name"]: (c["statistics"]["numeric_minimum"], c["statistics"]["numeric_maximum"])
+            for c in point["child_points"]}
+
+
+def test_component_absent_in_one_expansion_means_constant_zero_there():
+    """A component constant 1 in B and always 0 (omitted) in A must allow 0..1."""
+    a = _cost([("generic", 0, 5)])
+    b = _cost([("generic", 1, 2), ("other", 1, 1)])
+
+    assert _children(merge_specifications([a, b])) == {"generic": (0, 5), "other": (0, 1)}
+    assert _children(merge_specifications([b, a])) == {"generic": (0, 5), "other": (0, 1)}
+
+
+def test_component_present_in_all_expansions_keeps_its_bounds():
+    a = _cost([("generic", 1, 2)])
+    b = _cost([("generic", 3, 4)])
+
+    assert _children(merge_specifications([a, b])) == {"generic": (1, 4)}
