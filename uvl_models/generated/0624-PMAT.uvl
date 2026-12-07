@@ -75,8 +75,8 @@ features
 								alternative
 									"Trigger Enters the battlefield" 
 									"Trigger Is dealt damage" 
-							"Triggered Effect" {abstract, observed_cardinality '2..4'}
-								or
+							"Triggered Effect" {abstract}
+								[2..4]
 									"Triggered Grant abilities" 
 									"Triggered Add mana" 
 									"Triggered Draw" 
@@ -100,8 +100,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Affects other permanents" 
 									"Static Cost modification" 
 									"Static Grants abilities" 
@@ -113,8 +113,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '3..4'}
-								or
+							"Spell Effect" {abstract}
+								[3..4]
 									"Spell Choose" 
 									"Spell Copy" 
 									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

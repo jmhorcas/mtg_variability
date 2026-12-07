@@ -12,8 +12,8 @@ features
 											Equipment 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Artificer 
 											Bear 
 											Carrier 
@@ -83,8 +83,8 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..2'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..2]
 							Changeling {rule '702.73', doc 'Changeling is a characteristic-defining ability. "Changeling" means "This object is every creature type." This ability works everywhere, even outside the game. See rule 604.3.'}
 							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
@@ -108,8 +108,8 @@ features
 									"Trigger Beginning of end step" 
 									"Trigger Dies" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Draw" 
 									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
@@ -133,8 +133,8 @@ features
 									"Cost Sacrifice as a cost" 
 									"Cost Pay life" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Add mana" 
 									"Activated Deal damage" 
 									"Activated Put onto battlefield or library" 
@@ -150,8 +150,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Modifies power and toughness" 
 									"Static Affects other permanents" 
 									"Static Grants abilities" 
@@ -169,8 +169,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..2'}
-								or
+							"Spell Effect" {abstract}
+								[1..2]
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Exile" 
 									"Spell Becomes or animates" 

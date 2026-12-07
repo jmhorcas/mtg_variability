@@ -43,8 +43,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Spell Effect" {abstract}
+								[1..5]
 									"Spell Draw" 
 									"Spell Put onto battlefield or library" 
 									"Spell Exile" 

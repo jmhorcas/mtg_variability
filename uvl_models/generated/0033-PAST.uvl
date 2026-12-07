@@ -72,8 +72,8 @@ features
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Remove counters" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
 									"Activated Choose" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

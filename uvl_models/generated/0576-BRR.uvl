@@ -13,8 +13,8 @@ features
 											Equipment 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..2]
 											Angel 
 											"Assembly-Worker" 
 											Construct 
@@ -71,8 +71,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Enters the battlefield" 
 									"Trigger Dies" 
 									"Trigger Cards change zone" 
@@ -90,8 +90,8 @@ features
 									"Trigger Gains or loses life" 
 									"Trigger Leaves the battlefield" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Draw" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Exile" 
@@ -114,8 +114,8 @@ features
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
-							"Activation Cost" {abstract, observed_cardinality '1..3'}
-								or
+							"Activation Cost" {abstract}
+								[1..3]
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
@@ -125,8 +125,8 @@ features
 									"Cost Put counters as a cost" 
 									"Cost Remove counters" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Activated Effect" {abstract}
+								[1..4]
 									"Activated Add mana" 
 									"Activated Draw" 
 									"Activated Exile" 
@@ -151,8 +151,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Aura or equipment bonus" 
 									"Static Cost modification" 

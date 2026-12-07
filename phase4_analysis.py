@@ -24,9 +24,12 @@ def main(argv=None) -> int:
     parser.add_argument("--z3-limit", type=int, default=2000,
                         help="Count variation points with the Z3 plugin up to this size "
                              "(it enumerates ~200 configurations/s; 0 disables).")
+    parser.add_argument("--set-types", nargs="+", metavar="TYPE",
+                        help="Only sets of these Scryfall types (default: [scope] set_types).")
     args = parser.parse_args(argv)
     run_phase4(args.config, Phase4Options(
-        card_level=args.card_level, limit=args.limit, cumulative_step=args.cumulative_step, z3_limit=args.z3_limit))
+        card_level=args.card_level, limit=args.limit, cumulative_step=args.cumulative_step, z3_limit=args.z3_limit,
+        set_types=tuple(args.set_types) if args.set_types else None))
     return 0
 
 

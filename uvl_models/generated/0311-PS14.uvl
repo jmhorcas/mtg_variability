@@ -56,8 +56,8 @@ features
 							"Activation Cost" {abstract}
 								mandatory
 									"Cost Loyalty cost" 
-							"Activated Effect" {abstract, observed_cardinality '4..8'}
-								or
+							"Activated Effect" {abstract}
+								[4..8]
 									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 									"Activated Deal damage" 
 									"Activated Grant abilities" 

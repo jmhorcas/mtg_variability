@@ -73,8 +73,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..2'}
-								or
+							"Trigger Condition" {abstract}
+								[1..2]
 									"Trigger Enters the battlefield" 
 									"Trigger Beginning of upkeep" 
 									"Trigger Beginning of end step" 
@@ -82,8 +82,8 @@ features
 									"Trigger Deals damage" 
 									"Trigger Dies" 
 									"Trigger Draws a card" 
-							"Triggered Effect" {abstract, observed_cardinality '1..2'}
-								or
+							"Triggered Effect" {abstract}
+								[1..2]
 									"Triggered Deal damage" 
 									"Triggered Choose" 
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}

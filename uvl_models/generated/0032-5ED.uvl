@@ -12,8 +12,8 @@ features
 											Book 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Advisor 
 											Angel 
 											Archer 
@@ -177,8 +177,8 @@ features
 							"Toughness 7 Minus Star" {value '7-*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..3'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..3]
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
@@ -195,8 +195,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Beginning of upkeep" 
 									"Trigger Attacks" 
 									"Trigger Blocks" 
@@ -219,8 +219,8 @@ features
 									"Trigger Is dealt damage" 
 									"Trigger Is put into a graveyard" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Deal damage" 
 									"Triggered Put counters" 
@@ -244,8 +244,8 @@ features
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
-							"Activation Cost" {abstract, observed_cardinality '1..3'}
-								or
+							"Activation Cost" {abstract}
+								[1..3]
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
@@ -254,8 +254,8 @@ features
 									"Cost Discard as a cost" 
 									"Cost Exile as a cost" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Activated Effect" {abstract}
+								[1..3]
 									"Activated Deal damage" 
 									"Activated Add mana" 
 									"Activated Pump" 
@@ -292,8 +292,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Aura or equipment bonus" 
 									"Static Restriction" 
@@ -324,8 +324,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Spell Effect" {abstract}
+								[1..4]
 									"Spell Deal damage" 
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Draw" 

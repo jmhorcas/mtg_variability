@@ -101,8 +101,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '4..4'}
-								or
+							"Static Pattern" {abstract}
+								[4]
 									"Static Grants abilities" 
 									"Static Affects other permanents" 
 									"Static Aura or equipment bonus" 
@@ -113,8 +113,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Spell Effect" {abstract}
+								[1..3]
 									"Spell Deal damage" 
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Spell Exile" 

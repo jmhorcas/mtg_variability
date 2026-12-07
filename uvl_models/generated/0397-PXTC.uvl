@@ -63,8 +63,8 @@ features
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
 									"Cost Pay life" 
-							"Activated Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Activated Effect" {abstract}
+								[1..6]
 									"Activated Add mana" 
 									"Activated Draw" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -100,8 +100,8 @@ features
 									"Trigger Beginning of end step" 
 									"Trigger Casts a spell" 
 									"Trigger Deals combat damage" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Transform" {rule '701.27', doc 'To transform a permanent, turn it over so that its other face is up. Only permanents represented by double-faced tokens and double-faced cards can transform. (See rule 712, "Double-Faced Cards.")'}
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Exile" 

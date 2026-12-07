@@ -80,8 +80,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Spell Effect" {abstract}
+								[1..3]
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Deal damage" 
 									"Spell Exile" 

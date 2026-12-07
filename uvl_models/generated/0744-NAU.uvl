@@ -8,8 +8,8 @@ features
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..2]
 											Elemental 
 											God 
 											Kraken 
@@ -78,8 +78,8 @@ features
 									"Trigger Enters the battlefield" 
 									"Trigger Is sacrificed" 
 									"Trigger Discards a card" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Copy" 
 									"Triggered Draw" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

@@ -80,8 +80,8 @@ features
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '2..4'}
-								or
+							"Activated Effect" {abstract}
+								[2..4]
 									"Activated Add mana" 
 									"Activated Copy" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

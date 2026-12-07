@@ -8,8 +8,8 @@ features
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Ally 
 											Construct 
 											Elemental 
@@ -79,8 +79,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
 									"Trigger Cards change zone" 
@@ -88,8 +88,8 @@ features
 									"Trigger Dies" 
 									"Trigger Gains or loses life" 
 									"Trigger Is put into a graveyard" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Draw" 
 									"Triggered Put counters" 
 									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
@@ -116,8 +116,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Affects other permanents" 
 									"Static Modifies power and toughness" 
 									"Static Aura or equipment bonus" 
@@ -135,8 +135,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Spell Effect" {abstract}
+								[1..4]
 									"Spell Pump" 
 									"Spell Grant abilities" 
 									"Spell Deal damage" 

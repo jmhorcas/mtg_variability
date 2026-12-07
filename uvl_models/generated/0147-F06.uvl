@@ -106,8 +106,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Spell Effect" {abstract}
+								[1..5]
 									"Spell Choose" 
 									"Spell Becomes or animates" 
 									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}

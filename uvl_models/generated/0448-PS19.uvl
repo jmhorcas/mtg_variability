@@ -73,8 +73,8 @@ features
 									"Trigger Dies" 
 									"Trigger Enters the battlefield" 
 									"Trigger Casts a spell" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Put onto battlefield or library" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}

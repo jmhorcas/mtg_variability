@@ -78,8 +78,8 @@ features
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '2..4'}
-								or
+							"Activated Effect" {abstract}
+								[2..4]
 									"Activated Add mana" 
 									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Activated Grant abilities" 
@@ -98,8 +98,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Spell Effect" {abstract}
+								[1..5]
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}

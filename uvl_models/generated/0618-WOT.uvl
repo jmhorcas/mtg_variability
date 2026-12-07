@@ -54,8 +54,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Enters the battlefield" 
 									"Trigger Beginning of upkeep" 
 									"Trigger Casts a spell" 
@@ -74,8 +74,8 @@ features
 									"Trigger Cards change zone" 
 									"Trigger Deals damage" 
 									"Trigger Is put into a graveyard" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Draw" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Lose life" 
@@ -110,8 +110,8 @@ features
 									"Cost Pay life" 
 									"Cost Sacrifice as a cost" 
 									"Cost Discard as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Activated Effect" {abstract}
+								[1..3]
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Additional turn or phase" 
 									"Activated Exile" 
@@ -128,8 +128,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Other static" 
 									"Static Affects other permanents" 
 									"Static Grants abilities" 

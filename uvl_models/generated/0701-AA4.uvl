@@ -8,8 +8,8 @@ features
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..2]
 											Angel 
 											Archon 
 											Beast 
@@ -90,8 +90,8 @@ features
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
 									"Trigger Casts a spell" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Draw" 
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
@@ -127,8 +127,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..3'}
-								or
+							"Static Pattern" {abstract}
+								[1..3]
 									"Static Mana or lands" 
 									"Static Alternative or additional cost" 
 									"Static Affects other permanents" 

@@ -12,8 +12,8 @@ features
 											Equipment 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Beast 
 											Dinosaur 
 											Human 
@@ -86,8 +86,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Beginning of end step" 
 									"Trigger Attacks" 
 									"Trigger Deals combat damage" 
@@ -95,8 +95,8 @@ features
 									"Trigger Counters change" 
 									"Trigger Enters the battlefield" 
 									"Trigger Is dealt damage" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Triggered Deal damage" 
@@ -128,8 +128,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Affects other permanents" 
 									"Static Grants abilities" 
 									"Static Aura or equipment bonus" 
@@ -151,8 +151,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Spell Effect" {abstract}
+								[1..4]
 									"Spell Put onto battlefield or library" 
 									"Spell Additional turn or phase" 
 									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

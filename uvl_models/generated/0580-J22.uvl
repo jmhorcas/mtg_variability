@@ -3,8 +3,8 @@ features
 		mandatory
 			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
 				mandatory
-					"Card Types" {abstract, observed_cardinality '1..2', rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
-						or
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						[1..2]
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								optional
 									"Artifact subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
@@ -15,8 +15,8 @@ features
 											Vehicle 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Advisor 
 											Aetherborn 
 											Ally 
@@ -221,8 +221,8 @@ features
 							"Toughness Star" {value '*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..3'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..3]
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
@@ -259,8 +259,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Enters the battlefield" 
 									"Trigger Dies" 
 									"Trigger Attacks" 
@@ -288,8 +288,8 @@ features
 									"Trigger Beginning of draw step" 
 									"Trigger Beginning of main phase" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Triggered Effect" {abstract}
+								[1..6]
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Put counters" 
 									"Triggered Pump" 
@@ -331,8 +331,8 @@ features
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
-							"Activation Cost" {abstract, observed_cardinality '1..4'}
-								or
+							"Activation Cost" {abstract}
+								[1..4]
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
@@ -342,8 +342,8 @@ features
 									"Cost Exile as a cost" 
 									"Cost Tap other permanents" 
 									"Cost Pay life" 
-							"Activated Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Activated Effect" {abstract}
+								[1..6]
 									"Activated Add mana" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Activated Draw" 
@@ -384,8 +384,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Affects other permanents" 
 									"Static Modifies power and toughness" 
 									"Static Grants abilities" 
@@ -417,8 +417,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Spell Effect" {abstract}
+								[1..6]
 									"Spell Pump" 
 									"Spell Deal damage" 
 									"Spell Draw" 

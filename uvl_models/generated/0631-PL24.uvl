@@ -90,8 +90,8 @@ features
 								alternative
 									"Cost Loyalty cost" 
 									"Cost Mana payment" 
-							"Activated Effect" {abstract, observed_cardinality '3..6'}
-								or
+							"Activated Effect" {abstract}
+								[3..6]
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Add mana" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

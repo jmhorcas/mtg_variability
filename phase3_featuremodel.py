@@ -37,6 +37,7 @@ from mtg_variability.feature_model.outliers import (
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
 from mtg_variability.rules import ComprehensiveRules
 from mtg_variability.utils.expansion_files import find_prefixed, indexed_name
+from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.utils.reporting import TimingReport
 from mtg_variability.variability.text_rules import TextRuleClassifier
 
@@ -60,6 +61,7 @@ class Phase3Options:
     validate_sample: int | None = None      # cards per expansion (None = all)
     validate_only: bool = False             # do not rebuild, validate existing files
     index_range: tuple[int, int] | None = None
+    set_types: Sequence[str] | None = None   # None: [scope] set_types of config.toml
     report: TimingReport = field(default_factory=TimingReport)
 
     @property
@@ -108,6 +110,12 @@ def run_phase3(
     else:
         with report.measure("phase3", "all", "load_specifications"):
             specifications = _as_list(loader.load_all())
+
+    allowed = allowed_codes(
+        config.expansions_file, config.set_types if options.set_types is None else options.set_types
+    )
+    if allowed is not None:
+        specifications = [s for s in specifications if _expansion_code(s).upper() in allowed]
 
     if not specifications:
         logger.warning("No variability specifications were found.")
@@ -345,6 +353,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="Do not write the 'rule' attribute (this also drops 'doc').")
     parser.add_argument("--verify-read", action="store_true",
                         help="Read every written file back with UVLReader and fail on messages.")
+    parser.add_argument("--set-types", nargs="+", metavar="TYPE",
+                        help="Only sets of these Scryfall types (e.g. expansion core); the global "
+                             "model is built from them only. Default: [scope] set_types.")
     parser.add_argument("--validate", action="store_true",
                         help="Check with Z3 that each model accepts every observed card.")
     parser.add_argument("--validate-sample", type=int, metavar="N",
@@ -371,6 +382,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         validate_sample=args.validate_sample,
         validate_only=args.validate_only,
         index_range=tuple(args.index_range) if args.index_range else None,
+        set_types=args.set_types,
     )
     if options.validate_only:
         config = PipelineConfig.from_toml(args.config)

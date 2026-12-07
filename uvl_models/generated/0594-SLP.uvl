@@ -3,8 +3,8 @@ features
 		mandatory
 			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
 				mandatory
-					"Card Types" {abstract, observed_cardinality '1..2', rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
-						or
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						[1..2]
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Enchantment {rule '303', doc 'A player who has priority may cast an enchantment card from their hand during a main phase of their turn when the stack is empty. Casting an enchantment as a spell uses the stack. (See rule 601, "Casting Spells.")'}
@@ -38,8 +38,8 @@ features
 						[0..1]
 							Basic 
 							Legendary 
-					"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-						or
+					"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+						[1..2]
 							Avatar 
 							Citizen 
 							Devil 
@@ -108,8 +108,8 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..2'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..2]
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Haste {rule '702.10', doc 'Haste is a static ability.'}
 							Offspring {rule '702.175', doc 'Offspring represents two abilities. "Offspring [cost]" means "You may pay an additional [cost] as you cast this spell" and "When this permanent enters, if its offspring cost was paid, create a token thats a copy of it, except its 1/1."'}
@@ -130,8 +130,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..2'}
-								or
+							"Trigger Condition" {abstract}
+								[1..2]
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
 									"Trigger Becomes the target" 
@@ -143,8 +143,8 @@ features
 									"Trigger Deals combat damage" 
 									"Trigger Draws a card" 
 									"Trigger Is sacrificed" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Exile" 
 									"Triggered Cast or play" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -176,8 +176,8 @@ features
 									"Cost Discard as a cost" 
 									"Cost Exile as a cost" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Activated Effect" {abstract}
+								[1..6]
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Activated Grant abilities" 
 									"Activated Add mana" 
@@ -217,8 +217,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Spell Effect" {abstract}
+								[1..6]
 									"Spell Put onto battlefield or library" 
 									"Spell Exile" 
 									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}

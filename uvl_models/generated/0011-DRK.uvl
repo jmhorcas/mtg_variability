@@ -12,8 +12,8 @@ features
 											Book 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								optional
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '0..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[0..2]
 											Assassin 
 											Beast 
 											Bird 
@@ -104,8 +104,8 @@ features
 							"Toughness 2 Plus Star" {value '2+*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..2'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..2]
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
@@ -118,8 +118,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Beginning of upkeep" 
 									"Trigger Blocks" 
 									"Trigger Enters the battlefield" 
@@ -133,8 +133,8 @@ features
 									"Trigger Controls no permanents" 
 									"Trigger Deals damage" 
 									"Trigger Draws a card" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Deal damage" 
 									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
@@ -157,8 +157,8 @@ features
 									"Cost Sacrifice as a cost" 
 									"Cost Exile as a cost" 
 									"Cost Pay life" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Add mana" 
 									"Activated Deal damage" 
 									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
@@ -186,8 +186,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Conditional" 
 									"Static Restriction" 
@@ -211,8 +211,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..2'}
-								or
+							"Spell Effect" {abstract}
+								[1..2]
 									"Spell Deal damage" 
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Exile" 

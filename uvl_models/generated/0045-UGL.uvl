@@ -8,8 +8,8 @@ features
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								optional
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '0..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[0..2]
 											Beast 
 											Bird 
 											Cat 
@@ -101,8 +101,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Beginning of upkeep" 
 									"Trigger Other trigger" 
 									"Trigger Enters the battlefield" 
@@ -113,8 +113,8 @@ features
 									"Trigger Dies" 
 									"Trigger Leaves the battlefield" 
 									"Trigger Controls no permanents" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Deal damage" 
 									"Triggered Put counters" 
@@ -144,8 +144,8 @@ features
 									"Cost Other cost" 
 									"Cost Reveal as a cost" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Activated Effect" {abstract}
+								[1..4]
 									"Activated Vote or coin flip" 
 									"Activated Choose" 
 									"Activated Other effect" 
@@ -167,8 +167,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..6'}
-								or
+							"Static Pattern" {abstract}
+								[1..6]
 									"Static Other static" 
 									"Static Restriction" 
 									"Static Grants abilities" 
@@ -192,8 +192,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..7'}
-								or
+							"Spell Effect" {abstract}
+								[1..7]
 									"Spell Choose" 
 									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 									"Spell Deal damage" 

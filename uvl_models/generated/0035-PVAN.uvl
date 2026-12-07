@@ -21,8 +21,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..2'}
-								or
+							"Trigger Condition" {abstract}
+								[1..2]
 									"Trigger Deals damage" 
 									"Trigger Beginning of draw step" 
 									"Trigger Draws a card" 
@@ -45,8 +45,8 @@ features
 								alternative
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..2'}
-								or
+							"Activated Effect" {abstract}
+								[1..2]
 									"Activated Deal damage" 
 									"Activated Return to hand" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -58,8 +58,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Tribal lord" 
 									"Static Grants abilities" 

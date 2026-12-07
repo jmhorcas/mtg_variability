@@ -8,8 +8,8 @@ features
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Advisor 
 											Artificer 
 											Beast 
@@ -97,8 +97,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..2'}
-								or
+							"Trigger Condition" {abstract}
+								[1..2]
 									"Trigger Enters the battlefield" 
 									"Trigger Casts a spell" 
 									"Trigger Beginning of upkeep" 
@@ -107,8 +107,8 @@ features
 									"Trigger Deals combat damage" 
 									"Trigger Draws a card" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Triggered Effect" {abstract}
+								[1..6]
 									"Triggered Cast or play" 
 									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
 									"Triggered Choose" 
@@ -137,8 +137,8 @@ features
 									"Cost Exile as a cost" 
 									"Cost Remove counters" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Put onto battlefield or library" 
 									"Activated Add mana" 
 									"Activated Grant abilities" 

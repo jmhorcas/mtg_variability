@@ -13,6 +13,7 @@ from typing import Sequence
 from mtg_variability.config import PipelineConfig
 from mtg_variability.rules import ComprehensiveRules
 from mtg_variability.utils.expansion_files import index_of_csv, indexed_name, prune_stale
+from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.variability.text_rules import TextRuleClassifier
 from mtg_variability.utils.timer import Timer
 from mtg_variability.variability.extractors import (
@@ -224,6 +225,7 @@ def _process_expansion(
 def run_phase2(
     config: PipelineConfig,
     expansion_code: str | None = None,
+    set_types: Sequence[str] | None = None,
 ) -> list[str]:
     """Execute Phase 2 for one expansion or all available expansions.
 
@@ -260,6 +262,12 @@ def run_phase2(
                 f"Expansion {requested_code!r} was not found "
                 f"in {config.expansions_file}"
             )
+
+    allowed = allowed_codes(
+        config.expansions_file, config.set_types if set_types is None else set_types
+    )
+    if allowed is not None:
+        expansions = [(c, n) for c, n in expansions if c.upper() in allowed]
 
     if not expansions:
         logger.warning("No expansions found in the expansion catalog")
@@ -366,6 +374,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Process all expansions in the catalog (default).",
     )
     parser.add_argument(
+        "--set-types",
+        nargs="+",
+        metavar="TYPE",
+        help="Only sets of these Scryfall types (e.g. expansion core). "
+             "Default: [scope] set_types of config.toml.",
+    )
+    parser.add_argument(
         "--config",
         type=Path,
         default=Path("config.toml"),
@@ -390,6 +405,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if not args.all
                 else None
             ),
+            set_types=args.set_types,
         )
 
         return 1 if failed_expansions else 0

@@ -59,8 +59,8 @@ features
 							"Activation Cost" {abstract}
 								mandatory
 									"Cost Loyalty cost" 
-							"Activated Effect" {abstract, observed_cardinality '8..8'}
-								or
+							"Activated Effect" {abstract}
+								[8]
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Cast or play" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

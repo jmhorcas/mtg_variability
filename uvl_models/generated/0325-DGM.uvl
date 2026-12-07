@@ -1,0 +1,332 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						alternative
+							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
+										or
+											Advisor 
+											Beast 
+											Berserker 
+											Bird 
+											Cat 
+											Cleric 
+											Cyclops 
+											Demon 
+											Dog 
+											Drake 
+											Druid 
+											Elemental 
+											Elf 
+											Frog 
+											Giant 
+											Goblin 
+											Gorgon 
+											Human 
+											Hydra 
+											Insect 
+											Knight 
+											Merfolk 
+											Minotaur 
+											Mutant 
+											Ogre 
+											Pilot 
+											Plant 
+											Rogue 
+											Shaman 
+											Shapeshifter 
+											Shark 
+											Skeleton 
+											Soldier 
+											Sphinx 
+											Spirit 
+											Thrull 
+											Troll 
+											Vampire 
+											Vedalken 
+											Warrior 
+											Weird 
+											Wizard 
+											Zombie 
+							Enchantment {rule '303', doc 'A player who has priority may cast an enchantment card from their hand during a main phase of their turn when the stack is empty. Casting an enchantment as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								optional
+									"Enchantment subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										optional
+											Aura 
+							Instant {rule '304', doc 'A player who has priority may cast an instant card from their hand. Casting an instant as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+							Land {rule '305', doc 'A player who has priority may play a land card from their hand during a main phase of their turn when the stack is empty. Playing a land is a special action; it doesnt use the stack (see rule 116). Rather, the player simply puts the land onto the battlefield. Since the land doesnt go on the stack, it is never a spell, and players cant respond to it with instants or activated abilities.'}
+								optional
+									"Land subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										optional
+											Gate 
+							Planeswalker {rule '306', doc 'A player who has priority may cast a planeswalker card from their hand during a main phase of their turn when the stack is empty. Casting a planeswalker as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								mandatory
+									"Planeswalker subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										mandatory
+											Ral 
+							Sorcery {rule '307', doc 'A player who has priority may cast a sorcery card from their hand during a main phase of their turn when the stack is empty. Casting a sorcery as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+				optional
+					Supertypes {abstract, rule '205.4', doc 'An object can have one or more supertypes. A cards supertypes are printed directly before its card types. The supertypes are basic, legendary, ongoing, snow, and world.'}
+						optional
+							Legendary 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				alternative
+					normal 
+					split 
+		optional
+			Colors {gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
+				[1..2]
+					"Color Black" 
+					"Color Green" 
+					"Color Red" 
+					"Color Blue" 
+					"Color White" 
+			"Color Identity" {gameplay true, rule '903.4', doc 'The Commander variant uses color identity to determine what cards can be in a deck with a certain commander. The color identity of a card is the color or colors of any mana symbols in that cards mana cost or rules text, plus any colors defined by its characteristic-defining abilities (see rule 604.3) or color indicator (see rule 204).'}
+				[1..3]
+					"Color Identity Black" 
+					"Color Identity Green" 
+					"Color Identity Red" 
+					"Color Identity Blue" 
+					"Color Identity White" 
+			"Mana Cost" {abstract, gameplay true, rule '202.1', doc 'A cards mana cost is indicated by mana symbols near the top of the card. (See rule 107.4.) On most cards, these symbols are printed in the upper right corner. Some cards from the Future Sight set have alternate frames in which the mana symbols appear to the left of the illustration.'}
+				mandatory
+					Integer "Black Mana" 
+					Integer "Blue Mana" 
+					Integer "Generic Mana" 
+					Integer "Green Mana" 
+					Integer "Red Mana" 
+					Integer "Variable Mana" 
+					Integer "White Mana" 
+			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
+				mandatory
+					Power {abstract, gameplay true}
+						mandatory
+							Integer "Power value" 
+					Toughness {abstract, gameplay true}
+						mandatory
+							Integer "Toughness value" 
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				optional
+					"Keyword Abilities" {abstract, observed_cardinality '1..3'}
+						or
+							Fuse {rule '702.102', doc 'Fuse is a static ability found on some split cards (see rule 709, "Split Cards") that applies while the card with fuse is in a players hand. If a player casts a split card with fuse from their hand, the player may choose to cast both halves of that split card rather than choose one half. This choice is made before putting the split card with fuse onto the stack.'}
+							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
+							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							"First Strike" {rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Deathtouch {rule '702.2', doc 'Deathtouch is a static ability.'}
+							Defender {rule '702.3', doc 'Defender is a static ability.'}
+							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Reach {rule '702.17', doc 'Reach is a static ability.'}
+							Cipher {rule '702.99', doc 'Cipher appears on some instants and sorceries. It represents two abilities. The first is a spell ability that functions while the spell with cipher is on the stack. The second is a static ability that functions while the card with cipher is in the exile zone.'}
+							Evolve {rule '702.100', doc 'Evolve is a triggered ability. "Evolve" means "Whenever a creature you control enters, if that creatures power is greater than this creatures power and/or that creatures toughness is greater than this creatures toughness, put a +1/+1 counter on this creature."'}
+							Extort {rule '702.101', doc 'Extort is a triggered ability. "Extort" means "Whenever you cast a spell, you may pay {W/B}. If you do, each opponent loses 1 life and you gain life equal to the total life lost this way."'}
+							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
+							Overload {rule '702.96', doc 'Overload is a keyword that represents two static abilities that function while the spell with overload is on the stack.'}
+							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Unleash {rule '702.98', doc 'Unleash is a keyword that represents two static abilities. "Unleash" means "You may have this permanent enter with an additional +1/+1 counter on it" and "This permanent cant block as long as it has a +1/+1 counter on it."'}
+							"Double Strike" {rule '702.4', doc 'Double strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Hexproof {rule '702.11', doc 'Hexproof is a static ability.'}
+							Indestructible {rule '702.12', doc 'Indestructible is a static ability.'}
+							Landwalk {rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
+							Scavenge {rule '702.97', doc 'Scavenge is an activated ability that functions only while the card with scavenge is in a graveyard. "Scavenge [cost]" means "[Cost], Exile this card from your graveyard: Put a number of +1/+1 counters equal to the power of the card you exiled on target creature. Activate only as a sorcery."'}
+					"Ability Words" {abstract}
+						alternative
+							Battalion 
+							Bloodrush 
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract, observed_cardinality '1..2'}
+								or
+									"Trigger Enters the battlefield" 
+									"Trigger Attacks" 
+									"Trigger Casts a spell" 
+									"Trigger Deals combat damage" 
+									"Trigger Beginning of upkeep" 
+									"Trigger Blocks" 
+									"Trigger Taps for mana" 
+									"Trigger Beginning of combat" 
+									"Trigger Beginning of end step" 
+									"Trigger Counters change" 
+									"Trigger Deals damage" 
+									"Trigger Dies" 
+									"Trigger Other trigger" 
+							"Triggered Effect" {abstract, observed_cardinality '1..4'}
+								or
+									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Pump" 
+									"Triggered Other effect" 
+									"Triggered Choose" 
+									"Triggered Draw" 
+									"Triggered Return to hand" 
+									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Triggered Cast or play" 
+									"Triggered Deal damage" 
+									"Triggered Exile" 
+									"Triggered Grant abilities" 
+									"Triggered Lose life" 
+									"Triggered Put counters" 
+									"Triggered Put onto battlefield or library" 
+									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Becomes or animates" 
+									"Triggered Copy" 
+									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Detain" {rule '701.35', doc 'Certain spells and abilities can detain a permanent. Until the next turn of the controller of that spell or ability, that permanent cant attack or block and its activated abilities cant be activated.'}
+									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Fight" {rule '701.14', doc 'A spell or ability may instruct a creature to fight another creature or it may instruct two creatures to fight each other. Each of those creatures deals damage equal to its power to the other creature.'}
+									"Triggered Gain control" 
+									"Triggered Gain life" 
+									"Triggered Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Triggered Populate" {rule '701.36', doc 'To populate means to choose a creature token you control and create a token thats a copy of that creature token.'}
+									"Triggered Restrict" 
+									"Triggered Tap" 
+									"Triggered Untap" 
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract, observed_cardinality '1..3'}
+								or
+									"Cost Mana payment" 
+									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" 
+									"Cost Discard as a cost" 
+									"Cost Return as a cost" 
+									"Cost Exile as a cost" 
+									"Cost Loyalty cost" 
+									"Cost Mill as a cost" 
+									"Cost Remove counters" 
+							"Activated Effect" {abstract, observed_cardinality '1..4'}
+								or
+									"Activated Add mana" 
+									"Activated Draw" 
+									"Activated Pump" 
+									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Activated Deal damage" 
+									"Activated Exile" 
+									"Activated Grant abilities" 
+									"Activated Put counters" 
+									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Additional turn or phase" 
+									"Activated Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
+									"Activated Lose life" 
+									"Activated Put onto battlefield or library" 
+									"Activated Restrict" 
+									"Activated Return from graveyard" 
+									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Tap" 
+									"Activated Untap" 
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract, observed_cardinality '1..4'}
+								or
+									"Static Affects other permanents" 
+									"Static Grants abilities" 
+									"Static Tribal lord" 
+									"Static Modifies power and toughness" 
+									"Static Restriction" 
+									"Static Aura or equipment bonus" 
+									"Static Forced combat" 
+									"Static Conditional" 
+									"Static Cost modification" 
+									"Static Enters as a copy" 
+									"Static Mana or lands" 
+									"Static Optional untap" 
+									"Static Other static" 
+									"Static Permission" 
+									"Static Reveal or information" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								[1..2]
+									"Replacement Enters tapped" 
+									"Replacement Would event" 
+									"Replacement Instead" 
+									"Replacement As it enters" 
+									"Replacement Enters with counters" 
+									"Replacement Prevention" 
+					"Spell Abilities" {abstract}
+						mandatory
+							Integer "Spell Abilities Count" 
+							"Spell Effect" {abstract, observed_cardinality '1..5'}
+								or
+									"Spell Pump" 
+									"Spell Deal damage" 
+									"Spell Grant abilities" 
+									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Gain life" 
+									"Spell Choose" 
+									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Draw" 
+									"Spell Exile" 
+									"Spell Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Spell Restrict" 
+									"Spell Return to hand" 
+									"Spell Untap" 
+									"Spell Becomes or animates" 
+									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Put counters" 
+									"Spell Return from graveyard" 
+									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Add mana" 
+									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Spell Detain" {rule '701.35', doc 'Certain spells and abilities can detain a permanent. Until the next turn of the controller of that spell or ability, that permanent cant attack or block and its activated abilities cant be activated.'}
+									"Spell Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
+									"Spell Fight" {rule '701.14', doc 'A spell or ability may instruct a creature to fight another creature or it may instruct two creatures to fight each other. Each of those creatures deals damage equal to its power to the other creature.'}
+									"Spell Gain control" 
+									"Spell Lose life" 
+									"Spell Other effect" 
+									"Spell Populate" {rule '701.36', doc 'To populate means to choose a creature token you control and create a token thats a copy of that creature token.'}
+									"Spell Prevent damage" 
+									"Spell Put onto battlefield or library" 
+									"Spell Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+constraints
+	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
+	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
+	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 5))
+	"Green Mana" => (("Green Mana" >= 0) & ("Green Mana" <= 2))
+	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 2))
+	"Variable Mana" => (("Variable Mana" >= 0) & ("Variable Mana" <= 1))
+	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 2))
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 9))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 4))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
+	"Power value" => (("Power value" >= 0) & ("Power value" <= 7))
+	"Toughness value" => (("Toughness value" >= 0) & ("Toughness value" <= 7))
+	"Mana Cost" => ("Mana Value" >= ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))
+	("Mana Cost" & normal) => ("Mana Value" == ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))
+	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	Creature => PowerToughness
+	PowerToughness => Creature
+	Land => ! "Mana Cost"
+	"Color White" => "Color Identity White"
+	("White Mana" > 0) => "Color Identity White"
+	"Color Blue" => "Color Identity Blue"
+	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Black" => "Color Identity Black"
+	("Black Mana" > 0) => "Color Identity Black"
+	"Color Red" => "Color Identity Red"
+	("Red Mana" > 0) => "Color Identity Red"
+	"Color Green" => "Color Identity Green"
+	("Green Mana" > 0) => "Color Identity Green"
+	"Creature subtypes" => Creature

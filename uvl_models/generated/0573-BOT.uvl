@@ -53,8 +53,8 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				mandatory
-					"Keyword Abilities" {abstract, observed_cardinality '1..5'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..5]
 							"More Than Meets the Eye" {rule '702.162', doc 'More Than Meets the Eye represents a static ability that functions in any zone from which the spell may be cast. "More Than Meets the Eye [cost]" means "You may cast this card converted by paying [cost] rather than its mana cost." Casting a spell using its More Than Meets the Eye ability follows the rules for paying alternative costs (see 601.2b and 601.2f-h). See rule 701.28, "Convert."'}
 							"Living Metal" {rule '702.161', doc 'Living metal is a keyword ability found on some Vehicles. "Living metal" means "During your turn, this permanent is an artifact creature in addition to its other types."'}
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
@@ -74,8 +74,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Deals combat damage" 
 									"Trigger Attacks" 
 									"Trigger Casts a spell" 
@@ -93,8 +93,8 @@ features
 									"Trigger Is put into a graveyard" 
 									"Trigger Level or status change" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..7'}
-								or
+							"Triggered Effect" {abstract}
+								[1..7]
 									"Triggered Convert" {rule '701.28', doc 'To convert a permanent, turn it so that its other face is up. This follows rules 701.27a-g, 712.7, and 712.15. Those rules apply to converting a permanent just as they apply to transforming a permanent.'}
 									"Triggered Grant abilities" 
 									"Triggered Exile" 
@@ -128,8 +128,8 @@ features
 									"Cost Discard as a cost" 
 									"Cost Sacrifice as a cost" 
 									"Cost Tap this permanent" 
-							"Activated Effect" {abstract, observed_cardinality '2..4'}
-								or
+							"Activated Effect" {abstract}
+								[2..4]
 									"Activated Convert" {rule '701.28', doc 'To convert a permanent, turn it so that its other face is up. This follows rules 701.27a-g, 712.7, and 712.15. Those rules apply to converting a permanent just as they apply to transforming a permanent.'}
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Adapt" {rule '701.46', doc '"Adapt N" means "If this permanent has no +1/+1 counters on it, put N +1/+1 counters on it."'}

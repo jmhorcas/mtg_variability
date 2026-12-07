@@ -29,6 +29,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="Phases to run (default: 2 3; phase 1 needs network access).",
     )
     parser.add_argument(
+        "--set-types", nargs="+", metavar="TYPE",
+        help="Phases 2-3 only for these Scryfall set types (e.g. expansion).",
+    )
+    parser.add_argument(
         "--validate", action="store_true",
         help="After phase 3, check that models accept every observed card.",
     )
@@ -47,14 +51,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     if 2 in args.phases:
         from phase2_variability import run_phase2
 
-        if run_phase2(config=config, expansion_code=None):
+        if run_phase2(config=config, expansion_code=None, set_types=args.set_types):
             logger.error("Phase 2 finished with failed expansions.")
             return 1
 
     if 3 in args.phases:
-        from phase3_featuremodel import run_phase3, validate_outputs
+        from phase3_featuremodel import Phase3Options, run_phase3, validate_outputs
 
-        paths = run_phase3(args.config)
+        paths = run_phase3(args.config, Phase3Options(set_types=args.set_types))
         if args.validate and not validate_outputs(config, paths):
             logger.error("Some observed cards are not covered by the models.")
             return 1

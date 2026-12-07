@@ -67,8 +67,8 @@ features
 								alternative
 									"Trigger Attacks" 
 									"Trigger Enters the battlefield" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Choose" 
 									"Triggered Copy" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}

@@ -3,8 +3,8 @@ features
 		mandatory
 			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
 				mandatory
-					"Card Types" {abstract, observed_cardinality '1..2', rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
-						or
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						[1..2]
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								optional
 									"Artifact subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
@@ -13,8 +13,8 @@ features
 											Vehicle 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								optional
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '0..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[0..2]
 											Advisor 
 											Archer 
 											Artificer 
@@ -129,8 +129,8 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..3'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..3]
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Ninjutsu {rule '702.49', doc 'Ninjutsu is an activated ability that functions only while the card with ninjutsu is in a players hand. "Ninjutsu [cost]" means "[Cost], Reveal this card from your hand, Return an unblocked attacking creature you control to its owners hand: Put this card onto the battlefield from your hand tapped and attacking."'}
 							Reconfigure {rule '702.151', doc 'Reconfigure represents two activated abilities. Reconfigure [cost] means "[Cost]: Attach this permanent to another target creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and only as a sorcery."'}
@@ -158,8 +158,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
 									"Trigger Saga chapter" 
@@ -177,8 +177,8 @@ features
 									"Trigger Becomes attached" 
 									"Trigger Becomes tapped" 
 									"Trigger Discards a card" 
-							"Triggered Effect" {abstract, observed_cardinality '1..7'}
-								or
+							"Triggered Effect" {abstract}
+								[1..7]
 									"Triggered Exile" 
 									"Triggered Put counters" 
 									"Triggered Choose" 
@@ -218,8 +218,8 @@ features
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
-							"Activation Cost" {abstract, observed_cardinality '1..4'}
-								or
+							"Activation Cost" {abstract}
+								[1..4]
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Discard as a cost" 
@@ -231,8 +231,8 @@ features
 									"Cost Other cost" 
 									"Cost Pay life" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..8'}
-								or
+							"Activated Effect" {abstract}
+								[1..8]
 									"Activated Add mana" 
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -268,8 +268,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..6'}
-								or
+							"Static Pattern" {abstract}
+								[1..6]
 									"Static Affects other permanents" 
 									"Static Modifies power and toughness" 
 									"Static Grants abilities" 
@@ -296,8 +296,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..7'}
-								or
+							"Spell Effect" {abstract}
+								[1..7]
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Spell Exile" 
 									"Spell Choose" 

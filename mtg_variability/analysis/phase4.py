@@ -40,6 +40,7 @@ from mtg_variability.feature_model.validation import read_cards
 from mtg_variability.rules import ComprehensiveRules
 from mtg_variability.utils.expansion_files import split_stem
 from mtg_variability.utils.reporting import TimingReport
+from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.variability.text_rules import TextRuleClassifier
 
 logger = logging.getLogger(__name__)
@@ -53,6 +54,7 @@ class Phase4Options:
     limit: int | None = None
     cumulative_step: int = 1      # build the cumulative model every N expansions (0 = never)
     z3_limit: int = 2000          # count points with the Z3 plugin up to this size (0 = never)
+    set_types: tuple[str, ...] | None = None   # None: [scope] set_types of config.toml
     report: TimingReport = field(default_factory=TimingReport)
 
 
@@ -101,6 +103,11 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     out.mkdir(parents=True, exist_ok=True)
 
     models = sorted(p for p in config.uvl_output_dir.glob("*.uvl") if p.stem != GLOBAL_STEM)
+    allowed = allowed_codes(
+        config.expansions_file, config.set_types if options.set_types is None else options.set_types
+    )
+    if allowed is not None:
+        models = [p for p in models if split_stem(p.stem)[1].upper() in allowed]
     if options.limit:
         models = models[: options.limit]
     if not models:

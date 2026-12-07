@@ -55,8 +55,8 @@ features
 							"Activation Cost" {abstract}
 								mandatory
 									"Cost Loyalty cost" 
-							"Activated Effect" {abstract, observed_cardinality '2..8'}
-								or
+							"Activated Effect" {abstract}
+								[2..8]
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}

@@ -26,6 +26,8 @@ python phase1_download.py --limit-sets 3 # first trial: 3 sets (set [scryfall] c
 python phase1_download.py                # all sets, Scryfall bulk data (recommended)
 python phase1_download.py --source api   # /cards/search set by set (slower, 2 requests/s)
 python phase1_download.py --clean        # move data from the old mtgsdk download aside first
+python main.py --phases 2 3 --set-types expansion   # only sets of type "expansion" (also core, masters...)
+python scripts/dataset_stats.py          # how many expansions / printings / oracle cards were downloaded
 python main.py                           # phases 2 and 3 (offline, ~1 min)
 python main.py --phases 3 --validate     # + Z3 coverage check
 python phase3_featuremodel.py --expansion LEA --validate
@@ -76,6 +78,23 @@ Comprehensive Rules text file).
 > The Scryfall code was tested with simulated responses (no network access
 > was available while writing it). Run `python phase1_download.py --limit-sets 3`
 > first.
+
+## Analysing only some kinds of sets
+
+Phase 1 downloads every set; Phases 2-4 can be restricted by Scryfall `set_type`
+(`core`, `expansion`, `masters`, `commander`, `promo`, `alchemy`, `box`, `funny`...)
+without downloading again:
+
+```bash
+python phase2_variability.py --all --set-types expansion
+python phase3_featuremodel.py --set-types expansion      # the global model uses only those
+python phase4_analysis.py --set-types expansion
+python main.py --phases 2 3 --set-types core expansion   # or set it permanently in [scope] of config.toml
+```
+
+The filtered run **removes** the JSON/UVL files of the other types from the
+output folders (they can be regenerated). To keep both datasets, use a second
+`config.toml` with other `variability_dir`, `uvl_output_dir` and `analysis_dir`.
 
 ## Output format and reports
 

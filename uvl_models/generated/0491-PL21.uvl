@@ -63,8 +63,8 @@ features
 								alternative
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Additional turn or phase" 
 									"Triggered Choose" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -80,8 +80,8 @@ features
 								alternative
 									"Cost Loyalty cost" 
 									"Cost Mana payment" 
-							"Activated Effect" {abstract, observed_cardinality '2..6'}
-								or
+							"Activated Effect" {abstract}
+								[2..6]
 									"Activated Grant abilities" 
 									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Activated Gain control" 

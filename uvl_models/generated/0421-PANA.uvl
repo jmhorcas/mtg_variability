@@ -7,8 +7,8 @@ features
 						alternative
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '2..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[2]
 											Artificer 
 											Dinosaur 
 											Dragon 
@@ -117,8 +117,8 @@ features
 									"Cost Loyalty cost" 
 									"Cost Remove counters" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Draw" 
 									"Activated Deal damage" 
 									"Activated Exile" 

@@ -40,8 +40,8 @@ features
 							"Trigger Condition" {abstract}
 								mandatory
 									"Trigger Deals combat damage" 
-							"Triggered Effect" {abstract, observed_cardinality '2..3'}
-								or
+							"Triggered Effect" {abstract}
+								[2..3]
 									"Triggered Gain life" 
 									"Triggered Deal damage" 
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}

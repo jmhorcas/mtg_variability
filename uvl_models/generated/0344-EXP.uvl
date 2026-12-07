@@ -54,8 +54,8 @@ features
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
 									"Cost Pay life" 
-							"Activated Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Activated Effect" {abstract}
+								[1..3]
 									"Activated Add mana" 
 									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}

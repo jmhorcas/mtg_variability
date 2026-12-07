@@ -16,6 +16,11 @@ analysis_dir = "data/analysis"
 uvl_output_dir = "uvl_models/generated"
 uvl_template_path = "uvl_models/templates/mtg_card.uvl"
 
+[scope]
+# Phases 2-4 analyse only these Scryfall set types (empty = every downloaded set).
+# e.g. ["expansion"], ["core", "expansion"]. Overridden by --set-types.
+set_types = []
+
 [scryfall]
 # Phase 1 data source. Scryfall asks to use the daily bulk files for large
 # downloads (no rate limit); "api" paginates /cards/search set by set.

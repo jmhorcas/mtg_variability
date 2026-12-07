@@ -14,8 +14,8 @@ features
 											Vehicle 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..3', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Alien 
 											Artificer 
 											Assassin 
@@ -107,8 +107,8 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..3'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..3]
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
@@ -126,8 +126,8 @@ features
 							Haste {rule '702.10', doc 'Haste is a static ability.'}
 							Hideaway {rule '702.75', doc 'Hideaway is a triggered ability. "Hideaway N" means "When this permanent enters, look at the top N cards of your library. Exile one of them face down and put the rest on the bottom of your library in a random order. The exiled card gains The player who controls the permanent that exiled this card may look at this card in the exile zone."'}
 							Menace {rule '702.111', doc 'Menace is an evasion ability.'}
-					"Ability Words" {abstract, observed_cardinality '1..2'}
-						or
+					"Ability Words" {abstract}
+						[1..2]
 							Landfall 
 							Abraxas 
 							"Blessing of Light" 
@@ -154,8 +154,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Enters the battlefield" 
 									"Trigger Attacks" 
 									"Trigger Saga chapter" 
@@ -171,8 +171,8 @@ features
 									"Trigger Deals damage" 
 									"Trigger Is sacrificed" 
 									"Trigger Leaves the battlefield" 
-							"Triggered Effect" {abstract, observed_cardinality '1..8'}
-								or
+							"Triggered Effect" {abstract}
+								[1..8]
 									"Triggered Draw" 
 									"Triggered Put counters" 
 									"Triggered Exile" 
@@ -221,8 +221,8 @@ features
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
 									"Cost Pay life" 
-							"Activated Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Activated Effect" {abstract}
+								[1..3]
 									"Activated Add mana" 
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Exile" 
@@ -244,8 +244,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Grants abilities" 
 									"Static Aura or equipment bonus" 
@@ -269,8 +269,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Spell Effect" {abstract}
+								[1..6]
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Spell Put onto battlefield or library" 
 									"Spell Choose" 

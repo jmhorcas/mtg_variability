@@ -12,8 +12,8 @@ features
 											Equipment 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '2..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[2]
 											Artificer 
 											Centaur 
 											Giant 
@@ -85,8 +85,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Beginning of draw step" 
 									"Trigger Beginning of turn" 
 									"Trigger Beginning of upkeep" 
@@ -95,8 +95,8 @@ features
 									"Trigger Draws a card" 
 									"Trigger Enters the battlefield" 
 									"Trigger Gains or loses life" 
-							"Triggered Effect" {abstract, observed_cardinality '2..3'}
-								or
+							"Triggered Effect" {abstract}
+								[2..3]
 									"Triggered Draw" 
 									"Triggered Choose" 
 									"Triggered Copy" 
@@ -123,8 +123,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '3..5'}
-								or
+							"Static Pattern" {abstract}
+								[3..5]
 									"Static Affects other permanents" 
 									"Static Modifies power and toughness" 
 									"Static Aura or equipment bonus" 

@@ -12,8 +12,8 @@ features
 											Equipment 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..2]
 											Advisor 
 											Bird 
 											Elemental 
@@ -96,8 +96,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Enters the battlefield" 
 									"Trigger Dies" 
 									"Trigger Beginning of combat" 
@@ -106,8 +106,8 @@ features
 									"Trigger Cards change zone" 
 									"Trigger Casts a spell" 
 									"Trigger Is put into a graveyard" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Exile" 
 									"Triggered Grant abilities" 
@@ -128,8 +128,8 @@ features
 									"Cost Mana payment" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Activated Effect" {abstract}
+								[1..4]
 									"Activated Add mana" 
 									"Activated Becomes or animates" 
 									"Activated Copy" 
@@ -151,8 +151,8 @@ features
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Spell Effect" {abstract}
+								[1..3]
 									"Spell Choose" 
 									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}

@@ -50,8 +50,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..6'}
-								or
+							"Static Pattern" {abstract}
+								[1..6]
 									"Static Affects other permanents" 
 									"Static Conditional" 
 									"Static Grants abilities" 

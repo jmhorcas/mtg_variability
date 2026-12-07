@@ -24,8 +24,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Beginning of upkeep" 
 									"Trigger Casts a spell" 
 									"Trigger Enters the battlefield" 
@@ -39,8 +39,8 @@ features
 									"Trigger Counters change" 
 									"Trigger Draws a card" 
 									"Trigger End of combat" 
-							"Triggered Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Triggered Effect" {abstract}
+								[1..5]
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 									"Triggered Lose life" 
@@ -72,8 +72,8 @@ features
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
-							"Activation Cost" {abstract, observed_cardinality '1..2'}
-								or
+							"Activation Cost" {abstract}
+								[1..2]
 									"Cost Mana payment" 
 									"Cost Discard as a cost" 
 									"Cost Sacrifice as a cost" 
@@ -81,8 +81,8 @@ features
 									"Cost Tap this permanent" 
 									"Cost Return as a cost" 
 									"Cost Tap other permanents" 
-							"Activated Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Activated Effect" {abstract}
+								[1..4]
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Copy" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -112,8 +112,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..5'}
-								or
+							"Static Pattern" {abstract}
+								[1..5]
 									"Static Affects other permanents" 
 									"Static Tribal lord" 
 									"Static Grants abilities" 

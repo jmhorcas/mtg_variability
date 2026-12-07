@@ -54,8 +54,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..3'}
-								or
+							"Trigger Condition" {abstract}
+								[1..3]
 									"Trigger Chaos or planar event" 
 									"Trigger Beginning of upkeep" 
 									"Trigger Casts a spell" 
@@ -67,8 +67,8 @@ features
 									"Trigger Deals combat damage" 
 									"Trigger Dies" 
 									"Trigger Taps for mana" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Grant abilities" 
 									"Triggered Put onto battlefield or library" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -104,8 +104,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..3'}
-								or
+							"Static Pattern" {abstract}
+								[1..3]
 									"Static Affects other permanents" 
 									"Static Grants abilities" 
 									"Static Modifies power and toughness" 

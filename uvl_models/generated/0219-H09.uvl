@@ -81,8 +81,8 @@ features
 									"Trigger Enters the battlefield" 
 									"Trigger Blocks" 
 									"Trigger Deals combat damage" 
-							"Triggered Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Triggered Effect" {abstract}
+								[1..5]
 									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Triggered Cast or play" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
@@ -100,8 +100,8 @@ features
 									"Cost Remove counters" 
 									"Cost Mana payment" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..5'}
-								or
+							"Activated Effect" {abstract}
+								[1..5]
 									"Activated Add mana" 
 									"Activated Grant abilities" 
 									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
@@ -114,8 +114,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Grants abilities" 
 									"Static Modifies power and toughness" 

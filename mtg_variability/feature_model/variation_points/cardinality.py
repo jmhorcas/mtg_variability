@@ -49,7 +49,7 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
 #   6. Re-run ``python phase3_featuremodel.py --validate``: coverage must
 #      stay at 100 %.
 # ---------------------------------------------------------------------------
-RELAX_LARGE_GROUPS = True
+RELAX_LARGE_GROUPS = False
 
 MAX_EXACT_CHILDREN = 6
 

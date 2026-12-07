@@ -17,8 +17,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Level up stats" 
 									"Static Modifies power and toughness" 
 									"Static Protection or hexproof grant" 
@@ -37,8 +37,8 @@ features
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
 									"Cost Exile as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..2'}
-								or
+							"Activated Effect" {abstract}
+								[1..2]
 									"Activated Add mana" 
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Grant abilities" 

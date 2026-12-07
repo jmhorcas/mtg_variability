@@ -34,8 +34,8 @@ features
 									"Trigger Chaos or planar event" 
 									"Trigger Beginning of end step" 
 									"Trigger Other trigger" 
-							"Triggered Effect" {abstract, observed_cardinality '1..4'}
-								or
+							"Triggered Effect" {abstract}
+								[1..4]
 									"Triggered Abandon" {rule '701.33', doc 'Only a face-up ongoing scheme card may be abandoned, and only during an Archenemy game. See rule 314, "Schemes," and rule 904, "Archenemy."'}
 									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Triggered Choose" 

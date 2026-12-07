@@ -7,8 +7,8 @@ features
 						mandatory
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '2..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[2]
 											Cleric 
 											Elf 
 											Human 
@@ -66,8 +66,8 @@ features
 									"Cost Loyalty cost" 
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
-							"Activated Effect" {abstract, observed_cardinality '3..7'}
-								or
+							"Activated Effect" {abstract}
+								[3..7]
 									"Activated Becomes or animates" 
 									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Activated Exile" 
