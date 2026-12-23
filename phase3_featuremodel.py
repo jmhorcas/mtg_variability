@@ -244,7 +244,7 @@ def validate_outputs(
 
     report = report or TimingReport()
     rules = load_rules(config)
-    classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
+    classifier = TextRuleClassifier.from_rules(rules)
     # codes of the expansions in scope (from the Phase 1 CSV names): the global
     # model is checked against a few cards of each of them.
     all_codes = sorted(

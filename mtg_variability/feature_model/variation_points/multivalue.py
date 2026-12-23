@@ -19,10 +19,19 @@ from mtg_variability.feature_model.variation_points.base import (
 
 
 from mtg_variability.feature_model.variation_points.cardinality import group_relation
+from mtg_variability.feature_model.variation_points.numeric import NumericVariationPointBuilder
 
 
 class MultivalueVariationPointBuilder:
-    """Build feature models for multivalued variation points."""
+    """Build feature models for multivalued variation points.
+
+    A variant may carry numeric child points (the numbers of an ability). They are
+    built with ``value_builder``; each is optional when some card has the variant
+    without that number.
+    """
+
+    def __init__(self, value_builder: NumericVariationPointBuilder | None = None) -> None:
+        self._value_builder = value_builder or NumericVariationPointBuilder()
 
     def supports(self, variation_point: VariationPoint) -> bool:
         """Return whether the variation point is multivalued."""
@@ -90,6 +99,7 @@ class MultivalueVariationPointBuilder:
 
         value_features: list[Feature] = []
         feature_names: set[str] = set()
+        constraints = []
 
         for variant in variants:
             if not isinstance(variant, Mapping):
@@ -115,9 +125,18 @@ class MultivalueVariationPointBuilder:
                 )
 
             feature_names.add(name)
-            value_features.append(Feature(name))
+            feature = Feature(name)
+            value_features.append(feature)
+
+            for child_point in variant.get("child_points", []):
+                child_model = self._value_builder.build(child_point)
+                optional = child_point.get("missing_observations", 0) > 0
+                feature.add_relation(
+                    Relation(feature, [child_model.root], 0 if optional else 1, 1)
+                )
+                constraints.extend(child_model.get_constraints())
 
         relation, _ = group_relation(root, value_features, minimum, maximum)
         root.add_relation(relation)
 
-        return FeatureModel(root)
+        return FeatureModel(root, constraints)

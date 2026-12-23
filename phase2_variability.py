@@ -165,11 +165,7 @@ def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
     if config.comprehensive_rules_path is not None:
         rules = load_rules(config)
         registry.register(
-            TextRulesExtractor(
-                TextRuleClassifier(
-                    rules.keyword_abilities(), rules.keyword_actions()
-                )
-            )
+            TextRulesExtractor(TextRuleClassifier.from_rules(rules))
         )
 
     # Collection variability.

@@ -21,7 +21,7 @@ def _catalog(*entries: tuple[str, str]) -> Catalog:
 
 # --- Triggered abilities (rule 603): "[When/Whenever/At] [condition], [effect]"
 TRIGGER_CONDITIONS = _catalog(
-    ("Enters the battlefield", r"\benters?\b(?! the battlefield tapped)"),
+    ("Enters the battlefield", r"\benters?\b(?! (the battlefield )?tapped)"),
     ("Leaves the battlefield", r"\bleaves? the battlefield\b"),
     ("Dies", r"\bdies?\b|put into a graveyard from the battlefield"),
     ("Is put into a graveyard", r"put into (a|your|an opponent's|its owner's) graveyard"),
@@ -87,9 +87,9 @@ EFFECTS = _catalog(
     ("Create", r"\bcreates?\b|\bput (a|an|\w+) [^.]*tokens?\b"),
     ("Draw", r"\bdraws?\b"),
     ("Discard", r"\bdiscards?\b"),
-    ("Deal damage", r"\bdeals? (\d+|x|that much|twice)?\s*(\w+ )?damage\b|\bdeals? damage\b"),
-    ("Gain life", r"\bgains? (\d+|x|that much)? ?life\b|\bgains? life\b"),
-    ("Lose life", r"\bloses? (\d+|x|that much)? ?life\b|\bloses? life\b"),
+    ("Deal damage", r"\bdeals? ([\d,]+|x|that much|twice)?\s*(\w+ )?damage\b|\bdeals? damage\b"),
+    ("Gain life", r"\bgains? ([\d,]+|x|that much)? ?life\b|\bgains? life\b"),
+    ("Lose life", r"\bloses? ([\d,]+|x|that much)? ?life\b|\bloses? life\b"),
     ("Mill", r"\bmills?\b|\bputs? the top .* into .* graveyard\b"),
     ("Search", r"\bsearch(es)? (your|its controller's|target|their|that player's|an opponent's)? ?(library|graveyard)\b|\bsearch\b"),
     ("Shuffle", r"\bshuffles?\b"),
@@ -127,8 +127,8 @@ EFFECTS = _catalog(
 REPLACEMENT_PATTERNS = _catalog(
     ("Instead", r"\binstead\b"),
     ("Skip", r"\bskip\b"),
-    ("Enters tapped", r"enters the battlefield tapped|enter the battlefield tapped"),
-    ("Enters with counters", r"enters the battlefield with|enter the battlefield with"),
+    ("Enters tapped", r"\benters? (the battlefield )?tapped\b"),
+    ("Enters with counters", r"\benters? (the battlefield )?with\b"),
     ("As it enters", r"^as .*\benters?\b"),
     ("Enters as a copy", r"enter(s)? (the battlefield )?as a copy"),
     ("Would event", r"\bwould\b"),
@@ -154,7 +154,7 @@ STATIC_PATTERNS = _catalog(
     ("Forced combat", r"attacks each (combat|turn)|able to block|blocks? each (combat|turn)|must (attack|block)"),
     ("Optional untap", r"choose not to untap|doesn't untap|don't untap"),
     ("Level up stats", r"^level \d|^\{TK\}|^\d+/\d+$|^\[?\d+/\d+\]?$"),
-    ("Enters as a copy", r"enter the battlefield as a copy|as a copy of"),
+    ("Enters as a copy", r"\benters? (the battlefield )?as a copy\b|as a copy of"),
     ("Control change", r"\byou control (enchanted|equipped)\b|\bgain control\b"),
     ("Tribal lord", r"\b(other )?[A-Z][a-z]+s? (creatures? )?you control (get|have)"),
 )

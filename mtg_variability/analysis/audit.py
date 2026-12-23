@@ -164,7 +164,7 @@ def write_reports(result: AuditResult, folder: Path) -> dict[str, Path]:
 def run_audit(config: PipelineConfig, limit: int | None = None) -> tuple[AuditResult, dict[str, Path]]:
     taxonomy = load_taxonomy(ensure_taxonomy(config))
     rules = load_rules(config)
-    classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
+    classifier = TextRuleClassifier.from_rules(rules)
     parser = TypeLineParser(taxonomy)
 
     dates = {}

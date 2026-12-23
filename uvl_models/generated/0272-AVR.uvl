@@ -128,8 +128,12 @@ features
 							Soulbond {rule '702.95', doc 'Soulbond is a keyword that represents two triggered abilities.'}
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Miracle {rule '702.94', doc 'Miracle is a static ability linked to a triggered ability. (See rule 603.11.) "Miracle [cost]" means "You may reveal this card from your hand as you draw it if its the first card youve drawn this turn. When you reveal this card this way, you may cast it by paying [cost] rather than its mana cost."'}
+								optional
+									Integer "Miracle Mana Value" 
 							Undying {rule '702.93', doc 'Undying is a triggered ability. "Undying" means "When this permanent is put into a graveyard from the battlefield, if it had no +1/+1 counters on it, return it to the battlefield under its owners control with a +1/+1 counter on it."'}
 							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+								mandatory
+									Integer "Equip Mana Value" 
 							Haste {rule '702.10', doc 'Haste is a static ability.'}
 							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
 							Defender {rule '702.3', doc 'Defender is a static ability.'}
@@ -164,13 +168,26 @@ features
 								[1..4]
 									"Triggered Grant abilities" 
 									"Triggered Put counters" 
+										mandatory
+											Integer "Triggered Put counters Value" 
 									"Triggered Draw" 
+										mandatory
+											Integer "Triggered Draw Value" 
 									"Triggered Pump" 
+										optional
+											Integer "Triggered Pump Power Modifier" 
+											Integer "Triggered Pump Toughness Modifier" 
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Deal damage" 
+										optional
+											Integer "Triggered Deal damage Value" 
 									"Triggered Exile" 
 									"Triggered Gain life" 
+										optional
+											Integer "Triggered Gain life Value" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Triggered Create Value" 
 									"Triggered Put onto battlefield or library" 
 									"Triggered Return to hand" 
 									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
@@ -178,6 +195,8 @@ features
 									"Triggered Choose" 
 									"Triggered Gain control" 
 									"Triggered Lose life" 
+										mandatory
+											Integer "Triggered Lose life Value" 
 									"Triggered Other effect" 
 									"Triggered Return from graveyard" 
 									"Triggered Untap" 
@@ -187,7 +206,11 @@ features
 									"Triggered Copy" 
 									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+										mandatory
+											Integer "Triggered Discard Value" 
 									"Triggered Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+										mandatory
+											Integer "Triggered Mill Value" 
 									"Triggered Restrict" 
 									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
@@ -197,26 +220,43 @@ features
 							"Activation Cost" {abstract}
 								[1..3]
 									"Cost Mana payment" 
+										mandatory
+											Integer "Cost Mana payment Mana Value" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
 									"Cost Other cost" 
 									"Cost Loyalty cost" 
 									"Cost Pay life" 
+										mandatory
+											Integer "Cost Pay life Value" 
 									"Cost Tap other permanents" 
 									"Cost Discard as a cost" 
 									"Cost Remove counters" 
+										mandatory
+											Integer "Cost Remove counters Value" 
 							"Activated Effect" {abstract}
 								[1..6]
 									"Activated Add mana" 
 									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
 									"Activated Exile" 
 									"Activated Grant abilities" 
 									"Activated Pump" 
+										optional
+											Integer "Activated Pump Power Modifier" 
+											Integer "Activated Pump Toughness Modifier" 
 									"Activated Deal damage" 
+										optional
+											Integer "Activated Deal damage Value" 
 									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+										optional
+											Integer "Activated Discard Value" 
 									"Activated Untap" 
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Put counters" 
+										mandatory
+											Integer "Activated Put counters Value" 
 									"Activated Restrict" 
 									"Activated Choose" 
 									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
@@ -225,12 +265,20 @@ features
 									"Activated Cast or play" 
 									"Activated Copy" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Activated Create Value" 
 									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Activated Fight" {rule '701.14', doc 'A spell or ability may instruct a creature to fight another creature or it may instruct two creatures to fight each other. Each of those creatures deals damage equal to its power to the other creature.'}
 									"Activated Gain control" 
 									"Activated Gain life" 
+										mandatory
+											Integer "Activated Gain life Value" 
 									"Activated Lose life" 
+										mandatory
+											Integer "Activated Lose life Value" 
 									"Activated Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+										mandatory
+											Integer "Activated Mill Value" 
 									"Activated Prevent damage" 
 									"Activated Return to hand" 
 									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
@@ -243,11 +291,16 @@ features
 									"Static Conditional" 
 									"Static Grants abilities" 
 									"Static Modifies power and toughness" 
+										mandatory
+											Integer "Static Modifies power and toughness Power Modifier" 
+											Integer "Static Modifies power and toughness Toughness Modifier" 
 									"Static Aura or equipment bonus" 
 									"Static Restriction" 
 									"Static Tribal lord" 
 									"Static Protection or hexproof grant" 
 									"Static Cost modification" 
+										mandatory
+											Integer "Static Cost modification Mana Value" 
 									"Static Forced combat" 
 									"Static Other static" 
 									"Static Characteristic-defining" 
@@ -270,23 +323,40 @@ features
 							"Spell Effect" {abstract}
 								[1..4]
 									"Spell Pump" 
+										optional
+											Integer "Spell Pump Power Modifier" 
+											Integer "Spell Pump Toughness Modifier" 
 									"Spell Grant abilities" 
 									"Spell Deal damage" 
+										optional
+											Integer "Spell Deal damage Value" 
 									"Spell Exile" 
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Draw" 
+										mandatory
+											Integer "Spell Draw Value" 
 									"Spell Put onto battlefield or library" 
 									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Spell Gain life" 
+										optional
+											Integer "Spell Gain life Value" 
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Spell Choose" 
 									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										optional
+											Integer "Spell Create Value" 
 									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+										optional
+											Integer "Spell Discard Value" 
 									"Spell Other effect" 
 									"Spell Prevent damage" 
 									"Spell Lose life" 
+										optional
+											Integer "Spell Lose life Value" 
 									"Spell Put counters" 
+										optional
+											Integer "Spell Put counters Value" 
 									"Spell Restrict" 
 									"Spell Return from graveyard" 
 									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
@@ -308,11 +378,48 @@ constraints
 	"Variable Mana" => (("Variable Mana" >= 0) & ("Variable Mana" <= 2))
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 3))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 10))
+	"Miracle Mana Value" => (("Miracle Mana Value" >= 1) & ("Miracle Mana Value" <= 2))
+	"Equip Mana Value" => (("Equip Mana Value" >= 2) & ("Equip Mana Value" <= 4))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Triggered Put counters Value" => (("Triggered Put counters Value" >= 1) & ("Triggered Put counters Value" <= 1))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Triggered Pump Power Modifier" => (("Triggered Pump Power Modifier" >= -2) & ("Triggered Pump Power Modifier" <= 3))
+	"Triggered Pump Toughness Modifier" => (("Triggered Pump Toughness Modifier" >= -2) & ("Triggered Pump Toughness Modifier" <= 3))
+	"Triggered Deal damage Value" => (("Triggered Deal damage Value" >= 1) & ("Triggered Deal damage Value" <= 4))
+	"Triggered Gain life Value" => (("Triggered Gain life Value" >= 1) & ("Triggered Gain life Value" <= 3))
+	"Triggered Create Value" => (("Triggered Create Value" >= 1) & ("Triggered Create Value" <= 2))
+	"Triggered Lose life Value" => (("Triggered Lose life Value" >= 1) & ("Triggered Lose life Value" <= 3))
+	"Triggered Discard Value" => (("Triggered Discard Value" >= 1) & ("Triggered Discard Value" <= 1))
+	"Triggered Mill Value" => (("Triggered Mill Value" >= 5) & ("Triggered Mill Value" <= 5))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 3))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 1) & ("Cost Mana payment Mana Value" <= 6))
+	"Cost Pay life Value" => (("Cost Pay life Value" >= 4) & ("Cost Pay life Value" <= 7))
+	"Cost Remove counters Value" => (("Cost Remove counters Value" >= 1) & ("Cost Remove counters Value" <= 1))
+	"Activated Draw Value" => (("Activated Draw Value" >= 1) & ("Activated Draw Value" <= 7))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= 1) & ("Activated Pump Power Modifier" <= 2))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= 0) & ("Activated Pump Toughness Modifier" <= 1))
+	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 1) & ("Activated Deal damage Value" <= 1))
+	"Activated Discard Value" => (("Activated Discard Value" >= 1) & ("Activated Discard Value" <= 1))
+	"Activated Put counters Value" => (("Activated Put counters Value" >= 1) & ("Activated Put counters Value" <= 1))
+	"Activated Create Value" => (("Activated Create Value" >= 1) & ("Activated Create Value" <= 1))
+	"Activated Gain life Value" => (("Activated Gain life Value" >= 5) & ("Activated Gain life Value" <= 5))
+	"Activated Lose life Value" => (("Activated Lose life Value" >= 3) & ("Activated Lose life Value" <= 3))
+	"Activated Mill Value" => (("Activated Mill Value" >= 2) & ("Activated Mill Value" <= 2))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -1) & ("Static Modifies power and toughness Power Modifier" <= 4))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -1) & ("Static Modifies power and toughness Toughness Modifier" <= 4))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 2))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Spell Pump Power Modifier" => (("Spell Pump Power Modifier" >= -1) & ("Spell Pump Power Modifier" <= 6))
+	"Spell Pump Toughness Modifier" => (("Spell Pump Toughness Modifier" >= 0) & ("Spell Pump Toughness Modifier" <= 6))
+	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 1) & ("Spell Deal damage Value" <= 5))
+	"Spell Draw Value" => (("Spell Draw Value" >= 1) & ("Spell Draw Value" <= 7))
+	"Spell Gain life Value" => (("Spell Gain life Value" >= 2) & ("Spell Gain life Value" <= 7))
+	"Spell Create Value" => (("Spell Create Value" >= 1) & ("Spell Create Value" <= 3))
+	"Spell Discard Value" => (("Spell Discard Value" >= 2) & ("Spell Discard Value" <= 2))
+	"Spell Lose life Value" => (("Spell Lose life Value" >= 2) & ("Spell Lose life Value" <= 2))
+	"Spell Put counters Value" => (("Spell Put counters Value" >= 2) & ("Spell Put counters Value" <= 2))
 	"Power value" => (("Power value" >= 0) & ("Power value" <= 8))
 	"Toughness value" => (("Toughness value" >= 1) & ("Toughness value" <= 8))
 	"Mana Cost" => ("Mana Value" >= ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))

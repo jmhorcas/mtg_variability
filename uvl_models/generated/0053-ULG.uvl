@@ -108,7 +108,11 @@ features
 						[1..3]
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Echo {rule '702.30', doc 'Echo is a triggered ability. "Echo [cost]" means "At the beginning of your upkeep, if this permanent came under your control since the beginning of your last upkeep, sacrifice it unless you pay [cost]."'}
+								mandatory
+									Integer "Echo Mana Value" 
 							Cycling {rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
+								mandatory
+									Integer "Cycling Mana Value" 
 							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
@@ -141,19 +145,32 @@ features
 								[1..4]
 									"Triggered Return to hand" 
 									"Triggered Deal damage" 
+										optional
+											Integer "Triggered Deal damage Value" 
 									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Becomes or animates" 
 									"Triggered Gain life" 
+										optional
+											Integer "Triggered Gain life Value" 
 									"Triggered Lose life" 
+										mandatory
+											Integer "Triggered Lose life Value" 
 									"Triggered Pump" 
+										mandatory
+											Integer "Triggered Pump Power Modifier" 
+											Integer "Triggered Pump Toughness Modifier" 
 									"Triggered Put onto battlefield or library" 
 									"Triggered Draw" 
+										mandatory
+											Integer "Triggered Draw Value" 
 									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 									"Triggered Untap" 
 									"Triggered Additional turn or phase" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Triggered Create Value" 
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Triggered Grant abilities" 
 									"Triggered Restrict" 
@@ -167,19 +184,32 @@ features
 								[1..3]
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
+										optional
+											Integer "Cost Mana payment Mana Value" 
 									"Cost Sacrifice as a cost" 
 									"Cost Discard as a cost" 
 									"Cost Pay life" 
+										mandatory
+											Integer "Cost Pay life Value" 
 									"Cost Remove counters" 
 							"Activated Effect" {abstract}
 								[1..3]
 									"Activated Deal damage" 
+										optional
+											Integer "Activated Deal damage Value" 
 									"Activated Pump" 
+										mandatory
+											Integer "Activated Pump Power Modifier" 
+											Integer "Activated Pump Toughness Modifier" 
 									"Activated Add mana" 
 									"Activated Becomes or animates" 
 									"Activated Return to hand" 
 									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
 									"Activated Put counters" 
+										optional
+											Integer "Activated Put counters Value" 
 									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
 									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Activated Grant abilities" 
@@ -203,11 +233,16 @@ features
 									"Static Restriction" 
 									"Static Aura or equipment bonus" 
 									"Static Modifies power and toughness" 
+										mandatory
+											Integer "Static Modifies power and toughness Power Modifier" 
+											Integer "Static Modifies power and toughness Toughness Modifier" 
 									"Static Characteristic-defining" 
 									"Static Conditional" 
 									"Static Optional untap" 
 									"Static Tribal lord" 
 									"Static Cost modification" 
+										mandatory
+											Integer "Static Cost modification Mana Value" 
 									"Static Forced combat" 
 									"Static Other static" 
 									"Static Permission" 
@@ -216,7 +251,11 @@ features
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								[1..2]
+									"Replacement Enters tapped" 
 									"Replacement As it enters" 
+									"Replacement Enters with counters" 
+										mandatory
+											Integer "Replacement Enters with counters Value" 
 									"Replacement Instead" 
 									"Replacement Would event" 
 					"Spell Abilities" {abstract}
@@ -226,6 +265,9 @@ features
 								[1..5]
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Pump" 
+										mandatory
+											Integer "Spell Pump Power Modifier" 
+											Integer "Spell Pump Toughness Modifier" 
 									"Spell Put onto battlefield or library" 
 									"Spell Untap" 
 									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
@@ -234,12 +276,20 @@ features
 									"Spell Choose" 
 									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 									"Spell Deal damage" 
+										optional
+											Integer "Spell Deal damage Value" 
 									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+										optional
+											Integer "Spell Discard Value" 
 									"Spell Draw" 
+										mandatory
+											Integer "Spell Draw Value" 
 									"Spell Other effect" 
 									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Spell Exile" 
 									"Spell Gain life" 
+										mandatory
+											Integer "Spell Gain life Value" 
 									"Spell Grant abilities" 
 									"Spell Return from graveyard" 
 									"Spell Return to hand" 
@@ -252,11 +302,37 @@ constraints
 	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 2))
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 7))
+	"Echo Mana Value" => (("Echo Mana Value" >= 2) & ("Echo Mana Value" <= 6))
+	"Cycling Mana Value" => (("Cycling Mana Value" >= 2) & ("Cycling Mana Value" <= 2))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Triggered Deal damage Value" => (("Triggered Deal damage Value" >= 1) & ("Triggered Deal damage Value" <= 2))
+	"Triggered Gain life Value" => (("Triggered Gain life Value" >= 1) & ("Triggered Gain life Value" <= 10))
+	"Triggered Lose life Value" => (("Triggered Lose life Value" >= 1) & ("Triggered Lose life Value" <= 10))
+	"Triggered Pump Power Modifier" => (("Triggered Pump Power Modifier" >= -1) & ("Triggered Pump Power Modifier" <= 2))
+	"Triggered Pump Toughness Modifier" => (("Triggered Pump Toughness Modifier" >= -1) & ("Triggered Pump Toughness Modifier" <= 2))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Triggered Create Value" => (("Triggered Create Value" >= 4) & ("Triggered Create Value" <= 4))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 1) & ("Cost Mana payment Mana Value" <= 4))
+	"Cost Pay life Value" => (("Cost Pay life Value" >= 2) & ("Cost Pay life Value" <= 2))
+	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 1) & ("Activated Deal damage Value" <= 2))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= -4) & ("Activated Pump Power Modifier" <= 2))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= -4) & ("Activated Pump Toughness Modifier" <= 2))
+	"Activated Draw Value" => (("Activated Draw Value" >= 1) & ("Activated Draw Value" <= 7))
+	"Activated Put counters Value" => (("Activated Put counters Value" >= 1) & ("Activated Put counters Value" <= 1))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -1) & ("Static Modifies power and toughness Power Modifier" <= 2))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -1) & ("Static Modifies power and toughness Toughness Modifier" <= 1))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 3) & ("Static Cost modification Mana Value" <= 3))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Replacement Enters with counters Value" => (("Replacement Enters with counters Value" >= 2) & ("Replacement Enters with counters Value" <= 2))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Spell Pump Power Modifier" => (("Spell Pump Power Modifier" >= -1) & ("Spell Pump Power Modifier" <= 7))
+	"Spell Pump Toughness Modifier" => (("Spell Pump Toughness Modifier" >= -1) & ("Spell Pump Toughness Modifier" <= 7))
+	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 5) & ("Spell Deal damage Value" <= 5))
+	"Spell Discard Value" => (("Spell Discard Value" >= 2) & ("Spell Discard Value" <= 2))
+	"Spell Draw Value" => (("Spell Draw Value" >= 2) & ("Spell Draw Value" <= 4))
+	"Spell Gain life Value" => (("Spell Gain life Value" >= 3) & ("Spell Gain life Value" <= 3))
 	"Power value" => (("Power value" >= 0) & ("Power value" <= 6))
 	"Toughness value" => (("Toughness value" >= 0) & ("Toughness value" <= 5))
 	"Mana Cost" => ("Mana Value" >= ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))

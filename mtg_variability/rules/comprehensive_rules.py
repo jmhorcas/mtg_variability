@@ -100,6 +100,19 @@ class ComprehensiveRules:
         """Names of the keyword actions (rule 701)."""
         return [n for n, number in self.keywords().items() if number.startswith("701")]
 
+    def numeric_keywords(self) -> list[str]:
+        """Keywords defined with a numeric parameter (``Scry N``, ``Toxic N``)."""
+        found = []
+        for name, number in self.keywords().items():
+            parameter = re.compile(rf"\b{re.escape(name)}(?:s|es)? (?:\[[^\]]+\] )?N\b", re.I)
+            if any(
+                parameter.search(self._rules[child].text)
+                for child in self._order
+                if child.startswith(number) and child[len(number):].isalpha()
+            ):
+                found.append(name)
+        return found
+
     def excerpt(self, number: str, max_chars: int = 400) -> str | None:
         """Official wording of a rule, cut at a sentence boundary.
 

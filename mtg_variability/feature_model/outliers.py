@@ -37,6 +37,36 @@ class NoOutliers:
         return None
 
 
+class GapOutlierPolicy:
+    """Values beyond the first large gap are outliers (numbers of abilities).
+
+    Quartiles do not work for these numbers: most abilities state 1 or 2, so the
+    IQR is often 0, and there may be few observations. A gap is large when the
+    next value is more than ``factor`` times the previous one and at least
+    ``minimum_gap`` away: in 1..6, 10, 200 only 200 is an outlier. Positive and
+    negative values (``-2/-2``) are looked at separately, outwards from zero.
+    """
+
+    def __init__(self, factor: float = 2.0, minimum_gap: int = 10) -> None:
+        self._factor = factor
+        self._minimum_gap = minimum_gap
+
+    def split(self, weights: Mapping[int, int]) -> OutlierSplit | None:
+        values = sorted(v for v, w in weights.items() if w > 0)
+        high = self._limit([v for v in values if v >= 0])
+        low = -self._limit([-v for v in reversed(values) if v < 0])
+        core = [v for v in values if low <= v <= high]
+        outliers = tuple(v for v in values if not low <= v <= high)
+        return OutlierSplit(core[0], core[-1], outliers) if outliers else None
+
+    def _limit(self, magnitudes: list[int]) -> int:
+        """Last magnitude before the first large gap (0 if there are none)."""
+        for value, following in zip(magnitudes, magnitudes[1:]):
+            if following > self._factor * value and following - value >= self._minimum_gap:
+                return value
+        return magnitudes[-1] if magnitudes else 0
+
+
 class TukeyOutlierPolicy:
     """Tukey fences over the card-weighted distribution.
 

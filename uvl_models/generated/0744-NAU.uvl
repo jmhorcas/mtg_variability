@@ -77,7 +77,11 @@ features
 								[1..3]
 									"Triggered Copy" 
 									"Triggered Draw" 
+										mandatory
+											Integer "Triggered Draw Value" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Triggered Create Value" 
 									"Triggered Exile" 
 									"Triggered Put onto battlefield or library" 
 									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
@@ -91,20 +95,36 @@ features
 									"Cost Tap this permanent" 
 									"Cost Exile as a cost" 
 									"Cost Mana payment" 
+										mandatory
+											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								[1..4]
 									"Activated Add mana" 
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
 									"Activated Gain life" 
+										mandatory
+											Integer "Activated Gain life Value" 
 									"Activated Put counters" 
+										mandatory
+											Integer "Activated Put counters Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								or
+								[2]
 									"Static Affects other permanents" 
 									"Static Cost modification" 
+										optional
+											Integer "Static Cost modification Mana Value" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								mandatory
+									"Replacement Enters tapped" 
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -114,8 +134,16 @@ constraints
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 8))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Triggered Create Value" => (("Triggered Create Value" >= 1) & ("Triggered Create Value" <= 1))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 5) & ("Cost Mana payment Mana Value" <= 5))
+	"Activated Draw Value" => (("Activated Draw Value" >= 2) & ("Activated Draw Value" <= 2))
+	"Activated Gain life Value" => (("Activated Gain life Value" >= 1) & ("Activated Gain life Value" <= 1))
+	"Activated Put counters Value" => (("Activated Put counters Value" >= 1) & ("Activated Put counters Value" <= 1))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
 	"Power value" => (("Power value" >= 3) & ("Power value" <= 5))
 	"Toughness value" => (("Toughness value" >= 2) & ("Toughness value" <= 7))
 	"Mana Cost" => ("Mana Value" >= ((((("Black Mana" + "Blue Mana") + "Generic Mana") + "Green Mana") + "Red Mana") + "White Mana"))

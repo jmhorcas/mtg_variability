@@ -95,24 +95,38 @@ features
 								[1..2]
 									"Cost Tap this permanent" 
 									"Cost Mana payment" 
+										mandatory
+											Integer "Cost Mana payment Mana Value" 
 									"Cost Pay life" 
+										mandatory
+											Integer "Cost Pay life Value" 
 							"Activated Effect" {abstract}
 								[1..5]
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Add mana" 
 									"Activated Becomes or animates" 
 									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
 									"Activated Grant abilities" 
 									"Activated Lose life" 
+										mandatory
+											Integer "Activated Lose life Value" 
 									"Activated Put counters" 
+										mandatory
+											Integer "Activated Put counters Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..2]
-									"Static Affects other permanents" 
-									"Static Conditional" 
+								mandatory
 									"Static Other static" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								mandatory
+									"Replacement Enters tapped" 
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
@@ -121,9 +135,14 @@ features
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Choose" 
 									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Spell Create Value" 
 									"Spell Grant abilities" 
 									"Spell Other effect" 
 									"Spell Pump" 
+										mandatory
+											Integer "Spell Pump Power Modifier" 
+											Integer "Spell Pump Toughness Modifier" 
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 6))
@@ -132,8 +151,17 @@ constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 7))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 3))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 8) & ("Cost Mana payment Mana Value" <= 8))
+	"Cost Pay life Value" => (("Cost Pay life Value" >= 4) & ("Cost Pay life Value" <= 4))
+	"Activated Draw Value" => (("Activated Draw Value" >= 1) & ("Activated Draw Value" <= 1))
+	"Activated Lose life Value" => (("Activated Lose life Value" >= 1) & ("Activated Lose life Value" <= 1))
+	"Activated Put counters Value" => (("Activated Put counters Value" >= 1) & ("Activated Put counters Value" <= 1))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 4))
+	"Spell Create Value" => (("Spell Create Value" >= 1) & ("Spell Create Value" <= 1))
+	"Spell Pump Power Modifier" => (("Spell Pump Power Modifier" >= 1) & ("Spell Pump Power Modifier" <= 1))
+	"Spell Pump Toughness Modifier" => (("Spell Pump Toughness Modifier" >= 0) & ("Spell Pump Toughness Modifier" <= 0))
 	"Power value" => (("Power value" >= 3) & ("Power value" <= 6))
 	"Toughness value" => (("Toughness value" >= 3) & ("Toughness value" <= 6))
 	"Mana Cost" => ("Mana Value" >= ((("Black Mana" + "Generic Mana") + "Red Mana") + "White Mana"))

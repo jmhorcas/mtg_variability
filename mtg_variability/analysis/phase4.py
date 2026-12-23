@@ -115,7 +115,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         raise FileNotFoundError(f"No models found in {config.uvl_output_dir}")
 
     rules = load_rules(config)
-    classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
+    classifier = TextRuleClassifier.from_rules(rules)
     with report.measure("phase4", GLOBAL_STEM, "read_model"):
         global_model = UVLReader(str(config.uvl_output_dir / f"{GLOBAL_STEM}.uvl")).transform()
     with report.measure("phase4", GLOBAL_STEM, "count_space"):

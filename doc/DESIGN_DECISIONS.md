@@ -187,11 +187,31 @@ lealtad), **estáticas, de reemplazo y de hechizo**. Para cada una se extraen va
   (todas las caras, **primero el nombre más largo**: reemplazar «Karrthus» antes que
   «Karrthus, Tyrant of Jund» dejaba la coma y rompía el análisis; además dependía del orden de un
   `set`, es decir de la semilla de hash).
-* Un patrón no reconocido cae en `Other …` (el 8,4 % de las líneas de habilidad en el conjunto de los 746
-  sets; entre el 3,7 % y el 12,2 % según el año): preferible a descartar la línea, y es medible (auditoría, §4.4).
+* Un patrón no reconocido cae en `Other …` (el 8,0 % de las líneas de habilidad en el conjunto de los 746
+  sets; entre el 3,6 % y el 10,9 % según el año): preferible a descartar la línea, y es medible (auditoría, §4.4).
 * Cada categoría es opcional si alguna carta no la tiene y lleva un **contador** y grupos
   multivalor de patrones. Una habilidad puede coincidir con varios patrones (multietiqueta),
   por eso **no** se acota el número de patrones por el de habilidades (dejaría fuera cartas reales).
+
+* **Números de las habilidades** (`text_rules/quantities.py`). Una habilidad puede tener varios,
+  cada uno una *medida*:
+
+  | Medida | Ejemplos | De dónde sale |
+  |---|---|---|
+  | `value` | `Scry 3`, `Toxic 1`, «draw two cards» | Palabras clave que la CR define con parámetro («Scry N»), detectadas en el texto de las reglas; y efectos o costes con una cantidad de daño, vida, cartas, fichas o contadores («a» = 1, «1,000» = 1000) |
+  | `mana_value` | `Ward {2}` → 2, `Kicker {1}{R}` → 2 | Valor de maná del coste de una palabra clave, de una habilidad activada o de un cambio de coste («costs {1} less») |
+  | `power_modifier`, `toughness_modifier` | `+2/-1` → 2 y -1 | Los dos lados de un `+N/+N`, con signo |
+
+  * Solo cuentan los números **fijos**. `X`, «that many» o «equal to…» no tienen valor propio: la
+    carta tiene la habilidad pero no el número.
+  * Una carta con la misma habilidad y números distintos («deals 1 damage… deals 4 damage») se
+    describe con el **mayor** (con signo, el más alejado de cero).
+  * De los costes se guarda el **valor de maná**, no el desglose por colores: serían hasta una
+    decena de Integer por cada palabra clave con coste.
+  * El maná que se *produce* («Add {G}») no se cuantifica.
+* **Redacción actual de «enters»**: las reglas ya no dicen «enters the battlefield tapped/with…»
+  sino «enters tapped/with…». Los patrones aceptan ambas; antes unas 850 cartas que entran giradas y
+  600 que entran con contadores no se reconocían como efectos de reemplazo.
 
 ### 4.4 El vocabulario es el de una versión fija de las reglas
 
@@ -267,6 +287,15 @@ El builder valida unicidad.
   Se mantiene la feature entera (y no una booleana por valor) para que siga sumando en las
   restricciones del coste. `--no-outliers`/`--outlier-k`.
 
+* **Números de las habilidades** (§4.3): Integer hijos de la habilidad (`Spell Scry Value`, `Ward
+  Mana Value`, `Spell Pump Power Modifier`…), **obligatorios** si todas las cartas que la tienen
+  indican ese número y **opcionales** si alguna no (`Scry X`). Van acotados como cualquier otro
+  Integer. Los outliers se separan con otro criterio, `GapOutlierPolicy`: son extremos los valores
+  situados tras el primer salto grande (más del doble del anterior y a 10 o más de distancia),
+  mirando positivos y negativos por separado. Tukey no sirve aquí porque casi todo vale 1 o 2
+  (IQR = 0): dejaría «create 200 tokens» en un rango `1..200`. La habilidad sigue siendo concreta y
+  no cuenta como punto de variación en la Fase 4.
+
 ### 5.6 Cardinalidades exactas
 
 Los grupos multivalor usan la cardinalidad **observada** `[a..b]` (mínimo y máximo de valores en
@@ -324,7 +353,8 @@ sumados, `occurrences` = máximo (las reimpresiones no deben inflar). Los valore
 **mitades** se admiten si los tiene alguna expansión (antes se perdían salvo que fuese la primera). **Un componente del coste
 ausente en una expansión significa «siempre 0» allí** (Fase 2 omite los siempre-cero), así que el
 mínimo fusionado baja a 0; si no, un componente constante 1 en una expansión forzaba 1..1 en el
-global y rechazaba toda carta sin ese símbolo.
+global y rechazaba toda carta sin ese símbolo. El **valor de una habilidad** pasa a ser opcional si
+alguna expansión tiene la habilidad siempre sin número fijo.
 
 ---
 
@@ -347,7 +377,8 @@ cuesta 10-40 ms por carta; los resultados se guardan en `reports/phase3_validati
 
 **Resultado (23-dic-2026).** Las 42 327 impresiones de `core` y `expansion` son aceptadas por el
 modelo de su set. En el modelo global de esos sets se comprobó una muestra de 584 cartas, todas
-aceptadas. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
+aceptadas. Ambas comprobaciones se repitieron tras añadir los números de las habilidades (§5.5), con una
+muestra global de 438 cartas y el mismo resultado. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
 humorísticos o promocionales con líneas de tipo no estándar (*Atinlay Igpay*, *Byode, Inverse Sun*,
 *capital offense*). En ese conjunto hay 63 impresiones sin tipo de carta reconocible (sobre todo
 Stickers).
@@ -388,7 +419,7 @@ con PGFPlots leyendo los mismos CSV.
 `Z3ConfigurationsNumber` *enumera* soluciones (~200/s): solo cuenta espacios pequeños. Se usa
 (a) para contar cada punto pequeño **con** sus restricciones internas, (b) para verificar el
 contador estructural (coincide exactamente en todos los casos medidos) y (c) para toda la validez
-(§6). El espacio completo (~10^101 en `core` + `expansion`, ~10^116 con los 746 sets) solo admite el contador estructural.
+(§6). El espacio completo (~10^126 en `core` + `expansion`, ~10^142 con los 746 sets) solo admite el contador estructural.
 
 ### 7.4 Aplicación web
 

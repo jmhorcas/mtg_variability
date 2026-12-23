@@ -19,6 +19,10 @@ from mtg_variability.variability.text_rules.classifier import (
     TextProfile,
     TextRuleClassifier,
 )
+from mtg_variability.variability.text_rules.quantities import (
+    Numbers,
+    card_value,
+)
 
 POINT_NAME = "text_rules"
 
@@ -37,6 +41,11 @@ class TextRulesExtractor(BaseVariationExtractor):
             triggered_effect            multi-valued patterns
           activated_abilities / static_abilities / replacement_effects /
           spell_abilities             analogous
+
+    A variant that states a number in some card has one numeric child point per
+    measure (``value``: Scry 2; ``mana_value``: Ward {2}; ``power_modifier`` and
+    ``toughness_modifier``: +2/-1). Its missing observations are the cards that
+    have the ability without that fixed number (``Scry X``).
 
     A category is optional when some card lacks it; counts and pattern groups
     only describe the cards that have the category.
@@ -89,10 +98,10 @@ class TextRulesExtractor(BaseVariationExtractor):
         children: list[VariationPointSpec] = []
 
         for point, getter in (
-            ("keyword_abilities", lambda p: p.keywords),
-            ("ability_words", lambda p: p.ability_words),
+            ("keyword_abilities", lambda p: (p.keywords, p.keyword_values)),
+            ("ability_words", lambda p: (p.ability_words, {})),
         ):
-            child = self._multi(point, [(c, getter(p)) for c, p in profiles], total)
+            child = self._multi(point, [(c, *getter(p)) for c, p in profiles], total)
             if child is not None:
                 children.append(child)
 
@@ -141,7 +150,9 @@ class TextRulesExtractor(BaseVariationExtractor):
 
         for group in GROUPS[category]:
             point = self._multi(
-                group, [(c, a.groups.get(group, set())) for c, a in having], len(having)
+                group,
+                [(c, a.groups.get(group, set()), a.values.get(group, {})) for c, a in having],
+                len(having),
             )
             if point is not None:
                 group_points.append(point)
@@ -157,19 +168,22 @@ class TextRulesExtractor(BaseVariationExtractor):
     def _multi(
         self,
         name: str,
-        observations: list[tuple[str, set[str]]],
+        observations: list[tuple[str, set[str], dict[str, Numbers]]],
         total: int,
     ) -> VariationPointSpec | None:
         occurrences: Counter[str] = Counter()
         examples: dict[str, list[str]] = defaultdict(list)
         sizes: list[int] = []
+        values: dict[str, dict[str, Counter[int]]] = defaultdict(lambda: defaultdict(Counter))
 
-        for card, variants in observations:
+        for card, variants, numbers in observations:
             if not variants:
                 continue
             sizes.append(len(variants))
             for variant in variants:
                 occurrences[variant] += 1
+                for measure, found in numbers.get(variant, {}).items():
+                    values[variant][measure][card_value(found)] += 1
                 if card and len(examples[variant]) < self._max_examples:
                     examples[variant].append(card)
 
@@ -180,7 +194,10 @@ class TextRulesExtractor(BaseVariationExtractor):
             name=name,
             source_attributes=(self._text_attribute,),
             variants=tuple(
-                VariantSpec(name=v, occurrences=n, examples=tuple(examples[v]))
+                VariantSpec(
+                    name=v, occurrences=n, examples=tuple(examples[v]),
+                    child_points=self._value_points(values.get(v, {}), n),
+                )
                 for v, n in sorted(occurrences.items(), key=lambda item: (-item[1], item[0]))
             ),
             total_observations=total,
@@ -188,4 +205,20 @@ class TextRulesExtractor(BaseVariationExtractor):
             statistics=VariationStatistics(
                 minimum_cardinality=min(sizes), maximum_cardinality=max(sizes)
             ),
+        )
+
+    def _value_points(
+        self, measures: dict[str, Counter[int]], occurrences: int
+    ) -> tuple[VariationPointSpec, ...]:
+        """One numeric point per measure, with its values in the cards that have the ability."""
+        return tuple(
+            VariationPointSpec(
+                name=measure,
+                source_attributes=(self._text_attribute,),
+                variants=tuple(VariantSpec(name=str(v), occurrences=n) for v, n in sorted(values.items())),
+                total_observations=occurrences,
+                missing_observations=occurrences - values.total(),
+                statistics=VariationStatistics(numeric_minimum=min(values), numeric_maximum=max(values)),
+            )
+            for measure, values in sorted(measures.items())
         )

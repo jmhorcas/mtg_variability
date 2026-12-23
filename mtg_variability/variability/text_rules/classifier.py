@@ -14,7 +14,16 @@ from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
+from mtg_variability.rules import ComprehensiveRules
 from mtg_variability.variability.text_rules import patterns as P
+from mtg_variability.variability.text_rules.quantities import (
+    QUANTITIES,
+    Numbers,
+    add_numbers,
+    keyword_numbers,
+    keyword_quantity,
+    pattern_numbers,
+)
 
 # Ability categories (rule 113.3) ------------------------------------------------
 TRIGGERED = "triggered_abilities"
@@ -40,8 +49,8 @@ _LOYALTY = re.compile(r"^\[?([+\u2212\u2013-]?\s?(?:\d+|X)|0)\]?:\s+(.+)$")
 _REMINDER = re.compile(r"\([^)]*\)")
 _TRIGGER_START = re.compile(r"^(when|whenever|at)\b", re.I)
 _REPLACEMENT_LINE = re.compile(
-    r"\binstead\b|\bskip\b|^as .*\benters?\b|enters? the battlefield (tapped|with)"
-    r"|enters? as a copy|\bprevent\b.*\bwould\b",
+    r"\binstead\b|\bskip\b|^as .*\benters?\b|enters? (the battlefield )?(tapped|with)\b"
+    r"|enters? (the battlefield )?as a copy|\bprevent\b.*\bwould\b",
     re.I,
 )
 _NOT_KEYWORD_REMAINDER = re.compile(
@@ -54,12 +63,23 @@ _COST_HINT = re.compile(r"\{|\b(sacrifice|discard|pay|exile|remove|return|tap|un
 _COST_NOT = re.compile(r"^(choose|when|whenever|at|if|you|target|each|all)\b", re.I)
 
 
+# Matched patterns, each with the fixed numbers it states (see ``quantities``).
+Matches = dict[str, Numbers]
+
+
 @dataclass
 class AbilityProfile:
     """Aggregated description of the abilities of one category in a card."""
 
     count: int = 0
     groups: dict[str, set[str]] = field(default_factory=lambda: defaultdict(set))
+    # group -> pattern -> numbers stated by the abilities of the card
+    values: dict[str, dict[str, Numbers]] = field(default_factory=lambda: defaultdict(dict))
+
+    def add(self, group: str, matches: Matches) -> None:
+        self.groups[group].update(matches)
+        for name, numbers in matches.items():
+            add_numbers(self.values[group], name, numbers)
 
 
 @dataclass
@@ -67,8 +87,14 @@ class TextProfile:
     """Everything the classifier knows about the text of one card."""
 
     keywords: set[str] = field(default_factory=set)
+    keyword_values: dict[str, Numbers] = field(default_factory=dict)
     ability_words: set[str] = field(default_factory=set)
     categories: dict[str, AbilityProfile] = field(default_factory=dict)
+
+    def add_keywords(self, matches: Matches) -> None:
+        self.keywords.update(matches)
+        for name, numbers in matches.items():
+            add_numbers(self.keyword_values, name, numbers)
 
     def profile(self, category: str) -> AbilityProfile:
         return self.categories.setdefault(category, AbilityProfile())
@@ -90,7 +116,12 @@ class TextRuleClassifier:
         self,
         keyword_abilities: Iterable[str],
         keyword_actions: Iterable[str] = (),
+        numeric_keywords: Iterable[str] = (),
     ) -> None:
+        keyword_actions = tuple(keyword_actions)
+        self._quantities = QUANTITIES | {
+            name: keyword_quantity(name) for name in map(self._norm, numeric_keywords)
+        }
         canonical = [self._norm(k).strip() for k in keyword_abilities if k.strip()]
         self._keywords: dict[str, str] = {}
         for name in canonical:
@@ -104,6 +135,11 @@ class TextRuleClassifier:
         self._ordered = sorted(self._keywords, key=len, reverse=True)
         self._actions = self._action_catalog(keyword_actions)
         self._action_names = {self._norm(a).strip().casefold() for a in keyword_actions}
+
+    @classmethod
+    def from_rules(cls, rules: ComprehensiveRules) -> TextRuleClassifier:
+        """Classifier with the vocabulary of a Comprehensive Rules version."""
+        return cls(rules.keyword_abilities(), rules.keyword_actions(), rules.numeric_keywords())
 
     def knows_keyword(self, name: str) -> bool:
         """True if ``name`` is a keyword ability/action the classifier recognises."""
@@ -166,12 +202,12 @@ class TextRuleClassifier:
     def _classify_line(self, line: str, is_spell: bool, profile: TextProfile) -> None:
         keywords = self._keyword_line(line)
         if keywords:
-            profile.keywords.update(keywords)
+            profile.add_keywords(keywords)
             return
 
         saga = _SAGA.match(line)
         if saga:
-            self._triggered(["Saga chapter"], saga.group(2), profile)
+            self._triggered({"Saga chapter": {}}, saga.group(2), profile)
             return
 
         word = _ABILITY_WORD.match(line)
@@ -180,12 +216,12 @@ class TextRuleClassifier:
             line = word.group(2).strip()
             keywords = self._keyword_line(line)
             if keywords:
-                profile.keywords.update(keywords)
+                profile.add_keywords(keywords)
                 return
 
         loyalty = _LOYALTY.match(line)
         if loyalty:
-            self._activated(["Loyalty cost"], loyalty.group(2), profile)
+            self._activated({"Loyalty cost": {}}, loyalty.group(2), profile)
             return
 
         if _TRIGGER_START.match(line):
@@ -201,42 +237,45 @@ class TextRuleClassifier:
         if is_spell:
             ability = profile.profile(SPELL)
             ability.count += 1
-            ability.groups["spell_effect"].update(self._effects(line))
+            ability.add("spell_effect", self._effects(line))
             return
 
         if _REPLACEMENT_LINE.search(line):
             ability = profile.profile(REPLACEMENT)
             ability.count += 1
-            ability.groups["replacement_pattern"].update(
-                self._match(P.REPLACEMENT_PATTERNS, line, P.OTHER_REPLACEMENT)
+            ability.add(
+                "replacement_pattern", self._match(P.REPLACEMENT_PATTERNS, line, P.OTHER_REPLACEMENT)
             )
             return
 
         ability = profile.profile(STATIC)
         ability.count += 1
-        ability.groups["static_pattern"].update(self._match(P.STATIC_PATTERNS, line, P.OTHER_STATIC))
+        ability.add("static_pattern", self._match(P.STATIC_PATTERNS, line, P.OTHER_STATIC))
 
     # -- helpers -----------------------------------------------------------
 
-    def _effects(self, text: str) -> list[str]:
+    def _effects(self, text: str) -> Matches:
         return self._match(P.EFFECTS + self._actions, text, P.OTHER_EFFECT)
 
-    @staticmethod
-    def _match(catalog: P.Catalog, text: str, fallback: str) -> list[str]:
-        found = [name for name, rx in catalog if rx.search(text)]
-        return found or [fallback]
+    def _match(self, catalog: P.Catalog, text: str, fallback: str) -> Matches:
+        """Patterns of ``catalog`` found in ``text`` with their numbers."""
+        found = {
+            name: pattern_numbers(name, text, self._quantities.get(name))
+            for name, rx in catalog if rx.search(text)
+        }
+        return found or {fallback: {}}
 
-    def _triggered(self, conditions: list[str], effect: str, profile: TextProfile) -> None:
+    def _triggered(self, conditions: Matches, effect: str, profile: TextProfile) -> None:
         ability = profile.profile(TRIGGERED)
         ability.count += 1
-        ability.groups["trigger_condition"].update(conditions)
-        ability.groups["triggered_effect"].update(self._effects(effect))
+        ability.add("trigger_condition", conditions)
+        ability.add("triggered_effect", self._effects(effect))
 
-    def _activated(self, costs: list[str], effect: str, profile: TextProfile) -> None:
+    def _activated(self, costs: Matches, effect: str, profile: TextProfile) -> None:
         ability = profile.profile(ACTIVATED)
         ability.count += 1
-        ability.groups["activation_cost"].update(costs)
-        ability.groups["activated_effect"].update(self._effects(effect))
+        ability.add("activation_cost", costs)
+        ability.add("activated_effect", self._effects(effect))
 
     @staticmethod
     def _activation(line: str) -> tuple[str | None, str]:
@@ -245,26 +284,26 @@ class TextRuleClassifier:
             return None, line
         return cost, effect
 
-    @staticmethod
-    def _costs(cost: str) -> list[str]:
-        names: list[str] = []
+    def _costs(self, cost: str) -> Matches:
+        found: Matches = {}
         for part in re.split(r",\s*(?![^{]*\})", cost):
-            for name in TextRuleClassifier._match(P.ACTIVATION_COSTS, part.strip(), P.OTHER_COST):
-                if name not in names:
-                    names.append(name)
-        return names
+            for name, numbers in self._match(P.ACTIVATION_COSTS, part.strip(), P.OTHER_COST).items():
+                found.setdefault(name, {})
+                add_numbers(found, name, numbers)
+        return found
 
-    def _keyword_line(self, line: str) -> list[str]:
-        """Return keyword names if the whole line is a list of keywords."""
-        found: list[str] = []
+    def _keyword_line(self, line: str) -> Matches:
+        """Return keyword names (with their numbers) if the whole line is a list of keywords."""
+        found: Matches = {}
         for segment in re.split(r"[,;]\s*", line):
             segment = segment.strip().rstrip(".")
             if not segment:
                 continue
             name = self._keyword_segment(segment)
             if name is None:
-                return []
-            found.append(name)
+                return {}
+            found.setdefault(name, {})
+            add_numbers(found, name, keyword_numbers(segment, self._quantities.get(name)))
         return found
 
     def _keyword_segment(self, segment: str) -> str | None:

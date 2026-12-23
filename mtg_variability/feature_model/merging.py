@@ -7,7 +7,9 @@ Merge semantics (union of observed variability):
 * half values are admitted if any expansion has them;
 * ``occurrences`` keep the maximum, because the same Oracle card is printed
   in several expansions and summing would inflate counts;
-* observation counters are summed.
+* observation counters are summed;
+* the value of an ability becomes optional if some expansion has the ability
+  only without a fixed number (``Scry X``).
 """
 
 from __future__ import annotations
@@ -114,13 +116,28 @@ def _merge_variation_point(
             )
         )
 
+        before = _numeric_children(target_variant)
         _merge_child_points(
             target_variant,
             source_variant,
         )
+        # The cards of the side without numeric child have the variant but not
+        # the number: they count as missing, which makes the child optional.
+        for child_name, child in _numeric_children(target_variant).items():
+            for side in (before, _numeric_children(source_variant)):
+                if child_name not in side:
+                    child["missing_observations"] = child.get("missing_observations", 0) + 1
 
     _merge_child_points(target, source)
     _merge_statistics(target, source)
+
+
+def _numeric_children(variant: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    return {
+        child["name"]: child
+        for child in variant.get("child_points", [])
+        if (child.get("statistics") or {}).get("numeric_minimum") is not None
+    }
 
 
 # Points whose numeric components are *omitted* by Phase 2 when they are always

@@ -127,6 +127,26 @@ def text_variant_name(group: str, variant: str) -> str:
     return f"{prefix} {variant}" if prefix else variant
 
 
+ABILITY_MEASURES = {
+    "value": "Value",
+    "mana_value": "Mana Value",
+    "power_modifier": "Power Modifier",
+    "toughness_modifier": "Toughness Modifier",
+}
+
+
+def ability_value_name(ability: str, measure: str = "value") -> str:
+    """Feature name of a number of an ability, e.g. ``Ward Mana Value``."""
+    return f"{ability} {ABILITY_MEASURES[measure]}"
+
+
+def has_only_values(ability: str, children: list[str]) -> bool:
+    """True if ``children`` are just the numbers of ``ability``: it is a leaf variant."""
+    return bool(children) and set(children) <= {
+        ability_value_name(ability, measure) for measure in ABILITY_MEASURES
+    }
+
+
 def text_collision_name(name: str) -> str:
     """Alternative name when a text variant collides with another feature."""
     return f"{name} (Ability)"

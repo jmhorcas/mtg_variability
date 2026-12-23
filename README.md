@@ -37,7 +37,7 @@ re-run alone. The `NNNN` prefix is the chronological order of the expansions.
 
 ```bash
 pip install -r requirements.txt     # flamapy 2.9.0.dev0 (+ Z3 plugin), requests, matplotlib...
-python -m pytest                    # ~350 tests, a few seconds
+python -m pytest                    # ~400 tests, a few seconds
 ```
 
 Python 3.12+ was used. The pinned Flamapy version matters: older ones write
@@ -323,7 +323,9 @@ MTG Card
   [PowerToughness]   Integer + optional Half, or alternatives: Star, 1 Plus Star, 7 Minus Star...
   [Loyalty] [Defense] [Hand Modifier] [Life Modifier]   (209-212; tied to Planeswalker, Battle, Vanguard)
   [Text Rules]       keyword abilities and, per category (triggered / activated / static /
-                     replacement / spell): a count plus groups of patterns
+                     replacement / spell): a count plus groups of patterns. Abilities with a
+                     number have bounded Integer children: "... Value" (Scry 3, draw two
+                     cards), "... Mana Value" (Ward {2}), "... Power/Toughness Modifier" (+2/-1)
   [Rarity, Border, Watermark]   only with the matching categories included
 ```
 

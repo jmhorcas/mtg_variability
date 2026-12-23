@@ -20,7 +20,7 @@ def write_cards(path, rows):
 def tools(rules_file, taxonomy_file):
     rules = ComprehensiveRules.from_file(rules_file)
     taxonomy = load_taxonomy(taxonomy_file)
-    return TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions()), TypeLineParser(taxonomy)
+    return TextRuleClassifier.from_rules(rules), TypeLineParser(taxonomy)
 
 
 def test_unknown_keyword_type_word_and_other_buckets_are_reported(tmp_path, rules_file, taxonomy_file):

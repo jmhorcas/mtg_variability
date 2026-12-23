@@ -94,9 +94,15 @@ features
 					"Keyword Abilities" {abstract}
 						[1..6]
 							Morph {rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
+								optional
+									Integer "Morph Mana Value" 
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Cycling {rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
+								mandatory
+									Integer "Cycling Mana Value" 
 							Amplify {rule '702.38', doc 'Amplify is a static ability. "Amplify N" means "As this object enters, reveal any number of cards from your hand that share a creature type with it. This permanent enters with N +1/+1 counters on it for each card revealed this way. You cant reveal this card or any other cards that are entering the battlefield at the same time as this card."'}
+								mandatory
+									Integer "Amplify Value" 
 							Provoke {rule '702.39', doc 'Provoke is a triggered ability. "Provoke" means "Whenever this creature attacks, you may choose to have target creature defending player controls block this creature this combat if able. If you do, untap that creature."'}
 							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
 							Haste {rule '702.10', doc 'Haste is a static ability.'}
@@ -127,17 +133,30 @@ features
 							"Triggered Effect" {abstract}
 								[1..5]
 									"Triggered Pump" 
+										optional
+											Integer "Triggered Pump Power Modifier" 
+											Integer "Triggered Pump Toughness Modifier" 
 									"Triggered Grant abilities" 
 									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Triggered Other effect" 
 									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										optional
+											Integer "Triggered Create Value" 
 									"Triggered Put onto battlefield or library" 
 									"Triggered Restrict" 
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Deal damage" 
+										optional
+											Integer "Triggered Deal damage Value" 
 									"Triggered Draw" 
+										optional
+											Integer "Triggered Draw Value" 
 									"Triggered Gain life" 
+										optional
+											Integer "Triggered Gain life Value" 
 									"Triggered Lose life" 
+										optional
+											Integer "Triggered Lose life Value" 
 									"Triggered Return to hand" 
 									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 									"Triggered Choose" 
@@ -160,29 +179,44 @@ features
 							"Activation Cost" {abstract}
 								[1..3]
 									"Cost Mana payment" 
+										optional
+											Integer "Cost Mana payment Mana Value" 
 									"Cost Tap this permanent" 
 									"Cost Sacrifice as a cost" 
 									"Cost Tap other permanents" 
 									"Cost Exile as a cost" 
 									"Cost Pay life" 
+										mandatory
+											Integer "Cost Pay life Value" 
 							"Activated Effect" {abstract}
 								[1..3]
 									"Activated Pump" 
+										optional
+											Integer "Activated Pump Power Modifier" 
+											Integer "Activated Pump Toughness Modifier" 
 									"Activated Deal damage" 
+										optional
+											Integer "Activated Deal damage Value" 
 									"Activated Add mana" 
 									"Activated Becomes or animates" 
 									"Activated Grant abilities" 
 									"Activated Restrict" 
 									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
 									"Activated Exile" 
 									"Activated Other effect" 
 									"Activated Prevent damage" 
+										optional
+											Integer "Activated Prevent damage Value" 
 									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
 									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
 									"Activated Choose" 
 									"Activated Gain life" 
+										mandatory
+											Integer "Activated Gain life Value" 
 									"Activated Put onto battlefield or library" 
 									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
 									"Activated Return to hand" 
@@ -197,10 +231,16 @@ features
 									"Static Affects other permanents" 
 									"Static Restriction" 
 									"Static Modifies power and toughness" 
+										mandatory
+											Integer "Static Modifies power and toughness Toughness Modifier" 
+										optional
+											Integer "Static Modifies power and toughness Power Modifier" 
 									"Static Conditional" 
 									"Static Grants abilities" 
 									"Static Other static" 
 									"Static Cost modification" 
+										mandatory
+											Integer "Static Cost modification Mana Value" 
 									"Static Optional untap" 
 									"Static Permission" 
 									"Static Protection or hexproof grant" 
@@ -218,9 +258,30 @@ constraints
 	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 3))
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 3))
 	"Mana Value" => (("Mana Value" >= 1) & ("Mana Value" <= 10))
+	"Morph Mana Value" => (("Morph Mana Value" >= 1) & ("Morph Mana Value" <= 9))
+	"Cycling Mana Value" => (("Cycling Mana Value" >= 2) & ("Cycling Mana Value" <= 4))
+	"Amplify Value" => (("Amplify Value" >= 1) & ("Amplify Value" <= 3))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 3))
+	"Triggered Pump Power Modifier" => (("Triggered Pump Power Modifier" >= -5) & ("Triggered Pump Power Modifier" <= 6))
+	"Triggered Pump Toughness Modifier" => (("Triggered Pump Toughness Modifier" >= -5) & ("Triggered Pump Toughness Modifier" <= 6))
+	"Triggered Create Value" => (("Triggered Create Value" >= 1) & ("Triggered Create Value" <= 1))
+	"Triggered Deal damage Value" => (("Triggered Deal damage Value" >= 2) & ("Triggered Deal damage Value" <= 3))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Triggered Gain life Value" => (("Triggered Gain life Value" >= 3) & ("Triggered Gain life Value" <= 3))
+	"Triggered Lose life Value" => (("Triggered Lose life Value" >= 1) & ("Triggered Lose life Value" <= 1))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 2))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 1) & ("Cost Mana payment Mana Value" <= 8))
+	"Cost Pay life Value" => (("Cost Pay life Value" >= 1) & ("Cost Pay life Value" <= 1))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= -3) & ("Activated Pump Power Modifier" <= 5))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= -3) & ("Activated Pump Toughness Modifier" <= 5))
+	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 1) & ("Activated Deal damage Value" <= 5))
+	"Activated Draw Value" => (("Activated Draw Value" >= 1) & ("Activated Draw Value" <= 1))
+	"Activated Prevent damage Value" => (("Activated Prevent damage Value" >= 2) & ("Activated Prevent damage Value" <= 2))
+	"Activated Gain life Value" => (("Activated Gain life Value" >= 5) & ("Activated Gain life Value" <= 5))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= 0) & ("Static Modifies power and toughness Power Modifier" <= 3))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= 0) & ("Static Modifies power and toughness Toughness Modifier" <= 3))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
 	"Power value Standard" => (("Power value Standard" >= 0) & ("Power value Standard" <= 7))
 	"Power value Outlier" => ("Power value Outlier" == 13)

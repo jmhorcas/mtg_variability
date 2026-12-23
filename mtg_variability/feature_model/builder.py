@@ -23,6 +23,7 @@ from mtg_variability.feature_model.documentation import (
     strip_attributes,
 )
 from mtg_variability.feature_model.outliers import (
+    GapOutlierPolicy,
     OutlierPolicy,
     TukeyOutlierPolicy,
 )
@@ -93,10 +94,11 @@ class FeatureModelBuilder:
 
     @staticmethod
     def _default_builders(outlier_policy: OutlierPolicy) -> tuple[Any, ...]:
+        multivalue = MultivalueVariationPointBuilder(NumericVariationPointBuilder(GapOutlierPolicy()))
         structural = StructuralVariationPointBuilder(
             child_builders=(
                 NumericVariationPointBuilder(outlier_policy),
-                MultivalueVariationPointBuilder(),
+                multivalue,
                 CategoricalVariationPointBuilder(),
             )
         )
@@ -106,7 +108,7 @@ class FeatureModelBuilder:
         return (
             TypeVariationPointBuilder(),
             structural,
-            MultivalueVariationPointBuilder(),
+            multivalue,
             SymbolicNumberVariationPointBuilder(outlier_policy),   # before Numeric: it also has numbers
             NumericVariationPointBuilder(outlier_policy),
             CategoricalVariationPointBuilder(),
@@ -304,6 +306,8 @@ class FeatureModelBuilder:
                 name = naming.text_collision_name(name)
             taken.add(name)
             variant["name"] = name
+            for child in variant.get("child_points", []):
+                child["name"] = naming.ability_value_name(name, child["name"])
 
         return point
 
@@ -366,14 +370,18 @@ class FeatureModelBuilder:
 
     @staticmethod
     def _abstract_text_groups(model: FeatureModel) -> None:
-        """Pattern groups are structure, not selectable behaviour."""
+        """Pattern groups are structure, not selectable behaviour.
+
+        An ability with a number (``Spell Scry`` > ``Spell Scry Value``) stays concrete.
+        """
         root = model.get_feature_by_name("Text Rules")
         if root is None:
             return
         stack = [root]
         while stack:
             feature = stack.pop()
-            if feature.get_children():
+            children = [c.name for c in feature.get_children()]
+            if children and not naming.has_only_values(feature.name, children):
                 feature.is_abstract = True
             stack.extend(feature.get_children())
 

@@ -6,6 +6,8 @@ from dataclasses import dataclass
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import Feature, FeatureModel
 
+from mtg_variability.feature_model.naming import has_only_values
+
 MAX_DEPTH = 3
 
 
@@ -48,7 +50,9 @@ def collect_points(model: FeatureModel, max_depth: int = MAX_DEPTH) -> list[Vari
     def walk(feature: Feature, trail: list[str], depth: int) -> None:
         for child in feature.get_children():
             path = trail + [child.name]
-            if child.get_children() and depth + 1 <= max_depth:
+            children = [c.name for c in child.get_children()]
+            # An ability with its numbers is a variant, not a variation point.
+            if children and not has_only_values(child.name, children) and depth + 1 <= max_depth:
                 names = subtree(child)
                 kinds = {group_kind(r) for r in child.get_relations()}
                 points.append(

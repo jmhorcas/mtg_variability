@@ -33,6 +33,7 @@ from mtg_variability.variability.extractors.mana_cost import ManaCostExtractor
 from mtg_variability.variability.legacy_types import canonical_card_type
 from mtg_variability.variability.numbers import split_number
 from mtg_variability.variability.text_rules import TextRuleClassifier
+from mtg_variability.variability.text_rules.quantities import Numbers, card_value
 
 CardRecord = Mapping[str, str]
 
@@ -260,14 +261,20 @@ class CardConfigurationEncoder:
             alternative = naming.text_collision_name(name)
             return alternative if alternative in self._features else None
 
-        for group, variants in (
-            ("keyword_abilities", profile.keywords),
-            ("ability_words", profile.ability_words),
-        ):
-            for variant in variants:
-                name = pick(variant)
-                if name:
-                    selected.add(name)
+        def select(name: str, numbers: Numbers) -> None:
+            feature = pick(name)
+            if feature is None:
+                return
+            selected.add(feature)
+            for measure, found in numbers.items():
+                self._assign(
+                    naming.ability_value_name(feature, measure), card_value(found), False, selected, values
+                )
+
+        for variant in profile.keywords:
+            select(variant, profile.keyword_values.get(variant, {}))
+        for variant in profile.ability_words:
+            select(variant, {})
 
         for category, ability in profile.categories.items():
             category_feature = naming.text_point_name(category)
@@ -277,9 +284,10 @@ class CardConfigurationEncoder:
             self._assign(count, ability.count, False, selected, values)
             for group, variants in ability.groups.items():
                 for variant in variants:
-                    name = pick(naming.text_variant_name(group, variant))
-                    if name:
-                        selected.add(name)
+                    select(
+                        naming.text_variant_name(group, variant),
+                        ability.values.get(group, {}).get(variant, {}),
+                    )
 
     def _assign(
         self,
