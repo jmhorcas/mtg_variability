@@ -108,3 +108,26 @@ def test_defense_and_color_indicator_are_exported():
     assert card_to_attributes(ancestral)["color_indicator"] == "['U']"
     assert card_to_attributes(F.SERRA_ANGEL)["defense"] == "" and card_to_attributes(F.SERRA_ANGEL)["color_indicator"] == ""
     assert card_to_attributes(dfc)["color_indicator"] == ""      # the indicator belongs to the back face
+
+
+def test_only_split_cards_combine_the_cost_of_their_parts():
+    """CR 202.3d (split) and 716.4 / 721.4 / 723.4 (adventure, omen, preparation)."""
+    faces = [{"name": "A", "type_line": "Creature", "mana_cost": "{1}{R}"},
+             {"name": "B", "type_line": "Sorcery", "mana_cost": "{R}"}]
+    prepare = F.card(id="p", layout="prepare", name="A // B", mana_cost="{1}{R} // {R}", cmc=2.0, card_faces=faces)
+    no_cost = F.card(id="n", layout="adventure", name="A // B", mana_cost="{R}", cmc=0.0,
+                     card_faces=[{**faces[0], "mana_cost": ""}, faces[1]])
+
+    assert card_to_attributes(prepare)["mana_cost"] == "{1}{R}"
+    assert card_to_attributes(no_cost)["mana_cost"] == ""       # not the cost of the other part
+
+
+def test_reversible_cards_take_the_mana_value_of_the_front_face():
+    card = F.card(id="r", layout="reversible_card", name="A // A", card_faces=[
+        {"name": "A", "type_line": "Instant", "mana_cost": "{2}{W}", "cmc": 3.0, "colors": ["W"]}] * 2)
+    del card["cmc"]
+    card.pop("mana_cost", None)
+
+    row = card_to_attributes(card)
+
+    assert (row["mana_cost"], row["cmc"], row["colors"]) == ("{2}{W}", "3.0", "['W']")

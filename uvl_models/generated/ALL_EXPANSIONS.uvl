@@ -456,6 +456,7 @@ features
 							Arcane 
 							Trap 
 							Lesson 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
 			Layout {gameplay true}
 				alternative
 					normal 
@@ -474,7 +475,6 @@ features
 					reversible_card 
 					prepare 
 		optional
-			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
 			Colors {gameplay true, rule '105.1', doc 'There are five colors in the Magic game: white, blue, black, red, and green.'}
 				or
 					"Color Black" 
@@ -533,8 +533,6 @@ features
 					Integer "Loyalty value" 
 					"Loyalty X" {value 'X'}
 			Integer Defense {gameplay true, rule '210.1', doc 'Each battle card has a defense number printed in its lower right corner. This indicates its defense while its not on the battlefield, and it also indicates that the battle enters the battlefield with that many defense counters on it (see rule 310.4b).'}
-			"Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
-			"Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
 					"Keyword Abilities" {abstract}
@@ -1025,15 +1023,14 @@ features
 									"Spell Recruit" {rule '701.70', doc '"Recruit" means "Draw a card, then discard a card. If you discarded a nonland card this way, create a 1/1 white Human Soldier creature token."'}
 constraints
 	"Black Mana Standard" => (("Black Mana Standard" >= 0) & ("Black Mana Standard" <= 4))
-	"Black Mana Outlier" => (("Black Mana Outlier" >= 5) & ("Black Mana Outlier" <= 6))
-	"Black Mana Outlier" => (("Black Mana Outlier" < 0) | ("Black Mana Outlier" > 4))
+	"Black Mana Outlier" => (("Black Mana Outlier" == 5) | ("Black Mana Outlier" == 6))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 4))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 16))
 	"Green Mana" => (("Green Mana" >= 0) & ("Green Mana" <= 8))
 	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 4))
 	"Variable Mana" => (("Variable Mana" >= 0) & ("Variable Mana" <= 3))
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 5))
-	"Hybrid Mana" => (("Hybrid Mana" >= 0) & ("Hybrid Mana" <= 8))
+	"Hybrid Mana" => (("Hybrid Mana" >= 0) & ("Hybrid Mana" <= 5))
 	"Phyrexian Mana" => (("Phyrexian Mana" >= 0) & ("Phyrexian Mana" <= 2))
 	"Colorless Mana" => (("Colorless Mana" >= 0) & ("Colorless Mana" <= 2))
 	"Hybrid Phyrexian Mana" => (("Hybrid Phyrexian Mana" >= 0) & ("Hybrid Phyrexian Mana" <= 1))

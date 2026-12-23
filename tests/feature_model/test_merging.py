@@ -83,3 +83,13 @@ def test_component_present_in_all_expansions_keeps_its_bounds():
     b = _cost([("generic", 3, 4)])
 
     assert _children(merge_specifications([a, b])) == {"generic": (1, 4)}
+
+
+def test_half_values_survive_the_merge_in_any_order():
+    """Un-set halves were lost unless their expansion came first."""
+    plain, halves = _spec("A", 10, 0, 7, ["1"]), _spec("UNH", 5, 0, 8, ["0.5"])
+    halves["variation_points"][0]["statistics"]["half_values"] = True
+
+    for order in ([plain, halves], [halves, plain]):
+        assert merge_specifications(order)["variation_points"][0]["statistics"]["half_values"] is True
+    assert "half_values" not in merge_specifications([plain, plain])["variation_points"][0]["statistics"]

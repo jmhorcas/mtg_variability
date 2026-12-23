@@ -38,7 +38,7 @@ from mtg_variability.feature_model.merging import merge_specifications
 from mtg_variability.feature_model.settings import FeatureModelSettings
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
 from mtg_variability.feature_model.validation import read_cards
-from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.rules.source import load_rules
 from mtg_variability.utils.expansion_files import split_stem
 from mtg_variability.utils.reporting import TimingReport
 from mtg_variability.utils.set_types import allowed_codes
@@ -114,7 +114,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     if not models:
         raise FileNotFoundError(f"No models found in {config.uvl_output_dir}")
 
-    rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
+    rules = load_rules(config)
     classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
     with report.measure("phase4", GLOBAL_STEM, "read_model"):
         global_model = UVLReader(str(config.uvl_output_dir / f"{GLOBAL_STEM}.uvl")).transform()

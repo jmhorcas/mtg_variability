@@ -71,7 +71,6 @@ features
 					Integer "Red Mana" 
 					Integer "Variable Mana" 
 					Integer "White Mana" 
-			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
 			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
 				mandatory
 					Power {abstract, gameplay true}
@@ -80,10 +79,6 @@ features
 					Toughness {abstract, gameplay true}
 						mandatory
 							Integer "Toughness value" 
-			Loyalty {gameplay true, rule '209.1', doc 'Each planeswalker card has a loyalty number printed in its lower right corner. This indicates its loyalty while its not on the battlefield, and it also indicates that the planeswalker enters the battlefield with that many loyalty counters on it (see rule 306.5b).'}
-			Defense {gameplay true, rule '210.1', doc 'Each battle card has a defense number printed in its lower right corner. This indicates its defense while its not on the battlefield, and it also indicates that the battle enters the battlefield with that many defense counters on it (see rule 310.4b).'}
-			"Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
-			"Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
 					"Keyword Abilities" {abstract}

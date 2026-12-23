@@ -36,7 +36,7 @@ from mtg_variability.feature_model.outliers import (
     TukeyOutlierPolicy,
 )
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
-from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.rules.source import load_rules
 from mtg_variability.utils.expansion_files import find_prefixed, indexed_name
 from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.utils.reporting import TimingReport
@@ -93,9 +93,7 @@ def run_phase3(
 
     documenter = None
     if config.comprehensive_rules_path is not None and options.include_rule:
-        documenter = RuleDocumenter(
-            ComprehensiveRules.from_file(config.comprehensive_rules_path)
-        )
+        documenter = RuleDocumenter(load_rules(config))
 
     settings = FeatureModelSettings.resolve(config, options.included_categories, options.exclude_features)
     settings.save(config)
@@ -245,7 +243,7 @@ def validate_outputs(
     from mtg_variability.utils.expansion_files import split_stem
 
     report = report or TimingReport()
-    rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
+    rules = load_rules(config)
     classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
     # codes of the expansions in scope (from the Phase 1 CSV names): the global
     # model is checked against a few cards of each of them.

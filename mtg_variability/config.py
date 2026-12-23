@@ -10,6 +10,10 @@ from pathlib import Path
 from typing import Any
 
 
+# Fixed version of the Comprehensive Rules, so that runs are reproducible.
+DEFAULT_RULES_URL = "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+
+
 @dataclass(frozen=True, slots=True)
 class PipelineConfig:
     """Centralized configuration for the MTG variability pipeline."""
@@ -27,6 +31,7 @@ class PipelineConfig:
     logging_level: str = "INFO"
     logging_file: Path | None = None
     comprehensive_rules_path: Path | None = None
+    rules_url: str = DEFAULT_RULES_URL
     reports_dir: Path | None = None
     analysis_dir: Path | None = None
     scryfall: dict[str, Any] = field(default_factory=dict)
@@ -85,7 +90,7 @@ class PipelineConfig:
         taxonomy_path = resolve_path(
             paths.get(
                 "taxonomy_path",
-                "mtg_variability/data/taxonomy.json",
+                "data/rules/taxonomy.json",
             ),
             "taxonomy_path",
         )
@@ -100,7 +105,7 @@ class PipelineConfig:
 
         rules_value = paths.get(
             "comprehensive_rules_path",
-            "mtg_variability/data/MagicCompRules 20261106.txt",
+            "data/rules/MagicCompRules 20261106.txt",
         )
         comprehensive_rules_path = resolve_path(
             rules_value, "comprehensive_rules_path"
@@ -154,6 +159,7 @@ class PipelineConfig:
             logging_level=logging_level,
             logging_file=logging_file,
             comprehensive_rules_path=comprehensive_rules_path,
+            rules_url=cls._get_section(raw_config, "rules").get("url", DEFAULT_RULES_URL),
             reports_dir=reports_dir,
             analysis_dir=analysis_dir,
             scryfall=dict(raw_config.get("scryfall", {})),

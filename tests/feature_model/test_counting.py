@@ -63,7 +63,7 @@ constraints
     assert ConfigurationCounter(m).count() == 10 * 2  # value x optional half
 
 
-def test_outlier_range_excludes_regular_range(tmp_path):
+def test_outliers_count_only_their_listed_values(tmp_path):
     m = model(tmp_path, """features
 \tR
 \t\tmandatory
@@ -73,12 +73,11 @@ def test_outlier_range_excludes_regular_range(tmp_path):
 \t\t\t\t\tInteger Out
 constraints
 \tStd => (Std >= 0 & Std <= 10)
-\tOut => (Out >= 5 & Out <= 20)
-\tOut => (Out < 0 | Out > 10)
+\tOut => (Out == 12 | Out == 20 | Out == 1000000)
 """)
     domains = extract_domains(m)
-    assert domains["Out"].size == 10          # 11..20
-    assert ConfigurationCounter(m).count() == 11 + 10
+    assert domains["Out"].size == 3
+    assert ConfigurationCounter(m).count() == 11 + 3
 
 
 def test_log10_of_big_spaces(tmp_path):

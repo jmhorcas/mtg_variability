@@ -1,7 +1,7 @@
 """Audit: which mechanics, types and wording does the pipeline NOT understand?
 
 The vocabulary used by Phases 2-3 comes from the Comprehensive Rules version
-stored in the repo (keywords 701/702, taxonomy of types) and from the pattern
+set in config.toml (keywords 701/702, taxonomy of types) and from the pattern
 catalogs of the text classifier. Whatever is newer, or simply not covered, would
 be dropped or lumped under "Other ..." without any warning. This module makes it
 visible, using the downloaded cards:
@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Any
 
 from mtg_variability.config import PipelineConfig
-from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.rules.source import ensure_taxonomy, load_rules
 from mtg_variability.variability.extractors.type_system import TypeLineParser
 from mtg_variability.variability.taxonomy.loader import load_taxonomy
 from mtg_variability.variability.text_rules import TextRuleClassifier
@@ -162,8 +162,8 @@ def write_reports(result: AuditResult, folder: Path) -> dict[str, Path]:
 
 
 def run_audit(config: PipelineConfig, limit: int | None = None) -> tuple[AuditResult, dict[str, Path]]:
-    taxonomy = load_taxonomy(config.taxonomy_path)
-    rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
+    taxonomy = load_taxonomy(ensure_taxonomy(config))
+    rules = load_rules(config)
     classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
     parser = TypeLineParser(taxonomy)
 

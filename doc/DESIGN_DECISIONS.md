@@ -42,8 +42,16 @@ funcional.
 
 Todo se genera con scripts deterministas (misma entrada, mismo resultado), cada paso
 mide su tiempo, y las cifras que importan (tamaños de espacio) son enteros exactos. Las
-cifras que aparezcan en ejemplos de este repositorio provienen de datasets anteriores y
-**deben regenerarse** con la descarga actual de Scryfall.
+cifras de este documento son de la descarga de Scryfall del 23-dic-2026 y de las reglas del
+6-nov-2026.
+
+### 1.4 Conjuntos de estudio
+
+* **Principal**: sets `core` y `expansion` (146 sets, 42 327 impresiones). Son los lanzamientos
+  que hacen avanzar el juego y forman una línea temporal homogénea.
+* **Complementario**: los 746 sets (110 943 impresiones), que añaden promos, mazos, Commander,
+  sets humorísticos… Sirve para comprobar si las conclusiones se mantienen y como corpus de
+  modelos. Se elige con `[scope] set_types` (§8.3).
 
 ---
 
@@ -114,11 +122,18 @@ configurar: el límite es de Scryfall, no una preferencia.
 
 Scryfall las modela como un objeto con `card_faces` (coste, texto y F/R por cara). Se conserva
 **una fila por carta**: `type`, `mana_cost`, F/R, lealtad, defensa y colores son los de la carta
-o, si faltan, los de la **cara frontal** (las partidas traen el coste combinado
-`{1}{R} // {1}{U}` y el `cmc` total); el texto Oracle une todas las caras y `type_line_full`
+o, si faltan, los de la **cara frontal**; el texto Oracle une todas las caras y `type_line_full`
 conserva la línea completa. Limitación: el tipo de la cara trasera no se modela como tipo de
 la carta. Alternativa descartada: una fila por cara; rompería los recuentos por carta y la
 noción de configuración de «una carta».
+
+**Coste de maná.** Solo las cartas *split* combinan el coste de sus mitades (`{1}{R} // {1}{U}`),
+porque su mana value también es la suma (CR 202.3d). El resto toma el coste de la cara frontal:
+las cartas de aventura, *omen* y *preparation* solo tienen sus características normales fuera de
+la pila (CR 716.4, 721.4, 723.4), aunque Scryfall una ambos costes (`{2}{R} // {1}{R}` con `cmc`
+3). Usar el coste unido hacía que 643 impresiones incumplieran `Mana Value >= coste`. Alternativa
+descartada: relajar la restricción en esos *layouts*; el error estaba en el dato, no en la regla.
+En las cartas reversibles el `cmc` solo viene en las caras: se toma el de la frontal.
 
 ### 3.6 Esquema de columnas estable
 
@@ -143,8 +158,9 @@ estadísticas (rango numérico, cardinalidad) y contadores de observaciones. Dec
 * **Componentes constantes**: solo se descartan los siempre-cero. Uno constante y no nulo
   (todas las cartas cuestan `{1}`) se conserva: si no, el mana value no cuadraría con el coste.
   Igual para P/T constante y para expansiones de una sola carta.
-* **Layout** se emite aunque sea constante (`keep_constant`): el dominio observado debe existir
-  en el modelo.
+* **Layout y colores** se emiten aunque sean constantes (un set promocional con una sola carta roja):
+  el dominio observado debe existir en el modelo, y la Fase 3 elimina lo que no tenga punto de
+  variación (§5.1).
 * **Mitades** (`2.5`, `.5`, mana value 0,5): parte entera + `half_values`. Modelarlas como reales
   haría explotar el espacio (§5.5).
 * **Tipos antiguos** (`Tribal`→`Kindred`, `Summon`→`Creature`, `Interrupt`→`Instant`): si no, la
@@ -171,16 +187,19 @@ lealtad), **estáticas, de reemplazo y de hechizo**. Para cada una se extraen va
   (todas las caras, **primero el nombre más largo**: reemplazar «Karrthus» antes que
   «Karrthus, Tyrant of Jund» dejaba la coma y rompía el análisis; además dependía del orden de un
   `set`, es decir de la semilla de hash).
-* Un patrón no reconocido cae en `Other …` (alrededor del 3-4 % de las líneas con el vocabulario
-  de las reglas empleado): preferible a descartar la línea, y es medible (auditoría, §4.4).
+* Un patrón no reconocido cae en `Other …` (el 8,4 % de las líneas de habilidad en el conjunto de los 746
+  sets; entre el 3,7 % y el 12,2 % según el año): preferible a descartar la línea, y es medible (auditoría, §4.4).
 * Cada categoría es opcional si alguna carta no la tiene y lleva un **contador** y grupos
   multivalor de patrones. Una habilidad puede coincidir con varios patrones (multietiqueta),
   por eso **no** se acota el número de patrones por el de habilidades (dejaría fuera cartas reales).
 
-### 4.4 El vocabulario es el de las reglas del repositorio
+### 4.4 El vocabulario es el de una versión fija de las reglas
 
-Palabras clave, tipos y subtipos salen del fichero de reglas y de `taxonomy.json` del
-repositorio (hoy: CR del 6-nov-2026), **no de los datos**. Lo posterior (o lo no cubierto por
+Palabras clave, tipos y subtipos salen de las Comprehensive Rules y de la taxonomía
+generada a partir de ellas (hoy: CR del 6-nov-2026), **no de los datos**. La primera fase que
+las necesita descarga el TXT oficial (`[rules] url`) y genera `taxonomy.json`, ambos en
+`data/rules/`. La versión es fija, no «la última», para que los resultados sean reproducibles;
+si cambia el fichero de reglas, la taxonomía se regenera sola. Lo posterior (o lo no cubierto por
 los patrones) se pierde o cae en `Other` sin aviso; los subtipos desconocidos los detecta el
 analizador de tipos pero la Fase 2 no los usa. `scripts/audit_mechanics.py` lo hace visible:
 palabras clave de Scryfall desconocidas (con primera expansión y fecha), tipos fuera de la
@@ -199,8 +218,13 @@ esté vacía.
 
 Un hueco obligatorio pasa a opcional si alguna carta carece de él; nunca se endurece uno
 opcional. Así el modelo sigue siendo un superconjunto de lo observado (principio 1.1).
-Puntos sin información (todo ausente) o expansiones sin supertipos, sin P/T… dejan el hueco
-intacto en lugar de fallar.
+
+**Lo que la expansión no usa no está en su modelo.** Si ninguna carta tiene una característica
+(lealtad antes de que existieran los planeswalkers), su hueco se **elimina**. Conservarlo admitía
+cartas con características ajenas a la expansión y duplicaba el espacio por cada hueco: Alpha tenía
+cinco (`Loyalty`, `Defense`, `Color Indicator`, `Hand Modifier`, `Life Modifier`), es decir, un
+espacio 32 veces mayor. Así, además, la aparición de una característica en los modelos refleja la
+evolución real del juego.
 
 ### 5.2 `gameplay`, `rule` y `doc`
 
@@ -235,19 +259,26 @@ El builder valida unicidad.
   en Z3 y violaría una cota mínima positiva (p. ej. `Toughness *` con mínimo 1).
 * **Outliers aparte**: valla de Tukey (k=3) sobre la distribución ponderada por cartas; solo se
   acepta si los extremos suman ≤ 1 % de las observaciones; con IQR=0 no se detecta nada (evita
-  marcar como extremo el maná incoloro). Resultado: alternativa `F Standard | F Outlier` con
-  rangos que no se solapan. `--no-outliers`/`--outlier-k`.
+  marcar como extremo el maná incoloro). Resultado: alternativa `F Standard | F Outlier`. El rango
+  regular es un **intervalo** (admite valores intermedios no observados: generaliza); los outliers
+  son una **lista de valores**: `F Outlier => (F == 10 | F == 11 | … | F == 1000000)`. Antes también
+  eran un intervalo y `[10..1000000]` devolvía al espacio todo el hueco entre los extremos: en el
+  modelo de los 746 sets, casi un millón de valores en el coste genérico y otro en el mana value.
+  Se mantiene la feature entera (y no una booleana por valor) para que siga sumando en las
+  restricciones del coste. `--no-outliers`/`--outlier-k`.
 
-### 5.6 Cardinalidades y rendimiento de Z3
+### 5.6 Cardinalidades exactas
 
-La traducción de `[a..b]` en flamapy-z3 2.9 es **exponencial** en el número de hijos (6 ≈ 0,1 s,
-8 ≈ 1 s, 12 ≈ 30 s, 24 no termina) y `[2..30]` cuesta lo mismo que `[1..2]`. Los grupos de más de
-6 hijos se relajan a `or` (1..n) y la cota original se guarda en `observed_cardinality`.
-Es una relajación **sana** (acepta más) pero **cara en precisión**: medido, con las
-cardinalidades exactas el espacio global baja de ~10^400 a ~10^114 (§10.1).
+Los grupos multivalor usan la cardinalidad **observada** `[a..b]` (mínimo y máximo de valores en
+una misma carta), sea cual sea su tamaño. Un grupo `or` admitiría cartas con todos los subtipos o
+todas las palabras clave a la vez.
 
-Migración a flamapy 3.0: un interruptor (`RELAX_LARGE_GROUPS`) y los pasos están comentados en
-`variation_points/cardinality.py`; `scripts/benchmark_cardinality_groups.py` mide si compensa.
+Las versiones antiguas de flamapy-z3 traducían `[a..b]` en tiempo **exponencial** (12 hijos ≈ 30 s,
+24 no terminaba) y obligaban a relajar a `or` los grupos de más de 6 hijos, lo que inflaba el
+espacio en cientos de órdenes de magnitud. La versión instalada lo hace en ~0,01 s con 64 hijos
+(`scripts/benchmark_cardinality_groups.py`), así que la relajación está **desactivada**
+(`RELAX_LARGE_GROUPS = False` en `variation_points/cardinality.py`). El interruptor se conserva para
+quien use una versión antigua; en ese caso la cota original queda en `observed_cardinality`.
 
 ### 5.7 Subtipos compartidos
 
@@ -262,7 +293,7 @@ configuradas no dejan restricciones huérfanas):
 
 | Restricción | Regla CR | Matiz |
 |-------------|----------|-------|
-| `Mana Cost => Mana Value >= suma(componentes exactos)` | 202.3 | `==` solo en layout `normal` y sin símbolos compuestos; X cuenta 0; en cartas partidas el dato incluye la otra cara |
+| `Mana Cost => Mana Value >= suma(componentes exactos)` | 202.3 | `==` solo en layout `normal` y sin símbolos compuestos (un híbrido puede contar más de 1); X cuenta 0 |
 | `!Mana Cost & normal => Mana Value = 0` | 202.3a | las caras meld/transform llevan el coste en la otra cara |
 | Creature ⇒ PowerToughness y PowerToughness ⇒ Creature/Vehicle/Spacecraft | 208 | |
 | Land ⇒ no `Mana Cost` | 202.1b | |
@@ -289,7 +320,8 @@ acumulados se construyan igual. Un nombre que nunca coincide se avisa (typo).
 ### 5.11 Modelo global: fusión
 
 Unión de especificaciones: variantes y puntos por nombre, cotas ensanchadas, contadores
-sumados, `occurrences` = máximo (las reimpresiones no deben inflar). **Un componente del coste
+sumados, `occurrences` = máximo (las reimpresiones no deben inflar). Los valores con
+**mitades** se admiten si los tiene alguna expansión (antes se perdían salvo que fuese la primera). **Un componente del coste
 ausente en una expansión significa «siempre 0» allí** (Fase 2 omite los siempre-cero), así que el
 mínimo fusionado baja a 0; si no, un componente constante 1 en una expansión forzaba 1..1 en el
 global y rechazaba toda carta sin ese símbolo.
@@ -304,17 +336,21 @@ modelo la acepta. Reglas del plugin descubiertas y que condicionan el diseño:
 
 * Una feature **no listada** en la configuración queda *libre*: el solver puede seleccionarla.
   Por eso **todas** las features se dan explícitamente: valor/`True` si la carta la selecciona,
-  `False` si no, **numéricas incluidas** (dar `0` sería «seleccionada con valor 0»). Hasta
-  corregirlo, las numéricas no seleccionadas se omitían y se aceptaban cartas a las que les
-  faltaba una característica obligatoria (p. ej. una batalla sin defensa): la cobertura
-  reportada hasta entonces podía ser algo optimista y **debe volver a medirse**.
+  `False` si no, **numéricas incluidas** (dar `0` sería «seleccionada con valor 0»). Si se
+  omitieran, se aceptarían cartas a las que les falta una característica obligatoria (p. ej. una
+  batalla sin defensa).
 * Un Integer no seleccionado vale 0; un resultado `unknown` se interpreta como «no».
 * Traducir un modelo grande a Z3 una vez por carta es inviable: el modelo se traduce una sola vez.
 
-La validación es **muestreada** (`--validate-sample`, `--global-cards`) porque cuesta
-10-40 ms por carta; los resultados se guardan en `reports/phase3_validation.csv`. Excepciones
-conocidas en el dataset anterior: cartas sin tipo de carta reconocible (Stickers, Hero,
-*Atinlay Igpay*), unas 56 de 79 446.
+La validación puede ser **completa** o **muestreada** (`--validate-sample`, `--global-cards`), porque
+cuesta 10-40 ms por carta; los resultados se guardan en `reports/phase3_validation.csv`.
+
+**Resultado (23-dic-2026).** Las 42 327 impresiones de `core` y `expansion` son aceptadas por el
+modelo de su set. En el modelo global de esos sets se comprobó una muestra de 584 cartas, todas
+aceptadas. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
+humorísticos o promocionales con líneas de tipo no estándar (*Atinlay Igpay*, *Byode, Inverse Sun*,
+*capital offense*). En ese conjunto hay 63 impresiones sin tipo de carta reconocible (sobre todo
+Stickers).
 
 ---
 
@@ -352,7 +388,7 @@ con PGFPlots leyendo los mismos CSV.
 `Z3ConfigurationsNumber` *enumera* soluciones (~200/s): solo cuenta espacios pequeños. Se usa
 (a) para contar cada punto pequeño **con** sus restricciones internas, (b) para verificar el
 contador estructural (coincide exactamente en todos los casos medidos) y (c) para toda la validez
-(§6). El espacio completo (~10^100-10^400 según la relajación) solo admite el contador estructural.
+(§6). El espacio completo (~10^101 en `core` + `expansion`, ~10^116 con los 746 sets) solo admite el contador estructural.
 
 ### 7.4 Aplicación web
 
@@ -403,8 +439,12 @@ sintéticos de Scryfall, lo que destapó errores reales (§9).
 
 | Síntoma | Causa | Corrección |
 |---------|-------|------------|
-| Z3 no terminaba con el tipo de carta | `[a..b]` exponencial en flamapy-z3 | Relajar grupos grandes a `or` (§5.6) |
-| Z3 no terminaba en un modelo de 24 cartas | `[2..30]` conservaba la cota inferior | La relajación descarta ambas cotas |
+| Z3 no terminaba con el tipo de carta | `[a..b]` exponencial en versiones antiguas de flamapy-z3 | Relajación a `or`, ya desactivada con la versión actual (§5.6) |
+| Cartas de aventura y *preparation* rechazadas | Coste unido de las dos partes, mana value de una | Coste de la cara frontal salvo en *split* (§3.5) |
+| Mana value opcional por las cartas reversibles | Su `cmc` solo viene en las caras | Se toma el de la cara frontal (§3.5) |
+| El modelo global perdía las mitades | La fusión no trataba `half_values` | Unión de `half_values` (§5.11) |
+| Los outliers no reducían el espacio | Se modelaban como el intervalo entre sus extremos | Lista de valores observados (§5.5) |
+| Alpha admitía cartas con lealtad | Huecos de la plantilla sin usar conservados | Se eliminan (§5.1) |
 | Cobertura optimista | Features numéricas no listadas quedaban libres | Configuración cerrada también para numéricas (§6) |
 | Resultado dependiente de la semilla de hash | Reemplazo del nombre de la carta en orden de `set` | Nombre más largo primero y orden fijo |
 | «Enters as a copy» rechazaba cartas válidas | Sufijo de colisión ambiguo entre grupos | Prefijo fijo por grupo de patrones |
@@ -422,32 +462,28 @@ sintéticos de Scryfall, lo que destapó errores reales (§9).
 
 ## 10. Limitaciones y trabajo futuro
 
-### 10.1 El hueco modelo/observado es en gran parte un efecto de §5.6
+### 10.1 El hueco entre el modelo y lo observado
 
-Recalculando el espacio con las cardinalidades exactas ya guardadas, el global pasa de ~10^399,8 a
-~10^113,9, LEA de 10^71 a 10^43 y PRM de 10^210 a 10^83. **Palancas pendientes**, por orden de
-rentabilidad:
+El espacio admitido sigue siendo muchos órdenes de magnitud mayor que el observado. Es en parte
+deseable (el modelo generaliza), pero hay **palancas pendientes** para acotarlo mejor:
 
-1. **Cardinalidades exactas ya, sin esperar a flamapy 3.0**: mantener el grupo `or` y añadir a
-   cada hijo un atributo propio del grupo (`{n_G 1}`) y una restricción `sum(n_G) <= k`. Verificado:
-   misma semántica que `[1..k]`, grupos independientes, ida y vuelta del escritor y 20 grupos
-   (uno de 700 hijos) en 3,9 s. Falta enseñar al contador a leerlo y un margen de seguridad.
-2. **Contador consciente de las restricciones** (p. ej. coste de maná acotado por `Mana Value`),
+1. **Contador consciente de las restricciones** (p. ej. coste de maná acotado por `Mana Value`),
    por componentes conectados.
-3. **Más dependencias de la CR** (habilidades de hechizo solo en Instant/Sorcery, `Equip`⇒Equipment,
+2. **Más dependencias de la CR** (habilidades de hechizo solo en Instant/Sorcery, `Equip`⇒Equipment,
    `Enchant`⇒Aura…), extraíbles del texto de las reglas 702.
-4. **Restricciones minadas** con validación temporal (minar con ≤ t y comprobar en t+1) para
+3. **Restricciones minadas** con validación temporal (minar con ≤ t y comprobar en t+1) para
    controlar el sobreajuste.
-5. **Escalera de modelos** (estructural / cardinalidades / reglas / minado) con la razón
+4. **Escalera de modelos** (estructural / cardinalidades / reglas / minado) con la razón
    observado/modelo de cada nivel.
+5. **Grupos opcionales con cota inferior 0** (`Supertypes`, subtipos compartidos): «grupo ausente» y
+   «grupo presente y vacío» se cuentan como dos configuraciones. El efecto es pequeño (menos de un
+   factor 1,5 en total).
 
 ### 10.2 Otras limitaciones
 
-* El vocabulario depende de la versión de las reglas del repositorio (§4.4).
+* El vocabulario depende de la versión fijada de las reglas (§4.4).
 * La cara trasera de las cartas multicara no se modela como tipo (§3.5).
-* La validación es muestreada y debe repetirse con la descarga actual y la configuración cerrada (§6).
-* El código de Scryfall no se ha ejecutado contra la API real desde el entorno de desarrollo
-  (sin acceso a red): se probó con respuestas simuladas y con datos reales aportados por el
-  usuario en los fallos descritos.
+* La validación comprueba estructura, rangos y restricciones, no el vocabulario: un subtipo que no
+  está en la taxonomía no tiene feature y se ignora (lo mide la auditoría, §4.4).
 * Contar el espacio *con* restricciones transversales (#SAT con enteros) sigue abierto.
 * Los scripts `main_*.py` de la raíz son herramientas de inspección heredadas, sin pruebas.

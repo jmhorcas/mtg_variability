@@ -79,7 +79,7 @@ The commands are the same in both cases. What happens to the previous results:
 
 | Location | When you run it again |
 |----------|-----------------------|
-| `data/cards`, `data/expansions` | Not touched |
+| `data/cards`, `data/expansions`, `data/rules` | Not touched |
 | `data/variability`, `uvl_models/generated` | Sets in scope are overwritten; files of the other sets are **deleted**. `ALL_EXPANSIONS.uvl` is built only from the sets in scope |
 | `data/analysis` | Overwritten |
 | `docs` | Overwritten; trees of models that no longer exist are **deleted** |
@@ -107,12 +107,23 @@ are relative to the folder of `config.toml`.
 | `products_dir` | `data/cards` | Phase 1 output: one CSV per set |
 | `expansions_file` | `data/expansions/all_expansions.csv` | Catalog of sets (code, name, release date, set type...) |
 | `variability_dir` | `data/variability` | Phase 2 output: one JSON per set |
-| `taxonomy_path` | `mtg_variability/data/taxonomy.json` | Card types, supertypes, subtypes (built from the rules) |
-| `comprehensive_rules_path` | `mtg_variability/data/MagicCompRules 20261106.txt` | Official rules text: keywords, rule excerpts for `doc` |
+| `comprehensive_rules_path` | `data/rules/MagicCompRules 20261106.txt` | Official rules text: keywords, rule excerpts for `doc`. Downloaded if missing |
+| `taxonomy_path` | `data/rules/taxonomy.json` | Card types, supertypes, subtypes. Generated from the rules file |
 | `uvl_template_path` | `uvl_models/templates/mtg_card.uvl` | Expert template of the feature model |
 | `uvl_output_dir` | `uvl_models/generated` | Phase 3 output: the `.uvl` models |
 | `reports_dir` | `data/reports` | Timings, validation results, audits, Phase 3 settings |
 | `analysis_dir` | `data/analysis` | Phase 4 output: CSVs, figures |
+
+### `[rules]` — version of the Comprehensive Rules
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `url` | 6 November 2026 version | Official TXT file, downloaded by the first phase that needs it (normally Phase 2) if `comprehensive_rules_path` does not exist |
+
+The version is fixed so that runs are reproducible. To use a newer one, copy its TXT link from
+<https://magic.wizards.com/en/rules> into `url` and change the file name in
+`comprehensive_rules_path`; the taxonomy is generated again automatically. Then run
+Phases 2-4 again.
 
 ### `[scope]` — which sets Phases 2-4 analyse
 
@@ -184,7 +195,7 @@ Sets are ordered by release date (ties by code) and numbered `0001`,
 One row per printing, including Scryfall columns such as `keywords`,
 `oracle_id`, `type_line_full`, `set_type`, `defense` and `color_indicator`. For multi-face
 cards the type, mana cost, power/toughness and colors come from the card or, if it has none,
-from the **front face**; `text` joins the Oracle text of every face.
+from the **front face** (only split cards combine the cost of both halves); `text` joins the Oracle text of every face.
 
 ### `phase2_variability.py [EXPANSION] [--all]` — variation points
 
@@ -209,7 +220,7 @@ rarity/border/watermark as non-functional points.
 | `--include-categories CAT ...` | `functional`, `collection`, `presentation` (overrides `[feature_model]`) |
 | `--exclude-features NAME ...` | Leave these features out (overrides `[feature_model]`; give none to clear) |
 | `--list-features` | Print the names that can be excluded and exit |
-| `--no-outliers` | Do not model numeric outliers apart (one Integer per value) |
+| `--no-outliers` | Do not model numeric outliers apart (one Integer from the minimum to the maximum) |
 | `--outlier-k K` | Tukey fence multiplier for outliers (default 3) |
 | `--no-compact` | One block per relation in the UVL (default: compact) |
 | `--no-doc` | Do not write the `doc` attribute |
@@ -305,7 +316,7 @@ counter.
 ```
 MTG Card
   Type Line          supertypes / card types / subtypes (rule 205)
-  Mana Value         Integer (+ optional "Half"; outliers as an alternative)
+  Mana Value         Integer (+ optional "Half"; outliers as an alternative that lists the observed values)
   Layout, Colors, Color Identity
   [Mana Cost]        one Integer per component (Generic, White, ... Hybrid)
   [Color Indicator]  (204)
@@ -317,7 +328,8 @@ MTG Card
 ```
 
 Features carry `gameplay` (true/false), `rule` (Comprehensive Rules number) and `doc` (the
-official excerpt of that rule). Cross-tree constraints are derived from the rules (mana
+official excerpt of that rule). A characteristic that no card of the set has (e.g. `Loyalty` in
+Alpha) is not in its model. Cross-tree constraints are derived from the rules (mana
 value vs. cost, creature => power/toughness, planeswalker <=> loyalty, battle <=> defense,
 lands have no mana cost, colors enter the color identity, shared subtypes...).
 
@@ -347,9 +359,9 @@ python scripts/audit_mechanics.py
 | Scryfall HTTP 403/429 | Missing/generic User-Agent, or too many requests: set `[scryfall] contact`; the client already waits 30 s after a 429 |
 | `no download link ... found for bulk type` | Scryfall changed its bulk-data format: the message lists the fields received |
 | `UVLReader` errors reading a model | Use the pinned Flamapy; the files are ASCII, so an encoding problem would be on the reading side |
-| Z3 never finishes translating a model | A large `[a..b]` group: they are relaxed to `or` on purpose (see `variation_points/cardinality.py`) |
+| Z3 never finishes translating a model | Old flamapy-z3 with a large `[a..b]` group: upgrade it, or set `RELAX_LARGE_GROUPS = True` in `variation_points/cardinality.py` |
 | A set type filter finds nothing | The catalog has no `type` column (incomplete or outdated): re-run Phase 1 |
-| Strange or missing new mechanics | Update the rules file and taxonomy; check with `scripts/audit_mechanics.py` |
+| Strange or missing new mechanics | Use a newer rules version ([`[rules]`](#rules--version-of-the-comprehensive-rules)); check with `scripts/audit_mechanics.py` |
 
 ## Project layout
 
@@ -361,7 +373,7 @@ mtg_variability/
   feature_model/     Phase 3: builder, variation_points/, constraints/, integration, merging,
                      naming, settings, validation, uvl_text
   analysis/          Phase 4: counting, observed space, audit, Z3 counting, dictionary
-  rules/             Comprehensive Rules parser
+  rules/             Comprehensive Rules: download, parser
   utils/             Timer, timing reports, file naming, set types
 uvl_models/templates/mtg_card.uvl     expert template
 webapp/               sources of the static web app

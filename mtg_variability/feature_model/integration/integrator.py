@@ -19,7 +19,8 @@ class FeatureModelIntegrator:
     * The template is authoritative about mandatory/optional. Observed data
       can only *relax* a mandatory placeholder to optional (when some cards
       lack the property); it never tightens an optional one. This keeps the
-      model a superset of the observed configurations.
+      model a superset of the observed configurations. Placeholders of properties
+      that no card has are pruned by the builder.
     * Expert annotations (``doc``, ``rule``...) placed on the placeholder are
       preserved on the replacing root.
     """

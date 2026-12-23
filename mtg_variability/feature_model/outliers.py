@@ -4,7 +4,8 @@ A handful of real cards sit far away from the rest of the distribution
 (a mana cost of {1000000}, a power of 99...). Letting them stretch the bounds
 of the regular feature would inflate the configuration space and hide the
 shape of the real variability. They are therefore modeled apart, as an
-*alternative* feature with its own bounds.
+*alternative* feature that admits only the outlying values observed: a range
+between them would bring back every value in the gap (10..1000000).
 """
 
 from __future__ import annotations
@@ -16,12 +17,11 @@ from typing import Protocol
 
 @dataclass(frozen=True)
 class OutlierSplit:
-    """Regular range and outlier range of a numeric feature."""
+    """Regular range and individual outlying values of a numeric feature."""
 
     core_minimum: int
     core_maximum: int
-    outlier_minimum: int
-    outlier_maximum: int
+    outliers: tuple[int, ...]
 
 
 class OutlierPolicy(Protocol):
@@ -83,8 +83,7 @@ class TukeyOutlierPolicy:
         return OutlierSplit(
             core_minimum=min(core),
             core_maximum=max(core),
-            outlier_minimum=min(v for v, _ in outliers),
-            outlier_maximum=max(v for v, _ in outliers),
+            outliers=tuple(v for v, _ in outliers),
         )
 
     @staticmethod

@@ -44,7 +44,7 @@ def _model(template):
     )
 
 
-BASE = {"MTG Card": True, "Type Line": True, "Layout": True, "normal": True}
+BASE = {"MTG Card": True, "Layout": True, "normal": True}
 
 
 def test_mana_value_equals_sum_of_cost_components(template):

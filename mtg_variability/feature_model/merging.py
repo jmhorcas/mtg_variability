@@ -4,6 +4,7 @@ Merge semantics (union of observed variability):
 
 * variants and child points are united by name;
 * numeric bounds and cardinalities widen (min of minima, max of maxima);
+* half values are admitted if any expansion has them;
 * ``occurrences`` keep the maximum, because the same Oracle card is printed
   in several expansions and summing would inflate counts;
 * observation counters are summed.
@@ -205,6 +206,10 @@ def _merge_statistics(
                 target_value,
                 source_value,
             )
+
+    # One expansion with halves (Un-sets) is enough for the union to admit them.
+    if source_statistics.get("half_values"):
+        target_statistics["half_values"] = True
 
     target_special = target_statistics.setdefault("special_values", [])
     source_special = source_statistics.get("special_values", [])

@@ -32,14 +32,30 @@ def test_data_only_relaxes_mandatory_never_tightens_optional(template):
     builder = FeatureModelBuilder(template)
 
     complete = builder.build(
-        spec(numeric("mana_value", 0, 7), categorical("rarity", ["Rare"]))
+        spec(numeric("mana_value", 0, 7), numeric("defense", 3, 6))
     )
     with_missing = builder.build(spec(numeric("mana_value", 0, 7, missing=2)))
 
     assert _relation_min(complete, "Mana Value") == 1
     assert _relation_min(with_missing, "Mana Value") == 0
-    # Mana Cost is optional in the template: stays optional.
-    assert _relation_min(complete, "Mana Cost") == 0
+    # Defense is optional in the template: stays optional although every card has it.
+    assert _relation_min(complete, "Defense") == 0
+
+
+def test_characteristics_no_card_has_are_not_in_the_model(template):
+    """Alpha has no planeswalkers: its model must not mention loyalty."""
+    unobserved = {**numeric("loyalty", 0, 0, missing=10), "statistics": {}}
+    model = FeatureModelBuilder(template).build(spec(numeric("mana_value", 0, 7), unobserved))
+
+    assert _names(model) == {"MTG Card", "Mana Value"}
+
+
+def test_excluding_an_unobserved_characteristic_is_not_reported_as_a_typo(template):
+    builder = FeatureModelBuilder(template, exclude_features=("Loyalty", "Loyalti"))
+    model = builder.build(spec(numeric("mana_value", 0, 7)))
+
+    assert "Loyalty" not in _names(model)
+    assert builder.unmatched_exclusions == {"Loyalti"}
 
 
 def test_template_is_not_mutated(template):

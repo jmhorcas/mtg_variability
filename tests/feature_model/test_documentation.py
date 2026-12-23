@@ -71,9 +71,9 @@ def test_non_gameplay_placeholders_are_flagged_and_pruned_by_default(template):
     assert model.get_feature_by_name("Rarity") is None
 
 
-def test_non_gameplay_placeholders_are_kept_when_requested(template):
+def test_non_gameplay_points_are_kept_when_requested(template):
     model = FeatureModelBuilder(
         template, included_categories=("functional", "collection", "presentation")
-    ).build(spec(categorical("layout", ["normal"])))
+    ).build(spec(categorical("layout", ["normal"]), categorical("rarity", ["Rare"], category="collection")))
 
     assert model.get_feature_by_name("Rarity") is not None

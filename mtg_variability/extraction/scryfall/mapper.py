@@ -6,9 +6,13 @@ toughness are reported per face. The rules used here, so that Phases 2-4 keep
 working on one row per card:
 
 * ``type``, ``mana_cost``, ``power``, ``toughness``, ``loyalty``, ``colors``:
-  the card's own value when Scryfall gives one (split cards give the combined
-  cost "{1}{R} // {W}" and the total ``cmc``), otherwise those of the **front
+  the card's own value when Scryfall gives one, otherwise those of the **front
   face**. ``type_line_full`` keeps the complete type line.
+* ``mana_cost``: only split cards combine the cost of their halves ("{1}{R} //
+  {W}", with the total ``cmc``; CR 202.3d). Every other multi-face card has the
+  cost of its front face: adventurer, omen and preparation cards have only their
+  normal characteristics (CR 716.4, 721.4, 723.4), although Scryfall joins the
+  cost of the inset spell to theirs.
 * ``text``: the Oracle text of **all faces**, one face per line group.
 * ``name``: the combined name ("Fire // Ice").
 """
@@ -47,6 +51,14 @@ def _non_empty_or_front(card: Mapping[str, Any], key: str) -> Any:
     return fallback if fallback not in (None, "") else (value if value is not None else "")
 
 
+def _mana_cost(card: Mapping[str, Any]) -> str:
+    """Printed mana cost, consistent with the mana value (see module docstring)."""
+    faces = _faces(card)
+    if faces and card.get("layout") != "split":
+        return faces[0].get("mana_cost") or ""
+    return _non_empty_or_front(card, "mana_cost")
+
+
 def _list_text(values: Any) -> str:
     """Python-list text ("['W', 'U']"), empty when there is nothing."""
     return str(list(values)) if values else ""
@@ -76,7 +88,7 @@ def _type_parts(type_line: str) -> tuple[list[str], list[str]]:
 
 
 def _number(value: Any) -> str:
-    return "" if value is None else f"{float(value)}"
+    return "" if value in (None, "") else f"{float(value)}"
 
 
 def is_game_card(card: Mapping[str, Any], options: ScryfallOptions) -> bool:
@@ -103,8 +115,8 @@ def card_to_attributes(card: Mapping[str, Any]) -> dict[str, Any]:
         "name": card.get("name"),
         "layout": card.get("layout"),
         "names": _list_text([f.get("name") for f in faces]),
-        "mana_cost": _non_empty_or_front(card, "mana_cost"),
-        "cmc": _number(card.get("cmc")),
+        "mana_cost": _mana_cost(card),
+        "cmc": _number(_non_empty_or_front(card, "cmc")),      # reversible cards: per face
         "colors": _list_text(_non_empty_or_front(card, "colors")),
         "color_identity": _list_text(card.get("color_identity")),
         "type": front_type,

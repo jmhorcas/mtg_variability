@@ -16,21 +16,6 @@ from mtg_variability.variability.taxonomy import (
 )
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-RULES_FILE = PROJECT_ROOT / "mtg_variability" / "data" / "MagicCompRules 20261106.txt"
-
-
-@pytest.fixture
-def rules_file() -> Path:
-    """Return the project's Comprehensive Rules snapshot."""
-    if not RULES_FILE.is_file():
-        pytest.skip(
-            f"Comprehensive Rules snapshot not found: {RULES_FILE}"
-        )
-
-    return RULES_FILE
-
-
 def test_generate_taxonomy_from_comprehensive_rules(
     rules_file: Path,
     tmp_path: Path,

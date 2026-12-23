@@ -50,8 +50,7 @@ def _accepts(model, selected):
 
 
 BASE = {
-    "MTG Card": True, "Type Line": True, "Layout": True, "Colors": True,
-    "Color Identity": True, "Mana Value": 0, "PowerToughness": True,
+    "MTG Card": True, "PowerToughness": True,
     "Power": True, "Toughness": True,
 }
 

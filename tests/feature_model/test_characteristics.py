@@ -83,8 +83,7 @@ def test_documentation_comes_from_the_rules(model):
                      "Life Modifier": "212.1", "Color Indicator": "204.1"}
 
 
-BASE = {"MTG Card": True, "Type Line": True, "Card Types": True, "Layout": True, "Colors": True,
-        "Mana Value": 0}
+BASE = {"MTG Card": True, "Type Line": True, "Card Types": True}
 
 
 def test_loyalty_belongs_to_planeswalkers_and_every_planeswalker_has_it(model):
@@ -107,7 +106,7 @@ def test_defense_and_vanguard_modifiers_follow_their_card_type(model):
 
 
 def test_color_indicator_colors_enter_the_color_identity(model):
-    base = {**BASE, "Creature": True, "PowerToughness": True,       # a creature has power/toughness (208.1)
+    base = {**BASE, "Creature": True,
             "Color Indicator": True, "Color Indicator Blue": True}
 
     assert not accepts(model, base)

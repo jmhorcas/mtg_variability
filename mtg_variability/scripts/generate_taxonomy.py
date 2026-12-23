@@ -13,19 +13,19 @@ from tempfile import NamedTemporaryFile
 from typing import Any
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_SOURCE = (
     PROJECT_ROOT
-    #/ "mtg_variability"
     / "data"
+    / "rules"
     / "MagicCompRules 20261106.txt"
 )
 
 DEFAULT_OUTPUT = (
     PROJECT_ROOT
-    #/ "mtg_variability"
     / "data"
+    / "rules"
     / "taxonomy.json"
 )
 

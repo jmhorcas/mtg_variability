@@ -51,7 +51,7 @@ DELVER = card(                        # transform: cost/text/P&T only in the fac
 DELVER.pop("oracle_text")
 
 BONECRUSHER = card(                   # adventure: cmc is the creature's
-    id="id-bone", layout="adventure", name="Bonecrusher Giant // Stomp", mana_cost="{2}{R}", cmc=3.0,
+    id="id-bone", layout="adventure", name="Bonecrusher Giant // Stomp", mana_cost="{2}{R} // {1}{R}", cmc=3.0,
     type_line="Creature \u2014 Giant // Instant \u2014 Adventure", colors=["R"], color_identity=["R"], set="eld", collector_number="115",
     rarity="rare", power="4", toughness="3",
     card_faces=[

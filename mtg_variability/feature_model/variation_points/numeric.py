@@ -30,8 +30,8 @@ class NumericVariationPointBuilder:
     Without outliers the result is one Integer feature with bounds. When the
     ``outlier_policy`` reports outliers the feature becomes an abstract group
     with an *alternative* between ``<name> Standard`` (regular range) and
-    ``<name> Outlier`` (the far-away values), so extreme cards do not widen
-    the regular range.
+    ``<name> Outlier`` (exactly the far-away values observed), so extreme cards
+    widen neither the regular range nor the configuration space.
     """
 
     STANDARD_SUFFIX = " Standard"
@@ -90,12 +90,7 @@ class NumericVariationPointBuilder:
             *self._build_bounds(
                 standard.name, split.core_minimum, split.core_maximum
             ),
-            *self._build_bounds(
-                outlier.name,
-                split.outlier_minimum,
-                split.outlier_maximum,
-                excluded=(split.core_minimum, split.core_maximum),
-            ),
+            self._build_values(outlier.name, split.outliers),
         ]
         return FeatureModel(root, constraints)
 
@@ -137,7 +132,6 @@ class NumericVariationPointBuilder:
         feature_name: str,
         minimum: object,
         maximum: object,
-        excluded: tuple[int, int] | None = None,
     ) -> list[Constraint]:
         """Build the lower and upper bound constraint for a feature."""
         if (
@@ -179,35 +173,29 @@ class NumericVariationPointBuilder:
             both.root,
         )
 
-        constraints = [Constraint(f"{feature_name}_bounds", bounds)]
+        return [Constraint(f"{feature_name}_bounds", bounds)]
 
-        if excluded is not None:
-            # Outlier range must not overlap the regular range.
-            outside = AST.create_binary_operation(
-                NumericVariationPointBuilder._ast_operation("OR"),
-                AST.create_binary_operation(
-                    NumericVariationPointBuilder._ast_operation("LOWER"),
-                    Node(feature_name, node_type=NodeType.FEATURE),
-                    Node(excluded[0], node_type=NodeType.LITERAL),
-                ).root,
-                AST.create_binary_operation(
-                    NumericVariationPointBuilder._ast_operation("GREATER"),
-                    Node(feature_name, node_type=NodeType.FEATURE),
-                    Node(excluded[1], node_type=NodeType.LITERAL),
-                ).root,
-            )
-            constraints.append(
-                Constraint(
-                    f"{feature_name}_outside_regular_range",
-                    AST.create_binary_operation(
-                        NumericVariationPointBuilder._ast_operation("IMPLIES"),
-                        Node(feature_name, node_type=NodeType.FEATURE),
-                        outside.root,
-                    ),
-                )
-            )
+    @staticmethod
+    def _build_values(feature_name: str, values: tuple[int, ...]) -> Constraint:
+        """``F => (F == v1 | F == v2 ...)``: only the listed values are valid."""
+        operation = NumericVariationPointBuilder._ast_operation
+        allowed = None
+        for value in values:
+            equals = AST.create_binary_operation(
+                operation("EQUALS"),
+                Node(feature_name, node_type=NodeType.FEATURE),
+                Node(value, node_type=NodeType.LITERAL),
+            ).root
+            allowed = equals if allowed is None else AST.create_binary_operation(
+                operation("OR"), allowed, equals
+            ).root
 
-        return constraints
+        return Constraint(
+            f"{feature_name}_values",
+            AST.create_binary_operation(
+                operation("IMPLIES"), Node(feature_name, node_type=NodeType.FEATURE), allowed
+            ),
+        )
 
     @staticmethod
     def _ast_operation(*names: str) -> ASTOperation:

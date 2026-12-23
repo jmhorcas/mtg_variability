@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Sequence
 
 from mtg_variability.config import PipelineConfig
-from mtg_variability.rules import ComprehensiveRules
+from mtg_variability.rules.source import ensure_taxonomy, load_rules
 from mtg_variability.utils.expansion_files import index_of_csv, indexed_name, prune_stale
 from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.variability.text_rules import TextRuleClassifier
@@ -124,7 +124,7 @@ def _find_expansion_csv(
 
 def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
     """Create and configure all variability extractors."""
-    taxonomy = load_taxonomy(config.taxonomy_path)
+    taxonomy = load_taxonomy(ensure_taxonomy(config))
 
     registry = ExtractorRegistry()
 
@@ -163,7 +163,7 @@ def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
     )
 
     if config.comprehensive_rules_path is not None:
-        rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
+        rules = load_rules(config)
         registry.register(
             TextRulesExtractor(
                 TextRuleClassifier(

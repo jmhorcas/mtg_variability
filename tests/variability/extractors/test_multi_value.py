@@ -162,3 +162,12 @@ def test_rejects_invalid_serialized_lists(raw_value):
 
     with pytest.raises(ValueError):
         extractor.extract(records)
+
+
+def test_a_combination_shared_by_every_card_is_kept():
+    """A promo set with a single red card does use colors."""
+    (point,) = MultiValueExtractor("colors").extract([{"name": "Card A", "colors": "['R']"}])
+
+    assert [v.name for v in point.variants] == ["R"]
+    assert point.missing_observations == 0
+    assert MultiValueExtractor("colors").extract([{"name": "Card A", "colors": ""}]) == ()

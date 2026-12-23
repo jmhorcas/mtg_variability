@@ -12,12 +12,11 @@ sys.path.insert(0, str(Path(__file__).parents[1]))
 import build_site  # noqa: E402
 import phase3_featuremodel as phase3  # noqa: E402
 
-ROOT = Path(__file__).parents[1]
 UVL = "features\n    Card\n        optional\n            Foil\n"
 
 
 @pytest.fixture
-def config(tmp_path):
+def config(tmp_path, rules_file):
     cards = tmp_path / "cards"
     cards.mkdir()
     for name in ("0001-LEA-Alpha", "0002-ARN-Arabian Nights", "0003-PLG-Promo"):
@@ -26,7 +25,7 @@ def config(tmp_path):
     catalog.write_text("code,name,type\nLEA,Alpha,core\nARN,Arabian Nights,expansion\nPLG,Promo,promo\n", encoding="utf-8")
     return SimpleNamespace(
         products_dir=cards, expansions_file=catalog, set_types=("core", "expansion"), reports_dir=tmp_path / "reports",
-        comprehensive_rules_path=ROOT / "mtg_variability/data/MagicCompRules 20261106.txt",
+        comprehensive_rules_path=rules_file,
     )
 
 

@@ -2,7 +2,7 @@
 
 ``ConfigurationCounter`` counts the configurations allowed by the **tree
 structure** (mandatory / optional / or / alternative / cardinality groups) and
-by the **domains of the Integer features** (bounds and outlier ranges read
+by the **domains of the Integer features** (bounds and outlier values read
 from the model constraints). Cross-tree constraints that relate several
 features (mana value vs. cost, creature => power/toughness...) are *not*
 applied, so the result is an **upper bound** of the true number of
@@ -27,71 +27,66 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
 
 @dataclass(frozen=True)
 class Domain:
-    """Integer domain ``[low, high]`` minus an optional excluded interval."""
+    """Values of an Integer feature: ``[low, high]`` or an explicit set."""
 
     low: int
     high: int
-    excluded: tuple[int, int] | None = None
+    values: frozenset[int] | None = None
 
     @property
     def size(self) -> int:
-        size = max(0, self.high - self.low + 1)
-        if self.excluded is not None:
-            lo, hi = max(self.low, self.excluded[0]), min(self.high, self.excluded[1])
-            size -= max(0, hi - lo + 1)
-        return max(size, 1)
+        if self.values is not None:
+            return len(self.values)
+        return max(1, self.high - self.low + 1)
 
 
 def extract_domains(model: FeatureModel) -> dict[str, Domain]:
-    """Read ``F => (F >= a & F <= b)`` and ``F => (F < c | F > d)``."""
-    low: dict[str, int] = {}
-    high: dict[str, int] = {}
-    excluded: dict[str, tuple[int, int]] = {}
+    """Read ``F => (F >= a & F <= b)`` and ``F => (F == v1 | F == v2 ...)``."""
+    domains: dict[str, Domain] = {}
 
     for constraint in model.get_constraints():
-        _scan(constraint.ast.root, low, high, excluded)
+        root = constraint.ast.root
+        if not (_is_operation(root, ASTOperation.IMPLIES) and _is(root.left, NodeType.FEATURE)):
+            continue
+        name, body = root.left.data, root.right
+        if (
+            _is_operation(body, ASTOperation.AND)
+            and _is_cmp(body.left, ASTOperation.GREATER_EQUALS, name)
+            and _is_cmp(body.right, ASTOperation.LOWER_EQUALS, name)
+        ):
+            domains[name] = Domain(int(body.left.right.data), int(body.right.right.data))
+        else:
+            values = _listed_values(body, name)
+            if values:
+                domains[name] = Domain(min(values), max(values), frozenset(values))
 
-    return {
-        name: Domain(low[name], high[name], excluded.get(name))
-        for name in low.keys() & high.keys()
-    }
+    return domains
 
 
-def _scan(node, low: dict, high: dict, excluded: dict) -> None:
-    if not isinstance(node, Node):
-        return
+def _listed_values(node: object, name: str) -> set[int] | None:
+    """Values of ``F == v1 | F == v2 ...`` (None if the node is anything else)."""
+    if _is_cmp(node, ASTOperation.EQUALS, name):
+        return {int(node.right.data)}
+    if _is_operation(node, ASTOperation.OR):
+        left, right = _listed_values(node.left, name), _listed_values(node.right, name)
+        return left | right if left and right else None
+    return None
 
-    operation = node.data
 
-    if _is_cmp(node, ASTOperation.GREATER_EQUALS):
-        low[node.left.data] = int(node.right.data)
-    elif _is_cmp(node, ASTOperation.LOWER_EQUALS):
-        high[node.left.data] = int(node.right.data)
-    elif (
-        operation is ASTOperation.OR
-        and _is_cmp(node.left, ASTOperation.LOWER)
-        and _is_cmp(node.right, ASTOperation.GREATER)
-        and node.left.left.data == node.right.left.data
-    ):
-        excluded[node.left.left.data] = (
-            int(node.left.right.data),
-            int(node.right.right.data),
-        )
-        return
-
-    _scan(node.left, low, high, excluded)
-    _scan(node.right, low, high, excluded)
+def _is_operation(node: object, operation: ASTOperation) -> bool:
+    return isinstance(node, Node) and node.data is operation
 
 
 def _is(node: object, node_type: NodeType) -> bool:
     return isinstance(node, Node) and node.node_type == node_type
 
 
-def _is_cmp(node: object, operation: ASTOperation) -> bool:
+def _is_cmp(node: object, operation: ASTOperation, name: str) -> bool:
+    """``name <operation> literal``."""
     return (
-        isinstance(node, Node)
-        and node.data is operation
+        _is_operation(node, operation)
         and _is(node.left, NodeType.FEATURE)
+        and node.left.data == name
         and _is(node.right, NodeType.LITERAL)
     )
 

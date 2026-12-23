@@ -54,7 +54,8 @@ class FeatureModelBuilder:
     2. Rename them to UVL feature names (see :mod:`naming`).
     3. Build each sub-feature-model with the first strategy that supports it.
     4. Integrate it into a copy of the template, replacing the placeholder.
-    5. Prune placeholders of excluded categories.
+    5. Prune placeholders of excluded categories and of characteristics that no
+       card of the expansion has.
     6. Derive cross-tree constraints with the :class:`ConstraintRule` set.
     """
 
@@ -135,6 +136,7 @@ class FeatureModelBuilder:
 
         for source_name in excluded:
             self._prune(model, naming.top_level_name(source_name))
+        self._prune_unobserved(model, {naming.top_level_name(str(p["name"])) for p in combined})
 
         self._flag_non_gameplay(model)
         if self._included <= {"functional"}:
@@ -166,8 +168,8 @@ class FeatureModelBuilder:
         for point in points:
             category = point.get("category", "functional")
             if not self._has_information(point):
-                # Never observed in this expansion (all values missing):
-                # the template placeholder is kept untouched.
+                # Never observed in this expansion (all values missing): its
+                # template placeholder is pruned later.
                 continue
             if category in self._included:
                 selected.append(point)
@@ -197,7 +199,7 @@ class FeatureModelBuilder:
             return points
 
         # An expansion without any printed power/toughness has nothing to
-        # model: the optional template placeholder is kept as it is.
+        # model: the template placeholder is pruned.
         if not power.get("statistics") or not toughness.get("statistics"):
             return [p for p in points if p not in (power, toughness)]
 
@@ -317,6 +319,17 @@ class FeatureModelBuilder:
     def _prune(self, model: FeatureModel, feature_name: str) -> None:
         if model.get_feature_by_name(feature_name) is not None:
             self._integrator.prune(model, feature_name)
+
+    def _prune_unobserved(self, model: FeatureModel, observed: set[str]) -> None:
+        """Remove the template characteristics that no card of the expansion has.
+
+        A leftover placeholder (Loyalty before planeswalkers existed) would admit
+        cards with a characteristic foreign to the expansion and double the space.
+        Names in ``exclude_features`` are left to :meth:`_apply_exclusions`.
+        """
+        for feature in list(model.root.get_children()):
+            if feature.name not in observed and feature.name not in self._exclude:
+                self._integrator.prune(model, feature.name)
 
     def _apply_exclusions(self, model: FeatureModel) -> None:
         """Remove the features the user excluded, and constraints left dangling."""

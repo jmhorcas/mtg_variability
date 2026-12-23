@@ -7,14 +7,20 @@ expansions_file = "data/expansions/all_expansions.csv"
 
 # Phase 2: variability analysis
 variability_dir = "data/variability"
-taxonomy_path = "mtg_variability/data/taxonomy.json"
-comprehensive_rules_path = "mtg_variability/data/MagicCompRules 20261106.txt"
+comprehensive_rules_path = "data/rules/MagicCompRules 20261106.txt"
+taxonomy_path = "data/rules/taxonomy.json"
 reports_dir = "data/reports"
 analysis_dir = "data/analysis"
 
 # UVL generation
 uvl_output_dir = "uvl_models/generated"
 uvl_template_path = "uvl_models/templates/mtg_card.uvl"
+
+[rules]
+# Comprehensive Rules (TXT), downloaded when comprehensive_rules_path does not exist;
+# the taxonomy is generated from it. For a newer version (https://magic.wizards.com/en/rules)
+# change this url and the file name in comprehensive_rules_path.
+url = "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
 
 [scope]
 # Phases 2-4 analyse only these Scryfall set types (empty = every downloaded set).

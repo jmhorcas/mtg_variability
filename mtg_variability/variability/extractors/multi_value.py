@@ -112,8 +112,6 @@ class MultiValueExtractor(BaseVariationExtractor):
         occurrences: dict[str, int] = defaultdict(int)
         examples: dict[str, list[str]] = defaultdict(list)
 
-        observed_combinations: set[frozenset[str]] = set()
-
         missing_count = 0
         minimum_cardinality: int | None = None
         maximum_cardinality: int | None = None
@@ -127,8 +125,6 @@ class MultiValueExtractor(BaseVariationExtractor):
 
             values = self._parse_values(raw_value)
             cardinality = len(values)
-
-            observed_combinations.add(frozenset(values))
 
             if minimum_cardinality is None:
                 minimum_cardinality = cardinality
@@ -162,11 +158,9 @@ class MultiValueExtractor(BaseVariationExtractor):
         if not occurrences:
             return ()
 
-        # Skip attributes that have exactly the same combination
-        # in every record and are never missing.
-        if len(observed_combinations) == 1 and missing_count == 0:
-            return ()
-
+        # A combination shared by every record is kept: the characteristic exists
+        # in the expansion, so its model must contain it (Phase 3 removes the
+        # characteristics without a variation point).
         variants = tuple(
             VariantSpec(
                 name=value,
