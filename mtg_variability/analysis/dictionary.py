@@ -13,12 +13,14 @@ EXPANSION_COLUMNS: tuple[tuple[str, str], ...] = (
     ("expansion_name", "Name of the expansion."),
     ("release_date", "Release date (YYYY-MM-DD), empty if unknown."),
     ("release_year", "Release year."),
+    ("set_type", "Scryfall set type (core, expansion, masters, commander, promo...)."),
     # observed
     ("cards_in_expansion", "Number of printed cards (rows) of the expansion, reprints included."),
     ("distinct_card_names", "Number of different card names in the expansion."),
     ("new_card_names", "Card names that had not appeared in any earlier expansion."),
     ("distinct_configurations_observed", "Number of different configurations of the feature model among the cards of the expansion. Cards that the model cannot tell apart (e.g. every basic Plains) share one configuration and count once."),
     ("new_configurations", "Configurations of this expansion that no earlier expansion had (novelty)."),
+    ("new_configurations_pct", "new_configurations as a percentage of the distinct configurations of the expansion: novelty regardless of the size of the expansion."),
     ("cumulative_distinct_configurations", "Distinct configurations observed in expansions 1..k (this one included)."),
     ("indistinguishable_cards_pct", "Percentage of the cards that repeat the configuration of another card of the same expansion: 100 * (1 - distinct configurations / cards)."),
     ("most_repeated_configuration_count", "How many cards of the expansion share the most frequent configuration (often basic lands)."),
@@ -36,7 +38,7 @@ EXPANSION_COLUMNS: tuple[tuple[str, str], ...] = (
     ("model_constraints", "Cross-tree constraints of the model."),
     ("model_depth", "Depth of the feature tree."),
     ("new_model_features", "Features of this model that no earlier expansion's model had."),
-    ("cumulative_model_features", "Distinct features in the models of expansions 1..k."),
+    ("cumulative_model_features", "Features of the cumulative model (union of expansions 1..k)."),
     ("model_space", "Exact number of configurations of the feature model of this expansion (integer), counting tree structure and numeric domains. Upper bound: cross-tree constraints are not applied."),
     ("model_space_sci", "Same number written as a x 10^b."),
     ("model_space_log10", "log10 of model_space (exponent b): useful to plot numbers with hundreds of digits."),
@@ -97,76 +99,188 @@ FIRST_SEEN_COLUMNS = (
     ("first_release_year", "Its release year."),
 )
 
+CONFIGURATION_FREQUENCY_COLUMNS = (
+    ("cards_sharing_configuration", "Number of different cards (by name) with exactly the same configuration, in ranges."),
+    ("configurations", "Observed configurations realized by that many cards."),
+    ("card_names", "Card names in those configurations."),
+)
+
+CONFIGURATION_SIZE_COLUMNS = (
+    ("features_selected", "Number of concrete features that a configuration selects."),
+    ("distinct_configurations", "Observed configurations of that size."),
+)
+
+FEATURE_USAGE_COLUMNS = (
+    ("feature", "Concrete feature of the global model."),
+    ("variation_point", "Top-level variation point it belongs to."),
+    ("cards_using_feature", "Different cards (by name) that select the feature."),
+    ("cards_using_feature_pct", "Percentage of all different cards that select it."),
+)
+
+FEATURES_BY_POINT_COLUMNS = (
+    ("variation_point", "Top-level variation point of the global model."),
+    ("features", "Features in its subtree, itself included."),
+    ("boolean_features", "Of those, concrete Boolean features (variants)."),
+    ("integer_features", "Of those, Integer features (numbers with bounds)."),
+    ("abstract_features", "Of those, abstract features (structure only)."),
+)
+
+ANALYZABILITY_COLUMNS = (
+    ("expansion_order", "Position of the expansion in Phase 1 order (empty for the global model)."),
+    ("expansion_code", "Set code, or ALL_EXPANSIONS for the global model."),
+    ("model_features", "Features of the model."),
+    ("model_constraints", "Cross-tree constraints of the model."),
+    ("read_seconds", "Reading and parsing the UVL file with Flamapy."),
+    ("count_seconds", "Counting the configurations with our structural counter (cross-tree constraints not applied)."),
+    ("translate_seconds", "Translating the feature model to Z3."),
+    ("satisfiable_seconds", "Deciding whether the model has at least one configuration (Z3)."),
+    ("card_seconds", "Checking whether one card is a valid configuration (Z3, average over a few cards)."),
+    ("core_dead_seconds", "Computing the core and dead features (Z3 backbone)."),
+    ("false_optional_seconds", "Computing the false-optional features (Z3)."),
+    ("satisfiable", "True if the model has at least one configuration."),
+    ("core_features", "Features present in every configuration."),
+    ("dead_features", "Features present in no configuration (should be 0)."),
+    ("false_optional_features", "Features declared optional that are in fact mandatory."),
+)
+
+ENUMERATION_COLUMNS = (
+    ("variation_point", "Variation point of the global model."),
+    ("configurations", "Configurations enumerated by the Z3 plugin."),
+    ("seconds", "Time to enumerate them."),
+)
+
 FILES = {
     "expansions.csv": EXPANSION_COLUMNS,
     "top_level_space.csv": TOP_LEVEL_COLUMNS,
     "variation_points.csv": VARIATION_POINT_COLUMNS,
     "variation_point_evolution.csv": POINT_EVOLUTION_COLUMNS,
     "feature_first_seen.csv": FIRST_SEEN_COLUMNS,
+    "configuration_frequency.csv": CONFIGURATION_FREQUENCY_COLUMNS,
+    "configuration_size.csv": CONFIGURATION_SIZE_COLUMNS,
+    "feature_usage.csv": FEATURE_USAGE_COLUMNS,
+    "features_by_point.csv": FEATURES_BY_POINT_COLUMNS,
+    "analyzability.csv": ANALYZABILITY_COLUMNS,
+    "enumeration.csv": ENUMERATION_COLUMNS,
 }
 
 # ---------------------------------------------------------------- charts
+# Which research question each chart answers is in ``research_questions.py``.
 CHARTS: dict[str, tuple[str, str]] = {
+    # RQ1
+    "top_level_space": (
+        "Modeled space of each characteristic",
+        "Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents "
+        "add up to the exponent of the whole space, so the longest bars are the main drivers of complexity.",
+    ),
+    "nested_point_space": (
+        "Modeled space inside the characteristics",
+        "The same measure one level below: the parts of the type line, the rules text, and so on. It shows which part of "
+        "each characteristic makes it large.",
+    ),
+    "features_by_point": (
+        "Features of each characteristic",
+        "Features of the global model under each top-level variation point: concrete Boolean features (variants), Integer "
+        "features (bounded numbers) and abstract features (structure only). Many features do not imply many "
+        "configurations: subtypes are numerous, but a card has few of them.",
+    ),
+    "model_size_vs_space": (
+        "Size and modeled space of each expansion",
+        "One point per expansion: the features of its own model and the configurations that this model allows, as a power "
+        "of ten.",
+    ),
+    # RQ2
+    "point_space": (
+        "Modeled and realized configurations of each variation point",
+        "For each variation point of the global model, configurations allowed by the model and different configurations "
+        "found in the published cards, as powers of ten. Bars of similar length mark points that the cards fill almost "
+        "completely; a large difference marks the points with most unrealized combinations.",
+    ),
+    "configuration_frequency": (
+        "Cards that share a configuration",
+        "Realized configurations by the number of different cards that have them. Cards with the same configuration are "
+        "those that the model cannot tell apart. Reprints of a card count once.",
+    ),
+    "configuration_size": (
+        "Size of the realized configurations",
+        "Realized configurations by the number of concrete features they select. It shows in which region of the space, "
+        "from simple to complex cards, the published cards are.",
+    ),
+    "feature_usage": (
+        "How many cards use each feature",
+        "Concrete features of the global model by the percentage of different cards that select them. Features on the left "
+        "are almost never used.",
+    ),
+    "duplicates": (
+        "Repeated configurations within an expansion",
+        "Percentage of the cards of each expansion that repeat the configuration of another card of the same expansion "
+        "(basic lands, creatures without abilities...).",
+    ),
+    # RQ3
     "space_vs_observed": (
-        "Model space vs observed space (cumulative)",
-        "Blue: size of the configuration space of the feature model built from the union of all expansions up to each year "
-        "(exact integer, drawn as its power of ten because it has hundreds of digits). Orange: number of different "
-        "configurations actually found in the printed cards up to that year. The huge distance is the slack of the "
-        "abstraction: the model allows many combinations of abilities that no card has. The orange curve growing "
-        "slowly shows that new sets add few genuinely new configurations.",
+        "Modeled and realized configurations over time",
+        "Configurations allowed by the model built from all the expansions up to each date, and different configurations "
+        "found in the cards published up to that date, as powers of ten. The distance between the lines is the part of "
+        "the space without cards.",
     ),
     "coverage": (
-        "Share of the model space that is observed (cumulative)",
-        "Observed distinct configurations divided by the model space, as a power of ten of the percentage. "
-        "It is far below 1 % at every point: printed cards occupy an extremely small part of what the model allows. "
-        "A line going down means the model grows faster than the cards do.",
+        "Realized share of the modeled space over time",
+        "Realized configurations as a percentage of the modeled ones, both accumulated up to each date, as a power of ten. "
+        "A falling line means that the model grows faster than the set of cards.",
     ),
     "model_growth": (
         "Features of the cumulative model",
-        "Number of features of the model built from the expansions up to each year. It grows when new subtypes, "
-        "keywords, ability patterns or numeric ranges appear (new mechanics).",
-    ),
-    "new_configurations": (
-        "New configurations per expansion",
-        "For each expansion, how many of its configurations had never been seen in earlier expansions. "
-        "Peaks mark expansions that introduced many new mechanics or card shapes; the trend shows whether "
-        "design keeps producing novelty.",
+        "Features of the model built from all the expansions up to each date. It grows when new subtypes, keywords, or "
+        "ability patterns appear.",
     ),
     "cumulative_configurations": (
-        "Cumulative distinct configurations",
-        "Running total of different configurations observed. A flattening curve means later sets mostly reuse "
-        "existing configurations.",
+        "Different cards and configurations over time",
+        "Different cards and different configurations accumulated up to each date. If the line of configurations separates "
+        "from the line of cards, new cards repeat known configurations.",
     ),
-    "duplicates": (
-        "Cards the model cannot tell apart",
-        "Percentage of cards of each expansion that repeat the configuration of another card in the same expansion "
-        "(basic lands, vanilla creatures, reprinted shapes). High values are typical of small or land-heavy sets.",
+    "new_configurations": (
+        "Novelty of each expansion",
+        "Percentage of the configurations of each expansion that no earlier expansion had. Expansions made of reprints "
+        "have low values.",
     ),
     "card_complexity": (
-        "Complexity of a card",
-        "Average and 90th percentile of the number of features a card selects, and the average number of abilities. "
-        "Rising lines mean cards are becoming more complex over time.",
-    ),
-    "model_per_expansion": (
-        "Size of each expansion's model",
-        "Features and cross-tree constraints of the model of each expansion on its own. It depends strongly on the "
-        "number of cards of the expansion (promotional sets are small).",
-    ),
-    "top_level_space": (
-        "Where the configuration space lives",
-        "log10 of the configurations contributed by each top-level variation point of the model. "
-        "Adding the exponents gives the exponent of the total space: the largest bar is the point that makes the "
-        "game most variable (rules text).",
-    ),
-    "point_space": (
-        "Variation points: model space vs observed",
-        "For each variation point of the global model: log10 of the configurations the model allows (blue) and the "
-        "distinct configurations seen in all printed cards (orange). Points where both are close are well "
-        "'filled' by real cards; points with a large gap are where the abstraction is most permissive.",
+        "Structural complexity of a card",
+        "Features that a card selects in each expansion (mean and 90th percentile) and mean number of abilities.",
     ),
     "point_evolution": (
-        "Evolution of a variation point",
-        "Cumulative distinct configurations of the selected variation point observed up to each year, "
-        "and the cards of each expansion that use it.",
+        "Realized configurations of a variation point over time",
+        "Different configurations of a variation point found in the cards up to each date.",
+    ),
+    # RQ4
+    "analysis_times": (
+        "Time of each automated analysis",
+        "Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. "
+        "The axis is logarithmic. Counting uses our structural counter, not Z3.",
+    ),
+    "analysis_scaling": (
+        "Analysis time and model size",
+        "One point per model, the global model being the largest. The time axis is logarithmic.",
+    ),
+    "enumeration_scaling": (
+        "Time to enumerate configurations",
+        "One point per variation point small enough to list all its configurations with Z3. Both axes are logarithmic. The "
+        "time grows with the number of configurations, so the complete space cannot be enumerated.",
+    ),
+    # RQ5
+    "scope_space": (
+        "Modeled space of each characteristic in both studies",
+        "Configurations of each top-level variation point, as a power of ten, in the global model of the core and "
+        "expansion sets and in that of the complete catalog.",
+    ),
+    "scope_growth": (
+        "Growth of the modeled space in both studies",
+        "Configurations allowed by the cumulative model up to each date, as a power of ten, with core and expansion sets "
+        "only and with the complete catalog."
+        " Some promotional sets collect cards of many years under a single date, which causes sudden jumps (Magic Online "
+        "Promos, 2002).",
+    ),
+    "set_type_complexity": (
+        "Complexity of the cards by type of set",
+        "Mean number of features per card in each type of set of the complete catalog, for types with three or more sets. "
+        "The types of the main study are highlighted.",
     ),
 }

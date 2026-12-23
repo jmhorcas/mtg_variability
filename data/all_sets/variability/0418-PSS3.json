@@ -1,0 +1,222 @@
+{
+  "expansion_code": "PSS3",
+  "expansion_name": "M19 Standard Showdown",
+  "schema_version": 1,
+  "total_cards": 5,
+  "variation_points": [
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "layout",
+      "source_attributes": [
+        "layout"
+      ],
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "normal",
+          "occurrences": 5
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "color_identity",
+      "source_attributes": [
+        "color_identity"
+      ],
+      "statistics": {
+        "maximum_cardinality": 1,
+        "minimum_cardinality": 1
+      },
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Swamp"
+          ],
+          "name": "B",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Forest"
+          ],
+          "name": "G",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Mountain"
+          ],
+          "name": "R",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Island"
+          ],
+          "name": "U",
+          "occurrences": 1
+        },
+        {
+          "examples": [
+            "Plains"
+          ],
+          "name": "W",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "category": "functional",
+      "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "supertypes",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 5,
+          "variants": [
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Basic",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 0,
+          "name": "card_types",
+          "source_attributes": [
+            "type"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 5,
+          "variants": [
+            {
+              "examples": [
+                "Plains",
+                "Island",
+                "Swamp"
+              ],
+              "name": "Land",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "subtypes:land",
+              "source_attributes": [
+                "type"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 5,
+              "variants": [
+                {
+                  "examples": [
+                    "Forest"
+                  ],
+                  "name": "Forest",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Island"
+                  ],
+                  "name": "Island",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mountain"
+                  ],
+                  "name": "Mountain",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Plains"
+                  ],
+                  "name": "Plains",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Swamp"
+                  ],
+                  "name": "Swamp",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 0,
+          "name": "subtypes",
+          "source_attributes": [
+            "type"
+          ],
+          "total_observations": 5
+        }
+      ],
+      "missing_observations": 0,
+      "name": "type",
+      "source_attributes": [
+        "type"
+      ],
+      "total_observations": 5
+    },
+    {
+      "category": "functional",
+      "missing_observations": 0,
+      "name": "mana_value",
+      "source_attributes": [
+        "cmc"
+      ],
+      "statistics": {
+        "numeric_maximum": 0,
+        "numeric_minimum": 0
+      },
+      "total_observations": 5,
+      "variants": [
+        {
+          "examples": [
+            "Plains",
+            "Island",
+            "Swamp"
+          ],
+          "name": "0",
+          "occurrences": 5
+        }
+      ]
+    }
+  ]
+}

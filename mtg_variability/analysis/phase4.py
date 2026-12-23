@@ -20,6 +20,7 @@ import csv
 import json
 import logging
 import statistics
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ from mtg_variability.feature_model.validation import read_cards
 from mtg_variability.rules.source import load_rules
 from mtg_variability.utils.expansion_files import split_stem
 from mtg_variability.utils.reporting import TimingReport
+from mtg_variability.utils.progress import progress, tracked
 from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.variability.text_rules import TextRuleClassifier
 
@@ -57,6 +59,48 @@ class Phase4Options:
     z3_limit: int = 2000          # count points with the Z3 plugin up to this size (0 = never)
     set_types: tuple[str, ...] | None = None   # None: [scope] set_types of config.toml
     report: TimingReport = field(default_factory=TimingReport)
+
+
+FREQUENCY_BUCKETS = ((1, 1), (2, 2), (3, 5), (6, 10), (11, 50), (51, None))
+
+
+def frequency_rows(cards_per_configuration: list[int]) -> list[dict[str, Any]]:
+    """How many configurations are realized by 1, 2, 3-5... different cards."""
+    rows = []
+    for low, high in FREQUENCY_BUCKETS:
+        inside = [n for n in cards_per_configuration if n >= low and (high is None or n <= high)]
+        label = f"over {low - 1}" if high is None else str(low) if low == high else f"{low} to {high}"
+        rows.append({"cards_sharing_configuration": label, "configurations": len(inside), "card_names": sum(inside)})
+    return rows
+
+
+def _top_level_features(model) -> list[tuple[str, list[Any]]]:
+    """(top-level variation point, features of its subtree) in model order."""
+    def subtree(feature):
+        yield feature
+        for child in feature.get_children():
+            yield from subtree(child)
+
+    return [(child.name, list(subtree(child))) for child in model.root.get_children()]
+
+
+def _feature_usage_rows(model, cards_of_feature: Counter, total: int) -> list[dict[str, Any]]:
+    rows = [
+        {"feature": f.name, "variation_point": point, "cards_using_feature": cards_of_feature[f.name],
+         "cards_using_feature_pct": round(100 * cards_of_feature[f.name] / max(1, total), 4)}
+        for point, features in _top_level_features(model) for f in features if not f.is_abstract
+    ]
+    return sorted(rows, key=lambda r: (-r["cards_using_feature"], r["feature"]))
+
+
+def _features_by_point_rows(model) -> list[dict[str, Any]]:
+    rows = []
+    for point, features in _top_level_features(model):
+        numeric = sum(1 for f in features if f.is_numerical())
+        abstract = sum(1 for f in features if f.is_abstract and not f.is_numerical())
+        rows.append({"variation_point": point, "features": len(features), "integer_features": numeric,
+                     "abstract_features": abstract, "boolean_features": len(features) - numeric - abstract})
+    return rows
 
 
 def _depth(feature, level: int = 1) -> int:
@@ -105,7 +149,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
 
     models = sorted(p for p in config.uvl_output_dir.glob("*.uvl") if p.stem != GLOBAL_STEM)
     allowed = allowed_codes(
-        config.expansions_file, config.set_types if options.set_types is None else options.set_types
+        config.expansions_file, config.set_types if options.set_types is None else options.set_types, config.released_until
     )
     if allowed is not None:
         models = [p for p in models if split_stem(p.stem)[1].upper() in allowed]
@@ -128,12 +172,14 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     z3_counts: dict[str, int | None] = {}
     if options.z3_limit:
         with report.measure("phase4", GLOBAL_STEM, "z3_count_points", limit=options.z3_limit):
-            for p in points:
+            small = [p for p in points if point_space[p.path] <= options.z3_limit]
+            for p in tracked(small, "variation points counted with Z3", logger.info):
                 z3_counts[p.path] = z3_count(global_model, p.name, point_space[p.path], options.z3_limit)
 
     catalog = _read_csv(config.expansions_file)
     names = {r["code"]: r["name"] for r in catalog}
     dates = {r["code"]: r.get("release_date", "") for r in catalog}
+    types = {r["code"]: r.get("type", "") for r in catalog}
     validation = {r["expansion_code"]: r for r in _read_csv(config.reports_dir / "phase3_validation.csv")
                   if r.get("against") in ("", r["expansion_code"], None)}
 
@@ -152,20 +198,24 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     point_total_cards: dict[int, int] = {}
     point_total_features: dict[int, int] = {}
     first_seen: dict[str, tuple[int, str, str]] = {}
+    names_of_config: dict[str, set[str]] = {}
+    size_of_config: dict[str, int] = {}
+    cards_of_feature: Counter[str] = Counter()
     rows: list[dict[str, Any]] = []
     top_rows: list[dict[str, Any]] = []
     evolution_rows: list[dict[str, Any]] = []
     card_rows: list[dict[str, Any]] = []
     total_cards = 0
 
-    for path in models:
+    for number, path in enumerate(models, start=1):
+        done = progress(number, len(models))
         index, code = split_stem(path.stem)
         index = index or len(rows) + 1
         csv_files = sorted(config.products_dir.glob(f"{index:04d}-{code}-*.csv")) or sorted(
             config.products_dir.glob(f"*-{code}-*.csv")
         )
         if not csv_files:
-            logger.warning("No CSV for %s; skipping.", code)
+            logger.warning("%s No CSV for %s; skipping.", done, code)
             continue
         date = dates.get(code, "")
         year = _year(date)
@@ -187,6 +237,11 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         oracle = {m.name for m in measures}
         new_oracle = oracle - seen_oracle
         seen_oracle |= oracle
+        for m in measures:
+            names_of_config.setdefault(m.config_id, set()).add(m.name)
+            size_of_config[m.config_id] = m.size
+        for name in new_oracle:
+            cards_of_feature.update(observation.features_of[name])
 
         feature_names = {f.name for f in model.get_features()}
         new_features = feature_names - seen_model_features
@@ -203,10 +258,12 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
 
         row = {
             "expansion_order": index, "expansion_code": code, "expansion_name": names.get(code, ""),
-            "release_date": date, "release_year": year,
+            "release_date": date, "release_year": year, "set_type": types.get(code, ""),
             "cards_in_expansion": len(measures), "distinct_card_names": len(oracle),
             "new_card_names": len(new_oracle), "distinct_configurations_observed": distinct,
-            "new_configurations": len(new_configs), "cumulative_distinct_configurations": len(seen_configs),
+            "new_configurations": len(new_configs),
+            "new_configurations_pct": round(100 * len(new_configs) / distinct, 2) if distinct else 0,
+            "cumulative_distinct_configurations": len(seen_configs),
             "indistinguishable_cards_pct": round(100 * (1 - distinct / len(measures)), 2) if measures else 0,
             "most_repeated_configuration_count": top[1],
             "most_repeated_configuration_example": observation.example.get(top[0], ""),
@@ -220,7 +277,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
             "model_abstract_features": sum(1 for f in features if f.is_abstract),
             "model_numeric_features": sum(1 for f in features if f.is_numerical()),
             "model_constraints": len(model.get_constraints()), "model_depth": _depth(model.root),
-            "new_model_features": len(new_features), "cumulative_model_features": len(seen_model_features),
+            "new_model_features": len(new_features),
             **_space_fields("model_space", model_space),
             "observed_pct_of_model_space": percent_sci(distinct, model_space),
             "model_features_used_pct": round(
@@ -235,7 +292,9 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
             merged_spec = current if merged_spec is None else merge_specifications([merged_spec, current])
             if len(rows) % options.cumulative_step == 0 or path == models[-1]:
                 with report.measure("phase4", code, "cumulative_model"):
-                    cumulative_space = ConfigurationCounter(cumulative_builder.build(merged_spec)).count()
+                    cumulative_model = cumulative_builder.build(merged_spec)
+                    cumulative_space = ConfigurationCounter(cumulative_model).count()
+                row["cumulative_model_features"] = len(cumulative_model.get_features())
                 row.update(_space_fields("cumulative_model_space", cumulative_space))
                 row["cumulative_observed_pct_of_model_space"] = percent_sci(len(seen_configs), cumulative_space)
         rows.append(row)
@@ -271,7 +330,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
                  "text_features_selected": m.text_size, "abilities": m.abilities, "keywords": m.keywords}
                 for m in measures
             )
-        logger.info("%s: %d cards, %d distinct configs, model space %s", code, len(measures), distinct, sci(model_space))
+        logger.info("%s %s: %d cards, %d distinct configs, model space %s", done, code, len(measures), distinct, sci(model_space))
 
     point_rows = []
     for point_index, point in enumerate(points):
@@ -301,6 +360,15 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
           "first_release_date": d, "first_release_year": _year(d)}
          for f, (i, c, d) in sorted(first_seen.items(), key=lambda kv: (kv[1][0], kv[0]))],
     )
+    _write_csv(out / "configuration_frequency.csv", [c for c, _ in dictionary.CONFIGURATION_FREQUENCY_COLUMNS],
+               frequency_rows([len(cards) for cards in names_of_config.values()]))
+    _write_csv(out / "configuration_size.csv", [c for c, _ in dictionary.CONFIGURATION_SIZE_COLUMNS],
+               [{"features_selected": size, "distinct_configurations": count}
+                for size, count in sorted(Counter(size_of_config.values()).items())])
+    _write_csv(out / "feature_usage.csv", [c for c, _ in dictionary.FEATURE_USAGE_COLUMNS],
+               _feature_usage_rows(global_model, cards_of_feature, len(seen_oracle)))
+    _write_csv(out / "features_by_point.csv", [c for c, _ in dictionary.FEATURES_BY_POINT_COLUMNS],
+               _features_by_point_rows(global_model))
     if options.card_level and card_rows:
         _write_csv(out / "cards.csv", list(card_rows[0]), card_rows)
     _write_csv(out / "data_dictionary.csv", ["file", "column", "description"],
@@ -310,6 +378,9 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
 
     observed_total = len(seen_configs)
     summary = {
+        "set_types": sorted({r["set_type"] for r in rows if r["set_type"]}),
+        "global_model_integer_features": sum(1 for f in global_model.get_features() if f.is_numerical()),
+        "global_model_depth": _depth(global_model.root),
         "expansions": len(rows), "cards": total_cards,
         "distinct_card_names": len(seen_oracle),
         "distinct_configurations_observed": observed_total,

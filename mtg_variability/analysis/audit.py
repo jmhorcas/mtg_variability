@@ -18,17 +18,22 @@ from __future__ import annotations
 
 import ast
 import csv
+import logging
 import re
 from collections import Counter, defaultdict
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from mtg_variability.config import PipelineConfig
 from mtg_variability.rules.source import ensure_taxonomy, load_rules
+from mtg_variability.utils.progress import tracked
 from mtg_variability.variability.extractors.type_system import TypeLineParser
 from mtg_variability.variability.taxonomy.loader import load_taxonomy
 from mtg_variability.variability.text_rules import TextRuleClassifier
+
+logger = logging.getLogger(__name__)
 
 csv.field_size_limit(10**9)
 _ABILITY_WORD_LINE = re.compile(r"(?m)^\s*([A-Z][\w'’ -]{1,30}?)\s+[—–]\s+\S")
@@ -80,7 +85,7 @@ def _as_list(text: str) -> list[str]:
 
 
 def audit_cards(
-    expansions: list[tuple[int, str, str, Path]],
+    expansions: Iterable[tuple[int, str, str, Path]],
     classifier: TextRuleClassifier,
     parser: TypeLineParser,
     rules_date: str = "",
@@ -161,7 +166,9 @@ def write_reports(result: AuditResult, folder: Path) -> dict[str, Path]:
     return files
 
 
-def run_audit(config: PipelineConfig, limit: int | None = None) -> tuple[AuditResult, dict[str, Path]]:
+def run_audit(
+    config: PipelineConfig, limit: int | None = None, log: Callable[[str], None] = logger.info
+) -> tuple[AuditResult, dict[str, Path]]:
     taxonomy = load_taxonomy(ensure_taxonomy(config))
     rules = load_rules(config)
     classifier = TextRuleClassifier.from_rules(rules)
@@ -180,5 +187,5 @@ def run_audit(config: PipelineConfig, limit: int | None = None) -> tuple[AuditRe
     if limit:
         expansions = expansions[:limit]
 
-    result = audit_cards(expansions, classifier, parser, getattr(taxonomy, "rules_effective_date", "") or "")
+    result = audit_cards(tracked(expansions, "sets audited", log), classifier, parser, getattr(taxonomy, "rules_effective_date", "") or "")
     return result, write_reports(result, config.reports_dir)

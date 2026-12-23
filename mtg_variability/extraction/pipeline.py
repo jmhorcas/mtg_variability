@@ -8,6 +8,7 @@ from mtg_variability.extraction.protocols import (
     CardDataProvider,
     ExtractionRepository,
 )
+from mtg_variability.utils.progress import progress
 from mtg_variability.utils.timer import Timer
 
 
@@ -43,16 +44,10 @@ class DownloadPipeline:
             skipped = 0
 
             for index, expansion in enumerate(expansions, start=1):
-                logger.info(
-                    "(%d/%d) Processing %s [%s]",
-                    index,
-                    len(expansions),
-                    expansion.name,
-                    expansion.code,
-                )
+                done = progress(index, len(expansions))
 
                 if not self.force and self.repository.has_expansion(expansion, index):
-                    logger.info("Already downloaded, skipping")
+                    logger.info("%s %s [%s]: already downloaded, skipping", done, expansion.name, expansion.code)
                     skipped += 1
                     continue
 
@@ -67,14 +62,17 @@ class DownloadPipeline:
                     downloaded += 1
 
                     logger.info(
-                        "Saved %d cards for %s",
-                        len(cards),
+                        "%s %s [%s]: %d cards saved",
+                        done,
+                        expansion.name,
                         expansion.code,
+                        len(cards),
                     )
 
                 except Exception:
                     logger.exception(
-                        "Failed to download expansion %s",
+                        "%s Failed to download expansion %s",
+                        done,
                         expansion.code,
                     )
                     failed.append(expansion.code)

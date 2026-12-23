@@ -1,0 +1,46 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Plane {rule '311', doc 'Plane is a card type seen only on nontraditional Magic cards. Only the Planechase casual variant uses plane cards. See rule 901, "Planechase."'}
+				optional
+					"Planar subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+						mandatory
+							Xerex 
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					planar 
+		optional
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				mandatory
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract}
+								[3]
+									"Trigger Chaos or planar event" 
+									"Trigger Dice or coin" 
+									"Trigger Dies" 
+							"Triggered Effect" {abstract}
+								[3]
+									"Triggered Draw" 
+										mandatory
+											Integer "Triggered Draw Value" 
+									"Triggered Put onto battlefield or library" 
+									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								[2]
+									"Static Affects other permanents" 
+									"Static Grants abilities" 
+constraints
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 2) & ("Triggered Abilities Count" <= 2))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))

@@ -3,6 +3,8 @@
     python build_site.py            # needs Phase 3 and Phase 4 outputs
     python -m http.server -d docs   # or just open docs/index.html
 
+The site has one section per research question of the article (``#rq1`` ... ``#rq5``),
+defined in ``analysis/research_questions.py``, and an explorer of the data.
 The site is fully static and offline (no CDN, no server code): data lives in
 ``docs/data/*.js`` and charts are plain SVG that can be exported (SVG button,
 PDF through the browser print dialog).
@@ -11,16 +13,19 @@ PDF through the browser print dialog).
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import shutil
 from pathlib import Path
 
 from flamapy.metamodels.fm_metamodel.transformations import UVLReader
 
+from mtg_variability.analysis import research_questions as rq
+from mtg_variability.analysis.dictionary import CHARTS
 from mtg_variability.analysis.points import group_kind
+from mtg_variability.analysis.research_questions import read_csv
 from mtg_variability.config import PipelineConfig
 from mtg_variability.utils.expansion_files import prune_stale, split_stem
+from mtg_variability.utils.progress import tracked
 
 ASSETS = Path(__file__).parent / "webapp"
 DOC_LIMIT = 500
@@ -53,9 +58,36 @@ def write_js(path: Path, variable: str, payload) -> None:
     path.write_text(f"{variable} = {json.dumps(payload, separators=(',', ':'))};\n", encoding="utf-8")
 
 
-def read_csv(path: Path) -> list[dict]:
-    with path.open(encoding="utf-8", newline="") as handle:
-        return list(csv.DictReader(handle))
+def site_data(main: dict, other: dict | None, dictionary: list[dict]) -> dict:
+    """Everything the charts need; ``other`` is the study of the complete catalog (RQ5)."""
+    findings = rq.findings(main, other)
+    columns = ("expansion_order", "expansion_code", "release_year", "variation_point", "cumulative_observed_distinct")
+    result = {
+        **{key: main[key] for key in ("summary", "expansions", "points", "configurationFrequency", "configurationSize",
+                                      "featuresByPoint", "analyzability", "enumeration")},
+        "pointEvolution": [{k: r[k] for k in columns} for r in main["pointEvolution"]],
+        "topLevel": [{k: r[k] for k in ("expansion_order", "variation_point", "model_space_log10")} for r in main["topLevel"]],
+        "questions": [
+            {"id": q.id, "title": q.title, "question": q.question, "charts": q.charts, "missing": q.missing,
+             "available": rq.available(q, main, other), "findings": findings.get(q.id, [])}
+            for q in rq.RESEARCH_QUESTIONS
+        ],
+        "derived": {
+            "spaceByPoint": rq.global_space_by_point(main), "usage": rq.usage_histogram(main),
+            "analysisTimes": rq.analysis_times(main), "evolutionPoints": rq.EVOLUTION_POINTS,
+        },
+        "charts": {key: {"title": title, "description": text} for key, (title, text) in CHARTS.items()},
+        "dictionary": dictionary,
+    }
+    if other is not None:
+        keep = ("expansion_order", "expansion_code", "expansion_name", "release_date", "release_year",
+                "cumulative_model_space_log10")
+        result["comparison"] = {
+            "table": rq.scope_table(main, other), "spaceByPoint": rq.global_space_by_point(other),
+            "setTypes": rq.complexity_by_set_type(other),
+            "expansions": [{k: r[k] for k in keep} for r in other["expansions"]],
+        }
+    return result
 
 
 def main(argv=None) -> int:
@@ -71,24 +103,18 @@ def main(argv=None) -> int:
     for asset in ASSETS.iterdir():
         shutil.copy(asset, site / asset.name)
 
-    analysis = config.analysis_dir
-    evolution_columns = ("expansion_order", "expansion_code", "release_year", "variation_point",
-                         "cards_using_point", "observed_distinct_in_expansion",
-                         "cumulative_observed_distinct", "model_space_log10")
-    write_js(data / "overview.js", "window.MTG", {
-        "summary": json.loads((analysis / "summary.json").read_text(encoding="utf-8")),
-        "expansions": read_csv(analysis / "expansions.csv"),
-        "topLevel": read_csv(analysis / "top_level_space.csv"),
-        "points": read_csv(analysis / "variation_points.csv"),
-        "pointEvolution": [{k: r[k] for k in evolution_columns} for r in read_csv(analysis / "variation_point_evolution.csv")],
-        "firstSeen": read_csv(analysis / "feature_first_seen.csv"),
-        "charts": json.loads((analysis / "chart_descriptions.json").read_text(encoding="utf-8")),
-        "dictionary": read_csv(analysis / "data_dictionary.csv"),
-    })
+    main_data = rq.load_analysis(config.analysis_dir)
+    if main_data is None or not main_data["configurationFrequency"]:
+        raise SystemExit(f"No up-to-date results in {config.analysis_dir}: run Phase 4 first.")
+    other = rq.load_analysis(config.comparison_analysis_dir)
+    write_js(data / "overview.js", "window.MTG", site_data(main_data, other, read_csv(config.analysis_dir / "data_dictionary.csv")))
+    for question in rq.RESEARCH_QUESTIONS:
+        if not rq.available(question, main_data, other):
+            print(f"{question.id} has no data yet. Run first: {question.missing}")
 
     written: set[str] = set()
     if not args.no_trees:
-        for path in sorted(config.uvl_output_dir.glob("*.uvl")):
+        for path in tracked(sorted(config.uvl_output_dir.glob("*.uvl")), "feature trees written", print):
             model = UVLReader(str(path)).transform()
             is_global = split_stem(path.stem)[1] == "ALL_EXPANSIONS"
             tree = {

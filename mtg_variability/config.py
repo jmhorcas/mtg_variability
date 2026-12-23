@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 import tomllib
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -34,8 +35,10 @@ class PipelineConfig:
     rules_url: str = DEFAULT_RULES_URL
     reports_dir: Path | None = None
     analysis_dir: Path | None = None
+    comparison_analysis_dir: Path | None = None
     scryfall: dict[str, Any] = field(default_factory=dict)
     set_types: tuple[str, ...] = ()
+    released_until: str = ""
     feature_model: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
@@ -162,10 +165,23 @@ class PipelineConfig:
             rules_url=cls._get_section(raw_config, "rules").get("url", DEFAULT_RULES_URL),
             reports_dir=reports_dir,
             analysis_dir=analysis_dir,
+            comparison_analysis_dir=resolve_path(
+                paths.get("comparison_analysis_dir", "data/all_sets/analysis"), "comparison_analysis_dir"
+            ),
             scryfall=dict(raw_config.get("scryfall", {})),
             set_types=tuple(raw_config.get("scope", {}).get("set_types", ())),
+            released_until=cls._date(raw_config.get("scope", {}).get("released_until", "")),
             feature_model=dict(raw_config.get("feature_model", {})),
         )
+
+    @staticmethod
+    def _date(value: Any) -> str:
+        """``[scope] released_until`` as YYYY-MM-DD (empty = no limit)."""
+        text = str(value).strip()
+        try:
+            return date.fromisoformat(text).isoformat() if text else ""
+        except ValueError as error:
+            raise ValueError(f"[scope] released_until must be a date like 2026-12-23, not {text!r}") from error
 
     @staticmethod
     def _get_section(

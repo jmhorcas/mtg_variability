@@ -15,6 +15,7 @@ from mtg_variability.rules.source import ensure_taxonomy, load_rules
 from mtg_variability.utils.expansion_files import index_of_csv, indexed_name, prune_stale
 from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.variability.text_rules import TextRuleClassifier
+from mtg_variability.utils.progress import progress
 from mtg_variability.utils.timer import Timer
 from mtg_variability.variability.extractors import (
     CategoricalExtractor,
@@ -199,8 +200,9 @@ def _process_expansion(
     expansion_name: str,
     input_path: Path,
     output_path: Path,
+    done: str,
 ) -> None:
-    """Run variability analysis for a single expansion."""
+    """Run variability analysis for a single expansion (``done``: progress of the phase)."""
     logger.info(
         "Processing expansion %s (%s)",
         expansion_code,
@@ -219,7 +221,8 @@ def _process_expansion(
         )
 
     logger.info(
-        "Expansion %s completed: %d cards, %d variation points",
+        "%s Expansion %s completed: %d cards, %d variation points",
+        done,
         expansion_code,
         specification.total_cards,
         len(specification.variation_points),
@@ -269,7 +272,7 @@ def run_phase2(
             )
 
     allowed = allowed_codes(
-        config.expansions_file, config.set_types if set_types is None else set_types
+        config.expansions_file, config.set_types if set_types is None else set_types, config.released_until
     )
     if allowed is not None:
         expansions = [(c, n) for c, n in expansions if c.upper() in allowed]
@@ -302,7 +305,8 @@ def run_phase2(
         message="Total variability analysis time",
         logger=logger.info,
     ):
-        for code, name in expansions:
+        for number, (code, name) in enumerate(expansions, start=1):
+            done = progress(number, len(expansions))
             try:
                 input_path = _find_expansion_csv(
                     config.products_dir,
@@ -311,8 +315,9 @@ def run_phase2(
 
                 if input_path is None:
                     logger.warning(
-                        "Skipping expansion %s: no matching CSV found "
+                        "%s Skipping expansion %s: no matching CSV found "
                         "in %s",
+                        done,
                         code,
                         config.products_dir,
                     )
@@ -329,6 +334,7 @@ def run_phase2(
                     expansion_name=name,
                     input_path=input_path,
                     output_path=output_path,
+                    done=done,
                 )
 
                 processed_expansions += 1
@@ -336,7 +342,8 @@ def run_phase2(
 
             except Exception:
                 logger.exception(
-                    "Failed to process expansion %s",
+                    "%s Failed to process expansion %s",
+                    done,
                     code,
                 )
                 failed_expansions.append(code)

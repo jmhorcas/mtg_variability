@@ -1,0 +1,84 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					normal 
+		optional
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				mandatory
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								[1..4]
+									"Static Level up stats" 
+									"Static Modifies power and toughness" 
+										optional
+											Integer "Static Modifies power and toughness Power Modifier" 
+											Integer "Static Modifies power and toughness Toughness Modifier" 
+									"Static Protection or hexproof grant" 
+									"Static Conditional" 
+									"Static Grants abilities" 
+									"Static Mana or lands" 
+									"Static Tribal lord" 
+									"Static Permission" 
+				optional
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract}
+								[1..2]
+									"Cost Mana payment" 
+										mandatory
+											Integer "Cost Mana payment Mana Value" 
+									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" 
+									"Cost Exile as a cost" 
+							"Activated Effect" {abstract}
+								[1..2]
+									"Activated Add mana" 
+									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
+									"Activated Grant abilities" 
+									"Activated Pump" 
+										mandatory
+											Integer "Activated Pump Power Modifier" 
+											Integer "Activated Pump Toughness Modifier" 
+									"Activated Choose" 
+									"Activated Deal damage" 
+										optional
+											Integer "Activated Deal damage Value" 
+									"Activated Draw" 
+										mandatory
+											Integer "Activated Draw Value" 
+									"Activated Cast or play" 
+									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+										mandatory
+											Integer "Activated Discard Value" 
+									"Activated Exile" 
+									"Activated Gain life" 
+										mandatory
+											Integer "Activated Gain life Value" 
+									"Activated Monstrosity" {rule '701.37', doc '"Monstrosity N" means "If this permanent isnt monstrous, put N +1/+1 counters on it and it becomes monstrous."'}
+										mandatory
+											Integer "Activated Monstrosity Value" 
+									"Activated Other effect" 
+									"Activated Restrict" 
+									"Activated Tap" 
+									"Activated Untap" 
+									"Activated Vote or coin flip" 
+constraints
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 1))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 1) & ("Cost Mana payment Mana Value" <= 5))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= 1) & ("Activated Pump Power Modifier" <= 2))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= -1) & ("Activated Pump Toughness Modifier" <= 1))
+	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 2) & ("Activated Deal damage Value" <= 2))
+	"Activated Draw Value" => (("Activated Draw Value" >= 1) & ("Activated Draw Value" <= 2))
+	"Activated Discard Value" => (("Activated Discard Value" >= 1) & ("Activated Discard Value" <= 1))
+	"Activated Gain life Value" => (("Activated Gain life Value" >= 1) & ("Activated Gain life Value" <= 1))
+	"Activated Monstrosity Value" => (("Activated Monstrosity Value" >= 3) & ("Activated Monstrosity Value" <= 3))
+	"Static Abilities Count" => (("Static Abilities Count" >= 3) & ("Static Abilities Count" <= 4))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -4) & ("Static Modifies power and toughness Power Modifier" <= 5))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -4) & ("Static Modifies power and toughness Toughness Modifier" <= 5))

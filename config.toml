@@ -11,6 +11,8 @@ comprehensive_rules_path = "data/rules/MagicCompRules 20261106.txt"
 taxonomy_path = "data/rules/taxonomy.json"
 reports_dir = "data/reports"
 analysis_dir = "data/analysis"
+# Phase 4 results of config_all_sets.toml, compared with the main study in RQ5
+comparison_analysis_dir = "data/all_sets/analysis"
 
 # UVL generation
 uvl_output_dir = "uvl_models/generated"
@@ -26,6 +28,9 @@ url = "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
 # Phases 2-4 analyse only these Scryfall set types (empty = every downloaded set).
 # e.g. ["expansion"], ["core", "expansion"]. Overridden by --set-types.
 set_types = ["core", "expansion"]
+# Leave out sets released after this date: Scryfall lists announced sets with only their
+# previewed cards. Use the date of the download (empty = no limit).
+released_until = "2026-12-23"
 
 [feature_model]
 # Variation points that appear in the feature models.

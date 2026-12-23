@@ -1,0 +1,90 @@
+{
+  "top_level_space": {
+    "title": "Modeled space of each characteristic",
+    "description": "Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents add up to the exponent of the whole space, so the longest bars are the main drivers of complexity."
+  },
+  "nested_point_space": {
+    "title": "Modeled space inside the characteristics",
+    "description": "The same measure one level below: the parts of the type line, the rules text, and so on. It shows which part of each characteristic makes it large."
+  },
+  "features_by_point": {
+    "title": "Features of each characteristic",
+    "description": "Features of the global model under each top-level variation point: concrete Boolean features (variants), Integer features (bounded numbers) and abstract features (structure only). Many features do not imply many configurations: subtypes are numerous, but a card has few of them."
+  },
+  "model_size_vs_space": {
+    "title": "Size and modeled space of each expansion",
+    "description": "One point per expansion: the features of its own model and the configurations that this model allows, as a power of ten."
+  },
+  "point_space": {
+    "title": "Modeled and realized configurations of each variation point",
+    "description": "For each variation point of the global model, configurations allowed by the model and different configurations found in the published cards, as powers of ten. Bars of similar length mark points that the cards fill almost completely; a large difference marks the points with most unrealized combinations."
+  },
+  "configuration_frequency": {
+    "title": "Cards that share a configuration",
+    "description": "Realized configurations by the number of different cards that have them. Cards with the same configuration are those that the model cannot tell apart. Reprints of a card count once."
+  },
+  "configuration_size": {
+    "title": "Size of the realized configurations",
+    "description": "Realized configurations by the number of concrete features they select. It shows in which region of the space, from simple to complex cards, the published cards are."
+  },
+  "feature_usage": {
+    "title": "How many cards use each feature",
+    "description": "Concrete features of the global model by the percentage of different cards that select them. Features on the left are almost never used."
+  },
+  "duplicates": {
+    "title": "Repeated configurations within an expansion",
+    "description": "Percentage of the cards of each expansion that repeat the configuration of another card of the same expansion (basic lands, creatures without abilities...)."
+  },
+  "space_vs_observed": {
+    "title": "Modeled and realized configurations over time",
+    "description": "Configurations allowed by the model built from all the expansions up to each date, and different configurations found in the cards published up to that date, as powers of ten. The distance between the lines is the part of the space without cards."
+  },
+  "coverage": {
+    "title": "Realized share of the modeled space over time",
+    "description": "Realized configurations as a percentage of the modeled ones, both accumulated up to each date, as a power of ten. A falling line means that the model grows faster than the set of cards."
+  },
+  "model_growth": {
+    "title": "Features of the cumulative model",
+    "description": "Features of the model built from all the expansions up to each date. It grows when new subtypes, keywords, or ability patterns appear."
+  },
+  "cumulative_configurations": {
+    "title": "Different cards and configurations over time",
+    "description": "Different cards and different configurations accumulated up to each date. If the line of configurations separates from the line of cards, new cards repeat known configurations."
+  },
+  "new_configurations": {
+    "title": "Novelty of each expansion",
+    "description": "Percentage of the configurations of each expansion that no earlier expansion had. Expansions made of reprints have low values."
+  },
+  "card_complexity": {
+    "title": "Structural complexity of a card",
+    "description": "Features that a card selects in each expansion (mean and 90th percentile) and mean number of abilities."
+  },
+  "point_evolution": {
+    "title": "Realized configurations of a variation point over time",
+    "description": "Different configurations of a variation point found in the cards up to each date."
+  },
+  "analysis_times": {
+    "title": "Time of each automated analysis",
+    "description": "Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our structural counter, not Z3."
+  },
+  "analysis_scaling": {
+    "title": "Analysis time and model size",
+    "description": "One point per model, the global model being the largest. The time axis is logarithmic."
+  },
+  "enumeration_scaling": {
+    "title": "Time to enumerate configurations",
+    "description": "One point per variation point small enough to list all its configurations with Z3. Both axes are logarithmic. The time grows with the number of configurations, so the complete space cannot be enumerated."
+  },
+  "scope_space": {
+    "title": "Modeled space of each characteristic in both studies",
+    "description": "Configurations of each top-level variation point, as a power of ten, in the global model of the core and expansion sets and in that of the complete catalog."
+  },
+  "scope_growth": {
+    "title": "Growth of the modeled space in both studies",
+    "description": "Configurations allowed by the cumulative model up to each date, as a power of ten, with core and expansion sets only and with the complete catalog. Some promotional sets collect cards of many years under a single date, which causes sudden jumps (Magic Online Promos, 2002)."
+  },
+  "set_type_complexity": {
+    "title": "Complexity of the cards by type of set",
+    "description": "Mean number of features per card in each type of set of the complete catalog, for types with three or more sets. The types of the main study are highlighted."
+  }
+}

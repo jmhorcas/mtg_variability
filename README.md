@@ -27,7 +27,7 @@ Scryfall ──► Phase 1 ──► data/cards/NNNN-CODE-Name.csv      one CSV 
                               │                 (+ Z3 validation report)
                               ▼
                            Phase 4 ──► data/analysis/*.csv  ──► phase4_plots.py ► figures (SVG/PDF)
-                                                            └─► build_site.py   ► static web app
+                 phase4_analyzability.py ──┘ (RQ4)          └─► build_site.py   ► static web app
 ```
 
 Each phase only reads the files written by the previous one, so any phase can be
@@ -50,10 +50,25 @@ unquoted names in constraints that cannot be read back.
 python phase1_download.py --limit-sets 3    # trial run: first 3 sets
 python phase1_download.py                   # everything (bulk data, ~0.5 GB, a few minutes)
 python main.py --phases 2 3 --validate      # variation points, models, Z3 check
-python main.py --phases 4                   # analysis datasets
+python main.py --phases 4                   # analysis datasets (RQ1-RQ3)
+python phase4_analyzability.py              # times of the automated analyses (RQ4)
+python main.py --config config_all_sets.toml --phases 2 3 4   # complete catalog (RQ5)
 python phase4_plots.py                      # figures in data/analysis/figures/
 python build_site.py                        # web app in docs/ (open docs/index.html)
 ```
+
+The figures and the web app answer the research questions of the article. The steps of RQ4
+and RQ5 are optional: without them, those two questions are left out of the figures and the
+web app says which command is missing.
+
+| Question | Data | Written by |
+|----------|------|------------|
+| RQ1 Complexity, RQ2 Realization, RQ3 Evolution | `data/analysis/` | `main.py --phases 4` |
+| RQ4 Analyzability | `analyzability.csv`, `enumeration.csv` in `data/analysis/` | `phase4_analyzability.py` |
+| RQ5 Generality | `data/all_sets/analysis/` | `main.py --config config_all_sets.toml --phases 2 3 4` |
+
+`config_all_sets.toml` is `config.toml` with every set in scope and its own output folders, so
+it never touches the results of the main study. If you change another setting, change it in both.
 
 ### All sets, or only `core` and `expansion`?
 
@@ -65,12 +80,15 @@ set_types = []                       # every downloaded set
 # set_types = ["core", "expansion"]  # only core sets and expansions
 ```
 
+In both cases, sets that were not published yet on `released_until` are left out.
+
 Then run everything after the download again (Phase 1 is **not** needed: it always
 downloads every set):
 
 ```bash
 python main.py --phases 2 3 --validate      # leave out --validate to skip the Z3 check
 python main.py --phases 4
+python phase4_analyzability.py              # optional (RQ4)
 python phase4_plots.py
 python build_site.py
 ```
@@ -81,7 +99,7 @@ The commands are the same in both cases. What happens to the previous results:
 |----------|-----------------------|
 | `data/cards`, `data/expansions`, `data/rules` | Not touched |
 | `data/variability`, `uvl_models/generated` | Sets in scope are overwritten; files of the other sets are **deleted**. `ALL_EXPANSIONS.uvl` is built only from the sets in scope |
-| `data/analysis` | Overwritten |
+| `data/analysis` | Overwritten. `analyzability.csv` and `enumeration.csv` only by `phase4_analyzability.py`: run it again too |
 | `docs` | Overwritten; trees of models that no longer exist are **deleted** |
 
 Sets keep their Phase 1 number (`0001-LEA`...), so a filtered run has gaps in the numbering.
@@ -113,6 +131,7 @@ are relative to the folder of `config.toml`.
 | `uvl_output_dir` | `uvl_models/generated` | Phase 3 output: the `.uvl` models |
 | `reports_dir` | `data/reports` | Timings, validation results, audits, Phase 3 settings |
 | `analysis_dir` | `data/analysis` | Phase 4 output: CSVs, figures |
+| `comparison_analysis_dir` | `data/all_sets/analysis` | Phase 4 output of the complete catalog, compared with `analysis_dir` in RQ5 |
 
 ### `[rules]` — version of the Comprehensive Rules
 
@@ -130,6 +149,7 @@ Phases 2-4 again.
 | Key | Default | Meaning |
 |-----|---------|---------|
 | `set_types` | `[]` (all) | Only sets of these Scryfall types: `core`, `expansion`, `masters`, `commander`, `promo`, `alchemy`, `box`, `funny`, `duel_deck`, `masterpiece`, `draft_innovation`... Overridden by `--set-types`. |
+| `released_until` | `""` (no limit) | Leave out sets released after this date (`"2026-12-23"`). Scryfall lists announced sets with only their previewed cards. The date is fixed, so results do not change with the day of the run: **update it after a new download**, in both config files. |
 
 Phase 1 always downloads every set (minus `[scryfall] exclude_set_types`), so changing
 the scope never needs a new download. A filtered run **deletes** the JSON/UVL files of
@@ -180,6 +200,10 @@ they only appear when `"presentation"` is included.
 ---
 
 ## Scripts and options
+
+Every phase shows how much is done: `(21/144, 14%) LEA: ...`. The percentage counts sets (or
+models, cards, figures), not time: recent sets are larger, and the global model, which goes
+last, is the slowest.
 
 ### `phase1_download.py` — download from Scryfall
 
@@ -246,16 +270,31 @@ Writes `NNNN-CODE.uvl`, `ALL_EXPANSIONS.uvl`, `reports/phase3_timings.csv`,
 | `--card-level` | Also write `cards.csv` (one row per card) |
 | `--limit N` | Only the first N sets |
 
+### `phase4_analyzability.py` — cost of the automated analyses (RQ4)
+
+Times, for each set model and the global one: reading, structural count, translation to Z3,
+satisfiability, check of a card, core and dead features, and false-optional features. It also
+times the enumeration of the small variation points. It takes about ten minutes; close other
+programs, because it measures time.
+
+| Option | Meaning |
+|--------|---------|
+| `--limit N` | Only the first N sets (and the global model) |
+| `--repeat N` | Repetitions of the fast analyses; the median is kept (default 3) |
+| `--cards N` | Cards checked per model (default 5) |
+| `--enumerate-up-to N` | Enumerate variation points with up to N configurations (default 2000) |
+
 ### `phase4_plots.py` — figures
 
 | Option | Meaning |
 |--------|---------|
+| `--rq RQ1 ...` | Only the figures of these research questions (default: all) |
 | `--x {year,order}` | X axis: release year (default) or Phase 1 order |
-| `--yscale {log,linear}` | Log10 axes (default) or linear where the numbers fit (< 10^300) |
 | `--min-cards N` | Hide sets with fewer cards in per-set plots |
 | `--formats FMT ...` | `svg`, `pdf`, `png` (default `svg pdf`) |
 
-Every figure has its explanation printed under it and in `figures/captions.md`.
+Files are named after their question (`rq1_top_level_space.pdf`). Every figure has its
+explanation printed under it; `figures/captions.md` groups them by question, with a brief answer.
 
 ### `build_site.py` — static web app
 
@@ -264,8 +303,14 @@ Every figure has its explanation printed under it and in `figures/captions.md`.
 | `--output DIR` | Output folder (default `docs`) |
 | `--no-trees` | Skip the per-set feature trees (much smaller site); existing ones are deleted |
 
-Open `docs/index.html` (or `python -m http.server -d docs`). Charts can be exported as SVG
-and PDF and have a log10 / linear axis switch.
+Open `docs/index.html` (or `python -m http.server -d docs`). There is one section per research
+question, with a direct link (`docs/index.html#rq1` ... `#rq5`), a brief answer computed from
+the data and its charts; and an explorer of sets, variation points and feature models. Every
+chart has a table with its data and can be exported as SVG and PDF.
+
+Questions, answers and the charts of each one are defined in
+`mtg_variability/analysis/research_questions.py`; titles and explanations of the charts, in
+`mtg_variability/analysis/dictionary.py`. The figures and the web app read both.
 
 ### `main.py` — run several phases
 
@@ -302,6 +347,10 @@ inherited from the original project; they are not part of the pipeline.
 | `data/analysis/expansions.csv` | One row per set: cards, distinct configurations, novelty, card complexity, model size, **exact model space**, % observed, cumulative model |
 | `data/analysis/variation_points.csv` | Per variation point: space (structural and Z3), observed configurations, % |
 | `data/analysis/variation_point_evolution.csv`, `top_level_space.csv`, `feature_first_seen.csv` | Evolution and breakdowns |
+| `data/analysis/configuration_frequency.csv`, `configuration_size.csv`, `feature_usage.csv` | How the cards are distributed over the space (RQ2) |
+| `data/analysis/features_by_point.csv` | Boolean, Integer and abstract features of each characteristic (RQ1) |
+| `data/analysis/analyzability.csv`, `enumeration.csv` | Times of the automated analyses (RQ4) |
+| `data/all_sets/`, `uvl_models/generated_all_sets/` | The same outputs for the complete catalog (RQ5) |
 | `data/analysis/data_dictionary.csv` | Meaning of **every column** of the files above |
 | `data/analysis/figures/` | Figures and `captions.md` |
 | `docs/` | Static web app, published with GitHub Pages (generated: do not edit) |
@@ -369,12 +418,14 @@ python scripts/audit_mechanics.py
 
 ```
 phase1_download.py … phase4_plots.py, build_site.py, main.py   entry points
+config.toml, config_all_sets.toml     main study and complete catalog (RQ5)
 mtg_variability/
   extraction/        Phase 1: ports, Scryfall adapters (api, bulk), CSV persistence
   variability/       Phase 2: extractors (Strategy + registry), text_rules/ classifier, taxonomy
   feature_model/     Phase 3: builder, variation_points/, constraints/, integration, merging,
                      naming, settings, validation, uvl_text
-  analysis/          Phase 4: counting, observed space, audit, Z3 counting, dictionary
+  analysis/          Phase 4: counting, observed space, audit, Z3 counting, dictionary,
+                     research questions
   rules/             Comprehensive Rules: download, parser
   utils/             Timer, timing reports, file naming, set types
 uvl_models/templates/mtg_card.uvl     expert template

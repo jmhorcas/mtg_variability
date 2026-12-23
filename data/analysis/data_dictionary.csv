@@ -4,11 +4,13 @@ expansions.csv,expansion_code,Official set code (e.g. LEA = Limited Edition Alph
 expansions.csv,expansion_name,Name of the expansion.
 expansions.csv,release_date,"Release date (YYYY-MM-DD), empty if unknown."
 expansions.csv,release_year,Release year.
+expansions.csv,set_type,"Scryfall set type (core, expansion, masters, commander, promo...)."
 expansions.csv,cards_in_expansion,"Number of printed cards (rows) of the expansion, reprints included."
 expansions.csv,distinct_card_names,Number of different card names in the expansion.
 expansions.csv,new_card_names,Card names that had not appeared in any earlier expansion.
 expansions.csv,distinct_configurations_observed,Number of different configurations of the feature model among the cards of the expansion. Cards that the model cannot tell apart (e.g. every basic Plains) share one configuration and count once.
 expansions.csv,new_configurations,Configurations of this expansion that no earlier expansion had (novelty).
+expansions.csv,new_configurations_pct,new_configurations as a percentage of the distinct configurations of the expansion: novelty regardless of the size of the expansion.
 expansions.csv,cumulative_distinct_configurations,Distinct configurations observed in expansions 1..k (this one included).
 expansions.csv,indistinguishable_cards_pct,Percentage of the cards that repeat the configuration of another card of the same expansion: 100 * (1 - distinct configurations / cards).
 expansions.csv,most_repeated_configuration_count,How many cards of the expansion share the most frequent configuration (often basic lands).
@@ -25,7 +27,7 @@ expansions.csv,model_numeric_features,"Of those, Integer features."
 expansions.csv,model_constraints,Cross-tree constraints of the model.
 expansions.csv,model_depth,Depth of the feature tree.
 expansions.csv,new_model_features,Features of this model that no earlier expansion's model had.
-expansions.csv,cumulative_model_features,Distinct features in the models of expansions 1..k.
+expansions.csv,cumulative_model_features,Features of the cumulative model (union of expansions 1..k).
 expansions.csv,model_space,"Exact number of configurations of the feature model of this expansion (integer), counting tree structure and numeric domains. Upper bound: cross-tree constraints are not applied."
 expansions.csv,model_space_sci,Same number written as a x 10^b.
 expansions.csv,model_space_log10,log10 of model_space (exponent b): useful to plot numbers with hundreds of digits.
@@ -71,3 +73,35 @@ feature_first_seen.csv,first_expansion_order,Phase 1 position of the first expan
 feature_first_seen.csv,first_expansion_code,Code of that expansion.
 feature_first_seen.csv,first_release_date,Its release date.
 feature_first_seen.csv,first_release_year,Its release year.
+configuration_frequency.csv,cards_sharing_configuration,"Number of different cards (by name) with exactly the same configuration, in ranges."
+configuration_frequency.csv,configurations,Observed configurations realized by that many cards.
+configuration_frequency.csv,card_names,Card names in those configurations.
+configuration_size.csv,features_selected,Number of concrete features that a configuration selects.
+configuration_size.csv,distinct_configurations,Observed configurations of that size.
+feature_usage.csv,feature,Concrete feature of the global model.
+feature_usage.csv,variation_point,Top-level variation point it belongs to.
+feature_usage.csv,cards_using_feature,Different cards (by name) that select the feature.
+feature_usage.csv,cards_using_feature_pct,Percentage of all different cards that select it.
+features_by_point.csv,variation_point,Top-level variation point of the global model.
+features_by_point.csv,features,"Features in its subtree, itself included."
+features_by_point.csv,boolean_features,"Of those, concrete Boolean features (variants)."
+features_by_point.csv,integer_features,"Of those, Integer features (numbers with bounds)."
+features_by_point.csv,abstract_features,"Of those, abstract features (structure only)."
+analyzability.csv,expansion_order,Position of the expansion in Phase 1 order (empty for the global model).
+analyzability.csv,expansion_code,"Set code, or ALL_EXPANSIONS for the global model."
+analyzability.csv,model_features,Features of the model.
+analyzability.csv,model_constraints,Cross-tree constraints of the model.
+analyzability.csv,read_seconds,Reading and parsing the UVL file with Flamapy.
+analyzability.csv,count_seconds,Counting the configurations with our structural counter (cross-tree constraints not applied).
+analyzability.csv,translate_seconds,Translating the feature model to Z3.
+analyzability.csv,satisfiable_seconds,Deciding whether the model has at least one configuration (Z3).
+analyzability.csv,card_seconds,"Checking whether one card is a valid configuration (Z3, average over a few cards)."
+analyzability.csv,core_dead_seconds,Computing the core and dead features (Z3 backbone).
+analyzability.csv,false_optional_seconds,Computing the false-optional features (Z3).
+analyzability.csv,satisfiable,True if the model has at least one configuration.
+analyzability.csv,core_features,Features present in every configuration.
+analyzability.csv,dead_features,Features present in no configuration (should be 0).
+analyzability.csv,false_optional_features,Features declared optional that are in fact mandatory.
+enumeration.csv,variation_point,Variation point of the global model.
+enumeration.csv,configurations,Configurations enumerated by the Z3 plugin.
+enumeration.csv,seconds,Time to enumerate them.

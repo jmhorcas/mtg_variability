@@ -1,0 +1,116 @@
+features
+	"MTG Card" {gameplay true, rule '109.3', doc 'An objects characteristics are name, mana cost, color, color indicator, card type, subtype, supertype, rules text, abilities, power, toughness, loyalty, defense, hand modifier, and life modifier. Objects can have some or all of these characteristics. Any other information about an object isnt a characteristic.'}
+		mandatory
+			"Type Line" {abstract, rule '205', gameplay true, doc 'The type line is printed directly below the illustration. It contains the cards card type(s). It also contains the cards subtype(s) and supertype(s), if applicable.'}
+				mandatory
+					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
+						mandatory
+							Vanguard {rule '313', doc 'Vanguard is a card type seen only on nontraditional Magic cards. Only the Vanguard casual variant uses vanguard cards. See rule 902, "Vanguard."'}
+			Integer "Mana Value" {gameplay true, rule '202.3', doc 'The mana value of an object is a number equal to the total amount of mana in its mana cost, regardless of color.'}
+			Layout {gameplay true}
+				mandatory
+					vanguard 
+		optional
+			Integer "Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
+			Integer "Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
+			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
+				optional
+					"Triggered Abilities" {abstract}
+						mandatory
+							Integer "Triggered Abilities Count" 
+							"Trigger Condition" {abstract}
+								[1..2]
+									"Trigger Deals damage" 
+									"Trigger Beginning of draw step" 
+									"Trigger Draws a card" 
+									"Trigger Cards change zone" 
+									"Trigger Dies" 
+									"Trigger Is put into a graveyard" 
+									"Trigger Taps for mana" 
+							"Triggered Effect" {abstract}
+								[1..2]
+									"Triggered Draw" 
+										mandatory
+											Integer "Triggered Draw Value" 
+									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Put onto battlefield or library" 
+									"Triggered Add mana" 
+									"Triggered Gain life" 
+										mandatory
+											Integer "Triggered Gain life Value" 
+									"Triggered Restrict" 
+					"Activated Abilities" {abstract}
+						mandatory
+							Integer "Activated Abilities Count" 
+							"Activation Cost" {abstract}
+								alternative
+									"Cost Mana payment" 
+										mandatory
+											Integer "Cost Mana payment Mana Value" 
+									"Cost Sacrifice as a cost" 
+							"Activated Effect" {abstract}
+								[1..2]
+									"Activated Deal damage" 
+										mandatory
+											Integer "Activated Deal damage Value" 
+									"Activated Return to hand" 
+									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+										mandatory
+											Integer "Activated Create Value" 
+									"Activated Other effect" 
+									"Activated Pump" 
+										mandatory
+											Integer "Activated Pump Power Modifier" 
+											Integer "Activated Pump Toughness Modifier" 
+									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Return from graveyard" 
+									"Activated Untap" 
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								[1..4]
+									"Static Affects other permanents" 
+									"Static Tribal lord" 
+									"Static Grants abilities" 
+									"Static Modifies power and toughness" 
+										mandatory
+											Integer "Static Modifies power and toughness Toughness Modifier" 
+										optional
+											Integer "Static Modifies power and toughness Power Modifier" 
+									"Static Mana or lands" 
+									"Static Permission" 
+									"Static Cost modification" 
+										mandatory
+											Integer "Static Cost modification Mana Value" 
+									"Static Protection or hexproof grant" 
+									"Static Reveal or information" 
+					"Replacement Effects" {abstract}
+						mandatory
+							Integer "Replacement Effects Count" 
+							"Replacement Pattern" {abstract}
+								or
+									"Replacement Instead" 
+									"Replacement Would event" 
+constraints
+	"Hand Modifier" => (("Hand Modifier" >= -4) & ("Hand Modifier" <= 3))
+	"Life Modifier" => (("Life Modifier" >= -8) & ("Life Modifier" <= 18))
+	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
+	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 1))
+	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
+	"Triggered Gain life Value" => (("Triggered Gain life Value" >= 1) & ("Triggered Gain life Value" <= 1))
+	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 1))
+	"Cost Mana payment Mana Value" => (("Cost Mana payment Mana Value" >= 0) & ("Cost Mana payment Mana Value" <= 3))
+	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 1) & ("Activated Deal damage Value" <= 1))
+	"Activated Create Value" => (("Activated Create Value" >= 1) & ("Activated Create Value" <= 1))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= 3) & ("Activated Pump Power Modifier" <= 3))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= 3) & ("Activated Pump Toughness Modifier" <= 3))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= 0) & ("Static Modifies power and toughness Power Modifier" <= 1))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= 0) & ("Static Modifies power and toughness Toughness Modifier" <= 2))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Hand Modifier" => Vanguard
+	Vanguard => "Hand Modifier"
+	"Life Modifier" => Vanguard
+	Vanguard => "Life Modifier"

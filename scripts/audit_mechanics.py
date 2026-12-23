@@ -23,7 +23,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     config = PipelineConfig.from_toml(args.config)
-    result, files = run_audit(config, args.limit)
+    result, files = run_audit(config, args.limit, log=print)
 
     print(f"Cards audited: {result.cards:,}   (rules/taxonomy version: {result.rules_date or 'unknown'})")
     if result.keywords_column:

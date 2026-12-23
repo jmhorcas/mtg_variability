@@ -48,6 +48,8 @@ class ExpansionObservation:
     multiplicity: Counter = field(default_factory=Counter)
     example: dict[str, str] = field(default_factory=dict)
     used_features: set[str] = field(default_factory=set)
+    # card name -> features it selects (first printing of the name)
+    features_of: dict[str, frozenset[str]] = field(default_factory=dict)
     # per variation point (index in the point list)
     point_signatures: dict[int, set[int]] = field(default_factory=dict)
     point_cards: Counter = field(default_factory=Counter)
@@ -137,4 +139,5 @@ class ObservedSpace:
             observation.multiplicity[measure.config_id] += 1
             observation.example.setdefault(measure.config_id, measure.name)
             observation.used_features |= concrete
+            observation.features_of.setdefault(measure.name, frozenset(concrete))
         return observation

@@ -166,6 +166,7 @@ class BulkStore:
 
     def partition(self) -> int:
         """Split the bulk file into ``<SET>.jsonl`` files; return the card count."""
+        logger.info("Splitting the bulk file by set")
         temp = self.sets_dir.with_name(self.sets_dir.name + ".tmp")
         shutil.rmtree(temp, ignore_errors=True)
         temp.mkdir(parents=True)

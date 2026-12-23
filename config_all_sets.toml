@@ -1,0 +1,68 @@
+# Complementary study (RQ5): every downloaded set, in its own output folders.
+# Same as config.toml except those folders and [scope]; the cards are shared.
+
+[paths]
+data_dir = "data"
+
+# Phase 1: data extraction
+products_dir = "data/cards"
+expansions_file = "data/expansions/all_expansions.csv"
+
+# Phase 2: variability analysis
+variability_dir = "data/all_sets/variability"
+comprehensive_rules_path = "data/rules/MagicCompRules 20261106.txt"
+taxonomy_path = "data/rules/taxonomy.json"
+reports_dir = "data/all_sets/reports"
+analysis_dir = "data/all_sets/analysis"
+
+# UVL generation
+uvl_output_dir = "uvl_models/generated_all_sets"
+uvl_template_path = "uvl_models/templates/mtg_card.uvl"
+
+[rules]
+# Comprehensive Rules (TXT), downloaded when comprehensive_rules_path does not exist;
+# the taxonomy is generated from it. For a newer version (https://magic.wizards.com/en/rules)
+# change this url and the file name in comprehensive_rules_path.
+url = "https://media.wizards.com/2026/downloads/MagicCompRules%2020261106.txt"
+
+[scope]
+# Phases 2-4 analyse only these Scryfall set types (empty = every downloaded set).
+# e.g. ["expansion"], ["core", "expansion"]. Overridden by --set-types.
+set_types = []
+# Leave out sets released after this date: Scryfall lists announced sets with only their
+# previewed cards. Use the date of the download (empty = no limit).
+released_until = "2026-12-23"
+
+[feature_model]
+# Variation points that appear in the feature models.
+# Categories: "functional" (affects gameplay), "collection" (rarity...), "presentation" (border, watermark).
+include_categories = ["functional"]
+# Features to leave out, at any level (run `python phase3_featuremodel.py --list-features`).
+# e.g. ["Layout", "Color Identity", "Replacement Effects", "Supertypes", "Keyword Abilities"]
+exclude_features = []
+
+[scryfall]
+# Phase 1 data source. Scryfall asks to use the daily bulk files for large
+# downloads (no rate limit); "api" paginates /cards/search set by set.
+source = "bulk"                       # "bulk" | "api"
+# Scryfall blocks generic User-Agents: identify your application and give a contact.
+user_agent = "MTGVariability/1.0 (academic research)"
+contact = ""                          # e-mail or URL, appended to the User-Agent
+bulk_type = "default_cards"           # default_cards | all_cards
+cache_dir = "data/scryfall"
+bulk_max_age_hours = 24
+search_delay_seconds = 0.5            # /cards/search is limited to 2 requests/second
+request_delay_seconds = 0.1           # every other endpoint: 10 requests/second
+include_extras = true                 # planes, schemes, vanguards (CR card types); tokens are filtered separately
+include_tokens = false                # tokens, emblems, art series are not game cards
+include_digital = true                # Arena / MTGO-only cards
+exclude_set_types = ["token", "memorabilia"]
+languages = []                        # empty = any; e.g. ["en"]
+
+[inspection]
+inspect_reports = false
+print_reports = false
+
+[logging]
+level = "INFO"
+file = ""

@@ -38,6 +38,7 @@ from mtg_variability.feature_model.outliers import (
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
 from mtg_variability.rules.source import load_rules
 from mtg_variability.utils.expansion_files import find_prefixed, indexed_name
+from mtg_variability.utils.progress import progress, tracked
 from mtg_variability.utils.set_types import allowed_codes
 from mtg_variability.utils.reporting import TimingReport
 from mtg_variability.variability.text_rules import TextRuleClassifier
@@ -118,7 +119,7 @@ def run_phase3(
             specifications = _as_list(loader.load_all())
 
     allowed = allowed_codes(
-        config.expansions_file, config.set_types if options.set_types is None else options.set_types
+        config.expansions_file, config.set_types if options.set_types is None else options.set_types, config.released_until
     )
     if allowed is not None:
         specifications = [s for s in specifications if _expansion_code(s).upper() in allowed]
@@ -127,13 +128,14 @@ def run_phase3(
         logger.warning("No variability specifications were found.")
         return output_paths
 
-    for specification in specifications:
+    total = len(specifications) + (options.expansion_code is None)      # + the global model
+    for number, specification in enumerate(specifications, start=1):
         code = _expansion_code(specification)
         output_paths.append(
             _build_and_write(
                 builder, specification, code,
                 indexed_name(specification.get("expansion_index"), code, "uvl"),
-                config, options,
+                config, options, progress(number, total),
             )
         )
 
@@ -141,7 +143,7 @@ def run_phase3(
         with report.measure("phase3", GLOBAL_NAME, "merge"):
             merged = merge_specifications(specifications)
         output_paths.append(
-            _build_and_write(builder, merged, GLOBAL_NAME, f"{GLOBAL_NAME}.uvl", config, options)
+            _build_and_write(builder, merged, GLOBAL_NAME, f"{GLOBAL_NAME}.uvl", config, options, progress(total, total))
         )
 
     if builder.unmatched_exclusions:
@@ -172,6 +174,7 @@ def _build_and_write(
     file_name: str,
     config: PipelineConfig,
     options: Phase3Options,
+    done: str,
 ) -> Path:
     report = options.report
 
@@ -188,7 +191,7 @@ def _build_and_write(
         if problems:
             raise ValueError(f"{path.name} is not readable by UVLReader: {problems}")
 
-    logger.info("Feature model written to %s", path)
+    logger.info("%s Feature model written to %s", done, path)
     return path
 
 
@@ -250,13 +253,14 @@ def validate_outputs(
     all_codes = sorted(
         {csv_path.name.split("-")[1] for csv_path in config.products_dir.glob("????-*-*.csv")}
     )
-    allowed = allowed_codes(config.expansions_file, config.set_types if set_types is None else set_types)
+    allowed = allowed_codes(config.expansions_file, config.set_types if set_types is None else set_types, config.released_until)
     if allowed is not None:
         all_codes = [code for code in all_codes if code.upper() in allowed]
 
     results: list[dict[str, Any]] = []
     ok = True
-    for path in paths:
+    for number, path in enumerate(paths, start=1):
+        done = progress(number, len(paths))
         index, code = split_stem(path.stem)
         with report.measure("phase3", code, "read_uvl"):
             model = UVLReader(str(path)).transform()
@@ -271,11 +275,12 @@ def validate_outputs(
                 csv_files = sorted(config.products_dir.glob(f"*-{expansion}-*.csv"))
                 if csv_files:
                     cards.extend(itertools.islice(read_cards(csv_files[0]), global_cards_per_expansion))
-            groups = [(GLOBAL_NAME, cards)]
+            # the slowest model by far: report its cards too
+            groups = [(GLOBAL_NAME, tracked(cards, "cards checked in the global model", logger.info))]
         else:
             csv_files = sorted(config.products_dir.glob(f"*-{code}-*.csv"))
             if not csv_files:
-                logger.warning("No CSV found for %s; skipping.", code)
+                logger.warning("%s No CSV found for %s; skipping.", done, code)
                 continue
             cards = list(read_cards(csv_files[0]))
             if sample:
@@ -286,8 +291,8 @@ def validate_outputs(
             with report.measure("phase3", code, "validate", against=expansion):
                 result = check_coverage(model, cards, classifier=classifier)
             logger.info(
-                "%s covers %s: %d/%d cards %s",
-                code, expansion, result.accepted, result.total, result.rejected_examples[:5] or "",
+                "%s Validation: %s covers %s: %d of %d cards %s",
+                done, code, expansion, result.accepted, result.total, result.rejected_examples[:5] or "",
             )
             if result.accepted != result.total:
                 logger.warning("UNCOVERED %s in %s", result.rejected_examples, code)

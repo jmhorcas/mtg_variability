@@ -130,9 +130,15 @@ class ScryfallClient:
         if response.status_code >= 400:
             raise ScryfallError(response.status_code, f"download of {url} failed")
         try:
+            total, reported = int(response.headers.get("Content-Length", 0) or 0), 0
             with temporary.open("wb") as handle:
                 for chunk in response.iter_content(chunk_size=chunk_size):
                     handle.write(chunk)
+                    # bytes received, as in Content-Length: the content may be compressed
+                    received = response.raw.tell() if total else 0
+                    if total and 100 * received // total >= reported + 10:
+                        reported = 100 * received // total
+                        logger.info("Downloading: %d of %d MB (%d%%)", received >> 20, total >> 20, reported)
             temporary.replace(destination)
         finally:
             temporary.unlink(missing_ok=True)

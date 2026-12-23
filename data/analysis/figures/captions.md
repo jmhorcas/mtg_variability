@@ -1,65 +1,183 @@
-## Model space vs observed space (cumulative)
+# RQ1. Complexity
 
-`space_vs_observed`
+How large and structurally complex is the modeled variability space of MTG cards, and which variation points primarily drive this complexity?
 
-Blue: size of the configuration space of the feature model built from the union of all expansions up to each year (exact integer, drawn as its power of ten because it has hundreds of digits). Orange: number of different configurations actually found in the printed cards up to that year. The huge distance is the slack of the abstraction: the model allows many combinations of abilities that no card has. The orange curve growing slowly shows that new sets add few genuinely new configurations.
+**In brief**
 
-## Share of the model space that is observed (cumulative)
+- The global model has 1,155 features (189 of them numeric) and 216 cross-tree constraints, and admits up to 2.15 x 10^126 configurations.
+- Text Rules is the main driver, with 70% of the exponent of that number, followed by Type Line (16%) and Mana Cost (6%).
+- Within the rules text, Activated Abilities (10^24) and Triggered Abilities (10^21) contribute the most.
 
-`coverage`
+## Modeled space of each characteristic
 
-Observed distinct configurations divided by the model space, as a power of ten of the percentage. It is far below 1 % at every point: printed cards occupy an extremely small part of what the model allows. A line going down means the model grows faster than the cards do.
+`rq1_top_level_space`
+
+Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents add up to the exponent of the whole space, so the longest bars are the main drivers of complexity.
+
+## Modeled space inside the characteristics
+
+`rq1_nested_point_space`
+
+The same measure one level below: the parts of the type line, the rules text, and so on. It shows which part of each characteristic makes it large.
+
+## Features of each characteristic
+
+`rq1_features_by_point`
+
+Features of the global model under each top-level variation point: concrete Boolean features (variants), Integer features (bounded numbers) and abstract features (structure only). Many features do not imply many configurations: subtypes are numerous, but a card has few of them.
+
+## Size and modeled space of each expansion
+
+`rq1_model_size_vs_space`
+
+One point per expansion: the features of its own model and the configurations that this model allows, as a power of ten.
+
+# RQ2. Realization
+
+What proportion of the modeled configuration space is realized by published cards, and how are realized configurations distributed across the modeled variability space?
+
+**In brief**
+
+- The 26,831 different cards realize 25,339 configurations: 1.18 x 10^-120 % of the modeled space.
+- 97% of the realized configurations belong to a single card.
+- Use is very uneven: 54% of the features appear in fewer than 1 in 1,000 cards.
+- The simplest points are fully realized (Layout, Colors, Color Identity, Loyalty).
+
+## Modeled and realized configurations of each variation point
+
+`rq2_point_space`
+
+For each variation point of the global model, configurations allowed by the model and different configurations found in the published cards, as powers of ten. Bars of similar length mark points that the cards fill almost completely; a large difference marks the points with most unrealized combinations.
+
+## Cards that share a configuration
+
+`rq2_configuration_frequency`
+
+Realized configurations by the number of different cards that have them. Cards with the same configuration are those that the model cannot tell apart. Reprints of a card count once.
+
+## Size of the realized configurations
+
+`rq2_configuration_size`
+
+Realized configurations by the number of concrete features they select. It shows in which region of the space, from simple to complex cards, the published cards are.
+
+## How many cards use each feature
+
+`rq2_feature_usage`
+
+Concrete features of the global model by the percentage of different cards that select them. Features on the left are almost never used.
+
+## Repeated configurations within an expansion
+
+`rq2_duplicates`
+
+Percentage of the cards of each expansion that repeat the configuration of another card of the same expansion (basic lands, creatures without abilities...).
+
+# RQ3. Evolution
+
+How do the modeled variability space, realized configurations, and per-card structural complexity evolve across expansions?
+
+**In brief**
+
+- From 1993 to 2026, the cumulative model grows from 10^48 to 10^126 configurations, and the realized ones from 276 to 25,339.
+- A card selects 24.6 features on average in the first five years and 28.3 in the last five (+15%).
+- In those periods, 48% and 82% of the configurations of an expansion had not appeared before.
+
+## Modeled and realized configurations over time
+
+`rq3_space_vs_observed`
+
+Configurations allowed by the model built from all the expansions up to each date, and different configurations found in the cards published up to that date, as powers of ten. The distance between the lines is the part of the space without cards.
+
+## Realized share of the modeled space over time
+
+`rq3_coverage`
+
+Realized configurations as a percentage of the modeled ones, both accumulated up to each date, as a power of ten. A falling line means that the model grows faster than the set of cards.
 
 ## Features of the cumulative model
 
-`model_growth`
+`rq3_model_growth`
 
-Number of features of the model built from the expansions up to each year. It grows when new subtypes, keywords, ability patterns or numeric ranges appear (new mechanics).
+Features of the model built from all the expansions up to each date. It grows when new subtypes, keywords, or ability patterns appear.
 
-## New configurations per expansion
+## Different cards and configurations over time
 
-`new_configurations`
+`rq3_cumulative_configurations`
 
-For each expansion, how many of its configurations had never been seen in earlier expansions. Peaks mark expansions that introduced many new mechanics or card shapes; the trend shows whether design keeps producing novelty.
+Different cards and different configurations accumulated up to each date. If the line of configurations separates from the line of cards, new cards repeat known configurations.
 
-## Cumulative distinct configurations
+## Novelty of each expansion
 
-`cumulative_configurations`
+`rq3_new_configurations`
 
-Running total of different configurations observed. A flattening curve means later sets mostly reuse existing configurations.
+Percentage of the configurations of each expansion that no earlier expansion had. Expansions made of reprints have low values.
 
-## Cards the model cannot tell apart
+## Structural complexity of a card
 
-`duplicates`
+`rq3_card_complexity`
 
-Percentage of cards of each expansion that repeat the configuration of another card in the same expansion (basic lands, vanilla creatures, reprinted shapes). High values are typical of small or land-heavy sets.
+Features that a card selects in each expansion (mean and 90th percentile) and mean number of abilities.
 
-## Complexity of a card
+## Realized configurations of a variation point over time
 
-`card_complexity`
+`rq3_point_evolution`
 
-Average and 90th percentile of the number of features a card selects, and the average number of abilities. Rising lines mean cards are becoming more complex over time.
+Different configurations of a variation point found in the cards up to each date.
 
-## Size of each expansion's model
+# RQ4. Analyzability
 
-`model_per_expansion`
+To what extent can state-of-the-art automated analysis handle the resulting variability models, and what scalability limitations arise?
 
-Features and cross-tree constraints of the model of each expansion on its own. It depends strongly on the number of cards of the expansion (promotional sets are small).
+**In brief**
 
-## Where the configuration space lives
+- Z3 decides the satisfiability of each of the 144 set models in at most 0.1 s, and of the global model in 0.5 s. No model has dead features.
+- Analyses that ask about every feature scale worse: core and dead features take 0.9 s in the median set and 107.1 s in the global model.
+- Enumeration is the main limitation: Z3 lists about 189 configurations per second, so it only counts small variation points (16 of 34 here). The complete space needs the structural counter, which leaves out the cross-tree constraints.
 
-`top_level_space`
+## Time of each automated analysis
 
-log10 of the configurations contributed by each top-level variation point of the model. Adding the exponents gives the exponent of the total space: the largest bar is the point that makes the game most variable (rules text).
+`rq4_analysis_times`
 
-## Variation points: model space vs observed
+Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our structural counter, not Z3.
 
-`point_space`
+## Analysis time and model size
 
-For each variation point of the global model: log10 of the configurations the model allows (blue) and the distinct configurations seen in all printed cards (orange). Points where both are close are well 'filled' by real cards; points with a large gap are where the abstraction is most permissive.
+`rq4_analysis_scaling`
 
-## Evolution of a variation point
+One point per model, the global model being the largest. The time axis is logarithmic.
 
-`point_evolution`
+## Time to enumerate configurations
 
-Cumulative distinct configurations of the selected variation point observed up to each year, and the cards of each expansion that use it.
+`rq4_enumeration_scaling`
+
+One point per variation point small enough to list all its configurations with Z3. Both axes are logarithmic. The time grows with the number of configurations, so the complete space cannot be enumerated.
+
+# RQ5. Generality
+
+To what extent do the findings for core and expansion sets hold when the analysis is extended to the complete catalog of MTG sets, including supplemental products?
+
+**In brief**
+
+- Going from 144 to 740 sets adds 8,705 different cards and 219 features, and the modeled space grows from 10^126 to 10^142.
+- Rules text provides 70% of the exponent in the main study and 66% in the complete catalog.
+- The realized share goes from 1.18 x 10^-120 % to 1.17 x 10^-136 %.
+- A card selects 28.2 features on average in the main sets and 27.9 in the complete catalog, with every card encoded in the same model.
+
+## Modeled space of each characteristic in both studies
+
+`rq5_scope_space`
+
+Configurations of each top-level variation point, as a power of ten, in the global model of the core and expansion sets and in that of the complete catalog.
+
+## Growth of the modeled space in both studies
+
+`rq5_scope_growth`
+
+Configurations allowed by the cumulative model up to each date, as a power of ten, with core and expansion sets only and with the complete catalog. Some promotional sets collect cards of many years under a single date, which causes sudden jumps (Magic Online Promos, 2002).
+
+## Complexity of the cards by type of set
+
+`rq5_set_type_complexity`
+
+Mean number of features per card in each type of set of the complete catalog, for types with three or more sets. The types of the main study are highlighted.

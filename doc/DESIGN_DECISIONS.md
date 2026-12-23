@@ -47,11 +47,15 @@ cifras de este documento son de la descarga de Scryfall del 23-dic-2026 y de las
 
 ### 1.4 Conjuntos de estudio
 
-* **Principal**: sets `core` y `expansion` (146 sets, 42 327 impresiones). Son los lanzamientos
+* **Principal**: sets `core` y `expansion` (144 sets, 42 291 impresiones). Son los lanzamientos
   que hacen avanzar el juego y forman una línea temporal homogénea.
-* **Complementario**: los 746 sets (110 943 impresiones), que añaden promos, mazos, Commander,
+* **Complementario**: los 740 sets publicados (110 896 impresiones), que añaden promos, mazos, Commander,
   sets humorísticos… Sirve para comprobar si las conclusiones se mantienen y como corpus de
   modelos. Se elige con `[scope] set_types` (§8.3).
+
+Quedan fuera de ambos los sets **aún no publicados** en la fecha de la descarga (6 de los 746 del
+catálogo; NAU y MDD entre los `expansion`). Scryfall solo tiene de ellos las cartas anunciadas (24 y
+12), y al ser los últimos deformaban el final de todas las series de evolución.
 
 ---
 
@@ -375,7 +379,8 @@ modelo la acepta. Reglas del plugin descubiertas y que condicionan el diseño:
 La validación puede ser **completa** o **muestreada** (`--validate-sample`, `--global-cards`), porque
 cuesta 10-40 ms por carta; los resultados se guardan en `reports/phase3_validation.csv`.
 
-**Resultado (23-dic-2026).** Las 42 327 impresiones de `core` y `expansion` son aceptadas por el
+**Resultado (23-dic-2026).** Las 42 327 impresiones de `core` y `expansion` (incluidas
+las 36 de los dos sets aún no publicados, que después se excluyeron, §1.4) son aceptadas por el
 modelo de su set. En el modelo global de esos sets se comprobó una muestra de 584 cartas, todas
 aceptadas. Ambas comprobaciones se repitieron tras añadir los números de las habilidades (§5.5), con una
 muestra global de 438 cartas y el mismo resultado. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
@@ -407,26 +412,59 @@ Stickers).
 ### 7.2 Notación y gráficas
 
 Tamaños como enteros exactos (`model_space`) + `a x 10^b` + `log10`; nunca floats. Las gráficas
-dibujan los números enormes por su exponente (ejes 10^50, 10^100…) y permiten alternar
-log10/lineal (lineal solo si cabe en un float, < 10^300). El eje X de la evolución es el **año**
+dibujan los números enormes por su exponente (ejes 10^50, 10^100…). No hay alternativa lineal:
+con estos tamaños solo se vería el valor mayor. El eje X de la evolución es la **fecha**
 (marcas cada 5 años) o el orden de la Fase 1. Las columnas tienen nombres descriptivos y
 `data_dictionary.csv` explica cada una; cada gráfica lleva su explicación (fuente única en
-`dictionary.py`, usada por las figuras y por la web). Para el artículo se recomienda redibujar
-con PGFPlots leyendo los mismos CSV.
+`dictionary.py`, usada por las figuras y por la web). Colores distinguibles con daltonismo y en
+orden fijo, los mismos en figuras y web; nunca dos ejes Y en una gráfica.
 
 ### 7.3 Papel del plugin Z3 en el recuento
 
 `Z3ConfigurationsNumber` *enumera* soluciones (~200/s): solo cuenta espacios pequeños. Se usa
 (a) para contar cada punto pequeño **con** sus restricciones internas, (b) para verificar el
 contador estructural (coincide exactamente en todos los casos medidos) y (c) para toda la validez
-(§6). El espacio completo (~10^126 en `core` + `expansion`, ~10^142 con los 746 sets) solo admite el contador estructural.
+(§6). El espacio completo (~10^126 en `core` + `expansion`, ~10^142 con el catálogo completo) solo admite el contador estructural.
 
-### 7.4 Aplicación web
+### 7.4 Preguntas de investigación
 
-Estática y sin dependencias (sin CDN ni servidor): se abre `index.html`. Datos en `docs/data/*.js`
-(los árboles se cargan bajo demanda). Gráficos SVG propios exportables (SVG y PDF por impresión
-del navegador), eje log10/lineal conmutable, explicación bajo cada gráfica, tablas con tooltips,
-explorador del feature model (búsqueda, filtro `gameplay`, `rule`/`doc`, restricciones) y glosario.
+Las figuras y la web se organizan por las preguntas del artículo. `research_questions.py` es la
+fuente única: enunciado, gráficas de cada pregunta y respuesta breve, **calculada** con los
+datos (al regenerar no quedan cifras antiguas en el texto).
+
+| Pregunta | Qué se representa | Por qué |
+|----------|-------------------|---------|
+| RQ1 Complejidad | Espacio por característica y un nivel por debajo, features por característica, tamaño frente a espacio | Separa *muchas features* de *muchas configuraciones*: los subtipos son numerosos, pero el espacio lo domina el texto de reglas |
+| RQ2 Realización | Modelado frente a realizado por punto, cartas por configuración, tamaño de las configuraciones, uso de cada feature, repeticiones | El porcentaje global es casi cero y no dice nada por sí solo; lo informativo es cómo se reparten las cartas |
+| RQ3 Evolución | Espacio acumulado y realizado, proporción, tamaño del modelo acumulado, novedad y complejidad por carta | Lo acumulado no depende del tamaño de cada expansión (§7.1) |
+| RQ4 Analizabilidad | Tiempo de cada análisis, escalado con el tamaño del modelo y con la enumeración | Distingue lo que Z3 resuelve de lo que solo admite el recuento estructural |
+| RQ5 Generalidad | Los dos estudios frente a frente, y complejidad por tipo de set | Mismas medidas y mismo código, solo cambia el alcance |
+
+**Reparto del espacio.** Como el espacio es un producto de los puntos de variación, su exponente
+es la suma de los exponentes: el "70 % del exponente" de un punto es su parte en esa suma.
+
+**Tamaño del modelo acumulado.** Son las features del modelo construido con la unión de las
+expansiones 1..k, no la unión de las features de sus modelos: esta incluía los grupos
+`Standard`/`Outlier` que solo existen en algunos sets (§5.5) y no coincidía con el modelo global.
+Puede bajar un poco al añadir un set, cuando un valor deja de ser atípico.
+
+**Tiempos (RQ4).** `phase4_analyzability.py` está separado de la Fase 4 porque mide tiempo y
+debe ejecutarse sin otra carga. Los análisis rápidos se repiten y se guarda la mediana; los
+lentos (features núcleo, muertas y falsas opcionales) se miden una vez.
+
+**Catálogo completo (RQ5).** `config_all_sets.toml` escribe en carpetas propias, de modo que los
+dos estudios conviven. La media de features por carta de RQ5 se toma en ambos casos del estudio
+completo: cada estudio codifica las cartas en su propio modelo global, con grupos numéricos
+distintos, y sus medias no son comparables (26,4 y 28,2 para los mismos sets). Un test comprueba que solo difiere de `config.toml` en carpetas y alcance.
+
+### 7.5 Aplicación web
+
+Estática y sin dependencias (sin CDN ni servidor): se abre `index.html`. Una sección por pregunta
+con enlace directo (`#rq2`): enunciado, respuesta breve y gráficas. Si faltan los datos de RQ4 o
+RQ5, la sección indica qué ejecutar. Aparte, el explorador: expansiones, puntos de variación,
+feature models (búsqueda, filtro `gameplay`, `rule`/`doc`, restricciones) y glosario. Datos en
+`docs/data/*.js` (los árboles se cargan bajo demanda). Gráficos SVG propios con detalle al pasar
+el ratón, tabla con sus datos, modo oscuro y exportación a SVG y PDF.
 Estática sobre Flask porque los datos son fijos, es reproducible y publicable.
 
 ---
@@ -448,6 +486,11 @@ para no cargar expansiones que no existen (cambio de fuente, de filtro…).
 
 `[scope] set_types` / `--set-types` restringe las Fases 2-4 sin volver a descargar. Un filtro
 sin tipos en el catálogo es un error explícito.
+
+`[scope] released_until` excluye los sets posteriores a una fecha. Es una fecha **fija** y no «hoy»
+para que repetir el estudio más tarde con los mismos datos dé lo mismo; se cambia al volver a
+descargar. El filtro es por set: en el catálogo completo quedan 8 impresiones anticipadas dentro
+de sets promocionales ya abiertos.
 
 ### 8.4 Medición de tiempos
 
