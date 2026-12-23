@@ -64,3 +64,16 @@ def greater(left: Node, right: Node) -> Node:
 def constraint(name: str, root: Node) -> Constraint:
     ast = AST(root)
     return Constraint(name, ast)
+
+
+def feature_names(node) -> set[str]:
+    """Names of the features mentioned by an AST."""
+    found: set[str] = set()
+    stack = [node]
+    while stack:
+        current = stack.pop()
+        if isinstance(current, Node):
+            if current.node_type == NodeType.FEATURE:
+                found.add(current.data)
+            stack.extend([current.left, current.right])
+    return found

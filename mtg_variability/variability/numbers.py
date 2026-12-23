@@ -25,7 +25,7 @@ def split_number(raw: str) -> SplitNumber | None:
     Raises:
         ValueError: if the value has a fractional part other than ``.5``.
     """
-    text = raw.strip()
+    text = raw.strip().replace("\u2212", "-").replace("\u2013", "-")   # typographic minus
 
     if not _NUMBER.match(text):
         return None

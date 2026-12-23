@@ -7,11 +7,13 @@ from copy import deepcopy
 from typing import Any
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Attribute,
     Feature,
     FeatureModel,
 )
 
 from mtg_variability.feature_model import naming, uvl_text
+from mtg_variability.feature_model.constraints.ast_helpers import feature_names
 from mtg_variability.feature_model.constraints import (
     ConstraintRule,
     default_rules,
@@ -33,6 +35,7 @@ from mtg_variability.feature_model.variation_points import (
     NumericVariationPointBuilder,
     PowerToughnessVariationPointBuilder,
     StructuralVariationPointBuilder,
+    SymbolicNumberVariationPointBuilder,
     TypeVariationPointBuilder,
 )
 
@@ -66,6 +69,7 @@ class FeatureModelBuilder:
         documenter: RuleDocumenter | None = None,
         outlier_policy: OutlierPolicy | None = None,
         strip: Iterable[str] = (),
+        exclude_features: Iterable[str] = (),
     ) -> None:
         self._template_model = template_model
         self._integrator = integrator or FeatureModelIntegrator()
@@ -83,6 +87,8 @@ class FeatureModelBuilder:
         self._included = frozenset(included_categories)
         self._documenter = documenter
         self._strip = tuple(strip)
+        self._exclude = tuple(dict.fromkeys(exclude_features))
+        self.unmatched_exclusions: set[str] = set(self._exclude)
 
     @staticmethod
     def _default_builders(outlier_policy: OutlierPolicy) -> tuple[Any, ...]:
@@ -100,6 +106,7 @@ class FeatureModelBuilder:
             TypeVariationPointBuilder(),
             structural,
             MultivalueVariationPointBuilder(),
+            SymbolicNumberVariationPointBuilder(outlier_policy),   # before Numeric: it also has numbers
             NumericVariationPointBuilder(outlier_policy),
             CategoricalVariationPointBuilder(),
         )
@@ -116,16 +123,24 @@ class FeatureModelBuilder:
         by_name = {p.get("name"): p for p in points}
 
         selected, excluded = self._partition(points)
+        skipped = set(self._exclude)
+        # Excluded top-level points are not even built.
+        combined = [
+            p for p in self._combine_power_toughness(selected)
+            if naming.top_level_name(str(p.get("name"))) not in skipped
+        ]
 
-        for point in self._combine_power_toughness(selected):
+        for point in combined:
             model = self._integrate(model, point)
 
         for source_name in excluded:
             self._prune(model, naming.top_level_name(source_name))
 
+        self._flag_non_gameplay(model)
         if self._included <= {"functional"}:
             self._prune_non_gameplay(model)
 
+        self._apply_exclusions(model)
         model.ctcs.extend(self._derive_constraints(model))
         self._validate_unique_names(model)
 
@@ -303,15 +318,38 @@ class FeatureModelBuilder:
         if model.get_feature_by_name(feature_name) is not None:
             self._integrator.prune(model, feature_name)
 
+    def _apply_exclusions(self, model: FeatureModel) -> None:
+        """Remove the features the user excluded, and constraints left dangling."""
+        for name in self._exclude:
+            if model.get_feature_by_name(name) is not None:
+                self.unmatched_exclusions.discard(name)
+                if model.get_feature_by_name(name).parent is not None:
+                    self._integrator.prune(model, name)
+
+        if self._exclude:
+            present = {f.name for f in model.get_features()}
+            model.ctcs = [c for c in model.ctcs if feature_names(c.ast.root) <= present]
+
+    # Features without game function even though they sit inside a gameplay point:
+    # ability words and flavor words "have no special rules meaning" (CR 207.2c/d).
+    NON_GAMEPLAY_INSIDE = ("Ability Words",)
+
+    def _flag_non_gameplay(self, model: FeatureModel) -> None:
+        for name in self.NON_GAMEPLAY_INSIDE:
+            feature = model.get_feature_by_name(name)
+            if feature is not None and not any(a.name == "gameplay" for a in feature.get_attributes()):
+                feature.add_attribute(Attribute("gameplay", default_value=False))
+
     def _prune_non_gameplay(self, model: FeatureModel) -> None:
-        """Drop template placeholders flagged ``gameplay false``."""
-        for child in list(model.root.get_children()):
-            flag = next(
-                (a for a in child.get_attributes() if a.name == "gameplay"),
-                None,
-            )
-            if flag is not None and flag.default_value is False:
-                self._integrator.prune(model, child.name)
+        """Drop every feature flagged ``gameplay false`` (placeholders and inner ones)."""
+        for feature in list(model.get_features()):
+            if feature is model.root or model.get_feature_by_name(feature.name) is None:
+                continue                      # root, or already removed with its parent
+            flag = next((a for a in feature.get_attributes() if a.name == "gameplay"), None)
+            if flag is not None and flag.default_value is False and feature.parent is not None:
+                self._integrator.prune(model, feature.name)
+        present = {f.name for f in model.get_features()}
+        model.ctcs = [c for c in model.ctcs if feature_names(c.ast.root) <= present]
 
     @staticmethod
     def _abstract_text_groups(model: FeatureModel) -> None:

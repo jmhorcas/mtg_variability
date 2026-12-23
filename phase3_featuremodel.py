@@ -29,6 +29,7 @@ from mtg_variability.feature_model.builder import (
 )
 from mtg_variability.feature_model.documentation import RuleDocumenter
 from mtg_variability.feature_model.merging import merge_specifications
+from mtg_variability.feature_model.settings import FeatureModelSettings
 from mtg_variability.feature_model.outliers import (
     NoOutliers,
     OutlierPolicy,
@@ -51,7 +52,8 @@ class Phase3Options:
     """User-selectable behaviour of Phase 3."""
 
     expansion_code: str | None = None
-    included_categories: Sequence[str] = DEFAULT_CATEGORIES
+    included_categories: Sequence[str] | None = None     # None: [feature_model] of config.toml
+    exclude_features: Sequence[str] | None = None         # None: [feature_model] of config.toml
     outlier_policy: OutlierPolicy | None = None
     compact_relations: bool = True
     include_doc: bool = True
@@ -95,9 +97,15 @@ def run_phase3(
             ComprehensiveRules.from_file(config.comprehensive_rules_path)
         )
 
+    settings = FeatureModelSettings.resolve(config, options.included_categories, options.exclude_features)
+    settings.save(config)
+    logger.info("Feature model scope: categories=%s, excluded features=%s",
+                list(settings.included_categories), list(settings.exclude_features) or "none")
+
     builder = FeatureModelBuilder(
         template_model,
-        included_categories=options.included_categories,
+        included_categories=settings.included_categories,
+        exclude_features=settings.exclude_features,
         documenter=documenter,
         outlier_policy=options.outlier_policy,
         strip=options.stripped_attributes,
@@ -136,6 +144,12 @@ def run_phase3(
             merged = merge_specifications(specifications)
         output_paths.append(
             _build_and_write(builder, merged, GLOBAL_NAME, f"{GLOBAL_NAME}.uvl", config, options)
+        )
+
+    if builder.unmatched_exclusions:
+        logger.warning(
+            "exclude_features never matched a feature (typo? see --list-features): %s",
+            sorted(builder.unmatched_exclusions),
         )
 
     if options.expansion_code is None:
@@ -215,11 +229,14 @@ def validate_outputs(
     global_cards_per_expansion: int = 5,
     report: TimingReport | None = None,
     sample: int | None = None,
+    set_types: Sequence[str] | None = None,
 ) -> bool:
     """Check with the Z3 plugin that every model covers the observed cards.
 
     Results are merged into ``reports_dir/phase3_validation.csv`` (one row per
     model and expansion checked) so Phase 4 can report coverage percentages.
+    ``set_types`` must be the filter the models were built with (``None``: the
+    ``[scope]`` of config.toml): the global model only covers those sets.
     """
     from flamapy.metamodels.z3_metamodel.operations import Z3Satisfiable
     from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
@@ -230,11 +247,14 @@ def validate_outputs(
     report = report or TimingReport()
     rules = ComprehensiveRules.from_file(config.comprehensive_rules_path)
     classifier = TextRuleClassifier(rules.keyword_abilities(), rules.keyword_actions())
-    # codes of all expansions (from the Phase 1 CSV names): the global model is
-    # checked against a few cards of each of them.
+    # codes of the expansions in scope (from the Phase 1 CSV names): the global
+    # model is checked against a few cards of each of them.
     all_codes = sorted(
         {csv_path.name.split("-")[1] for csv_path in config.products_dir.glob("????-*-*.csv")}
     )
+    allowed = allowed_codes(config.expansions_file, config.set_types if set_types is None else set_types)
+    if allowed is not None:
+        all_codes = [code for code in all_codes if code.upper() in allowed]
 
     results: list[dict[str, Any]] = []
     ok = True
@@ -308,6 +328,26 @@ def _merge_validation_csv(path: Path, results: list[dict[str, Any]]) -> None:
         writer.writerows(existing.values())
 
 
+def list_features(config: PipelineConfig) -> int:
+    """Print the names usable in ``exclude_features``."""
+    template = UVLReader(str(config.uvl_template_path)).transform()
+    print("Top-level features of the template (gameplay flag):")
+    for child in template.root.get_children():
+        flag = next((a.default_value for a in child.get_attributes() if a.name == "gameplay"), "?")
+        print(f"  {child.name:<20} gameplay={flag}")
+    model_path = config.uvl_output_dir / f"{GLOBAL_NAME}.uvl"
+    if model_path.is_file():
+        from mtg_variability.analysis.points import collect_points
+
+        model = UVLReader(str(model_path)).transform()
+        print("\nVariation points inside the models (global model):")
+        for point in collect_points(model, max_depth=3):
+            print(f"  {'  ' * (point.depth - 1)}{point.name}")
+    else:
+        print("\n(run Phase 3 once to list the points inside Text Rules, Type Line...)")
+    return 0
+
+
 def existing_models(config: PipelineConfig, index_range: tuple[int, int] | None = None) -> list[Path]:
     """Already generated ``.uvl`` files, optionally restricted by expansion order."""
     from mtg_variability.utils.expansion_files import split_stem
@@ -339,8 +379,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build UVL feature models.")
     parser.add_argument("--config", type=Path, default=Path("config.toml"))
     parser.add_argument("--expansion", help="Only this expansion code (no global model).")
-    parser.add_argument("--include-categories", nargs="+", default=list(DEFAULT_CATEGORIES),
-                        help="Variability categories to model (functional, collection, presentation).")
+    parser.add_argument("--include-categories", nargs="+", default=None,
+                        help="Variability categories to model (functional, collection, presentation). "
+                             "Default: [feature_model] include_categories of config.toml.")
+    parser.add_argument("--exclude-features", nargs="+", metavar="NAME", default=None,
+                        help="Leave these features out of the models (any level, e.g. Layout "
+                             "'Color Identity' 'Ability Words'). Default: [feature_model] exclude_features.")
+    parser.add_argument("--list-features", action="store_true",
+                        help="Print the feature names that can be excluded and exit.")
     parser.add_argument("--no-outliers", action="store_true",
                         help="Do not model numeric outliers apart.")
     parser.add_argument("--outlier-k", type=float, default=3.0,
@@ -370,9 +416,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="With --validate-only: only expansions with Phase 1 order in this range.")
     args = parser.parse_args(argv)
 
+    if args.list_features:
+        return list_features(PipelineConfig.from_toml(args.config))
+
     options = Phase3Options(
         expansion_code=args.expansion,
         included_categories=args.include_categories,
+        exclude_features=args.exclude_features,
         outlier_policy=NoOutliers() if args.no_outliers else TukeyOutlierPolicy(k=args.outlier_k),
         compact_relations=not args.no_compact,
         include_doc=not args.no_doc,
@@ -392,7 +442,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         good = validate_outputs(
             config, paths, global_cards_per_expansion=args.global_cards,
-            report=options.report, sample=options.validate_sample,
+            report=options.report, sample=options.validate_sample, set_types=options.set_types,
         )
         options.report.write_csv(config.reports_dir / "phase3_validate_timings.csv")
         return 0 if good else 1
@@ -400,7 +450,9 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.validate:
         config = PipelineConfig.from_toml(args.config)
-        good = validate_outputs(config, paths, report=options.report, sample=options.validate_sample)
+        good = validate_outputs(
+            config, paths, report=options.report, sample=options.validate_sample, set_types=options.set_types,
+        )
         options.report.write_csv(config.reports_dir / "phase3_timings.csv")
         return 0 if good else 1
     return 0

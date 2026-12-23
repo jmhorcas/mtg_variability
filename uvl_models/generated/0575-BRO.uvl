@@ -125,7 +125,13 @@ features
 					Integer "Red Mana" 
 					Integer "Variable Mana" 
 					Integer "White Mana" 
-			"Color Indicator" {abstract, gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+			"Color Indicator" {gameplay true, rule '204.1', doc 'The color indicator is printed to the left of the type line directly below the illustration. It consists of a circular symbol filled in with one or more colors. A color indicator is usually found on nonland cards without a mana cost.'}
+				[1..2]
+					"Color Indicator Black" 
+					"Color Indicator Green" 
+					"Color Indicator Red" 
+					"Color Indicator Blue" 
+					"Color Indicator White" 
 			PowerToughness {abstract, gameplay true, rule '208.1', doc 'A creature card has two numbers separated by a slash printed in its lower right corner. The first number is its power (the amount of damage it deals in combat); the second is its toughness (the amount of damage needed to destroy it). For example, 2/3 means the object has power 2 and toughness 3. Power and toughness can be modified or set to particular values by effects.'}
 				mandatory
 					Power {abstract, gameplay true}
@@ -136,6 +142,10 @@ features
 						alternative
 							Integer "Toughness value" 
 							"Toughness Star" {value '*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
+			Integer Loyalty {gameplay true, rule '209.1', doc 'Each planeswalker card has a loyalty number printed in its lower right corner. This indicates its loyalty while its not on the battlefield, and it also indicates that the planeswalker enters the battlefield with that many loyalty counters on it (see rule 306.5b).'}
+			Defense {gameplay true, rule '210.1', doc 'Each battle card has a defense number printed in its lower right corner. This indicates its defense while its not on the battlefield, and it also indicates that the battle enters the battlefield with that many defense counters on it (see rule 310.4b).'}
+			"Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
+			"Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
 					"Keyword Abilities" {abstract}
@@ -335,6 +345,7 @@ features
 									"Spell Surveil" {rule '701.25', doc 'To "surveil N" means to look at the top N cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.'}
 									"Spell Tap" 
 constraints
+	Loyalty => ((Loyalty >= 3) & (Loyalty <= 7))
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 3))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 10))
@@ -358,13 +369,20 @@ constraints
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	"Color Indicator White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
 	"Color Blue" => "Color Identity Blue"
+	"Color Indicator Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
 	"Color Black" => "Color Identity Black"
+	"Color Indicator Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
 	"Color Red" => "Color Identity Red"
+	"Color Indicator Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
 	"Color Green" => "Color Identity Green"
+	"Color Indicator Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
 	"Creature subtypes" => Creature
+	Loyalty => Planeswalker
+	Planeswalker => Loyalty

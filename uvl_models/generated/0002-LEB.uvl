@@ -6,10 +6,14 @@ features
 					"Card Types" {abstract, rule '205.2', doc 'The card types are artifact, battle, conspiracy, creature, dungeon, enchantment, instant, kindred, land, phenomenon, plane, planeswalker, scheme, sorcery, and vanguard. See section 3, "Card Types."'}
 						[1..2]
 							Artifact {rule '301', doc 'A player who has priority may cast an artifact card from their hand during a main phase of their turn when the stack is empty. Casting an artifact as a spell uses the stack. (See rule 601, "Casting Spells.")'}
+								optional
+									"Artifact subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										optional
+											Book 
 							Creature {rule '302', doc 'A player who has priority may cast a creature card from their hand during a main phase of their turn when the stack is empty. Casting a creature as a spell uses the stack. (See rule 601, "Casting Spells.")'}
 								mandatory
-									"Creature subtypes" {abstract, rule '205.3', observed_cardinality '1..2', doc 'A card can have one or more subtypes printed on its type line.'}
-										or
+									"Creature subtypes" {abstract, rule '205.3', doc 'A card can have one or more subtypes printed on its type line.'}
+										[1..3]
 											Angel 
 											Archer 
 											Assassin 
@@ -61,6 +65,7 @@ features
 											Shapeshifter 
 											Skeleton 
 											Soldier 
+											Sorcerer 
 											Specter 
 											Spider 
 											Spirit 
@@ -134,10 +139,14 @@ features
 						alternative
 							Integer "Toughness value" 
 							"Toughness Star" {value '*', rule '208.2', doc 'Rather than a fixed number, some creature cards have power and/or toughness that includes a star (*).'}
+			Loyalty {gameplay true, rule '209.1', doc 'Each planeswalker card has a loyalty number printed in its lower right corner. This indicates its loyalty while its not on the battlefield, and it also indicates that the planeswalker enters the battlefield with that many loyalty counters on it (see rule 306.5b).'}
+			Defense {gameplay true, rule '210.1', doc 'Each battle card has a defense number printed in its lower right corner. This indicates its defense while its not on the battlefield, and it also indicates that the battle enters the battlefield with that many defense counters on it (see rule 310.4b).'}
+			"Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
+			"Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
-					"Keyword Abilities" {abstract, observed_cardinality '1..2'}
-						or
+					"Keyword Abilities" {abstract}
+						[1..2]
 							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
 							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
 							Defender {rule '702.3', doc 'Defender is a static ability.'}
@@ -152,8 +161,8 @@ features
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
-							"Trigger Condition" {abstract, observed_cardinality '1..4'}
-								or
+							"Trigger Condition" {abstract}
+								[1..4]
 									"Trigger Beginning of upkeep" 
 									"Trigger Dies" 
 									"Trigger Casts a spell" 
@@ -174,8 +183,8 @@ features
 									"Trigger End of combat" 
 									"Trigger Is dealt damage" 
 									"Trigger Plays a land" 
-							"Triggered Effect" {abstract, observed_cardinality '1..3'}
-								or
+							"Triggered Effect" {abstract}
+								[1..3]
 									"Triggered Deal damage" 
 									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 									"Triggered Gain life" 
@@ -187,11 +196,11 @@ features
 									"Triggered Draw" 
 									"Triggered Grant abilities" 
 									"Triggered Put onto battlefield or library" 
+									"Triggered Untap" 
 									"Triggered Choose" 
 									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
 									"Triggered Prevent damage" 
-									"Triggered Untap" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
@@ -201,8 +210,8 @@ features
 									"Cost Tap this permanent" 
 									"Cost Remove counters" 
 									"Cost Sacrifice as a cost" 
-							"Activated Effect" {abstract, observed_cardinality '1..7'}
-								or
+							"Activated Effect" {abstract}
+								[1..7]
 									"Activated Deal damage" 
 									"Activated Add mana" 
 									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
@@ -213,17 +222,16 @@ features
 									"Activated Grant abilities" 
 									"Activated Becomes or animates" 
 									"Activated Put counters" 
+									"Activated Untap" 
 									"Activated Choose" 
 									"Activated Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 									"Activated Restrict" 
-									"Activated Untap" 
 									"Activated Additional turn or phase" 
 									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
 									"Activated Cast or play" 
 									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 									"Activated Draw" 
-									"Activated Other effect" 
 									"Activated Put onto battlefield or library" 
 									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
@@ -231,8 +239,8 @@ features
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
-							"Static Pattern" {abstract, observed_cardinality '1..4'}
-								or
+							"Static Pattern" {abstract}
+								[1..4]
 									"Static Affects other permanents" 
 									"Static Aura or equipment bonus" 
 									"Static Grants abilities" 
@@ -240,11 +248,10 @@ features
 									"Static Restriction" 
 									"Static Conditional" 
 									"Static Optional untap" 
-									"Static Other static" 
 									"Static Protection or hexproof grant" 
 									"Static Characteristic-defining" 
+									"Static Other static" 
 									"Static Permission" 
-									"Static Enters as a copy" 
 									"Static Control change" 
 									"Static Forced combat" 
 									"Static Mana or lands" 
@@ -254,18 +261,17 @@ features
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..4]
+								[1..3]
 									"Replacement Instead" 
 									"Replacement Would event" 
 									"Replacement As it enters" 
+									"Replacement Enters as a copy" 
 									"Replacement Skip" 
-									"Replacement Enters tapped" 
-									"Replacement Enters with counters" 
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
-							"Spell Effect" {abstract, observed_cardinality '1..6'}
-								or
+							"Spell Effect" {abstract}
+								[1..6]
 									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 									"Spell Deal damage" 
 									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}

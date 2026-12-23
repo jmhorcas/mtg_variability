@@ -48,13 +48,16 @@ package "Extraction module" {
         - _read_cards_from_csv(csv_path: Path) : list[dict]
     }
 
-    class MTGAPIClient {
-        {static} + get_all_expansions() : list[Set]
-        {static} + fetch_cards_from_expansion(set_code: str, retries: int) : list[Card]
+    interface CardDataProvider <<interface>>{
+        + get_expansions() : Sequence[Expansion]
+        + get_expansion(set_code: str) : Expansion
+        + get_cards(set_code: str) : Sequence[Card]
     }
 
+    class ScryfallBulkAdapter
+    class ScryfallApiAdapter
+
     class Transformers {
-        {static} + is_base_number(number: str) : bool
         {static} + to_hashable(value: Any) : Any
         {static} + clean_text(text: Any) : Any
         {static} + extract_product_features_from_card(card: Card) : dict
@@ -62,7 +65,9 @@ package "Extraction module" {
         {static} + extract_variants_from_cards(cards: Collection, properties: Sequence) : dict
     }
 
-    DownloadPipeline ..> MTGAPIClient : uses
+    CardDataProvider <|.. ScryfallBulkAdapter
+    CardDataProvider <|.. ScryfallApiAdapter
+    DownloadPipeline ..> CardDataProvider : uses
     DownloadPipeline ..> Transformers : uses
     VariantExtractionPipeline ..> Transformers : uses
 }

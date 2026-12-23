@@ -49,7 +49,7 @@ def _mana_value(weights):
 
 
 def _accepts(model, selected):
-    config = {f.name: False for f in model.get_features() if not f.is_numerical()}
+    config = {f.name: False for f in model.get_features()}   # numeric ones too (absent = free for Z3)
     config.update(selected)
     op = Z3SatisfiableConfiguration()
     op.set_configuration(Configuration(config))

@@ -1,6 +1,7 @@
 """Derived cross-tree constraints for MTG feature models."""
 
 from mtg_variability.feature_model.constraints.rules import (
+    CharacteristicOwnerRule,
     BasicLandRule,
     ColorIdentityRule,
     ConstraintRule,
@@ -12,6 +13,7 @@ from mtg_variability.feature_model.constraints.rules import (
 )
 
 __all__ = [
+    "CharacteristicOwnerRule",
     "BasicLandRule",
     "ColorIdentityRule",
     "ConstraintRule",

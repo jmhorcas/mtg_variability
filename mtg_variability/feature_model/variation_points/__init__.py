@@ -20,6 +20,9 @@ from mtg_variability.feature_model.variation_points.power_toughness import (
 from mtg_variability.feature_model.variation_points.structural import (
     StructuralVariationPointBuilder,
 )
+from mtg_variability.feature_model.variation_points.symbolic_number import (
+    SymbolicNumberVariationPointBuilder,
+)
 from mtg_variability.feature_model.variation_points.type_system import (
     TypeVariationPointBuilder,
 )
@@ -32,5 +35,6 @@ __all__ = [
     "NumericVariationPointBuilder",
     "PowerToughnessVariationPointBuilder",
     "StructuralVariationPointBuilder",
+    "SymbolicNumberVariationPointBuilder",
     "TypeVariationPointBuilder",
 ]

@@ -1,10 +1,10 @@
-"""Build the static web app (``site/``) that explores all feature models.
+"""Build the static web app (``docs/``) that explores all feature models.
 
     python build_site.py            # needs Phase 3 and Phase 4 outputs
-    python -m http.server -d site   # or just open site/index.html
+    python -m http.server -d docs   # or just open docs/index.html
 
 The site is fully static and offline (no CDN, no server code): data lives in
-``site/data/*.js`` and charts are plain SVG that can be exported (SVG button,
+``docs/data/*.js`` and charts are plain SVG that can be exported (SVG button,
 PDF through the browser print dialog).
 """
 
@@ -20,7 +20,7 @@ from flamapy.metamodels.fm_metamodel.transformations import UVLReader
 
 from mtg_variability.analysis.points import group_kind
 from mtg_variability.config import PipelineConfig
-from mtg_variability.utils.expansion_files import split_stem
+from mtg_variability.utils.expansion_files import prune_stale, split_stem
 
 ASSETS = Path(__file__).parent / "webapp"
 DOC_LIMIT = 500
@@ -61,7 +61,7 @@ def read_csv(path: Path) -> list[dict]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=Path("config.toml"))
-    parser.add_argument("--output", type=Path, default=Path("site"))
+    parser.add_argument("--output", type=Path, default=Path("docs"))
     parser.add_argument("--no-trees", action="store_true", help="Skip per-expansion trees (smaller site).")
     args = parser.parse_args(argv)
 
@@ -86,6 +86,7 @@ def main(argv=None) -> int:
         "dictionary": read_csv(analysis / "data_dictionary.csv"),
     })
 
+    written: set[str] = set()
     if not args.no_trees:
         for path in sorted(config.uvl_output_dir.glob("*.uvl")):
             model = UVLReader(str(path)).transform()
@@ -96,6 +97,10 @@ def main(argv=None) -> int:
                 "constraints": [c.ast.pretty_str() for c in model.get_constraints()],
             }
             write_js(data / "trees" / f"{path.stem}.js", f"(window.TREES=window.TREES||{{}})['{path.stem}']", tree)
+            written.add(f"{path.stem}.js")
+    removed = prune_stale(data / "trees", "js", written)
+    if removed:
+        print(f"Removed {len(removed)} trees of models that no longer exist")
 
     print(f"Site written to {site} (open {site / 'index.html'})")
     return 0

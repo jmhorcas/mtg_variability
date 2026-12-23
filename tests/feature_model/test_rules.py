@@ -12,9 +12,9 @@ from fm_helpers import categorical, numeric, spec
 
 
 def _accepts(model, selected):
-    """Closed-world check: unlisted Boolean features are deselected."""
+    """Closed-world check: every unlisted feature (numeric ones too) is deselected."""
     configuration = {
-        f.name: False for f in model.get_features() if not f.is_numerical()
+        f.name: False for f in model.get_features()
     }
     configuration.update(selected)
     operation = Z3SatisfiableConfiguration()

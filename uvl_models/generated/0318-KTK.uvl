@@ -124,6 +124,10 @@ features
 					Toughness {abstract, gameplay true}
 						mandatory
 							Integer "Toughness value" 
+			Integer Loyalty {gameplay true, rule '209.1', doc 'Each planeswalker card has a loyalty number printed in its lower right corner. This indicates its loyalty while its not on the battlefield, and it also indicates that the planeswalker enters the battlefield with that many loyalty counters on it (see rule 306.5b).'}
+			Defense {gameplay true, rule '210.1', doc 'Each battle card has a defense number printed in its lower right corner. This indicates its defense while its not on the battlefield, and it also indicates that the battle enters the battlefield with that many defense counters on it (see rule 310.4b).'}
+			"Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
+			"Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
 					"Keyword Abilities" {abstract}
@@ -147,10 +151,6 @@ features
 							"Double Strike" {rule '702.4', doc 'Double strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
 							Landwalk {rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
 							Reach {rule '702.17', doc 'Reach is a static ability.'}
-					"Ability Words" {abstract}
-						alternative
-							Ferocious 
-							Raid 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
@@ -301,6 +301,7 @@ features
 									"Spell Surveil" {rule '701.25', doc 'To "surveil N" means to look at the top N cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.'}
 									"Spell Tap" 
 constraints
+	Loyalty => ((Loyalty >= 4) & (Loyalty <= 4))
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 4))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 9))
@@ -334,3 +335,5 @@ constraints
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
 	"Creature subtypes" => Creature
+	Loyalty => Planeswalker
+	Planeswalker => Loyalty

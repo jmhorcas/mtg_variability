@@ -35,6 +35,7 @@ from mtg_variability.analysis.z3_count import z3_count
 from mtg_variability.config import PipelineConfig
 from mtg_variability.feature_model.builder import FeatureModelBuilder
 from mtg_variability.feature_model.merging import merge_specifications
+from mtg_variability.feature_model.settings import FeatureModelSettings
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
 from mtg_variability.feature_model.validation import read_cards
 from mtg_variability.rules import ComprehensiveRules
@@ -137,7 +138,11 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
                   if r.get("against") in ("", r["expansion_code"], None)}
 
     template = UVLReader(str(config.uvl_template_path)).transform()
-    cumulative_builder = FeatureModelBuilder(template, strip=("doc", "rule"))
+    settings = FeatureModelSettings.from_report(config)     # same scope as the Phase 3 models
+    cumulative_builder = FeatureModelBuilder(
+        template, strip=("doc", "rule"),
+        included_categories=settings.included_categories, exclude_features=settings.exclude_features,
+    )
     loader = SpecificationLoader(config.variability_dir)
     merged_spec: dict[str, Any] | None = None
     seen_configs: set[str] = set()

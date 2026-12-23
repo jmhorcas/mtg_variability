@@ -31,6 +31,7 @@ class PipelineConfig:
     analysis_dir: Path | None = None
     scryfall: dict[str, Any] = field(default_factory=dict)
     set_types: tuple[str, ...] = ()
+    feature_model: dict[str, Any] = field(default_factory=dict)
 
     @classmethod
     def from_toml(cls, config_path: Path) -> PipelineConfig:
@@ -157,6 +158,7 @@ class PipelineConfig:
             analysis_dir=analysis_dir,
             scryfall=dict(raw_config.get("scryfall", {})),
             set_types=tuple(raw_config.get("scope", {}).get("set_types", ())),
+            feature_model=dict(raw_config.get("feature_model", {})),
         )
 
     @staticmethod

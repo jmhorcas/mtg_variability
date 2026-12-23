@@ -19,7 +19,15 @@ uvl_template_path = "uvl_models/templates/mtg_card.uvl"
 [scope]
 # Phases 2-4 analyse only these Scryfall set types (empty = every downloaded set).
 # e.g. ["expansion"], ["core", "expansion"]. Overridden by --set-types.
-set_types = []
+set_types = ["core", "expansion"]
+
+[feature_model]
+# Variation points that appear in the feature models.
+# Categories: "functional" (affects gameplay), "collection" (rarity...), "presentation" (border, watermark).
+include_categories = ["functional"]
+# Features to leave out, at any level (run `python phase3_featuremodel.py --list-features`).
+# e.g. ["Layout", "Color Identity", "Replacement Effects", "Supertypes", "Keyword Abilities"]
+exclude_features = []
 
 [scryfall]
 # Phase 1 data source. Scryfall asks to use the daily bulk files for large

@@ -145,7 +145,16 @@ def _build_extractor_registry(config: PipelineConfig) -> ExtractorRegistry:
     registry.register(
         TypeSystemExtractor(taxonomy=taxonomy)
     )
+    registry.register(
+        MultiValueExtractor(attribute="color_indicator")      # CR 204
+    )
     registry.register(PowerToughnessExtractor())
+    # Other numeric characteristics printed on some cards (a point is emitted
+    # only in expansions where at least one card has the value).
+    registry.register(NumericExtractor(attribute="loyalty", point_name="loyalty"))                # CR 209
+    registry.register(NumericExtractor(attribute="defense", point_name="defense"))                # CR 210
+    registry.register(NumericExtractor(attribute="hand", point_name="hand_modifier"))             # CR 211
+    registry.register(NumericExtractor(attribute="life", point_name="life_modifier"))             # CR 212
     registry.register(
         ManaCostExtractor(attribute="mana_cost")
     )

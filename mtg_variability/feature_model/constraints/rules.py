@@ -233,6 +233,45 @@ class ColorIdentityRule:
         return constraints
 
 
+class CharacteristicOwnerRule:
+    """Characteristics printed only on some card types.
+
+    * loyalty: "a characteristic only planeswalkers have" (306.5) and every
+      planeswalker card has it (209.1);
+    * defense: every battle card has it (210.1) and only battles (310.4);
+    * hand / life modifier: every vanguard card has them (211.1, 212.1).
+
+    Each rule is emitted only when both features exist in the model.
+    """
+
+    # (characteristic feature, owning card type, owner => characteristic too?)
+    PAIRS = (
+        ("Loyalty", "Planeswalker", True),
+        ("Defense", "Battle", True),
+        ("Hand Modifier", "Vanguard", True),
+        ("Life Modifier", "Vanguard", True),
+    )
+
+    def derive(self, model: FeatureModel) -> list[Constraint]:
+        constraints: list[Constraint] = []
+
+        for characteristic, owner, owner_has_it in self.PAIRS:
+            if not _has(model, characteristic, owner):
+                continue
+            slug = characteristic.replace(" ", "_").lower()
+            constraints.append(h.constraint(
+                f"{slug}_only_on_{owner.lower()}",
+                h.implies(h.feature(characteristic), h.feature(owner)),
+            ))
+            if owner_has_it:
+                constraints.append(h.constraint(
+                    f"{owner.lower()}_has_{slug}",
+                    h.implies(h.feature(owner), h.feature(characteristic)),
+                ))
+
+        return constraints
+
+
 class SharedSubtypesRule:
     """Rule 205.3k: spell types belong to instants and sorceries."""
 
@@ -271,4 +310,5 @@ def default_rules() -> tuple[ConstraintRule, ...]:
         BasicLandRule(),
         ColorIdentityRule(),
         SharedSubtypesRule(),
+        CharacteristicOwnerRule(),
     )

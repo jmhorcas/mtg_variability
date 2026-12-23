@@ -103,6 +103,12 @@ class TextRuleClassifier:
                 self._keywords.setdefault(alias, self._keywords[target.casefold()])
         self._ordered = sorted(self._keywords, key=len, reverse=True)
         self._actions = self._action_catalog(keyword_actions)
+        self._action_names = {self._norm(a).strip().casefold() for a in keyword_actions}
+
+    def knows_keyword(self, name: str) -> bool:
+        """True if ``name`` is a keyword ability/action the classifier recognises."""
+        key = self._norm(name).strip().casefold()
+        return key in self._keywords or key in self._action_names
 
     @staticmethod
     def _norm(text: str) -> str:

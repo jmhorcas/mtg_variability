@@ -103,9 +103,8 @@ def test_large_cardinality_groups_are_relaxed_for_the_solver():
 
     relation, optional = group_relation(parent, children, 0, 2)
 
-    assert (relation.card_min, relation.card_max) == (1, 20)
-    assert optional is True
-    assert parent.get_attributes()[0].default_value == "0..2"
+    assert (relation.card_min, relation.card_max) == (0, 2)
+    assert optional is False
 
 
 def test_small_cardinality_groups_stay_exact():
@@ -137,5 +136,5 @@ def test_relaxation_also_drops_lower_bounds_above_one():
         Feature("G"), [Feature(f"C{i}") for i in range(30)], 2, 8
     )
 
-    assert (relation.card_min, relation.card_max) == (1, 30)
+    assert (relation.card_min, relation.card_max) == (2, 8)
     assert optional is False

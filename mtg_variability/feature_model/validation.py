@@ -78,6 +78,9 @@ class CardConfigurationEncoder:
         self._mana(record, selected, values)
         self._power_toughness(record, selected, values)
         self._text_rules(record, selected, values)
+        for column, base in (("loyalty", "Loyalty"), ("defense", "Defense"),
+                             ("hand", "Hand Modifier"), ("life", "Life Modifier")):
+            self._characteristic(record, column, base, selected, values)
 
         layout = (record.get("layout") or "").strip()
         if layout in self._features:
@@ -93,18 +96,21 @@ class CardConfigurationEncoder:
     def encode(self, record: CardRecord) -> dict[str, bool | int | float]:
         """Closed-world configuration: every Boolean feature is explicit.
 
-        The Z3 plugin treats absent features as *unconstrained*, so every
-        Boolean feature is given explicitly. Numerical features are only
-        given when selected.
+        The Z3 plugin treats absent features as *unconstrained* (the solver may
+        select them), so every feature is given explicitly: ``True``/the value when
+        the card selects it, ``False`` otherwise (numeric ones included).
         """
         chosen = self.selection(record)
         configuration: dict[str, bool | int | float] = {}
         for name, feature in self._features.items():
-            if feature.is_numerical():
-                if name in chosen:
-                    configuration[name] = chosen[name]
+            if name in chosen:
+                configuration[name] = chosen[name]
             else:
-                configuration[name] = name in chosen
+                # An unselected numeric feature must be given False too: if it is
+                # omitted the solver is free to *select* it, which would accept
+                # cards that lack a required characteristic (e.g. a battle
+                # without defense). Giving 0 instead would be wrong (selected, value 0).
+                configuration[name] = False
         return configuration
 
     # -- helpers -----------------------------------------------------------
@@ -146,7 +152,8 @@ class CardConfigurationEncoder:
                 index += 1
 
     def _colors(self, record: CardRecord, selected: set[str]) -> None:
-        for column, point in (("colors", "colors"), ("color_identity", "color_identity")):
+        for column, point in (("colors", "colors"), ("color_identity", "color_identity"),
+                              ("color_indicator", "color_indicator")):
             for symbol in _as_list(record.get(column)):
                 name = naming.color_variant_name(point, symbol)
                 if name in self._features:
@@ -205,6 +212,31 @@ class CardConfigurationEncoder:
             if special in self._features:
                 selected.add(special)
 
+    def _characteristic(
+        self,
+        record: CardRecord,
+        column: str,
+        base: str,
+        selected: set[str],
+        values: dict[str, int | float],
+    ) -> None:
+        """Loyalty, defense, hand/life modifier: number, half or symbolic value."""
+        raw = (record.get(column) or "").strip()
+        if not raw or base not in self._features:
+            return
+        try:
+            split = split_number(raw)
+        except ValueError:
+            split = None
+        # With symbolic values in the data the Integer is "<base> value".
+        numeric_base = f"{base} value" if f"{base} value" in self._features else base
+        if split is not None:
+            self._assign(numeric_base, split.integer, split.half, selected, values)
+        else:
+            special = naming.special_value_name(base, raw)
+            if special in self._features:
+                selected.add(special)
+
     def _text_rules(
         self,
         record: CardRecord,
@@ -238,7 +270,9 @@ class CardConfigurationEncoder:
                     selected.add(name)
 
         for category, ability in profile.categories.items():
-            selected.add(naming.text_point_name(category))
+            category_feature = naming.text_point_name(category)
+            if category_feature in self._features:      # may be excluded from the model
+                selected.add(category_feature)
             count = naming.text_point_name(f"{category}_count")
             self._assign(count, ability.count, False, selected, values)
             for group, variants in ability.groups.items():

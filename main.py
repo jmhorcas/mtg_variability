@@ -6,6 +6,7 @@ one), so any subset can be run::
     python main.py                    # phases 2 and 3 (offline)
     python main.py --phases 1 2 3     # include the download
     python main.py --phases 3 --validate
+    python main.py --phases 2 3 4 --set-types expansion
 """
 
 from __future__ import annotations
@@ -25,8 +26,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--config", type=Path, default=Path("config.toml"))
     parser.add_argument(
-        "--phases", type=int, nargs="+", choices=(1, 2, 3), default=[2, 3],
-        help="Phases to run (default: 2 3; phase 1 needs network access).",
+        "--phases", type=int, nargs="+", choices=(1, 2, 3, 4), default=[2, 3],
+        help="Phases to run (default: 2 3; phase 1 needs network access; 4 = analysis).",
     )
     parser.add_argument(
         "--set-types", nargs="+", metavar="TYPE",
@@ -59,9 +60,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         from phase3_featuremodel import Phase3Options, run_phase3, validate_outputs
 
         paths = run_phase3(args.config, Phase3Options(set_types=args.set_types))
-        if args.validate and not validate_outputs(config, paths):
+        if args.validate and not validate_outputs(config, paths, set_types=args.set_types):
             logger.error("Some observed cards are not covered by the models.")
             return 1
+
+    if 4 in args.phases:
+        from mtg_variability.analysis.phase4 import Phase4Options, run_phase4
+
+        run_phase4(
+            args.config,
+            Phase4Options(set_types=tuple(args.set_types) if args.set_types else None),
+        )
 
     return 0
 

@@ -46,7 +46,7 @@ def find_prefixed(directory: Path, code: str, extension: str) -> Path | None:
 def prune_stale(directory: Path, extension: str, keep: set[str]) -> list[str]:
     """Delete ``*.extension`` files of ``directory`` that were not just produced.
 
-    After the expansion list changes (another data source, new sets) old files
+    After the expansion list changes (e.g. new sets) old files
     would otherwise stay next to the new ones and be loaded as if current.
     """
     removed = []

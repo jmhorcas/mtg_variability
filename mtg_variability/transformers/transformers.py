@@ -11,9 +11,7 @@ from mtg_variability.extraction.models import Card, Expansion
 
 # Column names consumed by Phase 2 (name, layout, mana_cost, cmc, colors,
 # color_identity, type, text, power, toughness, rarity, border, watermark...)
-# are the same as before the move from mtgsdk to Scryfall, so Phases 2-4 do not
-# change. Scryfall-specific columns (keywords, oracle_id, type_line_full...) are
-# added at the end.
+# plus other Scryfall columns (keywords, oracle_id, type_line_full...).
 ALL_CARD_PROPERTIES = (
     "name",
     "layout",
@@ -34,6 +32,8 @@ ALL_CARD_PROPERTIES = (
     "power",
     "toughness",
     "loyalty",
+    "defense",
+    "color_indicator",
     "watermark",
     "border",
     "hand",
@@ -65,11 +65,6 @@ EXPANSION_PROPERTIES = (
     "card_count",
     "scryfall_id",
 )
-
-
-def is_base_number(number: str | None) -> bool:
-    """Return whether a collector number contains only digits."""
-    return number is not None and re.fullmatch(r"\d+", number) is not None
 
 
 def clean_text(value: Any) -> Any:

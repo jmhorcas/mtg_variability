@@ -119,6 +119,8 @@ def card_to_attributes(card: Mapping[str, Any]) -> dict[str, Any]:
         "power": _non_empty_or_front(card, "power") or "",
         "toughness": _non_empty_or_front(card, "toughness") or "",
         "loyalty": _non_empty_or_front(card, "loyalty") or "",
+        "defense": _non_empty_or_front(card, "defense") or "",
+        "color_indicator": _list_text(_non_empty_or_front(card, "color_indicator")),
         "watermark": front.get("watermark") or card.get("watermark") or "",
         "border": card.get("border_color") or "",
         "hand": card.get("hand_modifier") or "",

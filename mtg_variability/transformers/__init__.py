@@ -7,7 +7,6 @@ from .transformers import (
     clean_text,
     extract_expansion_info,
     extract_product_features_from_card,
-    is_base_number
 )
 
 __all__ = [

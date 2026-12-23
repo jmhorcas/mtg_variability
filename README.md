@@ -1,188 +1,371 @@
 # MTG Variability: Software Product Line analysis of Magic: The Gathering
 
-Formal variability analysis of MTG cards with Software Product Line
-engineering. Cards are *products*; the output is a dataset of **UVL feature
-models** (one per expansion plus a global one) ready for Flamapy / Z3.
+Formal analysis of the variability of *Magic: The Gathering* cards with Software
+Product Line (SPL) engineering. Cards are the *products*; the result is a dataset of
+**UVL feature models** (one per expansion plus a global one) that can be analysed
+with Flamapy and the Z3 SMT solver, and the data to study how complex the game is
+and how it has evolved.
 
-> Why every design choice was made: [`doc/DESIGN_DECISIONS.md`](doc/DESIGN_DECISIONS.md).
+* Design decisions and their rationale: [`doc/DESIGN_DECISIONS.md`](doc/DESIGN_DECISIONS.md)
+  (Spanish).
+* Index of this file: [Pipeline](#pipeline) · [Install](#installation) ·
+  [Quick start](#quick-start) · [Configuration](#configuration-configtoml) ·
+  [Scripts and options](#scripts-and-options) · [Outputs](#outputs) ·
+  [What a model contains](#what-a-model-contains) · [Recipes](#recipes) ·
+  [Troubleshooting](#troubleshooting) · [Project layout](#project-layout)
 
-## Phases
+## Pipeline
 
-| Phase | Entry point | Input | Output |
-|-------|-------------|-------|--------|
-| 1. Data | `phase1_download.py` | **Scryfall** (bulk data or API) | `data/cards/<NNNN>-<CODE>-<name>.csv` (one per expansion) |
-| 2. Variability | `phase2_variability.py` | CSVs + Comprehensive Rules | `data/variability/<CODE>.json` |
-| 3. Feature models | `phase3_featuremodel.py` | JSON + expert template | `uvl_models/generated/<NNNN>-<CODE>.uvl`, `ALL_EXPANSIONS.uvl` |
-| 4. Analysis | `phase4_analysis.py` | UVL models + CSVs | `data/analysis/*.csv`, `summary.json` |
-| (figures) | `phase4_plots.py` | analysis CSVs | `data/analysis/figures/*.svg/.pdf` |
-| (web app) | `build_site.py` | everything above | `site/` (static, open `index.html`) |
-
-Files keep the Phase 1 order as a prefix (`0001-LEA.json`, `0001-LEA.uvl`), so
-sorting by name sorts by expansion order. Unprefixed files are still read.
-
-```bash
-pip install -r requirements.txt          # flamapy 2.9.0.dev0 + Z3 plugin
-python phase1_download.py --limit-sets 3 # first trial: 3 sets (set [scryfall] contact in config.toml!)
-python phase1_download.py                # all sets, Scryfall bulk data (recommended)
-python phase1_download.py --source api   # /cards/search set by set (slower, 2 requests/s)
-python phase1_download.py --clean        # move data from the old mtgsdk download aside first
-python main.py --phases 2 3 --set-types expansion   # only sets of type "expansion" (also core, masters...)
-python scripts/dataset_stats.py          # how many expansions / printings / oracle cards were downloaded
-python main.py                           # phases 2 and 3 (offline, ~1 min)
-python main.py --phases 3 --validate     # + Z3 coverage check
-python phase3_featuremodel.py --expansion LEA --validate
-python phase3_featuremodel.py --include-categories functional collection
-python phase3_featuremodel.py --no-outliers          # or --outlier-k 2.5
-python phase3_featuremodel.py --no-doc               # no 'doc' attribute
-python phase3_featuremodel.py --no-rule              # no 'rule' (and no 'doc')
-python phase3_featuremodel.py --no-compact           # one block per relation
-python phase3_featuremodel.py --verify-read          # re-read every file with UVLReader
-python phase3_featuremodel.py --validate-only --validate-sample 10 [--index-range 1 300]
-python phase3_featuremodel.py --validate-only --global-only --global-cards 1
-python phase4_analysis.py [--card-level] [--cumulative-step 10] [--z3-limit 2000]
-python phase4_plots.py [--x year|order] [--yscale log|linear] [--formats svg pdf png]
-python build_site.py && python -m http.server -d site   # or open site/index.html
-python -m pytest
+```
+Scryfall ──► Phase 1 ──► data/cards/NNNN-CODE-Name.csv      one CSV per set, ordered
+                              │
+        Comprehensive Rules   ▼
+        + taxonomy ───────► Phase 2 ──► data/variability/NNNN-CODE.json   variation points
+                              │
+        expert template       ▼
+        mtg_card.uvl ─────► Phase 3 ──► uvl_models/generated/NNNN-CODE.uvl + ALL_EXPANSIONS.uvl
+                              │                 (+ Z3 validation report)
+                              ▼
+                           Phase 4 ──► data/analysis/*.csv  ──► phase4_plots.py ► figures (SVG/PDF)
+                                                            └─► build_site.py   ► static web app
 ```
 
-`config.toml` holds the paths (cards, JSON, templates, taxonomy and the
-Comprehensive Rules text file).
+Each phase only reads the files written by the previous one, so any phase can be
+re-run alone. The `NNNN` prefix is the chronological order of the expansions.
 
-## Phase 1: Scryfall
-
-`mtgsdk` is no longer maintained; Phase 1 now reads [Scryfall](https://scryfall.com/docs/api).
-
-* **Bulk data (default)**: Scryfall asks to use its daily bulk files for large
-  downloads. `default_cards` (~0.5 GB, every print) is downloaded once, streamed
-  and split into one small file per set (`data/scryfall/`). Scryfall now offers
-  it as JSON Lines (`jsonl_download_uri`); the older JSON array (`download_uri`)
-  and gzip are also understood. Files on
-  `*.scryfall.io` have no rate limit.
-* **API mode** (`--source api`): one paginated `/cards/search` per set
-  (`unique=prints`). Limits are enforced: 2 requests/s on search, 10/s elsewhere,
-  a 30 s wait after HTTP 429, and a descriptive `User-Agent` + `Accept` header
-  (Scryfall blocks generic ones: set `contact` in `[scryfall]`).
-* Sets are ordered by release date (ties by code) and numbered `0001`, `0002`...
-  Tokens/memorabilia sets, and tokens/emblems/art-series cards are excluded by
-  default; digital-only cards are kept. All of it is configurable in `[scryfall]`.
-* One row per card with the **same column names as before** (so Phases 2-4 do
-  not change) plus Scryfall columns (`keywords`, `oracle_id`, `type_line_full`,
-  `set_type`...). For multi-face cards (split, transform, modal, adventure...)
-  `type`, `mana_cost`, power/toughness and colors come from the card or, if
-  absent, from the **front face**; `text` joins the Oracle text of all faces.
-* If `data/cards` holds files from another source, Phase 1 refuses to mix them
-  (use `--clean`, which moves the old data and its derived outputs to
-  `data/backup_previous_source/`). Phases 2 and 3 remove stale files when they
-  rebuild everything.
-
-> The Scryfall code was tested with simulated responses (no network access
-> was available while writing it). Run `python phase1_download.py --limit-sets 3`
-> first.
-
-## Analysing only some kinds of sets
-
-Phase 1 downloads every set; Phases 2-4 can be restricted by Scryfall `set_type`
-(`core`, `expansion`, `masters`, `commander`, `promo`, `alchemy`, `box`, `funny`...)
-without downloading again:
+## Installation
 
 ```bash
-python phase2_variability.py --all --set-types expansion
-python phase3_featuremodel.py --set-types expansion      # the global model uses only those
-python phase4_analysis.py --set-types expansion
-python main.py --phases 2 3 --set-types core expansion   # or set it permanently in [scope] of config.toml
+pip install -r requirements.txt     # flamapy 2.9.0.dev0 (+ Z3 plugin), requests, matplotlib...
+python -m pytest                    # ~350 tests, a few seconds
 ```
 
-The filtered run **removes** the JSON/UVL files of the other types from the
-output folders (they can be regenerated). To keep both datasets, use a second
-`config.toml` with other `variability_dir`, `uvl_output_dir` and `analysis_dir`.
+Python 3.12+ was used. The pinned Flamapy version matters: older ones write
+unquoted names in constraints that cannot be read back.
 
-## Output format and reports
+## Quick start
 
-* UVL files are written with **compact relations** (`UVLWriter.set_compact_relations(True)`)
-  and are **pure ASCII** (see design notes: typographic quotes, dashes and `∞`
-  are transliterated; `"` and `.` never appear in feature names, `'` never in
-  attribute strings), so they read the same with any locale/encoding.
-* Timings measured with `utils.Timer` are stored in `data/reports/phase3_timings.csv`
-  and `phase4_timings.csv` (`phase,scope,step,seconds,details`; steps: load,
-  build, write, verify_read, validate, count_space, observe_cards...).
+```bash
+# 1. Edit config.toml:  [scryfall] contact = "you@example.org"   (Scryfall asks for it)
+python phase1_download.py --limit-sets 3    # trial run: first 3 sets
+python phase1_download.py                   # everything (bulk data, ~0.5 GB, a few minutes)
+python main.py --phases 2 3 --validate      # variation points, models, Z3 check
+python main.py --phases 4                   # analysis datasets
+python phase4_plots.py                      # figures in data/analysis/figures/
+python build_site.py                        # web app in docs/ (open docs/index.html)
+```
 
-## Phase 4 outputs (`data/analysis/`)
+### All sets, or only `core` and `expansion`?
 
-Column names are self-explanatory and **every column is described** in
-`data_dictionary.csv` (also in the web app, *Glossary* tab, and as tooltips).
-Configuration-space sizes are **exact integers** (`model_space`) plus their
-`a x 10^b` form (`model_space_sci`) and `log10`.
+Choose the sets in `config.toml`:
 
-| File | Content |
-|------|---------|
-| `expansions.csv` | per expansion: cards, distinct configurations observed, novelty, cards sharing a configuration (%), card complexity, model size, model space, **% of the model space observed**, % of model features used, **% of validated cards accepted by the model**, and the cumulative model of expansions 1..k |
-| `variation_points.csv` | per variation point of the global model: structural space, **space counted with the Z3 plugin** (small points), observed distinct configurations, % observed, cards using it |
-| `variation_point_evolution.csv` | the same observed counts expansion by expansion (cumulative) |
-| `top_level_space.csv` | space of each top-level point per expansion |
-| `feature_first_seen.csv` | first expansion (and year) using each feature |
-| `cards.csv` | (`--card-level`) one row per card |
-| `summary.json`, `chart_descriptions.json` | global figures; title and explanation of every chart |
+```toml
+[scope]
+set_types = []                       # every downloaded set
+# set_types = ["core", "expansion"]  # only core sets and expansions
+```
 
-The model space is the exact number of configurations allowed by the tree and
-by the numeric domains (**upper bound**: cross-tree constraints are not applied).
-The flamapy Z3 plugin enumerates configurations (~200 per second), so it counts
-small variation points *with* their constraints and cross-checks the counter
-(`z3_matches_structural`); the full model (10^400) is counted structurally.
+Then run everything after the download again (Phase 1 is **not** needed: it always
+downloads every set):
+
+```bash
+python main.py --phases 2 3 --validate      # leave out --validate to skip the Z3 check
+python main.py --phases 4
+python phase4_plots.py
+python build_site.py
+```
+
+The commands are the same in both cases. What happens to the previous results:
+
+| Location | When you run it again |
+|----------|-----------------------|
+| `data/cards`, `data/expansions` | Not touched |
+| `data/variability`, `uvl_models/generated` | Sets in scope are overwritten; files of the other sets are **deleted**. `ALL_EXPANSIONS.uvl` is built only from the sets in scope |
+| `data/analysis` | Overwritten |
+| `docs` | Overwritten; trees of models that no longer exist are **deleted** |
+
+Sets keep their Phase 1 number (`0001-LEA`...), so a filtered run has gaps in the numbering.
+To keep the previous results, copy those folders first, or use a second config file with
+other output folders (`--config`, plus `--output` in `build_site.py`).
+
+For a one-off run, `--set-types core expansion` in `main.py` overrides `config.toml`; use it
+in every `main.py` command. To go back to all sets, set `set_types = []`.
+
+---
+
+## Configuration (`config.toml`)
+
+All scripts take `--config PATH` (default `config.toml`). Command-line options
+**override** the file; the file overrides the built-in defaults. Relative paths
+are relative to the folder of `config.toml`.
+
+### `[paths]`
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `data_dir` | `data` | Root of the generated data |
+| `products_dir` | `data/cards` | Phase 1 output: one CSV per set |
+| `expansions_file` | `data/expansions/all_expansions.csv` | Catalog of sets (code, name, release date, set type...) |
+| `variability_dir` | `data/variability` | Phase 2 output: one JSON per set |
+| `taxonomy_path` | `mtg_variability/data/taxonomy.json` | Card types, supertypes, subtypes (built from the rules) |
+| `comprehensive_rules_path` | `mtg_variability/data/MagicCompRules 20261106.txt` | Official rules text: keywords, rule excerpts for `doc` |
+| `uvl_template_path` | `uvl_models/templates/mtg_card.uvl` | Expert template of the feature model |
+| `uvl_output_dir` | `uvl_models/generated` | Phase 3 output: the `.uvl` models |
+| `reports_dir` | `data/reports` | Timings, validation results, audits, Phase 3 settings |
+| `analysis_dir` | `data/analysis` | Phase 4 output: CSVs, figures |
+
+### `[scope]` — which sets Phases 2-4 analyse
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `set_types` | `[]` (all) | Only sets of these Scryfall types: `core`, `expansion`, `masters`, `commander`, `promo`, `alchemy`, `box`, `funny`, `duel_deck`, `masterpiece`, `draft_innovation`... Overridden by `--set-types`. |
+
+Phase 1 always downloads every set (minus `[scryfall] exclude_set_types`), so changing
+the scope never needs a new download. A filtered run **deletes** the JSON/UVL files of
+the other types from the output folders. Steps and details:
+[All sets, or only `core` and `expansion`?](#all-sets-or-only-core-and-expansion)
+
+### `[feature_model]` — which variation points appear in the models
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `include_categories` | `["functional"]` | Kinds of variability to model: `functional` (affects how the game is played), `collection` (rarity), `presentation` (border, watermark, ability words) |
+| `exclude_features` | `[]` | Features to leave out, **at any level**, by name. Excluding one removes its whole subtree and every constraint that mentioned it. See `phase3_featuremodel.py --list-features`. |
+
+Examples: `["Layout", "Color Identity"]`, `["Replacement Effects", "Supertypes"]`,
+`["Text Rules"]`. A name that never matches any feature is reported (typo check).
+Phase 3 saves the settings it used in `reports/phase3_settings.json` and Phase 4 reads
+them, so the cumulative models of the analysis have the same scope.
+
+*Ability words* are not functional (rule 207.2c: "no special rules meaning"), so
+they only appear when `"presentation"` is included.
+
+### `[scryfall]` — Phase 1 data source
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `source` | `"bulk"` | `"bulk"`: Scryfall's daily bulk file (recommended by Scryfall for large downloads, no rate limit). `"api"`: one paginated `/cards/search` per set (2 requests/s). |
+| `user_agent` | `"MTGVariability/1.0 (academic research)"` | Sent with every request; Scryfall blocks generic ones |
+| `contact` | `""` | E-mail or URL appended to the User-Agent. **Fill it in.** |
+| `bulk_type` | `"default_cards"` | `default_cards` (every print) or `all_cards` (every language) |
+| `cache_dir` | `data/scryfall` | Where the bulk file and its per-set split are cached |
+| `bulk_max_age_hours` | `24` | The cached bulk file is downloaded again when older than this |
+| `search_delay_seconds` | `0.5` | Pause between `/cards/search` calls (Scryfall limit: 2/s; lower values are rejected) |
+| `request_delay_seconds` | `0.1` | Pause between other API calls (limit: 10/s; lower values are rejected) |
+| `include_extras` | `true` | API mode: planes, schemes, vanguards... |
+| `include_tokens` | `false` | Keep tokens, emblems and art-series cards (not game cards) |
+| `include_digital` | `true` | Keep Arena/MTGO-only cards |
+| `exclude_set_types` | `["token", "memorabilia"]` | Sets of these types are not downloaded at all |
+| `languages` | `[]` (any) | e.g. `["en"]` |
+
+### `[inspection]` and `[logging]`
+
+| Key | Default | Meaning |
+|-----|---------|---------|
+| `[inspection] inspect_reports`, `print_reports` | `false` | Flags read by the legacy inspection helpers (`main_*.py`); the pipeline scripts ignore them |
+| `[logging] level` | `"INFO"` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
+| `[logging] file` | `""` | Also write the log to this file |
+
+---
+
+## Scripts and options
+
+### `phase1_download.py` — download from Scryfall
+
+| Option | Meaning |
+|--------|---------|
+| `--source {bulk,api}` | Override `[scryfall] source` |
+| `--sets CODE [CODE ...]` | Only these set codes (e.g. `LEA 2ED`) |
+| `--limit-sets N` | Only the first N sets (chronological): quick trial |
+| `--refresh` | Download again even if the CSV exists (already-downloaded sets are skipped otherwise) |
+
+Sets are ordered by release date (ties by code) and numbered `0001`,
+`0002`... Tokens/memorabilia sets and token/emblem/art-series cards are excluded by default.
+One row per printing, including Scryfall columns such as `keywords`,
+`oracle_id`, `type_line_full`, `set_type`, `defense` and `color_indicator`. For multi-face
+cards the type, mana cost, power/toughness and colors come from the card or, if it has none,
+from the **front face**; `text` joins the Oracle text of every face.
+
+### `phase2_variability.py [EXPANSION] [--all]` — variation points
+
+| Option | Meaning |
+|--------|---------|
+| `EXPANSION` | A set code (e.g. `LEA`) to process just that set |
+| `--all` | All sets; also **removes stale JSON files** of sets no longer in the catalog |
+| `--set-types TYPE ...` | Only sets of these types (overrides `[scope]`) |
+
+Extracts, per set: type line (types, supertypes, subtypes), mana cost components, mana value,
+colors, color identity, color indicator, layout, power/toughness (integers, halves, symbols),
+loyalty, defense, hand/life modifier, and the rules text (keywords, ability words and the
+triggered, activated, static, replacement and spell abilities with their patterns), plus
+rarity/border/watermark as non-functional points.
+
+### `phase3_featuremodel.py` — feature models
+
+| Option | Meaning |
+|--------|---------|
+| `--expansion CODE` | Only this set (no global model) |
+| `--set-types TYPE ...` | Only these set types; the global model is built from them only |
+| `--include-categories CAT ...` | `functional`, `collection`, `presentation` (overrides `[feature_model]`) |
+| `--exclude-features NAME ...` | Leave these features out (overrides `[feature_model]`; give none to clear) |
+| `--list-features` | Print the names that can be excluded and exit |
+| `--no-outliers` | Do not model numeric outliers apart (one Integer per value) |
+| `--outlier-k K` | Tukey fence multiplier for outliers (default 3) |
+| `--no-compact` | One block per relation in the UVL (default: compact) |
+| `--no-doc` | Do not write the `doc` attribute |
+| `--no-rule` | Do not write `rule` (and therefore not `doc`) |
+| `--verify-read` | Read every written file back with `UVLReader` and fail on any message |
+| `--validate` | After building, check with the Z3 plugin that each model accepts the observed cards |
+| `--validate-only` | Do not rebuild: validate the existing `.uvl` files |
+| `--validate-sample N` | Validate only ~N evenly spaced cards per set (faster) |
+| `--index-range A B` | With `--validate-only`: only sets whose order is between A and B |
+| `--global-only` | With `--validate-only`: only the global model |
+| `--global-cards N` | Cards per set used to validate the global model (default 1) |
+
+Writes `NNNN-CODE.uvl`, `ALL_EXPANSIONS.uvl`, `reports/phase3_timings.csv`,
+`reports/phase3_validation.csv` and `reports/phase3_settings.json`. UVL files are pure ASCII.
+
+### `phase4_analysis.py` — analysis datasets
+
+| Option | Meaning |
+|--------|---------|
+| `--set-types TYPE ...` | Only these set types (overrides `[scope]`) |
+| `--cumulative-step N` | Build the *cumulative* model (union of sets 1..k) every N sets. `1` = exact but slow (~20 min); `0` = skip |
+| `--z3-limit N` | Count variation points up to N configurations with the Z3 plugin (it enumerates ~200/s; `0` disables) |
+| `--card-level` | Also write `cards.csv` (one row per card) |
+| `--limit N` | Only the first N sets |
+
+### `phase4_plots.py` — figures
+
+| Option | Meaning |
+|--------|---------|
+| `--x {year,order}` | X axis: release year (default) or Phase 1 order |
+| `--yscale {log,linear}` | Log10 axes (default) or linear where the numbers fit (< 10^300) |
+| `--min-cards N` | Hide sets with fewer cards in per-set plots |
+| `--formats FMT ...` | `svg`, `pdf`, `png` (default `svg pdf`) |
+
+Every figure has its explanation printed under it and in `figures/captions.md`.
+
+### `build_site.py` — static web app
+
+| Option | Meaning |
+|--------|---------|
+| `--output DIR` | Output folder (default `docs`) |
+| `--no-trees` | Skip the per-set feature trees (much smaller site); existing ones are deleted |
+
+Open `docs/index.html` (or `python -m http.server -d docs`). Charts can be exported as SVG
+and PDF and have a log10 / linear axis switch.
+
+### `main.py` — run several phases
+
+| Option | Meaning |
+|--------|---------|
+| `--phases 1 2 3 4` | Phases to run (default `2 3`; phase 1 needs the network) |
+| `--set-types TYPE ...` | Restrict phases 2-4 |
+| `--validate` | After phase 3, run the Z3 validation |
+
+### Helper scripts (`scripts/`)
+
+| Script | Purpose |
+|--------|---------|
+| `dataset_stats.py [--csv FILE]` | How many sets, printings, Oracle cards and distinct names were downloaded, by set type and year |
+| `audit_mechanics.py [--limit N]` | Which Scryfall keywords, card types and subtypes the pipeline does **not** recognise, and the share of ability lines falling in "Other" buckets per year |
+| `benchmark_cardinality_groups.py [SIZES...]` | Time the Z3 translation of `[a..b]` groups (decides `RELAX_LARGE_GROUPS`) |
+
+The `main_*.py` files in the root (inspector, profiler, report...) are inspection helpers
+inherited from the original project; they are not part of the pipeline.
+
+---
+
+## Outputs
+
+| Location | Content |
+|----------|---------|
+| `data/cards/*.csv` | Cards of each set |
+| `data/expansions/all_expansions.csv` | Catalog of sets |
+| `data/variability/*.json` | Variation points per set |
+| `uvl_models/generated/*.uvl` | Feature models |
+| `data/reports/phase*_timings.csv` | Elapsed time of every step (measured with `utils.Timer`) |
+| `data/reports/phase3_validation.csv` | Cards checked / accepted per model (Z3) |
+| `data/reports/audit_*.csv` | Output of `audit_mechanics.py` |
+| `data/analysis/expansions.csv` | One row per set: cards, distinct configurations, novelty, card complexity, model size, **exact model space**, % observed, cumulative model |
+| `data/analysis/variation_points.csv` | Per variation point: space (structural and Z3), observed configurations, % |
+| `data/analysis/variation_point_evolution.csv`, `top_level_space.csv`, `feature_first_seen.csv` | Evolution and breakdowns |
+| `data/analysis/data_dictionary.csv` | Meaning of **every column** of the files above |
+| `data/analysis/figures/` | Figures and `captions.md` |
+| `docs/` | Static web app, published with GitHub Pages (generated: do not edit) |
+
+Configuration-space sizes are exact integers (`model_space`) plus a readable `a x 10^b`
+form and their `log10`. The structural count is an **upper bound**: cross-tree constraints
+are not applied. The Z3 plugin counts small points *with* their constraints and checks the
+counter.
 
 ## What a model contains
 
 ```
 MTG Card
   Type Line          supertypes / card types / subtypes (rule 205)
-  Mana Value         Integer (+ optional "Half"; outliers apart)
+  Mana Value         Integer (+ optional "Half"; outliers as an alternative)
   Layout, Colors, Color Identity
   [Mana Cost]        one Integer per component (Generic, White, ... Hybrid)
-  [Color Indicator]
-  [PowerToughness]   Integer + optional Half, or alternatives: Star,
-                     1 Plus Star, 2 Plus Star, Star Plus 1, 7 Minus Star ...
-  [Text Rules]       keyword abilities, ability words and, per category
-                     (triggered / activated / static / replacement / spell):
-                     a count plus groups of patterns (trigger condition,
-                     activation cost, effects...)
-  [Rarity, Border, Watermark]   only with --include-categories
+  [Color Indicator]  (204)
+  [PowerToughness]   Integer + optional Half, or alternatives: Star, 1 Plus Star, 7 Minus Star...
+  [Loyalty] [Defense] [Hand Modifier] [Life Modifier]   (209-212; tied to Planeswalker, Battle, Vanguard)
+  [Text Rules]       keyword abilities and, per category (triggered / activated / static /
+                     replacement / spell): a count plus groups of patterns
+  [Rarity, Border, Watermark]   only with the matching categories included
 ```
 
-Features carry `gameplay` (true/false), `rule` (Comprehensive Rules number)
-and `doc` (the official excerpt of that rule). Cross-tree constraints derive
-from the rules (mana value vs. cost, creature <=> power/toughness, colors in
-the color identity...).
+Features carry `gameplay` (true/false), `rule` (Comprehensive Rules number) and `doc` (the
+official excerpt of that rule). Cross-tree constraints are derived from the rules (mana
+value vs. cost, creature => power/toughness, planeswalker <=> loyalty, battle <=> defense,
+lands have no mana cost, colors enter the color identity, shared subtypes...).
 
-## Layout
+## Recipes
+
+```bash
+# Only "expansion" sets, lean models, everything checked
+python main.py --phases 2 3 4 --set-types expansion --validate
+
+# Models without documentation attributes, for a smaller file
+python phase3_featuremodel.py --no-doc --no-rule
+
+# Leave out the rules text and the layout
+python phase3_featuremodel.py --exclude-features "Text Rules" Layout
+
+# Re-validate a few cards per set without rebuilding
+python phase3_featuremodel.py --validate-only --validate-sample 10 --index-range 1 300
+
+# How up to date is the vocabulary?
+python scripts/audit_mechanics.py
+```
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---------|-------------|
+| Scryfall HTTP 403/429 | Missing/generic User-Agent, or too many requests: set `[scryfall] contact`; the client already waits 30 s after a 429 |
+| `no download link ... found for bulk type` | Scryfall changed its bulk-data format: the message lists the fields received |
+| `UVLReader` errors reading a model | Use the pinned Flamapy; the files are ASCII, so an encoding problem would be on the reading side |
+| Z3 never finishes translating a model | A large `[a..b]` group: they are relaxed to `or` on purpose (see `variation_points/cardinality.py`) |
+| A set type filter finds nothing | The catalog has no `type` column (incomplete or outdated): re-run Phase 1 |
+| Strange or missing new mechanics | Update the rules file and taxonomy; check with `scripts/audit_mechanics.py` |
+
+## Project layout
 
 ```
+phase1_download.py … phase4_plots.py, build_site.py, main.py   entry points
 mtg_variability/
-  rules/             Comprehensive Rules parser (excerpts, keywords 701/702)
-  variability/       phase 2: extractors (Strategy + registry), text_rules/
-                     (classifier + pattern catalogs), persistence
-  feature_model/     phase 3: builder, variation_points/, constraints/,
-                     integration/, documentation, outliers, merging,
-                     naming, validation
-uvl_models/templates/mtg_card.uvl   expert template (legacy drafts: legacy/)
-scripts/benchmark_cardinality_groups.py   Z3 cost of [a..b] groups
-doc/DESIGN_DECISIONS.md
+  extraction/        Phase 1: ports, Scryfall adapters (api, bulk), CSV persistence
+  variability/       Phase 2: extractors (Strategy + registry), text_rules/ classifier, taxonomy
+  feature_model/     Phase 3: builder, variation_points/, constraints/, integration, merging,
+                     naming, settings, validation, uvl_text
+  analysis/          Phase 4: counting, observed space, audit, Z3 counting, dictionary
+  rules/             Comprehensive Rules parser
+  utils/             Timer, timing reports, file naming, set types
+uvl_models/templates/mtg_card.uvl     expert template
+webapp/               sources of the static web app
+scripts/              helper scripts
+tests/                unit and integration tests
+doc/DESIGN_DECISIONS.md               design decisions and rationale
 ```
-
-## Validation status
-
-> The figures below, the models in `uvl_models/generated/`, `data/analysis/` and `site/` were produced from the **previous mtgsdk dataset**. Re-run the pipeline after downloading from Scryfall (`python phase1_download.py --clean && python main.py --phases 2 3 --validate`, then Phases 4/plots/site) to replace them.
-
-Every generated model is checked with the flamapy Z3 plugin
-(`Z3Satisfiable`, `Z3SatisfiableConfiguration`); each card is encoded as a
-closed-world configuration. Results are stored in
-`data/reports/phase3_validation.csv` (and feed Phase 4). Last run:
-773/773 models satisfiable; 5,419/5,420 sampled cards (10 per expansion)
-accepted by their own model; 605/610 by the global one. The only rejected
-cards have no recognizable card type (56 of 79,446 in the dataset: sticker
-sheets, Theros Hero cards, two Un-card oddities; see `doc/DESIGN_DECISIONS.md`).
-
-## Flamapy 3.0
-
-Large `[a..b]` groups are relaxed to `or` today because flamapy-z3 2.9 is
-exponential on them. See the migration notes in
-`mtg_variability/feature_model/variation_points/cardinality.py`
-(`RELAX_LARGE_GROUPS`).

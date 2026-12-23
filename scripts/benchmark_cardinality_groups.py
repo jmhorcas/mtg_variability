@@ -30,6 +30,11 @@ def translate(children: int, group: str = "[1..2]") -> float:
 
 
 if __name__ == "__main__":
-    sizes = [int(a) for a in sys.argv[1:]] or [4, 6, 8, 10]
+    import argparse
+
+    cli = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    cli.add_argument("sizes", nargs="*", type=int, default=[4, 6, 8, 10],
+                     help="Numbers of children to test (default 4 6 8 10).")
+    sizes = cli.parse_args().sizes
     for size in sizes:
         print(f"{size:>4} children  [1..2]: {translate(size):8.2f} s", flush=True)

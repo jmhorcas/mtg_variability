@@ -69,7 +69,7 @@ def test_rate_limit_settings_below_scryfall_limits_are_rejected():
     with pytest.raises(ValueError):
         ScryfallOptions(request_delay=0.05)
     with pytest.raises(ValueError):
-        ScryfallOptions(source="mtgsdk")
+        ScryfallOptions(source="unknown")
 
 
 def test_http_429_waits_the_lockout_and_retries():

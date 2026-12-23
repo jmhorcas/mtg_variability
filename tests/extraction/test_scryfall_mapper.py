@@ -95,3 +95,16 @@ def test_collector_numbers_have_natural_order():
     numbers = ["10", "2", "10a", "1", "\u2605"]
 
     assert sorted(numbers, key=collector_key) == ["1", "2", "10", "10a", "\u2605"]
+
+
+def test_defense_and_color_indicator_are_exported():
+    battle = F.card(id="b", name="Invasion of X", type_line="Battle \u2014 Siege", defense="5", layout="battle")
+    ancestral = F.card(id="c", name="Ancestral Vision", mana_cost="", cmc=0.0, type_line="Sorcery", color_indicator=["U"], colors=["U"])
+    dfc = F.card(id="d", layout="transform", name="Front // Back", cmc=2.0, type_line="Creature // Creature", card_faces=[
+        {"name": "Front", "type_line": "Creature", "mana_cost": "{1}{U}"},
+        {"name": "Back", "type_line": "Creature", "color_indicator": ["U"], "colors": ["U"]}])
+
+    assert card_to_attributes(battle)["defense"] == "5"
+    assert card_to_attributes(ancestral)["color_indicator"] == "['U']"
+    assert card_to_attributes(F.SERRA_ANGEL)["defense"] == "" and card_to_attributes(F.SERRA_ANGEL)["color_indicator"] == ""
+    assert card_to_attributes(dfc)["color_indicator"] == ""      # the indicator belongs to the back face
