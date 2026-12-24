@@ -145,6 +145,214 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -935,6 +1143,36 @@
         },
         {
           "category": "functional",
+          "missing_observations": 16,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 18,
+          "variants": [
+            {
+              "examples": [
+                "Zombie Master",
+                "Ravenous Squirrel"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Ravenous Squirrel"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -993,7 +1231,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1003,6 +1241,41 @@
                     "Oltec Matterweaver"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Oltec Matterweaver"
+                  ],
+                  "name": "Copy",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Oltec Matterweaver"
+                  ],
+                  "name": "Create",
                   "occurrences": 1
                 },
                 {
@@ -1071,7 +1344,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 7
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1084,16 +1357,16 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 7,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
                     "Gaea's Liege",
                     "Commander's Sphere",
-                    "Underworld Connections"
+                    "Rogue's Passage"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 5
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1106,14 +1379,10 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 4,
-                        "numeric_minimum": 1
+                        "numeric_minimum": 3
                       },
-                      "total_observations": 4,
+                      "total_observations": 3,
                       "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
                         {
                           "name": "3",
                           "occurrences": 2
@@ -1126,12 +1395,12 @@
                     }
                   ],
                   "examples": [
-                    "Zombie Master",
                     "Rogue's Passage",
-                    "Transmutation Font"
+                    "Transmutation Font",
+                    "Ravenous Squirrel"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1141,34 +1410,6 @@
                   ],
                   "name": "Sacrifice as a cost",
                   "occurrences": 3
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Underworld Connections"
-                  ],
-                  "name": "Pay life",
-                  "occurrences": 1
                 }
               ]
             },
@@ -1180,11 +1421,19 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 7,
+              "total_observations": 5,
               "variants": [
+                {
+                  "examples": [
+                    "Commander's Sphere",
+                    "Rogue's Passage"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 2
+                },
                 {
                   "child_points": [
                     {
@@ -1198,37 +1447,21 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 3,
+                      "total_observations": 2,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Commander's Sphere",
-                    "Underworld Connections",
                     "Ravenous Squirrel"
                   ],
                   "name": "Draw",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Commander's Sphere",
-                    "Rogue's Passage"
-                  ],
-                  "name": "Add mana",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Transmutation Font"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1281,13 +1514,6 @@
                 },
                 {
                   "examples": [
-                    "Zombie Master"
-                  ],
-                  "name": "Regenerate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Rogue's Passage"
                   ],
                   "name": "Restrict",
@@ -1310,7 +1536,7 @@
               ]
             }
           ],
-          "missing_observations": 11,
+          "missing_observations": 13,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -1328,10 +1554,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 1,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 5
+              "total_observations": 7
             },
             {
               "category": "functional",
@@ -1342,9 +1568,9 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
-              "total_observations": 5,
+              "total_observations": 7,
               "variants": [
                 {
                   "examples": [
@@ -1410,17 +1636,24 @@
                 },
                 {
                   "examples": [
-                    "Zombie Master",
+                    "Underworld Connections",
                     "Heirloom Blade"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Aura or equipment bonus",
                   "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Heirloom Blade"
+                    "Zombie Master"
                   ],
-                  "name": "Aura or equipment bonus",
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Costly Plunder"
+                  ],
+                  "name": "Alternative or additional cost",
                   "occurrences": 1
                 },
                 {
@@ -1436,11 +1669,18 @@
                   ],
                   "name": "Conditional",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Zombie Master"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 13,
+          "missing_observations": 11,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1471,8 +1711,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -1481,13 +1721,6 @@
                     "Darksteel Colossus"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Darksteel Colossus"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -1511,7 +1744,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 5
@@ -1525,7 +1758,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 5,
               "variants": [
@@ -1565,13 +1798,6 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Costly Plunder"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1671,13 +1897,6 @@
                 },
                 {
                   "examples": [
-                    "Costly Plunder"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Diabolic Tutor"
                   ],
                   "name": "Search",
@@ -1699,6 +1918,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 18
     },
     {

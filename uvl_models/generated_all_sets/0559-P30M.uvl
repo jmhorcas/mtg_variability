@@ -45,19 +45,19 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								or
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Add mana" 
+									"Activated Add mana" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[3]
-									"Static Mana or lands" 
-									"Static Permission" 
-									"Static Restriction" 
+									"Static Mana or lands" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Restriction" {pattern 1}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 3))
@@ -73,4 +73,13 @@ constraints
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	("Activated Abilities Count" + "Static Abilities Count") <= 1
+	Artifact => ! Creature
+	"Activated Abilities" => Artifact
+	"Color Identity" => Creature
+	Colors => Creature
+	"Static Abilities" => Creature

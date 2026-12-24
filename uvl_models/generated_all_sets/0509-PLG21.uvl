@@ -64,52 +64,57 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Delve {rule '702.66', doc 'Delve is a static ability that functions while the spell with delve is on the stack. "Delve" means "For each generic mana in this spells total cost, you may exile a card from your graveyard rather than pay that mana."'}
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Delve {pattern 1, rule '702.66', doc 'Delve is a static ability that functions while the spell with delve is on the stack. "Delve" means "For each generic mana in this spells total cost, you may exile a card from your graveyard rather than pay that mana."'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+					"Mana Symbols" {abstract}
+						[1..2]
+							"Text Symbol Red" 
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Attacks" 
-									"Trigger Deals combat damage" 
+									"Trigger Attacks" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
 							"Triggered Effect" {abstract}
 								or
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Lose life" 
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Lose life" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								or
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
-								[1..5]
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Add mana" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Put onto battlefield or library" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Activated Lose life" 
+								[1..4]
+									"Activated Add mana" {pattern 1}
+									"Activated Activate" {pattern 1, rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Lose life" {pattern 1}
 										mandatory
 											Integer "Activated Lose life Value" 
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Exile" 
-									"Activated Gain life" 
+									"Activated Exile" {pattern 1}
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
-									"Activated Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Activated Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Activated Scry Value" 
 					"Static Abilities" {abstract}
@@ -117,28 +122,27 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..4]
-									"Static Other static" 
-									"Static Alternative or additional cost" 
-									"Static Forced combat" 
-									"Static Mana or lands" 
-									"Static Permission" 
-									"Static Restriction" 
-									"Static Reveal or information" 
+									"Static Other static" {pattern 1}
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Forced combat" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Restriction" {pattern 1}
+									"Static Reveal or information" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..2]
-									"Replacement Enters tapped" 
-									"Replacement Instead" 
-									"Replacement Would event" 
+								alternative
+									"Replacement Enters tapped" {pattern 1}
+									"Replacement Instead" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[2]
-									"Spell Put onto battlefield or library" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 3))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -168,12 +172,41 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 7
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! ((Creature | Instant) | Land)
+	Creature => ! (Instant | Land)
+	Instant => ! Land
+	"Activated Abilities" => ((Artifact | Creature) | Land)
+	"Color Identity" => ((Artifact | Creature) | Instant)
+	Colors => ((Artifact | Creature) | Instant)
+	"Keyword Abilities" => (Creature | Instant)
+	"Mana Cost" => ((Artifact | Creature) | Instant)
+	"Mana Symbols" => (Artifact | Creature)
+	"Replacement Effects" => (Creature | Land)
+	"Spell Abilities" => Instant
+	"Static Abilities" => (Artifact | Creature)
+	"Triggered Abilities" => Creature

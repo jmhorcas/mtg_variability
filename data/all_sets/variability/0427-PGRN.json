@@ -188,6 +188,231 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1491,6 +1716,61 @@
         },
         {
           "category": "functional",
+          "missing_observations": 73,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 84,
+          "variants": [
+            {
+              "examples": [
+                "Experimental Frenzy",
+                "Runaway Steam-Kin",
+                "Runaway Steam-Kin"
+              ],
+              "name": "Red",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Dawn of Hope",
+                "Dawn of Hope",
+                "Boros Challenger"
+              ],
+              "name": "White",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Firemind's Research",
+                "Firemind's Research"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Izoni, Thousand-Eyed"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Izoni, Thousand-Eyed"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1547,15 +1827,6 @@
                 },
                 {
                   "examples": [
-                    "Arclight Phoenix",
-                    "Legion Warboss",
-                    "Legion Warboss"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Etrata, the Silencer",
                     "Thief of Sanity",
                     "Thief of Sanity"
@@ -1607,13 +1878,6 @@
                   "examples": [
                     "Narcomoeba"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Narcomoeba"
-                  ],
                   "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
@@ -1649,14 +1913,18 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 1,
+                        "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 9,
+                      "total_observations": 11,
                       "variants": [
                         {
                           "name": "1",
                           "occurrences": 9
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
                         }
                       ]
                     }
@@ -1667,7 +1935,7 @@
                     "Venerated Loxodon"
                   ],
                   "name": "Put counters",
-                  "occurrences": 9
+                  "occurrences": 11
                 },
                 {
                   "child_points": [
@@ -1698,15 +1966,6 @@
                   ],
                   "name": "Draw",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Legion Warboss",
-                    "Legion Warboss",
-                    "Runaway Steam-Kin"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -1753,12 +2012,12 @@
                 },
                 {
                   "examples": [
-                    "Arclight Phoenix",
-                    "Thief of Sanity",
-                    "Thief of Sanity"
+                    "Legion Warboss",
+                    "Legion Warboss",
+                    "Runaway Steam-Kin"
                   ],
-                  "name": "Cast",
-                  "occurrences": 5
+                  "name": "Grant abilities",
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -1822,6 +2081,43 @@
                     "Thousand-Year Storm"
                   ],
                   "name": "Copy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Knight of Autumn",
+                    "Knight of Autumn"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 4
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "4",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Knight of Autumn",
+                    "Knight of Autumn"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 2
                 },
                 {
@@ -2287,6 +2583,14 @@
                 },
                 {
                   "examples": [
+                    "Underrealm Lich",
+                    "Underrealm Lich"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Lazav, the Multifarious"
                   ],
                   "name": "Becomes or animates",
@@ -2405,7 +2709,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 7
             },
             {
               "category": "functional",
@@ -2418,17 +2722,8 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 7,
               "variants": [
-                {
-                  "examples": [
-                    "Pelt Collector",
-                    "Niv-Mizzet, Parun",
-                    "Niv-Mizzet, Parun"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 4
-                },
                 {
                   "examples": [
                     "Experimental Frenzy",
@@ -2437,6 +2732,14 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Trostani Discordant",
+                    "Chromatic Lantern"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2450,6 +2753,13 @@
                     "Pelt Collector"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Chromatic Lantern"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 1
                 },
                 {
@@ -2512,18 +2822,11 @@
                   ],
                   "name": "Reveal or information",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Trostani Discordant"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 78,
+          "missing_observations": 77,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2555,7 +2858,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 10,
               "variants": [
@@ -2575,15 +2878,6 @@
                     "Steam Vents"
                   ],
                   "name": "Enters tapped",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Divine Visitation",
-                    "Tajic, Legion's Edge",
-                    "Tajic, Legion's Edge"
-                  ],
-                  "name": "Would event",
                   "occurrences": 5
                 },
                 {
@@ -2664,10 +2958,14 @@
                         "numeric_maximum": 5,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 7,
+                      "total_observations": 9,
                       "variants": [
                         {
                           "name": "2",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
                           "occurrences": 2
                         },
                         {
@@ -2684,10 +2982,10 @@
                   "examples": [
                     "Risk Factor",
                     "Risk Factor",
-                    "Ionize"
+                    "Deafening Clarion"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 7
+                  "occurrences": 9
                 },
                 {
                   "examples": [
@@ -2808,6 +3106,15 @@
                 },
                 {
                   "examples": [
+                    "Deafening Clarion",
+                    "Deafening Clarion",
+                    "Assure // Assemble"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Sinister Sabotage",
                     "Ionize",
                     "Ionize"
@@ -2847,15 +3154,6 @@
                     "Assure // Assemble"
                   ],
                   "name": "Create",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Assure // Assemble",
-                    "Connive // Concoct",
-                    "Response // Resurgence"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -2932,14 +3230,6 @@
                   ],
                   "name": "Reveal",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Mission Briefing",
-                    "Mission Briefing"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -3035,6 +3325,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 84
     },
     {

@@ -60,92 +60,92 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Beginning of upkeep" 
-									"Trigger Deals damage" 
-									"Trigger Dies" 
-									"Trigger Discards a card" 
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Deals damage" {pattern 1}
+									"Trigger Dies" {pattern 1}
+									"Trigger Discards a card" {pattern 1}
 							"Triggered Effect" {abstract}
 								alternative
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Exile" 
-									"Triggered Put onto battlefield or library" 
+									"Triggered Exile" {pattern 1}
+									"Triggered Put onto battlefield or library" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..2]
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
-									"Cost Mana payment" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Pay life" 
+									"Cost Pay life" {pattern 1}
 										mandatory
 											Integer "Cost Pay life Value" 
 							"Activated Effect" {abstract}
 								[1..3]
-									"Activated Add mana" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Draw" 
+									"Activated Add mana" {pattern 1}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Exile" 
-									"Activated Put onto battlefield or library" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Exile" {pattern 1}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[3]
-									"Static Affects other permanents" 
-									"Static Conditional" 
-									"Static Modifies power and toughness" 
+								[1..3]
+									"Static Conditional" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Aura or equipment bonus" 
-									"Static Cost modification" 
-									"Static Mana or lands" 
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Cost modification" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Play restriction" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Skip" 
+									"Replacement Skip" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
-								[2..5]
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Choose" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Spell Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Spell Add mana" 
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
-									"Spell Grant abilities" 
-									"Spell Pump" 
+								[2..4]
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Choose" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Activate" {pattern 1, rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Spell Add mana" {pattern 1}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Grant abilities" {pattern 1}
+									"Spell Pump" {pattern 1}
 										mandatory
 											Integer "Spell Pump Toughness Modifier" 
-									"Spell Put onto battlefield or library" 
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 3))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -166,7 +166,7 @@ constraints
 	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= 1) & ("Static Modifies power and toughness Power Modifier" <= 1))
 	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -1) & ("Static Modifies power and toughness Toughness Modifier" <= 2))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
-	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
 	"Spell Pump Toughness Modifier" => (("Spell Pump Toughness Modifier" >= 0) & ("Spell Pump Toughness Modifier" <= 0))
 	"Power value" => (("Power value" >= 1) & ("Power value" <= 3))
 	"Toughness value" => (("Toughness value" >= 1) & ("Toughness value" <= 4))
@@ -178,12 +178,38 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! ((((Creature | Enchantment) | Instant) | Land) | Sorcery)
+	Creature => ! (((Enchantment | Instant) | Land) | Sorcery)
+	Enchantment => ! ((Instant | Land) | Sorcery)
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => ((Artifact | Enchantment) | Land)
+	"Color Identity" => (((Creature | Enchantment) | Instant) | Sorcery)
+	Colors => (((Creature | Enchantment) | Instant) | Sorcery)
+	"Keyword Abilities" => (Artifact | Creature)
+	"Mana Cost" => ((((Artifact | Creature) | Enchantment) | Instant) | Sorcery)
+	"Replacement Effects" => Enchantment
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (((Artifact | Creature) | Instant) | Sorcery)
+	"Triggered Abilities" => ((Artifact | Creature) | Enchantment)

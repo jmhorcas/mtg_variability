@@ -26,7 +26,7 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						mandatory
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
 					"Triggered Abilities" {abstract}
@@ -34,18 +34,17 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Deals damage" 
+									"Trigger Deals damage" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Exile" 
+									"Triggered Exile" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[3]
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Modifies power and toughness" 
+								[2]
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
@@ -60,3 +59,5 @@ constraints
 	"Mana Cost" => ("Mana Value" >= "Generic Mana")
 	("Mana Cost" & normal) => ("Mana Value" == "Generic Mana")
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	sum(pattern, "Text Rules") <= 5
+	(("Triggered Abilities Count" + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3

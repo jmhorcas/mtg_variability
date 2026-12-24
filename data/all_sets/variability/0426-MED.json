@@ -179,6 +179,63 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "colors": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "layout": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Planeswalker"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -790,6 +847,36 @@
       "child_points": [
         {
           "category": "functional",
+          "missing_observations": 22,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 24,
+          "variants": [
+            {
+              "examples": [
+                "Jaya Ballard",
+                "Domri, Chaos Bringer"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Domri, Chaos Bringer"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -890,15 +977,6 @@
                     "Gideon Blackblade"
                   ],
                   "name": "Exile",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Elspeth, Knight-Errant",
-                    "Tamiyo, the Moon Sage",
-                    "Gideon Blackblade"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 10
                 },
                 {
@@ -1026,6 +1104,15 @@
                     "Nicol Bolas, Planeswalker"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Elspeth, Knight-Errant",
+                    "Tamiyo, the Moon Sage",
+                    "Gideon Blackblade"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 6
                 },
                 {
@@ -1195,15 +1282,6 @@
                     "Tezzeret, Agent of Bolas"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Jaya Ballard",
-                    "Ral, Izzet Viceroy",
-                    "Dack Fayden"
-                  ],
-                  "name": "Cast",
                   "occurrences": 3
                 },
                 {
@@ -1422,8 +1500,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -1432,13 +1510,6 @@
                     "Gideon Blackblade"
                   ],
                   "name": "Prevention",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gideon Blackblade"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -1457,6 +1528,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 9
+      },
       "total_observations": 24
     }
   ]

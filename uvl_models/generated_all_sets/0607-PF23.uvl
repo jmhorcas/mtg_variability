@@ -49,51 +49,53 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Crew {rule '702.122', doc 'Crew is an activated ability of Vehicle cards. "Crew N" means "Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes an artifact creature until end of turn."'}
+							Crew {pattern 1, rule '702.122', doc 'Crew is an activated ability of Vehicle cards. "Crew N" means "Tap any number of other untapped creatures you control with total power N or greater: This permanent becomes an artifact creature until end of turn."'}
 								mandatory
 									Integer "Crew Value" 
-							Cycling {rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
+							Cycling {pattern 1, rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
 								mandatory
 									Integer "Cycling Mana Value" 
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Attacks" 
-									"Trigger Level or status change" 
+									"Trigger Attacks" {pattern 1}
+									"Trigger Level or status change" {pattern 1}
 							"Triggered Effect" {abstract}
-								[1..3]
-									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Triggered Draw" 
+								[1..2]
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Grant abilities" 
-									"Triggered Planeswalk" {rule '701.31', doc 'A player may planeswalk only during a Planechase game. Only the planar controller may planeswalk. See rule 901, "Planechase."'}
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Planeswalk" {pattern 1, rule '701.31', doc 'A player may planeswalk only during a Planechase game. Only the planar controller may planeswalk. See rule 901, "Planechase."'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Add mana" 
+									"Activated Add mana" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								alternative
-									"Static Grants abilities" 
-									"Static Permission" 
+									"Static Grants abilities" {pattern 1}
+									"Static Permission" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters tapped" 
+									"Replacement Enters tapped" {pattern 1}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 2) & ("Generic Mana" <= 3))
@@ -115,4 +117,20 @@ constraints
 	Land => ! "Mana Cost"
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
+	"Text Symbol Green" => "Color Identity Green"
+	"Color Identity Green" => "Text Symbol Green"
+	("Blue Mana" > 0) => "Color Blue"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! (Creature | Land)
+	Creature => ! Land
+	"Activated Abilities" => Land
+	"Color Identity" => (Creature | Land)
+	Colors => Creature
+	"Mana Cost" => (Artifact | Creature)
+	"Mana Symbols" => Land
+	"Replacement Effects" => Land
+	"Static Abilities" => (Creature | Land)
+	"Triggered Abilities" => (Artifact | Creature)

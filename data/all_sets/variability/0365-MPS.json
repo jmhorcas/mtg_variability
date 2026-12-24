@@ -159,6 +159,122 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1086,7 +1202,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 27,
@@ -1145,14 +1261,6 @@
                 },
                 {
                   "examples": [
-                    "Mana Vault",
-                    "Mind's Eye"
-                  ],
-                  "name": "Draws a card",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Mana Vault"
                   ],
                   "name": "Beginning of draw step",
@@ -1160,9 +1268,9 @@
                 },
                 {
                   "examples": [
-                    "Chalice of the Void"
+                    "Mind's Eye"
                   ],
-                  "name": "Counters change",
+                  "name": "Draws a card",
                   "occurrences": 1
                 },
                 {
@@ -1447,13 +1555,6 @@
                   "examples": [
                     "Torrential Gearhulk"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Torrential Gearhulk"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -1723,13 +1824,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Mox Opal"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1797,13 +1891,6 @@
                     "Staff of Domination"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Vedalken Shackles"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -1893,7 +1980,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 21
+              "total_observations": 22
             },
             {
               "category": "functional",
@@ -1903,20 +1990,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 21,
+              "total_observations": 22,
               "variants": [
-                {
-                  "examples": [
-                    "Champion's Helm",
-                    "Lightning Greaves",
-                    "Mana Vault"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 12
-                },
                 {
                   "examples": [
                     "Champion's Helm",
@@ -2020,6 +2098,15 @@
                   "occurrences": 5
                 },
                 {
+                  "examples": [
+                    "Chromatic Lantern",
+                    "Static Orb",
+                    "Defense Grid"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 4
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2055,20 +2142,19 @@
                 },
                 {
                   "examples": [
-                    "Mana Vault",
-                    "Meekstone",
-                    "Vedalken Shackles"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
+                    "Chromatic Lantern",
                     "Pithing Needle",
                     "Trinisphere"
                   ],
                   "name": "Mana or lands",
-                  "occurrences": 2
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Vedalken Shackles"
+                  ],
+                  "name": "Optional untap",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2087,7 +2173,7 @@
               ]
             }
           ],
-          "missing_observations": 33,
+          "missing_observations": 32,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2163,6 +2249,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 54
     }
   ]

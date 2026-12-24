@@ -62,41 +62,48 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+					"Mana Symbols" {abstract}
+						[5]
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Enters the battlefield" 
-									"Trigger Is dealt damage" 
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Is dealt damage" {pattern 1}
 							"Triggered Effect" {abstract}
-								[2..4]
-									"Triggered Grant abilities" 
-									"Triggered Add mana" 
-									"Triggered Draw" 
-									"Triggered Exile" 
-									"Triggered Gain life" 
-									"Triggered Lose life" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+								[1..4]
+									"Triggered Add mana" {pattern 1}
+									"Triggered Draw" {pattern 1}
+									"Triggered Exile" {pattern 1}
+									"Triggered Gain life" {pattern 1}
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Lose life" {pattern 1}
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Add mana" 
-									"Activated Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Mill" {pattern 1, rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
 										mandatory
 											Integer "Activated Mill Value" 
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
 					"Static Abilities" {abstract}
@@ -104,30 +111,30 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..5]
-									"Static Affects other permanents" 
-									"Static Cost modification" 
+									"Static Affects other permanents" {pattern 1}
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
-									"Static Grants abilities" 
-									"Static Mana or lands" 
-									"Static Conditional" 
-									"Static Play restriction" 
-									"Static Protection or hexproof grant" 
-									"Static Restriction" 
+									"Static Grants abilities" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Play restriction" {pattern 1}
+									"Static Protection or hexproof grant" {pattern 1}
+									"Static Restriction" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[3..4]
-									"Spell Choose" 
-									"Spell Copy" 
-									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Choose" {pattern 1}
+									"Spell Copy" {pattern 1}
+									"Spell Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Spell Create Value" 
-									"Spell Grant abilities" 
-									"Spell Put onto battlefield or library" 
-									"Spell Restrict" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Grant abilities" {pattern 1}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Restrict" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -155,13 +162,42 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 8
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Creature => ! ((Enchantment | Land) | Sorcery)
+	Enchantment => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => (Creature | Land)
+	"Color Identity" => ((Creature | Enchantment) | Sorcery)
+	Colors => ((Creature | Enchantment) | Sorcery)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => ((Creature | Enchantment) | Sorcery)
+	"Mana Symbols" => Creature
+	"Spell Abilities" => Sorcery
+	"Static Abilities" => (Creature | Enchantment)
+	"Triggered Abilities" => (Creature | Enchantment)

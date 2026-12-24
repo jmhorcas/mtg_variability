@@ -50,32 +50,32 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Enters the battlefield" 
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Investigate" {rule '701.16', doc '"Investigate" means "Create a Clue token." See rule 111.10f.'}
+									"Triggered Investigate" {pattern 1, rule '701.16', doc '"Investigate" means "Create a Clue token." See rule 111.10f.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Loyalty cost" 
-									"Cost Sacrifice as a cost" 
+									"Cost Loyalty cost" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..4]
-									"Activated Becomes or animates" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Grant abilities" 
-									"Activated Prevent damage" 
-									"Activated Pump" 
+									"Activated Grant abilities" {pattern 1}
+									"Activated Prevent damage" {pattern 1}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -98,6 +98,13 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
+	("White Mana" > 0) => "Color White"
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 5
+	(("Triggered Abilities Count" + "Activated Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! Planeswalker
+	"Keyword Abilities" => Creature
+	"Triggered Abilities" => Creature

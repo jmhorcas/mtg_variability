@@ -178,6 +178,176 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1018,6 +1188,35 @@
         },
         {
           "category": "functional",
+          "missing_observations": 28,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Harvester of Misery"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Worldwalker Helm"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1103,20 +1302,6 @@
                 },
                 {
                   "examples": [
-                    "Nexus of Becoming"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Hostile Investigator"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Vaultborn Tyrant"
                   ],
                   "name": "Dies",
@@ -1171,11 +1356,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 9,
+                      "total_observations": 10,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 7
+                          "occurrences": 8
                         },
                         {
                           "name": "2",
@@ -1189,12 +1374,21 @@
                     }
                   ],
                   "examples": [
+                    "Oltec Matterweaver",
                     "Esoteric Duplicator",
-                    "Simulacrum Synthesizer",
-                    "Greed's Gambit"
+                    "Simulacrum Synthesizer"
                   ],
                   "name": "Create",
-                  "occurrences": 9
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Oltec Matterweaver",
+                    "Esoteric Duplicator",
+                    "Vaultborn Tyrant"
+                  ],
+                  "name": "Copy",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -1204,15 +1398,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Esoteric Duplicator",
-                    "Vaultborn Tyrant",
-                    "Nexus of Becoming"
-                  ],
-                  "name": "Copy",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -1294,22 +1479,6 @@
                   ],
                   "name": "Gain life",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Territory Forge",
-                    "Sword of Wealth and Power"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Territory Forge",
-                    "Loot, the Key to Everything"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1439,6 +1608,13 @@
                 },
                 {
                   "examples": [
+                    "Loot, the Key to Everything"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Omenpath Journey"
                   ],
                   "name": "Grant abilities",
@@ -1505,13 +1681,6 @@
                     "Bristlebud Farmer"
                   ],
                   "name": "Mill",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Loot, the Key to Everything"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1615,7 +1784,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 13
+              "total_observations": 12
             },
             {
               "category": "functional",
@@ -1628,17 +1797,8 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 13,
+              "total_observations": 12,
               "variants": [
-                {
-                  "examples": [
-                    "Collector's Cage",
-                    "Worldwalker Helm",
-                    "Legion Extruder"
-                  ],
-                  "name": "Tap this permanent",
-                  "occurrences": 10
-                },
                 {
                   "child_points": [
                     {
@@ -1679,12 +1839,21 @@
                 },
                 {
                   "examples": [
+                    "Collector's Cage",
+                    "Worldwalker Helm",
+                    "Legion Extruder"
+                  ],
+                  "name": "Tap this permanent",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
                     "Esoteric Duplicator",
                     "Legion Extruder",
-                    "Lotus Ring"
+                    "Transmutation Font"
                   ],
                   "name": "Sacrifice as a cost",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1739,20 +1908,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 13,
+              "total_observations": 12,
               "variants": [
-                {
-                  "examples": [
-                    "Ancient Cornucopia",
-                    "Lotus Ring",
-                    "Fomori Vault"
-                  ],
-                  "name": "Add mana",
-                  "occurrences": 4
-                },
                 {
                   "child_points": [
                     {
@@ -1785,19 +1945,12 @@
                 },
                 {
                   "examples": [
-                    "Memory Vessel",
-                    "Transmutation Font"
+                    "Ancient Cornucopia",
+                    "Fomori Vault",
+                    "Tarnation Vista"
                   ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Collector's Cage",
-                    "Memory Vessel"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
+                  "name": "Add mana",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -1812,20 +1965,29 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 2,
+                      "total_observations": 3,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 2
+                          "occurrences": 3
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Collector's Cage",
-                    "Sandstorm Salvager"
+                    "Sandstorm Salvager",
+                    "Lost Jitte"
                   ],
                   "name": "Put counters",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Collector's Cage",
+                    "Memory Vessel"
+                  ],
+                  "name": "Cast or play",
                   "occurrences": 2
                 },
                 {
@@ -1838,10 +2000,11 @@
                 },
                 {
                   "examples": [
-                    "Collector's Cage"
+                    "Memory Vessel",
+                    "Lost Jitte"
                   ],
-                  "name": "Cast or play",
-                  "occurrences": 1
+                  "name": "Restrict",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1948,13 +2111,6 @@
                 },
                 {
                   "examples": [
-                    "Memory Vessel"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Fomori Vault"
                   ],
                   "name": "Reveal",
@@ -1973,11 +2129,18 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Lost Jitte"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 17,
+          "missing_observations": 18,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -1998,7 +2161,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 4
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -2008,41 +2171,27 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 4,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
                     "Territory Forge",
-                    "Sword of Wealth and Power",
-                    "Torpor Orb"
+                    "Lotus Ring",
+                    "Sword of Wealth and Power"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Grants abilities",
                   "occurrences": 3
                 },
                 {
                   "examples": [
-                    "Territory Forge",
-                    "Sword of Wealth and Power"
-                  ],
-                  "name": "Grants abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
+                    "Lotus Ring",
                     "Sword of Wealth and Power"
                   ],
                   "name": "Aura or equipment bonus",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Grand Abolisher"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 1
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2054,13 +2203,17 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
+                        "numeric_maximum": 3,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 1,
+                      "total_observations": 2,
                       "variants": [
                         {
                           "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
                           "occurrences": 1
                         }
                       ]
@@ -2073,22 +2226,48 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
+                        "numeric_maximum": 3,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 1,
+                      "total_observations": 2,
                       "variants": [
                         {
                           "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
+                    "Lotus Ring",
                     "Sword of Wealth and Power"
                   ],
                   "name": "Modifies power and toughness",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Torpor Orb"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Grand Abolisher"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Lotus Ring"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 1
                 },
                 {
@@ -2108,7 +2287,7 @@
               ]
             }
           ],
-          "missing_observations": 26,
+          "missing_observations": 25,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2139,7 +2318,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -2150,14 +2329,6 @@
                     "Worldwalker Helm"
                   ],
                   "name": "Instead",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Rest in Peace",
-                    "Worldwalker Helm"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 },
                 {
@@ -2278,6 +2449,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 9
+      },
       "total_observations": 30
     }
   ]

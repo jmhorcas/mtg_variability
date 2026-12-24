@@ -38,6 +38,7 @@ const CHARTS = {
   configuration_frequency: host => columns(host, "configuration_frequency", { xlabel: "Different cards with the same configuration", ylabel: "Configurations", rows: D.configurationFrequency.map(r => ({ label: r.cards_sharing_configuration, value: +r.configurations })) }),
   configuration_size: host => columns(host, "configuration_size", { xlabel: "Features selected", ylabel: "Configurations", rows: D.configurationSize.map(r => ({ label: r.features_selected, value: +r.distinct_configurations })) }),
   feature_usage: host => columns(host, "feature_usage", { xlabel: "Cards that use the feature", ylabel: "Features", rows: D.derived.usage.map(([bin, value]) => ({ label: bin, value })) }),
+  variant_distribution: host => variantChart(host),
   duplicates: host => overTime(host, "duplicates", [["", perSet(), column("indistinguishable_cards_pct")]], { scatter: true, ylabel: "Cards (%)" }),
   // RQ3
   space_vs_observed: host => overTime(host, "space_vs_observed", [["Modeled", cumulative(EXP), column("cumulative_model_space_log10")], ["Realized", cumulative(EXP), realized]], { yscale: "power", ylabel: "Configurations" }),
@@ -57,10 +58,94 @@ const CHARTS = {
   set_type_complexity: host => bars(host, "set_type_complexity", { item: "type of set", xlabel: "Mean features per card", series: [""], rows: D.comparison.setTypes.map(r => ({ label: label(r.set_type), values: [r.mean_features_per_card], muted: !S.set_types.includes(r.set_type), note: `${fmt(r.sets)} sets, ${fmt(r.cards)} cards` })) }),
 };
 
+/* ---------- variants of a point: cards against models ---------- */
+/* Load data/<folder>/<stem>.js once; it adds window[store][stem] */
+function loadData(folder, store, stem, done, failed) {
+  if (window[store] && window[store][stem]) { done(window[store][stem]); return; }
+  const s = el("script", { src: `data/${folder}/${stem}.js` });
+  s.onload = () => done(window[store][stem]);
+  s.onerror = failed;
+  document.head.append(s);
+}
+const setOptions = () => EXP.map(r => `<option value="${stemOf(r)}">${stemOf(r)} ${esc(r.expansion_name)}</option>`).join("");
+/* A tiny share is not 0, and an almost complete one is not 100 */
+const share = v => v !== 0 && v < 0.1 ? `${+v.toPrecision(2)}` : v > 99.9 && v < 100 ? `${+(100 - (100 - v).toPrecision(1)).toFixed(10)}` : fmt(v);
+const percent = v => `${share(v)}%`;
+const MOST_USED = 25;
+
+function variantChart(host) {
+  const variants = Object.fromEntries(Object.entries(D.variants).map(([point, rows]) => [point, rows.map(toVariant)]));
+  const pointOf = {};
+  Object.entries(variants).forEach(([point, rows]) => rows.forEach(v => { pointOf[v.name.toLowerCase()] = [point, v.name]; }));
+  const point = el("select", { "aria-label": "Variation point" }, Object.keys(variants).map(p => `<option value="${esc(p)}">${esc(leaf(p))} (${variants[p].length})</option>`).join(""));
+  const model = el("select", { "aria-label": "Cards and model" }, `<option value="">All sets</option>` + setOptions());
+  const find = el("input", { placeholder: "Find a variant (e.g. Flying)", "aria-label": "Find a variant", list: "variant-names" });
+  const all = el("input", { type: "checkbox" }), allLabel = el("label", {}, "");
+  const controls = el("p", { class: "controls" }), facts = el("p", { class: "note" }), box = el("div");
+  controls.append(point, model, find, el("datalist", { id: "variant-names" }, Object.values(pointOf).map(([, name]) => `<option value="${esc(name)}">`).join("")), allLabel);
+  host.append(controls, facts, box);
+  point.value = "Text Rules > Keyword Abilities";
+  let found = "";
+
+  const draw = own => {
+    const set = own && EXP.find(r => stemOf(r) === model.value), everywhere = variants[point.value];
+    const rows = own ? (own[point.value] || []).map(toVariant) : everywhere, inGlobal = Object.fromEntries(everywhere.map(v => [v.name, v]));
+    const cardsOf = set ? `Cards of ${set.expansion_code}` : "Published cards", modelOf = set && `Model of ${set.expansion_code}`;
+    const series = [cardsOf, "Global model", ...(set ? [modelOf] : [])];
+    rows.forEach((v, i) => { v.rank = i + 1; });
+    const shown = rows.filter(v => all.checked || v.rank <= MOST_USED || v.name === found);
+    allLabel.innerHTML = ` Show all ${rows.length}`;
+    allLabel.prepend(all);
+    allLabel.hidden = rows.length <= MOST_USED;
+    const mine = rows.find(v => v.name === found), global = inGlobal[found];
+    facts.innerHTML = !found ? "" : !mine ? `No card of ${set.expansion_code} has <b>${esc(found)}</b>, so it is not in the model of that set.`
+      : `<b>${esc(found)}</b> is number ${mine.rank} of ${rows.length}. ${fmt(mine.cards)} different cards have it, ${percent(mine.cardsAll)} of ${set ? "the cards of the set" : "all the cards"}. It is in `
+        + (set ? `${bigText(mine.configurations)} configurations of the model of the set (${percent(mine.modelAll)}) and in ` : "")
+        + `${bigText(global.configurations)} configurations of the global model (${percent(global.modelAll)}).`;
+    facts.hidden = !found;
+    box.innerHTML = "";
+    if (!rows.length) { box.innerHTML = `<p class="note">No card of ${set.expansion_code} uses this variation point.</p>`; return; }
+    const shares = v => [v.cardsShare, inGlobal[v.name].modelShare, ...(set ? [v.modelShare] : [])];
+    bars(box, "variant_distribution", {
+      title: `${leaf(point.value)}: ${set ? set.expansion_name : "all sets"}`, series, unit: "%", annotate: percent, xlabel: `Share of the cards or configurations with ${leaf(point.value)} (%)`,
+      rows: shown.map(v => ({
+        label: `${v.rank}. ${v.name}`, strong: v.name === found, values: shares(v),
+        note: `${fmt(v.cards)} cards<br>Global model: ${bigText(inGlobal[v.name].configurations)} configurations${set ? `<br>${modelOf}: ${bigText(v.configurations)} configurations` : ""}`,
+      })),
+      table: {
+        head: ["variant", "rank", "cards", `${cardsOf} (%)`, "Global model (%)", ...(set ? [`${modelOf} (%)`] : []), "configurations, global", ...(set ? [`configurations, ${set.expansion_code}`] : [])],
+        rows: rows.map(v => [v.name, v.rank, v.cards, ...shares(v).map(share), inGlobal[v.name].configurations, ...(set ? [v.configurations] : [])]),
+      },
+    });
+  };
+  const update = () => model.value ? loadData("variants", "VARIANTS", model.value, draw, () => { box.innerHTML = "<p class='note'>There are no data of this set.</p>"; }) : draw();
+  point.onchange = () => { found = find.value = ""; update(); };
+  model.onchange = all.onchange = update;
+  find.oninput = () => {
+    const match = pointOf[find.value.trim().toLowerCase()];
+    if (!match && find.value) return;
+    found = match ? match[1] : "";
+    if (match) point.value = match[0];
+    update();
+  };
+  update();
+}
+/* The order of the values is VARIANT_FIELDS of build_site.py */
+function toVariant([name, cards, cardsAll, cardsShare, configurations, modelAll, modelShare]) {
+  return { name, cards, cardsAll, cardsShare, configurations, modelAll, modelShare };
+}
+
 /* ---------- views ---------- */
 const tiles = items => el("div", { class: "cards" }, items.map(([name, value]) => `<div class="card"><span>${name}</span><b>${bigText(typeof value === "number" ? fmt(value) : value)}</b></div>`).join(""));
 const answer = q => `<ul class="answer">${q.findings.map(f => `<li>${bigText(f)}</li>`).join("")}</ul>`;
 const missing = q => `<p class="missing">There are no data for this question yet. Run <code>${q.missing}</code> and build the site again.</p>`;
+
+/* Cards and models on which the answers are based */
+function corpusTable({ head, groups, note }) {
+  const rows = groups.map(g => `<tr><th colspan="${head.length}" scope="colgroup">${g.title}</th></tr>`
+    + g.rows.map(r => `<tr>${r.map(c => `<td>${bigText(c)}</td>`).join("")}</tr>`).join("")).join("");
+  return el("section", {}, `<h3>Cards and models studied</h3><div class="tablewrap corpus"><table><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><p class="note">${note}</p>`);
+}
 
 function questionView(q) {
   return root => {
@@ -68,6 +153,7 @@ function questionView(q) {
     if (!q.available) return;
     const table = D.comparison && q.id === "RQ5" ? D.comparison.table : null;
     if (table) root.append(el("div", { class: "tablewrap scope" }, tableHtml(["measure", "core and expansion sets", "complete catalog"], table.map(r => [r.measure, r.main, r.all]))));
+    if (q.id === "RQ1") root.append(corpusTable(D.corpus));
     const host = el("div");
     const draw = () => { host.innerHTML = ""; q.charts.forEach(id => CHARTS[id](host)); };
     if (q.id === "RQ3") {
@@ -94,7 +180,7 @@ const views = {
       list.append(card);
     });
     root.append(list);
-    root.append(el("h2", {}, "How to read the numbers"), el("p", { class: "note" }, `<b>Modeled configurations</b> are those that the feature model allows. They are counted exactly from the structure of the tree and the limits of the numbers, without the cross-tree constraints, so they are an upper bound. <b>Realized configurations</b> are the different ones found in published cards: cards that the model cannot tell apart, such as all the basic Plains, count once. Charts show very large numbers as powers of ten.`));
+    root.append(el("h2", {}, "How to read the numbers"), el("p", { class: "note" }, `<b>Modeled configurations</b> are those that the feature model allows. The number is exact: it applies the structure of the tree, the limits of the numbers and every constraint between features. <b>Realized configurations</b> are the different ones found in published cards: cards that the model cannot tell apart, such as all the basic Plains, count once. Charts show very large numbers as powers of ten.`));
   },
   expansions(root) {
     const cols = ["expansion_order", "expansion_code", "expansion_name", "set_type", "release_year", "cards_in_expansion", "distinct_configurations_observed", "new_configurations", "indistinguishable_cards_pct", "mean_features_per_card", "model_features", "model_space_sci", "observed_pct_of_model_space", "cards_accepted_by_model_pct"];
@@ -114,16 +200,22 @@ const views = {
     draw();
   },
   points(root) {
-    const cols = ["variation_point", "group_kind", "concrete_features", "model_space_sci", "model_space_with_constraints_z3", "z3_matches_structural", "observed_distinct_configurations", "observed_pct_of_model_space", "cards_using_point_pct", "mean_features_when_used"];
+    const cols = ["variation_point", "group_kind", "concrete_features", "model_space_sci", "model_space_z3", "z3_matches", "observed_distinct_configurations", "observed_pct_of_model_space", "cards_using_point_pct", "mean_features_when_used"];
     const wrap = el("div", { class: "tablewrap" }, `<table><thead><tr>${cols.map(c => `<th title="${esc(DICT[c] || "")}">${label(c)}</th>`).join("")}</tr></thead><tbody>${PTS.map(r => `<tr data-p="${esc(r.variation_point)}">${cols.map(c => `<td>${Number.isNaN(num(r[c])) ? bigText(r[c]) : fmt(num(r[c]))}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
     const host = el("div"), title = el("h2");
     root.append(el("h2", {}, "Variation points of the global model"), el("p", { class: "note" }, "Click a row to see how the realized configurations of that point grow over time. The Z3 count lists the configurations one by one, so it only exists for small points; it is an independent check of our counter."), wrap, title, host);
     const showPoint = name => { host.innerHTML = ""; title.textContent = name; CHARTS.point_evolution(host, [name]); };
     wrap.querySelectorAll("tbody tr").forEach(tr => { tr.onclick = () => showPoint(tr.dataset.p); });
     showPoint("Text Rules > Triggered Abilities");
+    if (D.maxima.length) {
+      const text = { counts: 1, example_cards: 1, variants_of_first_example: 1, variation_point: 1 };
+      const shown = ["variation_point", "counts", "cards_maximum", "cards_at_maximum", "example_cards", "variants_of_first_example"];
+      root.append(el("h2", {}, "Cards that reach each maximum"), el("p", { class: "note" }, "The upper bound of a group [a..b] is the largest number of different variants found in one card. Two abilities of a card that deal damage count as one variant; the number of abilities has its own rows. The last two rows are the limits on the whole card."),
+        el("div", { class: "tablewrap text maxima" }, tableHtml(shown.map(label), D.maxima.map(r => shown.map(c => c === "variation_point" ? leaf(r[c]) : text[c] ? r[c] : fmt(+r[c]))))));
+    }
   },
   model(root) {
-    const sel = el("select", { "aria-label": "Feature model" }, `<option value="ALL_EXPANSIONS">Global model (all expansions)</option>` + EXP.map(r => `<option value="${stemOf(r)}">${stemOf(r)} ${esc(r.expansion_name)}</option>`).join(""));
+    const sel = el("select", { "aria-label": "Feature model" }, `<option value="ALL_EXPANSIONS">Global model (all expansions)</option>` + setOptions());
     const search = el("input", { placeholder: "Search feature", "aria-label": "Search feature" }), docs = el("input", { type: "checkbox" }), game = el("input", { type: "checkbox" });
     const docsLabel = el("label", {}, " Show rules text"), gameLabel = el("label", {}, " Only features that affect gameplay");
     docsLabel.prepend(docs);
@@ -147,12 +239,8 @@ D.questions.forEach(q => { views[q.id.toLowerCase()] = questionView(q); });
 let current = null;
 function loadModel(stem) {
   if (window.__ui) window.__ui.sel.value = stem;
-  const done = () => { current = window.TREES[stem]; renderTree(); };
-  if (window.TREES && window.TREES[stem]) { done(); return; }
-  const s = el("script", { src: `data/trees/${stem}.js` });
-  s.onload = done;
-  s.onerror = () => { $("#mbody").innerHTML = "<p class='note'>Tree not found (was the site built with --no-trees?)</p>"; };
-  document.head.append(s);
+  loadData("trees", "TREES", stem, tree => { current = tree; renderTree(); },
+    () => { $("#mbody").innerHTML = "<p class='note'>Tree not found (was the site built with --no-trees?)</p>"; });
 }
 function renderTree() {
   if (!current) return;

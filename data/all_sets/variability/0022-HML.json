@@ -188,6 +188,247 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1351,6 +1592,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 100,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 140,
+          "variants": [
+            {
+              "examples": [
+                "Abbey Matron",
+                "Abbey Matron",
+                "Mesa Falcon"
+              ],
+              "name": "White",
+              "occurrences": 13
+            },
+            {
+              "examples": [
+                "Chain Stasis",
+                "Coral Reef",
+                "Giant Albatross"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Drudge Spell",
+                "Grandmother Sengir",
+                "Timmerian Fiends"
+              ],
+              "name": "Black",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Beast Walkers",
+                "Autumn Willow",
+                "Hungry Mist"
+              ],
+              "name": "Green",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Anaba Shaman",
+                "Anaba Shaman",
+                "Chandler"
+              ],
+              "name": "Red",
+              "occurrences": 9
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1453,13 +1754,6 @@
                     "Orcish Mine"
                   ],
                   "name": "Becomes tapped",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Primal Order"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 1
                 },
                 {
@@ -1694,6 +1988,14 @@
                   "occurrences": 2
                 },
                 {
+                  "examples": [
+                    "Joven's Ferrets",
+                    "Roots"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 2
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1747,20 +2049,6 @@
                     "Rysorian Badger"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Roots"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Joven's Ferrets"
-                  ],
-                  "name": "Tap",
                   "occurrences": 1
                 }
               ]
@@ -2033,15 +2321,6 @@
                   ],
                   "name": "Pump",
                   "occurrences": 12
-                },
-                {
-                  "examples": [
-                    "Trade Caravan",
-                    "Trade Caravan",
-                    "Aether Storm"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 11
                 },
                 {
                   "examples": [
@@ -2320,7 +2599,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 27
+              "total_observations": 28
             },
             {
               "category": "functional",
@@ -2330,20 +2609,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 27,
+              "total_observations": 28,
               "variants": [
-                {
-                  "examples": [
-                    "Aysen Highway",
-                    "Serra Bestiary",
-                    "Soraya the Falconer"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 19
-                },
                 {
                   "examples": [
                     "Serra Bestiary",
@@ -2424,21 +2694,21 @@
                 },
                 {
                   "examples": [
+                    "Aysen Highway",
+                    "Soraya the Falconer",
+                    "Aether Storm"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
                     "Serra Bestiary",
                     "Feast of the Unicorn",
                     "Feast of the Unicorn"
                   ],
                   "name": "Aura or equipment bonus",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Giant Oyster",
-                    "Marjhan",
-                    "Black Carriage"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -2488,6 +2758,13 @@
                 },
                 {
                   "examples": [
+                    "Renewal"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Aysen Crusader"
                   ],
                   "name": "Characteristic-defining",
@@ -2498,6 +2775,13 @@
                     "Aysen Highway"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Giant Oyster"
+                  ],
+                  "name": "Optional untap",
                   "occurrences": 1
                 },
                 {
@@ -2517,7 +2801,7 @@
               ]
             }
           ],
-          "missing_observations": 113,
+          "missing_observations": 112,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2615,7 +2899,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 3,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
               "total_observations": 24
@@ -2628,7 +2912,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 24,
@@ -2769,15 +3053,6 @@
                 },
                 {
                   "examples": [
-                    "Broken Visage",
-                    "Retribution",
-                    "Renewal"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Prophecy",
                     "Merchant Scroll",
                     "Renewal"
@@ -2852,6 +3127,14 @@
                 },
                 {
                   "examples": [
+                    "Broken Visage",
+                    "Retribution"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Merchant Scroll",
                     "Renewal"
                   ],
@@ -2863,13 +3146,6 @@
                     "Jinx"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Renewal"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -3014,6 +3290,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 140
     },
     {

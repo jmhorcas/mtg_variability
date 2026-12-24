@@ -179,6 +179,127 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1741,20 +1862,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
               "variants": [
-                {
-                  "examples": [
-                    "Alaborn Veteran",
-                    "Steam Catapult",
-                    "Temple Elder"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 8
-                },
                 {
                   "child_points": [
                     {
@@ -1900,6 +2012,13 @@
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Coastal Wizard"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
                 }
               ]
             }
@@ -1925,7 +2044,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 21
             },
             {
               "category": "functional",
@@ -1935,20 +2054,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 21,
               "variants": [
-                {
-                  "examples": [
-                    "Armored Galleon",
-                    "Steam Frigate",
-                    "Talas Warrior"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 9
-                },
                 {
                   "examples": [
                     "Armored Galleon",
@@ -1957,6 +2067,24 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Just Fate",
+                    "Rally the Troops",
+                    "Warrior's Stand"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Just Fate",
+                    "Rally the Troops",
+                    "Warrior's Stand"
+                  ],
+                  "name": "Play restriction",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -1978,14 +2106,6 @@
                 },
                 {
                   "examples": [
-                    "Armored Galleon",
-                    "Steam Frigate"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Deathcoil Wurm",
                     "Lone Wolf"
                   ],
@@ -1995,7 +2115,7 @@
               ]
             }
           ],
-          "missing_observations": 149,
+          "missing_observations": 144,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2133,15 +2253,6 @@
                   "occurrences": 8
                 },
                 {
-                  "examples": [
-                    "Just Fate",
-                    "Rally the Troops",
-                    "Warrior's Stand"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2276,6 +2387,15 @@
                 },
                 {
                   "examples": [
+                    "Déjà Vu",
+                    "Remove",
+                    "Undo"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Extinguish",
                     "False Summoning",
                     "Mystic Denial"
@@ -2315,15 +2435,6 @@
                     "Goblin Lore"
                   ],
                   "name": "Discard",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Déjà Vu",
-                    "Remove",
-                    "Raise Dead"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 3
                 },
                 {
@@ -2412,7 +2523,7 @@
                 },
                 {
                   "examples": [
-                    "Undo",
+                    "Piracy",
                     "Alluring Scent"
                   ],
                   "name": "Other effect",
@@ -2472,6 +2583,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 165
     },
     {

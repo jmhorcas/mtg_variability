@@ -18,12 +18,14 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Sacrifice as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[2]
-									"Activated Add mana" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 2) & ("Activated Abilities Count" <= 2))
+	sum(pattern, "Text Rules") <= 4
+	"Activated Abilities Count" <= 2

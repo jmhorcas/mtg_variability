@@ -41,10 +41,10 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Dies" 
+									"Trigger Dies" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
 constraints
@@ -62,4 +62,8 @@ constraints
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	"Triggered Abilities Count" <= 1

@@ -27,7 +27,7 @@ def expansion(order, code, set_type, year, cards, mean, space):
         "new_card_names": str(cards), "distinct_configurations_observed": str(cards), "new_configurations": str(cards),
         "new_configurations_pct": "100", "indistinguishable_cards_pct": "0", "mean_features_per_card": str(mean),
         "p90_features_per_card": "30", "mean_abilities_per_card": "1.5", "model_features": "200",
-        "model_space_log10": str(space), "cumulative_model_space_log10": str(space),
+        "model_constraints": str(order), "model_space_sci": f"1 x 10^{space}", "model_space_log10": str(space), "cumulative_model_space_log10": str(space),
         "cumulative_model_features": "200", "cumulative_distinct_configurations": str(cards * order),
     }
 
@@ -36,6 +36,12 @@ def point(path, depth, space, observed):
     return {"variation_point": path, "depth": str(depth), "model_space_log10": str(space),
             "model_space": str(10 ** space), "observed_distinct_configurations": str(observed),
             "observed_pct_of_model_space": "1 x 10^0 %"}
+
+
+def variant(name, cards):
+    return {"variation_point": rq.KEYWORDS_POINT, "variant": name, "rank": "1", "cards": str(cards), "cards_pct": str(cards / 2),
+            "cards_pct_of_point": str(cards), "model_configurations": "100", "model_configurations_sci": "100",
+            "model_pct": "2", "model_pct_of_point": "2.5", "cards_to_model_ratio": "1"}
 
 
 def timing(code, core):
@@ -51,7 +57,7 @@ def study():
     ]
     return {
         "summary": {
-            "expansions": 2, "distinct_card_names": 150, "distinct_configurations_observed": 140,
+            "expansions": 2, "cards": 180, "distinct_card_names": 150, "distinct_configurations_observed": 140,
             "global_model_features": 300, "global_model_integer_features": 20, "global_model_constraints": 9,
             "global_model_space_sci": "1 x 10^11", "global_model_space_log10": 11.0, "variation_points": 5,
             "observed_pct_of_global_model_space": "1.4 x 10^-7 %", "set_types": ["core"],
@@ -59,6 +65,7 @@ def study():
         "expansions": [expansion(1, "LEA", "core", 1993, 50, 20, 9), expansion(2, "XYZ", "core", 2020, 100, 26, 11)],
         "topLevel": [{"expansion_order": "1", "variation_point": "Text Rules", "model_space_log10": "7"}],
         "points": points,
+        "maxima": [],
         "pointEvolution": [
             {"expansion_order": str(i), "expansion_code": code, "release_year": year, "variation_point": name,
              "cumulative_observed_distinct": str(10 * i)}
@@ -67,6 +74,8 @@ def study():
                                    {"cards_sharing_configuration": "2", "configurations": "7"}],
         "configurationSize": [{"features_selected": "20", "distinct_configurations": "140"}],
         "featureUsage": [{"cards_using_feature_pct": v} for v in ("0", "0.05", "0.5", "10", "100")],
+        "variants": [variant(name, cards) for name, cards in (("Flying", 60), ("Haste", 30), ("Scry", 6), ("Ward", 4))],
+        "variantsBySet": [variant("Flying", 5) | {"expansion_order": "1", "expansion_code": "LEA"}],
         "featuresByPoint": [{"variation_point": "Text Rules", "features": "10", "boolean_features": "6",
                              "integer_features": "3", "abstract_features": "1"}],
         "analyzability": [timing("LEA", 1.0), timing("XYZ", 3.0), timing(rq.GLOBAL_NAME, 60.0)],
@@ -114,6 +123,20 @@ def test_usage_histogram_counts_every_feature_once(study):
     assert [count for _, count in rq.usage_histogram(study)] == [1, 1, 1, 0, 2]
 
 
+def test_a_few_variants_cover_most_uses(study):
+    rows = rq.variants_of(study, rq.KEYWORDS_POINT)
+    assert [rq.variants_covering(rows, share) for share in (0.5, 0.8, 0.9, 0.95, 1)] == [1, 2, 2, 3, 4]
+    sentence = rq.findings(study)["RQ2"][-2]
+    assert "2 of the 4 keyword abilities" in sentence and "Flying" in sentence and "60%" in sentence and "2.5%" in sentence
+
+
+def test_variants_of_each_set_go_to_their_own_file(study, tmp_path):
+    assert build_site.write_variants(tmp_path, study["variantsBySet"]) == {"0001-LEA.js"}
+    text = (tmp_path / "0001-LEA.js").read_text()
+    assert json.loads(text[text.index(" = ") + 3:].rstrip(";\n")) == {
+        rq.KEYWORDS_POINT: [["Flying", 5.0, 2.5, 5.0, "100", 2.0, 2.5]]}
+
+
 def test_analysis_times_are_median_slowest_and_global(study):
     times = {name: values for name, *values in rq.analysis_times(study)}
     assert times[dict(rq.ANALYSES)["core_dead_seconds"]] == [2.0, 3.0, 60.0]
@@ -148,3 +171,17 @@ def test_config_of_the_complete_catalog_only_changes_folders_and_scope():
         data.pop("scope")
         data["scryfall"].pop("contact")
     assert every == main
+
+
+def test_the_table_of_cards_and_models(study):
+    alone = rq.corpus_table(study, None)
+    assert alone["head"] == ["", "core and expansion sets"]
+    cards, sets, whole = (dict(g["rows"]) for g in alone["groups"])
+    assert (cards["Published cards, counting reprints"], cards["Different cards"]) == ("180", "150")
+    assert sets["Configurations"] == "1 x 10^9 (1 x 10^9 to 1 x 10^11)"
+    assert whole["Features"] == "300"
+
+    catalog = study | {"summary": study["summary"] | {"distinct_card_names": 1400}}
+    both = rq.corpus_table(study, catalog)
+    assert both["groups"][0]["rows"][2] == ["Different cards", "150", "1,400"]
+    assert "other 1,250 different cards" in both["note"]

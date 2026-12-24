@@ -65,40 +65,38 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[2]
-									"Trigger Cards change zone" 
-									"Trigger Is put into a graveyard" 
+								mandatory
+									"Trigger Is put into a graveyard" {pattern 1}
 							"Triggered Effect" {abstract}
 								[2]
-									"Triggered Return from graveyard" 
-									"Triggered Return to hand" 
+									"Triggered Return from graveyard" {pattern 1}
+									"Triggered Return to hand" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Becomes or animates" 
+									"Activated Becomes or animates" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[4]
-									"Static Affects other permanents" 
-									"Static Conditional" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[3]
+									"Static Conditional" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
@@ -124,9 +122,32 @@ constraints
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | Plains) | ("White Mana" > 0))
+	Island => "Color Identity Blue"
+	"Color Identity Blue" => Island
+	Swamp => "Color Identity Black"
+	"Color Identity Black" => Swamp
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | Mountain) | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	Forest => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | Forest) | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! (Enchantment | Land)
+	Enchantment => ! Land
+	"Activated Abilities" => Enchantment
+	Colors => (Creature | Enchantment)
+	"Keyword Abilities" => (Creature | Enchantment)
+	"Mana Cost" => (Creature | Enchantment)
+	"Static Abilities" => Creature
+	"Triggered Abilities" => Enchantment

@@ -52,24 +52,25 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Casts a spell" 
+									"Trigger Casts a spell" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								mandatory
-									"Static Other static" 
+								[2]
+									"Static Grants abilities" {pattern 1}
+									"Static Other static" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 1))
@@ -78,7 +79,7 @@ constraints
 	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 6))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 1))
 	"Triggered Create Value" => (("Triggered Create Value" >= 1) & ("Triggered Create Value" <= 1))
-	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Static Abilities Count" => (("Static Abilities Count" >= 3) & ("Static Abilities Count" <= 3))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
 	"Power value" => (("Power value" >= 3) & ("Power value" <= 3))
 	"Toughness value" => (("Toughness value" >= 3) & ("Toughness value" <= 3))
@@ -88,7 +89,18 @@ constraints
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Color Identity Red" => "Color Red"
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(("Triggered Abilities Count" + "Static Abilities Count") + "Spell Abilities Count") <= 4
+	Creature => ! Instant
+	"Spell Abilities" => Instant
+	"Static Abilities" => Creature
+	"Triggered Abilities" => Creature

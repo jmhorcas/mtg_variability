@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import FeatureModel
 
+from mtg_variability.analysis.maxima import CardinalityMaxima
 from mtg_variability.feature_model.validation import (
     CardConfigurationEncoder,
     CardRecord,
@@ -48,7 +49,7 @@ class ExpansionObservation:
     multiplicity: Counter = field(default_factory=Counter)
     example: dict[str, str] = field(default_factory=dict)
     used_features: set[str] = field(default_factory=set)
-    # card name -> features it selects (first printing of the name)
+    # card name -> features it selects, abstract ones included (first printing of the name)
     features_of: dict[str, frozenset[str]] = field(default_factory=dict)
     # per variation point (index in the point list)
     point_signatures: dict[int, set[int]] = field(default_factory=dict)
@@ -74,6 +75,7 @@ class ObservedSpace:
         for index, point in enumerate(points or []):
             for name in point.subtree:
                 self._point_of.setdefault(name, []).append(index)
+        self.maxima = CardinalityMaxima(model)       # over every card observed
         self._encoder = CardConfigurationEncoder(model, classifier)
         self._features = {f.name: f for f in model.get_features()}
         text_root = model.get_feature_by_name("Text Rules")
@@ -135,9 +137,10 @@ class ObservedSpace:
         for record in records:
             measure, concrete, selection = self.measure(record)
             self._project(observation, selection)
+            self.maxima.add(measure.name, record.get("set", ""), selection)
             observation.measures.append(measure)
             observation.multiplicity[measure.config_id] += 1
             observation.example.setdefault(measure.config_id, measure.name)
             observation.used_features |= concrete
-            observation.features_of.setdefault(measure.name, frozenset(concrete))
+            observation.features_of.setdefault(measure.name, frozenset(selection))
         return observation

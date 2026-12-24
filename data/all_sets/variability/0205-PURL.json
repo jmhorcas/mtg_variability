@@ -186,6 +186,167 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -908,6 +1069,35 @@
         },
         {
           "category": "functional",
+          "missing_observations": 16,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 18,
+          "variants": [
+            {
+              "examples": [
+                "Merfolk Mesmerist"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Steward of Valeron"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -989,11 +1179,40 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
               "variants": [
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Stealer of Secrets",
+                    "Hylda of the Icy Crown"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 2
+                },
                 {
                   "examples": [
                     "Ral, Monsoon Mage // Ral, Leyline Prodigy",
@@ -1046,16 +1265,9 @@
                     }
                   ],
                   "examples": [
-                    "Ral, Monsoon Mage // Ral, Leyline Prodigy"
+                    "Hylda of the Icy Crown"
                   ],
-                  "name": "Deal damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "White Orchid Phantom"
-                  ],
-                  "name": "Destroy",
+                  "name": "Create",
                   "occurrences": 1
                 },
                 {
@@ -1081,9 +1293,16 @@
                     }
                   ],
                   "examples": [
-                    "Stealer of Secrets"
+                    "Ral, Monsoon Mage // Ral, Leyline Prodigy"
                   ],
-                  "name": "Draw",
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "White Orchid Phantom"
+                  ],
+                  "name": "Destroy",
                   "occurrences": 1
                 },
                 {
@@ -1094,10 +1313,31 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Kirk, Enterprising Captain"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Play",
+                  "examples": [
+                    "Hylda of the Icy Crown"
+                  ],
+                  "name": "Put counters",
                   "occurrences": 1
                 },
                 {
@@ -1112,6 +1352,34 @@
                     "Kor Skyfisher"
                   ],
                   "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Hylda of the Icy Crown"
+                  ],
+                  "name": "Scry",
                   "occurrences": 1
                 },
                 {
@@ -1281,13 +1549,6 @@
                   "examples": [
                     "Ral, Monsoon Mage // Ral, Leyline Prodigy"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ral, Monsoon Mage // Ral, Leyline Prodigy"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -1296,6 +1557,34 @@
                     "Ral, Monsoon Mage // Ral, Leyline Prodigy"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ral, Monsoon Mage // Ral, Leyline Prodigy"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -1470,18 +1759,17 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
               "variants": [
                 {
                   "examples": [
-                    "Aeronaut Tinkerer",
                     "Borg Queen, Perfection Manifest"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1577,13 +1865,6 @@
                     "Katara, the Fearless"
                   ],
                   "name": "Other static",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Borg Queen, Perfection Manifest"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -1687,18 +1968,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
               "variants": [
-                {
-                  "examples": [
-                    "Unbreakable Formation"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Counterspell"
@@ -1792,6 +2066,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 13
+      },
       "total_observations": 18
     },
     {

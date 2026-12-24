@@ -64,51 +64,52 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Lifelink {pattern 1, rule '702.15', doc 'Lifelink is a static ability.'}
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..3]
-									"Trigger Enters the battlefield" 
-									"Trigger Beginning of draw step" 
-									"Trigger Beginning of turn" 
-									"Trigger Casts a spell" 
-									"Trigger Draws a card" 
+								alternative
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Beginning of draw step" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
 							"Triggered Effect" {abstract}
 								alternative
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Deal damage" 
-									"Triggered Pump" 
+									"Triggered Deal damage" {pattern 1}
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
-									"Triggered Return to hand" 
+									"Triggered Return to hand" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								alternative
-									"Static Characteristic-defining" 
-									"Static Modifies power and toughness" 
+									"Static Characteristic-defining" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
@@ -116,13 +117,12 @@ features
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..2]
-									"Replacement As it enters" 
-									"Replacement Enters with counters" 
+								alternative
+									"Replacement As it enters" {pattern 1}
+									"Replacement Enters with counters" {pattern 1}
 										mandatory
 											Integer "Replacement Enters with counters Value" 
-									"Replacement Instead" 
-									"Replacement Would event" 
+									"Replacement Instead" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -152,12 +152,33 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Blue Mana" > 0) => ("Color Blue" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Red Mana" > 0) => ("Color Red" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! (Creature | Enchantment)
+	"Activated Abilities" => Creature
+	"Color Identity" => (Creature | Enchantment)
+	Colors => (Creature | Enchantment)
+	"Keyword Abilities" => (Creature | Enchantment)
+	"Mana Symbols" => Creature
+	"Static Abilities" => (Artifact | Creature)
+	"Triggered Abilities" => (Creature | Enchantment)

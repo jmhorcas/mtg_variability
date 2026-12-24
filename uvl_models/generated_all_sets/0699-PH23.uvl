@@ -51,43 +51,41 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[3]
-							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
-							Menace {rule '702.111', doc 'Menace is an evasion ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Lifelink {pattern 1, rule '702.15', doc 'Lifelink is a static ability.'}
+							Menace {pattern 1, rule '702.111', doc 'Menace is an evasion ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..2]
-									"Cost Loyalty cost" 
-									"Cost Mana payment" 
+									"Cost Loyalty cost" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
-								[3..8]
-									"Activated Add mana" 
-									"Activated Becomes or animates" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Cast or play" 
-									"Activated Choose" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+								[3..6]
+									"Activated Add mana" {pattern 1}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Cast or play" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Exile" 
-									"Activated Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
-									"Activated Put counters" 
-									"Activated Vote or coin flip" 
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Exile" {pattern 1}
+									"Activated Put counters" {pattern 1}
+									"Activated Vote or coin flip" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[4]
-									"Static Conditional" 
-									"Static Mana or lands" 
-									"Static Modifies power and toughness" 
-									"Static Other static" 
+									"Static Conditional" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
+									"Static Other static" {pattern 1}
 constraints
 	Loyalty => ((Loyalty >= 5) & (Loyalty <= 5))
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
@@ -109,10 +107,26 @@ constraints
 	Land => ! "Mana Cost"
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 7
+	(("Activated Abilities Count" + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 5
+	Creature => ! (Land | Planeswalker)
+	Land => ! Planeswalker
+	"Activated Abilities" => (Land | Planeswalker)
+	"Color Identity" => (Creature | Planeswalker)
+	Colors => (Creature | Planeswalker)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => (Creature | Planeswalker)
+	"Static Abilities" => Creature

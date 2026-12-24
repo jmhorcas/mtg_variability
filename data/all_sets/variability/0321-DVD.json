@@ -133,6 +133,214 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1112,6 +1320,39 @@
         },
         {
           "category": "functional",
+          "missing_observations": 54,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 62,
+          "variants": [
+            {
+              "examples": [
+                "Overeager Apprentice",
+                "Kuro, Pitlord",
+                "Dark Ritual"
+              ],
+              "name": "Black",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Icatian Priest",
+                "Marble Diamond",
+                "Secluded Steppe"
+              ],
+              "name": "White",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1227,7 +1468,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 23,
@@ -1413,20 +1654,6 @@
                   ],
                   "name": "Restrict",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Reiver Demon"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Reiver Demon"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -1808,20 +2035,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
               },
               "total_observations": 8,
               "variants": [
-                {
-                  "examples": [
-                    "Pacifism",
-                    "Serra's Boon",
-                    "Faith's Fetters"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 8
-                },
                 {
                   "examples": [
                     "Pacifism",
@@ -2027,6 +2245,36 @@
                   "occurrences": 3
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Healing Salve",
+                    "Corrupt",
+                    "Consume Spirit"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 3
+                },
+                {
                   "examples": [
                     "Corrupt",
                     "Consume Spirit"
@@ -2035,11 +2283,32 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Corrupt",
-                    "Consume Spirit"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Gain life",
+                  "examples": [
+                    "Healing Salve",
+                    "Angelsong"
+                  ],
+                  "name": "Prevent damage",
                   "occurrences": 2
                 },
                 {
@@ -2058,6 +2327,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Promise of Power"
+                  ],
+                  "name": "Create",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Dark Banishing"
                   ],
@@ -2072,6 +2369,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 5
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Promise of Power"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Otherworldly Journey"
                   ],
@@ -2079,10 +2404,31 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Consume Spirit"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 5
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Grant abilities",
+                  "examples": [
+                    "Promise of Power"
+                  ],
+                  "name": "Lose life",
                   "occurrences": 1
                 },
                 {
@@ -2090,13 +2436,6 @@
                     "Consume Spirit"
                   ],
                   "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Angelsong"
-                  ],
-                  "name": "Prevent damage",
                   "occurrences": 1
                 },
                 {
@@ -2143,6 +2482,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 7
+      },
       "total_observations": 62
     },
     {

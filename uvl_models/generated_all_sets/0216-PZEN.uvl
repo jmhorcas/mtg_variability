@@ -43,53 +43,56 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Green" 
+							"Text Symbol Red" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Enters the battlefield" 
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..2]
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
-									"Triggered Grant abilities" 
+									"Triggered Grant abilities" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								or
-									"Activated Add mana" 
-									"Activated Put counters" 
+									"Activated Add mana" {pattern 1}
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[2]
-									"Static Affects other permanents" 
-									"Static Restriction" 
+								mandatory
+									"Static Restriction" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters tapped" 
+									"Replacement Enters tapped" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 2) & ("Generic Mana" <= 4))
 	"Green Mana" => (("Green Mana" >= 0) & ("Green Mana" <= 3))
@@ -113,6 +116,26 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
+	"Text Symbol Red" => "Color Identity Red"
+	"Color Identity Red" => "Text Symbol Red"
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => Land
+	Colors => (Creature | Sorcery)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => (Creature | Sorcery)
+	"Mana Symbols" => Land
+	"Replacement Effects" => Land
+	"Spell Abilities" => Sorcery
+	"Static Abilities" => Creature
+	"Triggered Abilities" => (Creature | Land)

@@ -18,17 +18,19 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[3]
-									"Cost Pay life" 
+									"Cost Pay life" {pattern 1}
 										mandatory
 											Integer "Cost Pay life Value" 
-									"Cost Sacrifice as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[3]
-									"Activated Put onto battlefield or library" 
-									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 1))
 	"Cost Pay life Value" => (("Cost Pay life Value" >= 1) & ("Cost Pay life Value" <= 1))
+	sum(pattern, "Text Rules") <= 6
+	"Activated Abilities Count" <= 1

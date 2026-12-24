@@ -51,34 +51,34 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							Delve {rule '702.66', doc 'Delve is a static ability that functions while the spell with delve is on the stack. "Delve" means "For each generic mana in this spells total cost, you may exile a card from your graveyard rather than pay that mana."'}
-							Dredge {rule '702.52', doc 'Dredge is a static ability that functions only while the card with dredge is in a players graveyard. "Dredge N" means "As long as you have at least N cards in your library, if you would draw a card, you may instead mill N cards and return this card from your graveyard to your hand."'}
+							Delve {pattern 1, rule '702.66', doc 'Delve is a static ability that functions while the spell with delve is on the stack. "Delve" means "For each generic mana in this spells total cost, you may exile a card from your graveyard rather than pay that mana."'}
+							Dredge {pattern 1, rule '702.52', doc 'Dredge is a static ability that functions only while the card with dredge is in a players graveyard. "Dredge N" means "As long as you have at least N cards in your library, if you would draw a card, you may instead mill N cards and return this card from your graveyard to your hand."'}
 								mandatory
 									Integer "Dredge Value" 
-							Storm {rule '702.40', doc 'Storm is a triggered ability that functions on the stack. "Storm" means "When you cast this spell, copy it for each other spell that was cast before it this turn. If the spell has any targets, you may choose new targets for any of the copies."'}
+							Storm {pattern 1, rule '702.40', doc 'Storm is a triggered ability that functions on the stack. "Storm" means "When you cast this spell, copy it for each other spell that was cast before it this turn. If the spell has any targets, you may choose new targets for any of the copies."'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Casts a spell" 
+									"Trigger Casts a spell" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Surveil" {rule '701.25', doc 'To "surveil N" means to look at the top N cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.'}
+									"Triggered Surveil" {pattern 1, rule '701.25', doc 'To "surveil N" means to look at the top N cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Triggered Surveil Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[3..5]
-									"Static Conditional" 
-									"Static Affects other permanents" 
-									"Static Cost modification" 
-									"Static Forced combat" 
-									"Static Grants abilities" 
-									"Static Mana or lands" 
-									"Static Modifies power and toughness" 
+								[1..4]
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Cost modification" {pattern 1}
+									"Static Forced combat" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
@@ -86,25 +86,23 @@ features
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
-								[1..5]
-									"Spell Draw" 
+								[1..3]
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Put onto battlefield or library" 
-									"Spell Return to hand" 
-									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Gain life" 
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Gain life" {pattern 1}
 										mandatory
 											Integer "Spell Gain life Value" 
-									"Spell Lose life" 
+									"Spell Lose life" {pattern 1}
 										mandatory
 											Integer "Spell Lose life Value" 
-									"Spell Return from graveyard" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Return from graveyard" {pattern 1}
+									"Spell Return to hand" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -132,10 +130,28 @@ constraints
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Artifact => ! ((Creature | Instant) | Sorcery)
+	Creature => ! (Instant | Sorcery)
+	Instant => ! Sorcery
+	"Color Identity" => ((Creature | Instant) | Sorcery)
+	Colors => ((Creature | Instant) | Sorcery)
+	"Keyword Abilities" => Sorcery
+	"Spell Abilities" => (Instant | Sorcery)
+	"Triggered Abilities" => Creature

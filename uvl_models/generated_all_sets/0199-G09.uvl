@@ -35,37 +35,41 @@ features
 					Integer "Red Mana" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Black" 
+							"Text Symbol Green" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..3]
-									"Cost Tap this permanent" 
-									"Cost Pay life" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Pay life" {pattern 1}
 										mandatory
 											Integer "Cost Pay life Value" 
-									"Cost Sacrifice as a cost" 
-									"Cost Discard as a cost" 
-									"Cost Mana payment" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								[2..3]
-									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Activated Put onto battlefield or library" 
-									"Activated Prevent damage" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Activated Untap" 
+									"Activated Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Prevent damage" {pattern 1}
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Untap" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..2]
-									"Spell Add mana" 
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Exile" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Add mana" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Exile" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -83,9 +87,30 @@ constraints
 	Land => ! "Mana Cost"
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
+	sum(pattern, "Text Rules") <= 6
+	("Activated Abilities Count" + "Spell Abilities Count") <= 1
+	Enchantment => ! ((Instant | Land) | Sorcery)
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => (Enchantment | Land)
+	"Color Identity" => ((Enchantment | Instant) | Sorcery)
+	Colors => ((Enchantment | Instant) | Sorcery)
+	"Mana Cost" => ((Enchantment | Instant) | Sorcery)
+	"Mana Symbols" => (Enchantment | Instant)
+	"Spell Abilities" => (Instant | Sorcery)

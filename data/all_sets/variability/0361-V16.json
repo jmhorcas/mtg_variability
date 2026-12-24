@@ -182,6 +182,232 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -922,6 +1148,36 @@
         },
         {
           "category": "functional",
+          "missing_observations": 12,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 15,
+          "variants": [
+            {
+              "examples": [
+                "Memnarch",
+                "Tolaria West"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Cabal Ritual"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -944,7 +1200,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
@@ -966,13 +1222,6 @@
                 },
                 {
                   "examples": [
-                    "Helvault"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Momir Vig, Simic Visionary"
                   ],
                   "name": "Casts a spell",
@@ -990,13 +1239,6 @@
                     "Umezawa's Jitte"
                   ],
                   "name": "Deals combat damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Helvault"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 }
               ]
@@ -1298,10 +1540,78 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Memnarch"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Grant abilities",
+                  "examples": [
+                    "Umezawa's Jitte"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Umezawa's Jitte"
+                  ],
+                  "name": "Pump",
                   "occurrences": 1
                 },
                 {
@@ -1316,6 +1626,66 @@
           ],
           "missing_observations": 9,
           "name": "activated_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 15
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 2
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 2,
+              "variants": [
+                {
+                  "examples": [
+                    "Unmask"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Unmask"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Obliterate"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 13,
+          "name": "static_abilities",
           "source_attributes": [
             "text"
           ],
@@ -1426,7 +1796,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
@@ -1448,14 +1818,6 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Mind's Desire",
-                    "Unmask"
-                  ],
-                  "name": "Exile",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1504,7 +1866,7 @@
                   "examples": [
                     "Mind's Desire"
                   ],
-                  "name": "Play",
+                  "name": "Exile",
                   "occurrences": 1
                 },
                 {
@@ -1530,6 +1892,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 15
     },
     {

@@ -58,57 +58,59 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[2]
-							Defender {rule '702.3', doc 'Defender is a static ability.'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Defender {pattern 1, rule '702.3', doc 'Defender is a static ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Enters the battlefield" 
-									"Trigger Attacks" 
-									"Trigger Becomes the target" 
-									"Trigger Beginning of upkeep" 
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Attacks" {pattern 1}
+									"Trigger Becomes the target" {pattern 1}
+									"Trigger Beginning of upkeep" {pattern 1}
 							"Triggered Effect" {abstract}
-								[1..2]
-									"Triggered Draw" 
+								alternative
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Triggered Exile" 
-									"Triggered Restrict" 
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Exile" {pattern 1}
+									"Triggered Restrict" {pattern 1}
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Alternative or additional cost" 
-									"Static Reveal or information" 
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Reveal or information" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..4]
-									"Spell Put onto battlefield or library" 
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Spell Create Value" 
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Draw" 
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Exile" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Spell Exile" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Spell Scry Value" 
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -134,12 +136,33 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Creature => ! ((Enchantment | Instant) | Sorcery)
+	Enchantment => ! (Instant | Sorcery)
+	Instant => ! Sorcery
+	"Keyword Abilities" => Creature
+	"Mana Symbols" => Creature
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => Creature
+	"Triggered Abilities" => (Creature | Enchantment)

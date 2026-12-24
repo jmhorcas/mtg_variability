@@ -187,6 +187,166 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Creature",
+                "Enchantment"
+              ],
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1050,6 +1210,58 @@
         },
         {
           "category": "functional",
+          "missing_observations": 25,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Vikya, Scorching Stalwart",
+                "Aisha of Sparks and Smoke"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Aisha of Sparks and Smoke",
+                "Zethi, Arcane Blademaster"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Havengul Laboratory // Havengul Mystery"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Zethi, Arcane Blademaster"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1228,24 +1440,6 @@
                   "occurrences": 5
                 },
                 {
-                  "examples": [
-                    "Arvinox, the Mind Flail",
-                    "Cecily, Haunted Mage",
-                    "Aisha of Sparks and Smoke"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Arvinox, the Mind Flail",
-                    "Cecily, Haunted Mage",
-                    "Aisha of Sparks and Smoke"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 4
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1258,11 +1452,11 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         }
                       ]
                     }
@@ -1273,6 +1467,24 @@
                     "Gregor, Shrewd Magistrate"
                   ],
                   "name": "Draw",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Arvinox, the Mind Flail",
+                    "Cecily, Haunted Mage",
+                    "Aisha of Sparks and Smoke"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Cecily, Haunted Mage",
+                    "Immard, the Stormcleaver",
+                    "Enkira, Hostile Scavenger"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 4
                 },
                 {
@@ -1338,11 +1550,45 @@
                 },
                 {
                   "examples": [
-                    "Cecily, Haunted Mage",
-                    "Enkira, Hostile Scavenger",
-                    "Casal, Lurkwood Pathfinder // Casal, Pathbreaker Owlbear"
+                    "Immard, the Stormcleaver",
+                    "Malik, Grim Manipulator",
+                    "Mathise, Surge Channeler"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Choose",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "The Howling Abomination",
+                    "Immard, the Stormcleaver",
+                    "Themberchaud"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 3
                 },
                 {
@@ -1365,39 +1611,10 @@
                 },
                 {
                   "examples": [
-                    "Immard, the Stormcleaver",
-                    "Malik, Grim Manipulator"
+                    "Zethi, Arcane Blademaster",
+                    "Mathise, Surge Channeler"
                   ],
-                  "name": "Choose",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "The Howling Abomination",
-                    "Themberchaud"
-                  ],
-                  "name": "Deal damage",
+                  "name": "Copy",
                   "occurrences": 2
                 },
                 {
@@ -1481,13 +1698,6 @@
                   ],
                   "name": "Untap",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Zethi, Arcane Blademaster"
-                  ],
-                  "name": "Copy",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1694,7 +1904,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
@@ -1746,13 +1956,6 @@
                     "Hargilde, Kindly Runechanter"
                   ],
                   "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Hargilde, Kindly Runechanter"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1832,10 +2035,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 3,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 15
             },
             {
               "category": "functional",
@@ -1848,7 +2051,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 15,
               "variants": [
                 {
                   "examples": [
@@ -1875,7 +2078,7 @@
                     "Zethi, Arcane Blademaster"
                   ],
                   "name": "Other static",
-                  "occurrences": 5
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1942,13 +2145,6 @@
                   "examples": [
                     "Gisa's Favorite Shovel"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gisa's Favorite Shovel"
-                  ],
                   "name": "Aura or equipment bonus",
                   "occurrences": 1
                 },
@@ -1969,7 +2165,7 @@
               ]
             }
           ],
-          "missing_observations": 14,
+          "missing_observations": 15,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2028,6 +2224,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 12
+      },
       "total_observations": 30
     },
     {

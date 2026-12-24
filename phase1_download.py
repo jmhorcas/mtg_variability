@@ -5,6 +5,7 @@
     python phase1_download.py --limit-sets 3      # quick trial: first 3 sets
     python phase1_download.py --sets LEA 2ED      # only these sets
     python phase1_download.py --refresh           # download everything again
+    python phase1_download.py --rebuild           # write the CSVs again from the stored bulk file (offline)
 
 Output: ``data/expansions/all_expansions.csv`` (chronological catalog) and one
 CSV per set, ``data/cards/0001-LEA-Limited Edition Alpha.csv``. The index prefix
@@ -22,7 +23,7 @@ from pathlib import Path
 from mtg_variability.config import PipelineConfig
 from mtg_variability.extraction.persistence.csv_repository import CSVRepository
 from mtg_variability.extraction.pipeline import DownloadPipeline
-from mtg_variability.extraction.scryfall.adapters import build_provider
+from mtg_variability.extraction.scryfall.adapters import StoredBulkAdapter, build_provider
 from mtg_variability.extraction.scryfall.options import ScryfallOptions
 
 logger = logging.getLogger(__name__)
@@ -65,6 +66,8 @@ def main(argv=None) -> int:
     parser.add_argument("--sets", nargs="+", metavar="CODE", help="Only these set codes.")
     parser.add_argument("--limit-sets", type=int, help="Only the first N sets (chronological).")
     parser.add_argument("--refresh", action="store_true", help="Download again even if CSVs exist.")
+    parser.add_argument("--rebuild", action="store_true",
+                        help="Write the CSVs again from the stored bulk file and catalog, without the network.")
     args = parser.parse_args(argv)
 
     config = PipelineConfig.from_toml(args.config)
@@ -75,7 +78,8 @@ def main(argv=None) -> int:
         only_sets=tuple(args.sets) if args.sets else None,
         limit_sets=args.limit_sets,
     )
-    failed = run_phase1(config, options=options, force=args.refresh)
+    provider = StoredBulkAdapter(options, config.expansions_file) if args.rebuild else None
+    failed = run_phase1(config, options=options, force=args.refresh or args.rebuild, provider=provider)
     return 1 if failed else 0
 
 

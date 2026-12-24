@@ -149,207 +149,211 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Defender {rule '702.3', doc 'Defender is a static ability.'}
-							Banding {rule '702.22', doc 'Banding is a static ability that modifies the rules for combat.'}
-							"First Strike" {rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
-							Landwalk {rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
-							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Reach {rule '702.17', doc 'Reach is a static ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Defender {pattern 1, rule '702.3', doc 'Defender is a static ability.'}
+							Banding {pattern 1, rule '702.22', doc 'Banding is a static ability that modifies the rules for combat.'}
+							"First Strike" {pattern 1, rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Landwalk {pattern 1, rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
+							Protection {pattern 1, rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Reach {pattern 1, rule '702.17', doc 'Reach is a static ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Black" 
+							"Text Symbol Red" 
+							"Text Symbol Green" 
+							"Text Symbol White" 
+							"Text Symbol Blue" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..3]
-									"Trigger Beginning of upkeep" 
-									"Trigger Casts a spell" 
-									"Trigger Dies" 
-									"Trigger Becomes tapped" 
-									"Trigger Beginning of end step" 
-									"Trigger Beginning of turn" 
-									"Trigger Enters the battlefield" 
-									"Trigger Beginning of draw step" 
-									"Trigger Controls no permanents" 
-									"Trigger Draws a card" 
-									"Trigger Blocks" 
-									"Trigger Deals damage" 
-									"Trigger Taps for mana" 
-									"Trigger Attacks" 
-									"Trigger Cards change zone" 
-									"Trigger End of combat" 
-									"Trigger Is dealt damage" 
-									"Trigger Is put into a graveyard" 
-									"Trigger Other trigger" 
-									"Trigger Plays a land" 
+								[1..2]
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Dies" {pattern 1}
+									"Trigger Becomes tapped" {pattern 1}
+									"Trigger Beginning of end step" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Beginning of draw step" {pattern 1}
+									"Trigger Controls no permanents" {pattern 1}
+									"Trigger Blocks" {pattern 1}
+									"Trigger Deals damage" {pattern 1}
+									"Trigger Taps for mana" {pattern 1}
+									"Trigger Attacks" {pattern 1}
+									"Trigger End of combat" {pattern 1}
+									"Trigger Is dealt damage" {pattern 1}
+									"Trigger Other trigger" {pattern 1}
+									"Trigger Plays a land" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..3]
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										optional
 											Integer "Triggered Deal damage Value" 
-									"Triggered Gain life" 
+									"Triggered Gain life" {pattern 1}
 										optional
 											Integer "Triggered Gain life Value" 
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Triggered Put counters" 
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Put counters" {pattern 1}
 										optional
 											Integer "Triggered Put counters Value" 
-									"Triggered Untap" 
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Triggered Other effect" 
-									"Triggered Grant abilities" 
-									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Untap" {pattern 1}
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Other effect" {pattern 1}
+									"Triggered Tap" {pattern 1}
+									"Triggered Attach" {pattern 1, rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Triggered Discard Value" 
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Choose" 
-									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
-									"Triggered Prevent damage" 
-									"Triggered Restrict" 
-									"Triggered Vote or coin flip" 
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Choose" {pattern 1}
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Prevent damage" {pattern 1}
+									"Triggered Restrict" {pattern 1}
+									"Triggered Vote or coin flip" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..3]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										optional
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
-									"Cost Discard as a cost" 
-									"Cost Remove counters" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Remove counters" {pattern 1}
 										mandatory
 											Integer "Cost Remove counters Value" 
 							"Activated Effect" {abstract}
 								[1..4]
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										optional
 											Integer "Activated Deal damage Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Prevent damage" 
+									"Activated Prevent damage" {pattern 1}
 										optional
 											Integer "Activated Prevent damage Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Grant abilities" 
-									"Activated Add mana" 
-									"Activated Untap" 
-									"Activated Put counters" 
+									"Activated Regenerate" {pattern 1, rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Grant abilities" {pattern 1}
+									"Activated Add mana" {pattern 1}
+									"Activated Untap" {pattern 1}
+									"Activated Put counters" {pattern 1}
 										optional
 											Integer "Activated Put counters Value" 
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Restrict" 
-									"Activated Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Restrict" {pattern 1}
+									"Activated Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Activated Becomes or animates" 
-									"Activated Choose" 
-									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Activated Discard Value" 
-									"Activated Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Activated Mill" {pattern 1, rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
 										mandatory
 											Integer "Activated Mill Value" 
-									"Activated Put onto battlefield or library" 
-									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Activated Vote or coin flip" 
+									"Activated Other effect" {pattern 1}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Activated Vote or coin flip" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..4]
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[1..3]
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Restriction" 
-									"Static Conditional" 
-									"Static Optional untap" 
-									"Static Protection or hexproof grant" 
-									"Static Characteristic-defining" 
-									"Static Permission" 
-									"Static Mana or lands" 
-									"Static Other static" 
-									"Static Control change" 
-									"Static Forced combat" 
-									"Static Tribal lord" 
-									"Static Cost modification" 
+									"Static Restriction" {pattern 1}
+									"Static Affects other permanents" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Protection or hexproof grant" {pattern 1}
+									"Static Characteristic-defining" {pattern 1}
+									"Static Other static" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Control change" {pattern 1}
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
+									"Static Forced combat" {pattern 1}
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Play restriction" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..3]
-									"Replacement As it enters" 
-									"Replacement Enters as a copy" 
-									"Replacement Instead" 
-									"Replacement Enters with counters" 
+								[1..2]
+									"Replacement As it enters" {pattern 1}
+									"Replacement Enters as a copy" {pattern 1}
+									"Replacement Instead" {pattern 1}
+									"Replacement Enters with counters" {pattern 1}
 										optional
 											Integer "Replacement Enters with counters Value" 
-									"Replacement Skip" 
-									"Replacement Would event" 
-									"Replacement Enters tapped" 
+									"Replacement Skip" {pattern 1}
+									"Replacement Enters tapped" {pattern 1}
+									"Replacement Prevention" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..3]
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Deal damage" 
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Deal damage" {pattern 1}
 										optional
 											Integer "Spell Deal damage Value" 
-									"Spell Other effect" 
-									"Spell Gain life" 
-									"Spell Restrict" 
-									"Spell Becomes or animates" 
-									"Spell Choose" 
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
-									"Spell Return from graveyard" 
-									"Spell Return to hand" 
-									"Spell Add mana" 
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Draw" 
+									"Spell Gain life" {pattern 1}
 										optional
-											Integer "Spell Draw Value" 
-									"Spell Grant abilities" 
-									"Spell Prevent damage" 
+											Integer "Spell Gain life Value" 
+									"Spell Other effect" {pattern 1}
+									"Spell Restrict" {pattern 1}
+									"Spell Becomes or animates" {pattern 1}
+									"Spell Choose" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Prevent damage" {pattern 1}
 										optional
 											Integer "Spell Prevent damage Value" 
-									"Spell Pump" 
+									"Spell Return from graveyard" {pattern 1}
+									"Spell Return to hand" {pattern 1}
+									"Spell Add mana" {pattern 1}
+									"Spell Draw" {pattern 1}
+										optional
+											Integer "Spell Draw Value" 
+									"Spell Pump" {pattern 1}
 										mandatory
 											Integer "Spell Pump Toughness Modifier" 
 										optional
 											Integer "Spell Pump Power Modifier" 
-									"Spell Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Spell Exile" 
-									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Spell Tap" 
-									"Spell Copy" 
-									"Spell Exchange" {rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
-									"Spell Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Activate" {pattern 1, rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Spell Exile" {pattern 1}
+									"Spell Tap" {pattern 1}
+									"Spell Copy" {pattern 1}
+									"Spell Exchange" {pattern 1, rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
+									"Spell Grant abilities" {pattern 1}
+									"Spell Regenerate" {pattern 1, rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Spell Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 3))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 3))
@@ -380,13 +384,14 @@ constraints
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
 	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -2) & ("Static Modifies power and toughness Power Modifier" <= 3))
 	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -1) & ("Static Modifies power and toughness Toughness Modifier" <= 3))
-	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 3) & ("Static Cost modification Mana Value" <= 3))
-	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 3))
+	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 2))
 	"Replacement Enters with counters Value" => (("Replacement Enters with counters Value" >= 7) & ("Replacement Enters with counters Value" <= 7))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
 	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 3) & ("Spell Deal damage Value" <= 3))
+	"Spell Gain life Value" => (("Spell Gain life Value" >= 3) & ("Spell Gain life Value" <= 3))
+	"Spell Prevent damage Value" => (("Spell Prevent damage Value" >= 1) & ("Spell Prevent damage Value" <= 3))
 	"Spell Draw Value" => (("Spell Draw Value" >= 7) & ("Spell Draw Value" <= 7))
-	"Spell Prevent damage Value" => (("Spell Prevent damage Value" >= 1) & ("Spell Prevent damage Value" <= 1))
 	"Spell Pump Power Modifier" => (("Spell Pump Power Modifier" >= 3) & ("Spell Pump Power Modifier" <= 7))
 	"Spell Pump Toughness Modifier" => (("Spell Pump Toughness Modifier" >= 0) & ("Spell Pump Toughness Modifier" <= 7))
 	"Power value" => (("Power value" >= 0) & ("Power value" <= 8))
@@ -399,13 +404,50 @@ constraints
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ((("Color White" | Plains) | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	Island => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ((("Color Blue" | Island) | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	Swamp => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ((("Color Black" | Swamp) | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ((("Color Red" | Mountain) | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	Forest => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ((("Color Green" | Forest) | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Blue Mana" > 0) => ("Color Blue" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Red Mana" > 0) => ("Color Red" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 7
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Artifact => ! (((Enchantment | Instant) | Land) | Sorcery)
+	Creature => ! (((Enchantment | Instant) | Land) | Sorcery)
+	Enchantment => ! ((Instant | Land) | Sorcery)
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => ((Artifact | Creature) | Enchantment)
+	"Color Identity" => ((((Creature | Enchantment) | Instant) | Land) | Sorcery)
+	Colors => (((Creature | Enchantment) | Instant) | Sorcery)
+	"Keyword Abilities" => (Creature | Enchantment)
+	"Mana Cost" => ((((Artifact | Creature) | Enchantment) | Instant) | Sorcery)
+	"Mana Symbols" => ((Creature | Enchantment) | Instant)
+	"Replacement Effects" => ((Artifact | Creature) | Enchantment)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => ((((Artifact | Creature) | Enchantment) | Instant) | Sorcery)
+	"Triggered Abilities" => (((Artifact | Creature) | Enchantment) | Instant)

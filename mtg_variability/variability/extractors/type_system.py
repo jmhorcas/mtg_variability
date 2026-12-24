@@ -280,6 +280,10 @@ class TypeSystemExtractor(BaseVariationExtractor):
         """Return the unique registry name of this extractor."""
         return f"type-system:{self._attribute}"
 
+    def card_types(self, record: CardRecord) -> tuple[str, ...]:
+        """Combination of card types of a card, in alphabetical order."""
+        return tuple(sorted(self._parser.parse(self._get_value(record, self._attribute) or "").card_types))
+
     def _extract(
         self,
         records: Sequence[CardRecord],
@@ -330,6 +334,7 @@ class TypeSystemExtractor(BaseVariationExtractor):
         unknown_subtype_counts: dict[str, int] = defaultdict(int)
 
         missing_count = 0
+        combinations: set[tuple[str, ...]] = set()
 
         for record in records:
             raw_type_line = self._get_value(record, self._attribute)
@@ -372,6 +377,8 @@ class TypeSystemExtractor(BaseVariationExtractor):
                 cardinality_ranges["card_types"],
                 len(parsed.card_types),
             )
+            if parsed.card_types:
+                combinations.add(tuple(sorted(parsed.card_types)))
 
             subtypes_by_category: dict[
                 SubtypeCategory,
@@ -437,6 +444,7 @@ class TypeSystemExtractor(BaseVariationExtractor):
             total_observations=len(records),
             missing_observations=missing_count,
             cardinality_range=cardinality_ranges["card_types"],
+            combinations=tuple(sorted(combinations)),
         )
 
         subtype_points = tuple(
@@ -560,6 +568,7 @@ class TypeSystemExtractor(BaseVariationExtractor):
         total_observations: int,
         missing_observations: int,
         cardinality_range: list[int | None],
+        combinations: tuple[tuple[str, ...], ...] = (),
     ) -> VariationPointSpec | None:
         """Build a variation point from accumulated values."""
         if not counts:
@@ -580,6 +589,7 @@ class TypeSystemExtractor(BaseVariationExtractor):
         statistics = VariationStatistics(
             minimum_cardinality=cardinality_range[0],
             maximum_cardinality=cardinality_range[1],
+            combinations=combinations,
         )
 
         return VariationPointSpec(

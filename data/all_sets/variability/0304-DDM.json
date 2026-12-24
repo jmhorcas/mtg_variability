@@ -158,6 +158,250 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1070,7 +1314,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 63,
+          "missing_observations": 62,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1141,7 +1385,7 @@
               "child_points": [
                 {
                   "category": "functional",
-                  "missing_observations": 0,
+                  "missing_observations": 1,
                   "name": "mana_value",
                   "source_attributes": [
                     "text"
@@ -1150,7 +1394,7 @@
                     "numeric_maximum": 2,
                     "numeric_minimum": 2
                   },
-                  "total_observations": 2,
+                  "total_observations": 3,
                   "variants": [
                     {
                       "name": "2",
@@ -1160,7 +1404,7 @@
                 },
                 {
                   "category": "functional",
-                  "missing_observations": 0,
+                  "missing_observations": 1,
                   "name": "value",
                   "source_attributes": [
                     "text"
@@ -1169,7 +1413,7 @@
                     "numeric_maximum": 4,
                     "numeric_minimum": 3
                   },
-                  "total_observations": 2,
+                  "total_observations": 3,
                   "variants": [
                     {
                       "name": "3",
@@ -1183,11 +1427,12 @@
                 }
               ],
               "examples": [
+                "Aeon Chronicler",
                 "Riftwing Cloudskate",
                 "Errant Ephemeron"
               ],
               "name": "Suspend",
-              "occurrences": 2
+              "occurrences": 3
             },
             {
               "examples": [
@@ -1261,6 +1506,48 @@
               ],
               "name": "Landfall",
               "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 72,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 88,
+          "variants": [
+            {
+              "examples": [
+                "Death-Hood Cobra",
+                "River Boa",
+                "Oran-Rief Recluse"
+              ],
+              "name": "Green",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Stonefare Crocodile",
+                "Corpse Traders",
+                "Reaper of the Wilds"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Aeon Chronicler",
+                "Riftwing Cloudskate",
+                "Errant Ephemeron"
+              ],
+              "name": "Blue",
+              "occurrences": 6
             }
           ]
         },
@@ -1511,13 +1798,6 @@
                   "examples": [
                     "Jace's Mindseeker"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Jace's Mindseeker"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -1620,13 +1900,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Claustrophobia"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1709,6 +1982,13 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Claustrophobia"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 1
                 }
               ]
             }
@@ -1734,7 +2014,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 18
+              "total_observations": 17
             },
             {
               "category": "functional",
@@ -1747,7 +2027,7 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 18,
+              "total_observations": 17,
               "variants": [
                 {
                   "child_points": [
@@ -1798,7 +2078,15 @@
                     "Halimar Depths"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 8
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Jace, Architect of Thought",
+                    "Vraska the Unseen"
+                  ],
+                  "name": "Loyalty cost",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1811,14 +2099,10 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 3,
-                        "numeric_minimum": 1
+                        "numeric_minimum": 2
                       },
-                      "total_observations": 3,
+                      "total_observations": 2,
                       "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
                         {
                           "name": "2",
                           "occurrences": 1
@@ -1832,18 +2116,9 @@
                   ],
                   "examples": [
                     "Tavern Swindler",
-                    "Putrid Leech",
-                    "Underworld Connections"
+                    "Putrid Leech"
                   ],
                   "name": "Pay life",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Jace, Architect of Thought",
-                    "Vraska the Unseen"
-                  ],
-                  "name": "Loyalty cost",
                   "occurrences": 2
                 },
                 {
@@ -1864,10 +2139,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 8,
+                "maximum_cardinality": 7,
                 "minimum_cardinality": 1
               },
-              "total_observations": 18,
+              "total_observations": 17,
               "variants": [
                 {
                   "examples": [
@@ -1880,11 +2155,11 @@
                 },
                 {
                   "examples": [
-                    "Putrid Leech",
-                    "Corpse Traders",
-                    "Tainted Wood"
+                    "Death-Hood Cobra",
+                    "Stonefare Crocodile",
+                    "Reaper of the Wilds"
                   ],
-                  "name": "Activate",
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -1946,14 +2221,6 @@
                 },
                 {
                   "examples": [
-                    "Death-Hood Cobra",
-                    "Reaper of the Wilds"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Jace, Architect of Thought",
                     "Corpse Traders"
                   ],
@@ -1965,13 +2232,6 @@
                     "Dread Statuary"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Jace, Architect of Thought"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -2038,34 +2298,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Underworld Connections"
-                  ],
-                  "name": "Draw",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Jace, Architect of Thought"
                   ],
@@ -2098,13 +2330,6 @@
                     "Tavern Swindler"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Stonefare Crocodile"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -2187,7 +2412,7 @@
               ]
             }
           ],
-          "missing_observations": 70,
+          "missing_observations": 71,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2208,7 +2433,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 10
+              "total_observations": 11
             },
             {
               "category": "functional",
@@ -2218,19 +2443,19 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 10,
+              "total_observations": 11,
               "variants": [
                 {
                   "examples": [
-                    "Jace's Phantasm",
-                    "Aether Figment",
-                    "Agoraphobia"
+                    "Agoraphobia",
+                    "Claustrophobia",
+                    "Stab Wound"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 6
+                  "name": "Aura or equipment bonus",
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2307,28 +2532,18 @@
                 },
                 {
                   "examples": [
-                    "Agoraphobia",
-                    "Claustrophobia",
-                    "Stab Wound"
-                  ],
-                  "name": "Aura or equipment bonus",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Aether Figment",
-                    "Aeon Chronicler",
-                    "Claustrophobia"
-                  ],
-                  "name": "Restriction",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Krovikan Mist",
                     "Aeon Chronicler"
                   ],
                   "name": "Characteristic-defining",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Aether Figment",
+                    "Claustrophobia"
+                  ],
+                  "name": "Restriction",
                   "occurrences": 2
                 },
                 {
@@ -2354,13 +2569,6 @@
                 },
                 {
                   "examples": [
-                    "Claustrophobia"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Future Sight"
                   ],
                   "name": "Permission",
@@ -2376,7 +2584,7 @@
               ]
             }
           ],
-          "missing_observations": 78,
+          "missing_observations": 77,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2490,7 +2698,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 18,
@@ -2664,7 +2872,7 @@
                   "examples": [
                     "Spelltwine"
                   ],
-                  "name": "Cast",
+                  "name": "Cast or play",
                   "occurrences": 1
                 },
                 {
@@ -2846,6 +3054,13 @@
                   "examples": [
                     "Ray of Command"
                   ],
+                  "name": "Tap",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ray of Command"
+                  ],
                   "name": "Untap",
                   "occurrences": 1
                 }
@@ -2865,6 +3080,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 8
+      },
       "total_observations": 88
     },
     {

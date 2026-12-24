@@ -179,6 +179,158 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1033,6 +1185,28 @@
         },
         {
           "category": "functional",
+          "missing_observations": 29,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Vigorous Farming"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1150,7 +1324,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 23,
@@ -1211,15 +1385,6 @@
                   ],
                   "name": "Grant abilities",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Putrefying Rotboar",
-                    "Charged Conjuration",
-                    "Fountainport Charmer"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1296,21 +1461,41 @@
                 },
                 {
                   "examples": [
-                    "Tempest Trapper",
-                    "Dazzling Flameweaver",
-                    "Resourceful Collector"
-                  ],
-                  "name": "Play",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Buxton, Decorated Host",
                     "Euru, Acorn Scrounger",
                     "Indris, the Hydrostatic Surge"
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Charged Conjuration",
+                    "Fountainport Charmer"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1545,32 +1730,51 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
               "variants": [
                 {
                   "examples": [
-                    "Shellfish Scholar",
-                    "Charged Conjuration"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Shellfish Scholar",
-                    "Tempest Trapper"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Tempest Trapper"
                   ],
                   "name": "Add mana",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Shellfish Scholar"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Charged Conjuration"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1615,17 +1819,16 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
                 {
                   "examples": [
-                    "Bramblearmor Brawler",
                     "Vigorous Farming"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1777,14 +1980,35 @@
                   "examples": [
                     "Thought Rattle"
                   ],
-                  "name": "Cast",
+                  "name": "Choose",
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
                     "Thought Rattle"
                   ],
-                  "name": "Choose",
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -1887,6 +2111,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 30
     },
     {

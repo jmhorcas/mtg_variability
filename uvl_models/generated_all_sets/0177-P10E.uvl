@@ -44,35 +44,39 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Beginning of upkeep" 
+									"Trigger Beginning of upkeep" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Return from graveyard" 
+									"Triggered Return from graveyard" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[2]
-									"Activated Add mana" 
-									"Activated Becomes or animates" 
+									"Activated Add mana" {pattern 1}
+									"Activated Becomes or animates" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters tapped" 
+									"Replacement Enters tapped" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 6) & ("Generic Mana" <= 6))
 	"White Mana" => (("White Mana" >= 3) & ("White Mana" <= 3))
@@ -91,4 +95,20 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
+	"Text Symbol Blue" => "Color Identity Blue"
+	"Color Identity Blue" => "Text Symbol Blue"
+	"Text Symbol Green" => "Color Identity Green"
+	"Color Identity Green" => "Text Symbol Green"
+	("White Mana" > 0) => "Color White"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! Land
+	"Activated Abilities" => Land
+	Colors => Creature
+	"Keyword Abilities" => Creature
+	"Mana Cost" => Creature
+	"Mana Symbols" => Land
+	"Replacement Effects" => Land
+	"Triggered Abilities" => Creature

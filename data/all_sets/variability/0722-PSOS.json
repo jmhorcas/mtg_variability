@@ -188,6 +188,249 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1663,6 +1906,65 @@
         },
         {
           "category": "functional",
+          "missing_observations": 70,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 80,
+          "variants": [
+            {
+              "examples": [
+                "Postmortem Professor",
+                "Cauldron of Essence",
+                "Deathcap Glade"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Antiquities on the Loose",
+                "Practiced Offense",
+                "Shattered Sanctum"
+              ],
+              "name": "White",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Cauldron of Essence",
+                "Deathcap Glade",
+                "Dreamroot Cascade"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Molten-Core Maestro",
+                "Stormcarved Coast",
+                "Sundown Pass"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Dreamroot Cascade",
+                "Stormcarved Coast"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1752,14 +2054,6 @@
                 },
                 {
                   "examples": [
-                    "Pensive Professor",
-                    "Berta, Wise Extrapolator"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Ambitious Augmenter",
                     "Cauldron of Essence"
                   ],
@@ -1791,7 +2085,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 34,
@@ -1834,24 +2128,6 @@
                   ],
                   "name": "Put counters",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "The Dawning Archaic",
-                    "Exhibition Tidecaller",
-                    "Magmablood Archaic"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "The Dawning Archaic",
-                    "Exhibition Tidecaller",
-                    "Magmablood Archaic"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2096,6 +2372,13 @@
                   "occurrences": 2
                 },
                 {
+                  "examples": [
+                    "The Dawning Archaic"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 1
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2156,6 +2439,13 @@
                     "Exhibition Tidecaller"
                   ],
                   "name": "Mill",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Wildgrowth Archaic"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -2375,37 +2665,19 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 17,
               "variants": [
                 {
                   "examples": [
-                    "Resonating Lute",
                     "Deathcap Glade",
-                    "Dreamroot Cascade"
-                  ],
-                  "name": "Add mana",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Cauldron of Essence",
-                    "Nita, Forum Conciliator",
-                    "Resonating Lute"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Nita, Forum Conciliator",
-                    "Resonating Lute",
+                    "Dreamroot Cascade",
                     "Great Hall of the Biblioplex"
                   ],
-                  "name": "Cast",
-                  "occurrences": 3
+                  "name": "Add mana",
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -2459,14 +2731,6 @@
                     "Resonating Lute"
                   ],
                   "name": "Draw",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Ral Zarek, Guest Lecturer",
-                    "Hardened Academic"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 2
                 },
                 {
@@ -2569,7 +2833,7 @@
                 },
                 {
                   "examples": [
-                    "Resonating Lute"
+                    "Hardened Academic"
                   ],
                   "name": "Grant abilities",
                   "occurrences": 1
@@ -2628,13 +2892,6 @@
                     "Ark of Hunger"
                   ],
                   "name": "Mill",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ark of Hunger"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -2718,6 +2975,13 @@
                   ],
                   "name": "Surveil",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ral Zarek, Guest Lecturer"
+                  ],
+                  "name": "Vote or coin flip",
+                  "occurrences": 1
                 }
               ]
             }
@@ -2743,7 +3007,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 23
+              "total_observations": 20
             },
             {
               "category": "functional",
@@ -2756,25 +3020,16 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 23,
+              "total_observations": 20,
               "variants": [
                 {
                   "examples": [
-                    "Emeritus of Truce // Swords to Plowshares",
-                    "Joined Researchers // Secret Rendezvous",
-                    "Emeritus of Ideation // Ancestral Recall"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 12
-                },
-                {
-                  "examples": [
-                    "The Dawning Archaic",
                     "Emeritus of Ideation // Ancestral Recall",
+                    "Jadzi, Steward of Fate // Oracle's Gift",
                     "Skycoach Conductor // All Aboard"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 9
+                  "name": "Other static",
+                  "occurrences": 8
                 },
                 {
                   "examples": [
@@ -2796,12 +3051,28 @@
                 },
                 {
                   "examples": [
-                    "Grave Researcher // Reanimate",
+                    "Resonating Lute",
                     "Zaffai and the Tempests",
                     "Petrified Hamlet"
                   ],
                   "name": "Mana or lands",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Comforting Counsel",
+                    "Resonating Lute"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Fix What's Broken",
+                    "Vicious Rivalry"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2892,18 +3163,11 @@
                   ],
                   "name": "Permission",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Comforting Counsel"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 57,
+          "missing_observations": 60,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3002,7 +3266,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 27
+              "total_observations": 40
             },
             {
               "category": "functional",
@@ -3015,15 +3279,53 @@
                 "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 27,
+              "total_observations": 40,
               "variants": [
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 4,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 11,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
                     "Together as One",
-                    "Antiquities on the Loose",
-                    "Mana Sculpt"
+                    "Joined Researchers // Secret Rendezvous",
+                    "Emeritus of Ideation // Ancestral Recall"
                   ],
-                  "name": "Cast",
+                  "name": "Draw",
+                  "occurrences": 11
+                },
+                {
+                  "examples": [
+                    "Erode",
+                    "Harmonized Trio // Brainstorm",
+                    "Grave Researcher // Reanimate"
+                  ],
+                  "name": "Put onto battlefield or library",
                   "occurrences": 6
                 },
                 {
@@ -3036,49 +3338,53 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 3
                       },
                       "total_observations": 5,
                       "variants": [
                         {
-                          "name": "2",
-                          "occurrences": 2
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Together as One",
-                    "Mathemagics",
-                    "Decorum Dissertation"
+                    "Emeritus of Conflict // Lightning Bolt",
+                    "Steal the Show"
                   ],
-                  "name": "Draw",
+                  "name": "Deal damage",
                   "occurrences": 5
                 },
                 {
                   "examples": [
-                    "Choreographed Sparks",
-                    "Steal the Show",
-                    "Moment of Reckoning"
+                    "Erode",
+                    "Withering Curse",
+                    "Maelstrom Artisan // Rocket Volley"
                   ],
-                  "name": "Choose",
-                  "occurrences": 4
+                  "name": "Destroy",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
-                    "Together as One",
-                    "Practiced Offense",
+                    "Emeritus of Truce // Swords to Plowshares",
+                    "Skycoach Conductor // All Aboard",
                     "Wisdom of Ages"
                   ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
+                  "name": "Exile",
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 1,
                       "name": "value",
                       "source_attributes": [
                         "text"
@@ -3087,7 +3393,7 @@
                         "numeric_maximum": 6,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
@@ -3107,25 +3413,34 @@
                   "examples": [
                     "Antiquities on the Loose",
                     "Practiced Offense",
-                    "Germination Practicum"
+                    "Jadzi, Steward of Fate // Oracle's Gift"
                   ],
                   "name": "Put counters",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
-                    "Mana Sculpt",
-                    "Improvisation Capstone",
-                    "Suspend Aggression"
+                    "Restoration Seminar",
+                    "Wisdom of Ages",
+                    "Emeritus of Abundance // Regrowth"
                   ],
-                  "name": "Cast or play",
-                  "occurrences": 3
+                  "name": "Return from graveyard",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Choreographed Sparks",
+                    "Steal the Show",
+                    "Moment of Reckoning"
+                  ],
+                  "name": "Choose",
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 1,
                       "name": "value",
                       "source_attributes": [
                         "text"
@@ -3134,7 +3449,7 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 3,
+                      "total_observations": 4,
                       "variants": [
                         {
                           "name": "1",
@@ -3150,80 +3465,76 @@
                   "examples": [
                     "Antiquities on the Loose",
                     "Echocasting Symposium",
-                    "Applied Geometry"
+                    "Jadzi, Steward of Fate // Oracle's Gift"
                   ],
                   "name": "Create",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Erode",
-                    "Withering Curse",
-                    "Vicious Rivalry"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
+                    "Practiced Offense",
                     "Wisdom of Ages",
-                    "Improvisation Capstone",
-                    "Suspend Aggression"
+                    "Choreographed Sparks"
                   ],
-                  "name": "Exile",
-                  "occurrences": 3
+                  "name": "Grant abilities",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
                     "Erode",
-                    "Planar Engineering",
-                    "Mind into Matter"
-                  ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Restoration Seminar",
-                    "Wisdom of Ages",
-                    "Fix What's Broken"
-                  ],
-                  "name": "Return from graveyard",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Erode",
-                    "Planar Engineering",
-                    "Dina's Guidance"
+                    "Emeritus of Woe // Demonic Tutor",
+                    "Planar Engineering"
                   ],
                   "name": "Search",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "examples": [
                     "Erode",
-                    "Planar Engineering",
-                    "Dina's Guidance"
+                    "Emeritus of Woe // Demonic Tutor",
+                    "Planar Engineering"
                   ],
                   "name": "Shuffle",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "examples": [
                     "Echocasting Symposium",
+                    "Choreographed Sparks",
                     "Applied Geometry"
                   ],
                   "name": "Copy",
-                  "occurrences": 2
+                  "occurrences": 3
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
-                    "Together as One",
+                    "Pox Plague",
+                    "Steal the Show",
                     "Traumatic Critique"
                   ],
-                  "name": "Deal damage",
-                  "occurrences": 2
+                  "name": "Discard",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -3235,31 +3546,57 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
                       },
-                      "total_observations": 2,
+                      "total_observations": 3,
                       "variants": [
                         {
-                          "name": "1",
-                          "occurrences": 1
+                          "name": "2",
+                          "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Pox Plague",
-                    "Traumatic Critique"
+                    "Decorum Dissertation",
+                    "Grave Researcher // Reanimate",
+                    "Scheming Silvertongue // Sign in Blood"
                   ],
-                  "name": "Discard",
-                  "occurrences": 2
+                  "name": "Lose life",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
                     "Pox Plague",
+                    "Choreographed Sparks",
                     "Planar Engineering"
                   ],
                   "name": "Sacrifice",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Improvisation Capstone",
+                    "Suspend Aggression"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Together as One",
+                    "Emeritus of Truce // Swords to Plowshares"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Wisdom of Ages",
+                    "Emeritus of Abundance // Regrowth"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -3278,23 +3615,9 @@
                 },
                 {
                   "examples": [
-                    "Practiced Offense"
-                  ],
-                  "name": "Double",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Pox Plague"
                   ],
                   "name": "Gain control",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Together as One"
-                  ],
-                  "name": "Gain life",
                   "occurrences": 1
                 },
                 {
@@ -3307,29 +3630,22 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
+                        "numeric_maximum": 7,
+                        "numeric_minimum": 7
                       },
                       "total_observations": 1,
                       "variants": [
                         {
-                          "name": "2",
+                          "name": "7",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Decorum Dissertation"
+                    "Vastlands Scavenger // Bind to Life"
                   ],
-                  "name": "Lose life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Suspend Aggression"
-                  ],
-                  "name": "Play",
+                  "name": "Mill",
                   "occurrences": 1
                 },
                 {
@@ -3388,13 +3704,6 @@
                 },
                 {
                   "examples": [
-                    "Wisdom of Ages"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Dina's Guidance"
                   ],
                   "name": "Reveal",
@@ -3403,7 +3712,7 @@
               ]
             }
           ],
-          "missing_observations": 53,
+          "missing_observations": 40,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -3416,6 +3725,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 80
     },
     {

@@ -179,6 +179,182 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1336,6 +1512,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 111,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 136,
+          "variants": [
+            {
+              "examples": [
+                "Elvish Lyrist",
+                "Llanowar Elves",
+                "Mogg Hollows"
+              ],
+              "name": "Green",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Advance Scout",
+                "Drifting Meadow",
+                "Master Decoy"
+              ],
+              "name": "White",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Cinder Marsh",
+                "Dark Ritual",
+                "Pestilence"
+              ],
+              "name": "Black",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Flood",
+                "Manta Riders",
+                "Remote Isle"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Cinder Marsh",
+                "Mogg Hollows",
+                "Uthden Troll"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -2022,14 +2258,6 @@
                 },
                 {
                   "examples": [
-                    "Plated Rootwalla",
-                    "Sewer Rats"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Advance Scout",
                     "Manta Riders"
                   ],
@@ -2135,20 +2363,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
               "variants": [
-                {
-                  "examples": [
-                    "Maniacal Rage",
-                    "Pacifism",
-                    "Skyshroud Elite"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 5
-                },
                 {
                   "examples": [
                     "Maniacal Rage",
@@ -2372,7 +2591,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 28,
@@ -2431,6 +2650,36 @@
                     "Rolling Thunder"
                   ],
                   "name": "Choose",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Healing Salve",
+                    "Swords to Plowshares",
+                    "Syphon Soul"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 3
                 },
                 {
@@ -2526,14 +2775,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Swords to Plowshares",
-                    "Syphon Soul"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2618,6 +2859,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Healing Salve"
+                  ],
+                  "name": "Prevent damage",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Curfew"
                   ],
@@ -2629,6 +2898,13 @@
                     "Living Death"
                   ],
                   "name": "Sacrifice",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ray of Command"
+                  ],
+                  "name": "Tap",
                   "occurrences": 1
                 },
                 {
@@ -2654,6 +2930,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 136
     },
     {

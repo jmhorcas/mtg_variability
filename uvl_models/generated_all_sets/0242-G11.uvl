@@ -61,75 +61,73 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Beginning of upkeep" 
-									"Trigger Deals combat damage" 
-									"Trigger Enters the battlefield" 
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[2..4]
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Lose life" 
+									"Triggered Lose life" {pattern 1}
 										optional
 											Integer "Triggered Lose life Value" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Choose" 
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Vote or coin flip" 
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Vote or coin flip" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Add mana" 
-									"Activated Choose" 
-									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[5]
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[4]
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Protection or hexproof grant" 
+									"Static Protection or hexproof grant" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[2]
-									"Replacement Instead" 
-									"Replacement Would event" 
+								mandatory
+									"Replacement Instead" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[2]
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -158,10 +156,33 @@ constraints
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => (Creature | Kindred)
+	sum(pattern, "Text Rules") <= 8
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! (((Creature | Enchantment) | Instant) | Kindred)
+	Creature => ! ((Enchantment | Instant) | Kindred)
+	Enchantment => ! Instant
+	Instant => ! Kindred
+	Kindred => Enchantment
+	"Activated Abilities" => (Artifact | Creature)
+	"Color Identity" => ((Creature | Enchantment) | Instant)
+	Colors => ((Creature | Enchantment) | Instant)
+	"Keyword Abilities" => (Artifact | Creature)
+	"Replacement Effects" => Enchantment
+	"Spell Abilities" => Instant
+	"Static Abilities" => Artifact
+	"Triggered Abilities" => ((Artifact | Creature) | Enchantment)

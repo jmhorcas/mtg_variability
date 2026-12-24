@@ -49,41 +49,48 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						[5]
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Enters the battlefield" 
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[2]
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[5]
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Activated Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Activated Discard Value" 
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Gain life" 
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -108,8 +115,28 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	Creature => PowerToughness
 	PowerToughness => Creature
+	"Text Symbol White" => "Color Identity White"
+	"Color Identity White" => "Text Symbol White"
+	"Text Symbol Blue" => "Color Identity Blue"
+	"Color Identity Blue" => "Text Symbol Blue"
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
+	"Text Symbol Green" => "Color Identity Green"
+	"Color Identity Green" => "Text Symbol Green"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 7
+	(("Triggered Abilities Count" + "Activated Abilities Count") + sum(pattern, "Keyword Abilities")) <= 5
+	Artifact => ! Creature
+	"Activated Abilities" => Artifact
+	Colors => Creature
+	"Keyword Abilities" => Creature
+	"Mana Symbols" => Artifact
+	"Triggered Abilities" => Creature

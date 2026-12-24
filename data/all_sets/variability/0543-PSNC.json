@@ -179,6 +179,261 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1563,7 +1818,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 68,
+          "missing_observations": 66,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1666,6 +1921,48 @@
                 {
                   "category": "functional",
                   "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 6,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 8,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "4",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "5",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "6",
+                      "occurrences": 2
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Tenacious Underdog",
+                "Tenacious Underdog",
+                "Jaxis, the Troublemaker"
+              ],
+              "name": "Blitz",
+              "occurrences": 8
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
                   "name": "value",
                   "source_attributes": [
                     "text"
@@ -1707,44 +2004,6 @@
               ],
               "name": "Lifelink",
               "occurrences": 8
-            },
-            {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 0,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 6,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 6,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "5",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "6",
-                      "occurrences": 2
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Jaxis, the Troublemaker",
-                "Jaxis, the Troublemaker",
-                "Workshop Warchief"
-              ],
-              "name": "Blitz",
-              "occurrences": 6
             },
             {
               "examples": [
@@ -1923,6 +2182,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 141,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 161,
+          "variants": [
+            {
+              "examples": [
+                "Tenacious Underdog",
+                "Tenacious Underdog",
+                "Widespread Thieving"
+              ],
+              "name": "Black",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Errant, Street Artist",
+                "Errant, Street Artist",
+                "Even the Score"
+              ],
+              "name": "Blue",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Widespread Thieving",
+                "Widespread Thieving",
+                "Workshop Warchief"
+              ],
+              "name": "Green",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Jaxis, the Troublemaker",
+                "Jaxis, the Troublemaker",
+                "Widespread Thieving"
+              ],
+              "name": "Red",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Giada, Font of Hope",
+                "Giada, Font of Hope",
+                "Halo Fountain"
+              ],
+              "name": "White",
+              "occurrences": 8
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1945,7 +2264,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 85,
@@ -2033,26 +2352,10 @@
                 },
                 {
                   "examples": [
-                    "Fight Rigging",
-                    "Fight Rigging"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Getaway Car",
                     "Getaway Car"
                   ],
                   "name": "Blocks",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Toluz, Clever Conductor",
-                    "Toluz, Clever Conductor"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 2
                 },
                 {
@@ -2089,7 +2392,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 85,
@@ -2107,11 +2410,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 24,
+                      "total_observations": 28,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 20
+                          "occurrences": 24
                         },
                         {
                           "name": "3",
@@ -2126,7 +2429,7 @@
                     "Sanctuary Warden"
                   ],
                   "name": "Create",
-                  "occurrences": 24
+                  "occurrences": 28
                 },
                 {
                   "child_points": [
@@ -2172,13 +2475,34 @@
                   "occurrences": 16
                 },
                 {
-                  "examples": [
-                    "Rabble Rousing",
-                    "Rabble Rousing",
-                    "Wiretapping"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 12,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 10
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Play",
-                  "occurrences": 14
+                  "examples": [
+                    "Sanctuary Warden",
+                    "Sanctuary Warden",
+                    "Fight Rigging"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 12
                 },
                 {
                   "examples": [
@@ -2197,36 +2521,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 10
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 8,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 6
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Sanctuary Warden",
-                    "Sanctuary Warden",
-                    "Fight Rigging"
-                  ],
-                  "name": "Put counters",
-                  "occurrences": 8
                 },
                 {
                   "child_points": [
@@ -2260,6 +2554,44 @@
                     "Maestros Diabolist"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 6
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 6,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Gala Greeters",
+                    "Gala Greeters",
+                    "Titan of Industry"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 6
                 },
                 {
@@ -2307,20 +2639,20 @@
                 },
                 {
                   "examples": [
-                    "Arcane Bombardment",
-                    "Arcane Bombardment",
-                    "Ziatora's Envoy"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Gala Greeters",
                     "Gala Greeters",
                     "Titan of Industry"
                   ],
                   "name": "Choose",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Titan of Industry",
+                    "Titan of Industry",
+                    "Soul of Emancipation"
+                  ],
+                  "name": "Destroy",
                   "occurrences": 4
                 },
                 {
@@ -2417,14 +2749,6 @@
                 },
                 {
                   "examples": [
-                    "Soul of Emancipation",
-                    "Soul of Emancipation"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Devilish Valet",
                     "Devilish Valet"
                   ],
@@ -2437,35 +2761,6 @@
                     "Lord Xander, the Collector"
                   ],
                   "name": "Gain control",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Workshop Warchief",
-                    "Workshop Warchief"
-                  ],
-                  "name": "Gain life",
                   "occurrences": 2
                 },
                 {
@@ -2553,7 +2848,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 26
+              "total_observations": 24
             },
             {
               "category": "functional",
@@ -2566,7 +2861,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 26,
+              "total_observations": 24,
               "variants": [
                 {
                   "examples": [
@@ -2575,7 +2870,7 @@
                     "Halo Fountain"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 16
+                  "occurrences": 14
                 },
                 {
                   "child_points": [
@@ -2662,7 +2957,7 @@
                 "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
-              "total_observations": 26,
+              "total_observations": 24,
               "variants": [
                 {
                   "child_points": [
@@ -2677,11 +2972,11 @@
                         "numeric_maximum": 5,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 14,
+                      "total_observations": 12,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 12
+                          "occurrences": 10
                         },
                         {
                           "name": "5",
@@ -2696,16 +2991,7 @@
                     "Halo Fountain"
                   ],
                   "name": "Create",
-                  "occurrences": 14
-                },
-                {
-                  "examples": [
-                    "Giada, Font of Hope",
-                    "Giada, Font of Hope",
-                    "Errant, Street Artist"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -2749,15 +3035,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Jaxis, the Troublemaker",
-                    "Jaxis, the Troublemaker",
-                    "Evolving Door"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2992,14 +3269,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Professional Face-Breaker",
-                    "Professional Face-Breaker"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3068,7 +3337,7 @@
               ]
             }
           ],
-          "missing_observations": 135,
+          "missing_observations": 137,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -3089,7 +3358,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 26
+              "total_observations": 32
             },
             {
               "category": "functional",
@@ -3102,16 +3371,16 @@
                 "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 26,
+              "total_observations": 32,
               "variants": [
                 {
                   "examples": [
-                    "Shadow of Mortality",
-                    "Shadow of Mortality",
-                    "Topiary Stomper"
+                    "Even the Score",
+                    "Even the Score",
+                    "Aven Heartstabber"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 12
+                  "name": "Grants abilities",
+                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -3124,11 +3393,11 @@
                 },
                 {
                   "examples": [
-                    "Aven Heartstabber",
-                    "Aven Heartstabber",
-                    "Jetmir, Nexus of Revels"
+                    "Bootleggers' Stash",
+                    "Bootleggers' Stash",
+                    "Aven Heartstabber"
                   ],
-                  "name": "Grants abilities",
+                  "name": "Mana or lands",
                   "occurrences": 8
                 },
                 {
@@ -3211,21 +3480,12 @@
                 },
                 {
                   "examples": [
-                    "Aven Heartstabber",
-                    "Aven Heartstabber",
-                    "Evelyn, the Covetous"
+                    "Bootleggers' Stash",
+                    "Bootleggers' Stash",
+                    "Jetmir, Nexus of Revels"
                   ],
-                  "name": "Mana or lands",
+                  "name": "Affects other permanents",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Angel of Suffering",
-                    "Angel of Suffering",
-                    "Tenacious Underdog"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -3234,16 +3494,45 @@
                     "Scheming Fence"
                   ],
                   "name": "Restriction",
+                  "occurrences": 6
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Even the Score",
+                    "Even the Score",
+                    "Shadow of Mortality"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Jetmir, Nexus of Revels",
-                    "Jetmir, Nexus of Revels",
-                    "Obscura Ascendancy"
+                    "Corpse Explosion",
+                    "Corpse Explosion"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 4
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -3263,24 +3552,24 @@
                 },
                 {
                   "examples": [
-                    "Shadow of Mortality",
-                    "Shadow of Mortality"
-                  ],
-                  "name": "Cost modification",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Falco Spara, Pactweaver",
                     "Falco Spara, Pactweaver"
                   ],
                   "name": "Reveal or information",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Obscura Ascendancy",
+                    "Obscura Ascendancy"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 2
                 }
               ]
             }
           ],
-          "missing_observations": 135,
+          "missing_observations": 129,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3301,7 +3590,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 26
+              "total_observations": 28
             },
             {
               "category": "functional",
@@ -3314,7 +3603,7 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 26,
+              "total_observations": 28,
               "variants": [
                 {
                   "examples": [
@@ -3370,15 +3659,6 @@
                 },
                 {
                   "examples": [
-                    "Jinnie Fay, Jetmir's Second",
-                    "Jinnie Fay, Jetmir's Second",
-                    "Maestros Ascendancy"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Scheming Fence",
                     "Scheming Fence"
                   ],
@@ -3392,11 +3672,19 @@
                   ],
                   "name": "Enters as a copy",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Angel of Suffering",
+                    "Angel of Suffering"
+                  ],
+                  "name": "Prevention",
+                  "occurrences": 2
                 }
               ]
             }
           ],
-          "missing_observations": 135,
+          "missing_observations": 133,
           "name": "replacement_effects",
           "source_attributes": [
             "text"
@@ -3414,7 +3702,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 24
@@ -3427,7 +3715,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 24,
@@ -3476,15 +3764,6 @@
                   "occurrences": 8
                 },
                 {
-                  "examples": [
-                    "Even the Score",
-                    "Even the Score",
-                    "Corpse Explosion"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3516,24 +3795,6 @@
                 },
                 {
                   "examples": [
-                    "Corpse Explosion",
-                    "Corpse Explosion",
-                    "Meeting of the Five"
-                  ],
-                  "name": "Exile",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Even the Score",
-                    "Even the Score",
-                    "Hostile Takeover"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Meeting of the Five",
                     "Meeting of the Five"
                   ],
@@ -3546,6 +3807,22 @@
                     "Meeting of the Five"
                   ],
                   "name": "Cast or play",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Meeting of the Five",
+                    "Meeting of the Five"
+                  ],
+                  "name": "Exile",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Hostile Takeover",
+                    "Hostile Takeover"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -3571,14 +3848,6 @@
                   ],
                   "name": "Other effect",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Void Rend",
-                    "Void Rend"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 2
                 }
               ]
             }
@@ -3596,6 +3865,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 161
     },
     {

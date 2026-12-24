@@ -178,6 +178,120 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1001,6 +1115,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 21,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 28,
+          "variants": [
+            {
+              "examples": [
+                "Bringer of the White Dawn",
+                "Bringer of the Blue Dawn",
+                "Bringer of the Black Dawn"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Bringer of the White Dawn",
+                "Bringer of the Blue Dawn",
+                "Bringer of the Black Dawn"
+              ],
+              "name": "Red",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Bringer of the White Dawn",
+                "Bringer of the Blue Dawn",
+                "Bringer of the Black Dawn"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Bringer of the White Dawn",
+                "Bringer of the Blue Dawn",
+                "Bringer of the Black Dawn"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Bringer of the White Dawn",
+                "Bringer of the Blue Dawn",
+                "Bringer of the Black Dawn"
+              ],
+              "name": "White",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1070,7 +1244,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 17,
@@ -1119,22 +1293,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Dread Cacodemon",
-                    "Furnace Dragon"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Dread Cacodemon",
-                    "Furnace Dragon"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1161,6 +1319,14 @@
                     "Magmatic Force"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Hoverguard Sweepers",
+                    "Tidespout Tyrant"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -1249,23 +1415,9 @@
                 },
                 {
                   "examples": [
-                    "Hoverguard Sweepers"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Bringer of the White Dawn"
                   ],
                   "name": "Return from graveyard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Tidespout Tyrant"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 1
                 },
                 {
@@ -1414,7 +1566,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -1477,13 +1629,6 @@
                 },
                 {
                   "examples": [
-                    "Colossus of Sardia"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Gigantomancer"
                   ],
                   "name": "Grant abilities",
@@ -1530,7 +1675,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 11,
@@ -1556,20 +1701,18 @@
                 {
                   "examples": [
                     "Blazing Archon",
-                    "Colossus of Sardia",
-                    "Stratadon"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Blazing Archon",
                     "Iona, Shield of Emeria",
                     "Colossus of Sardia"
                   ],
                   "name": "Restriction",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Blazing Archon"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -1604,13 +1747,6 @@
                     "Wolf Pack"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Colossus of Sardia"
-                  ],
-                  "name": "Optional untap",
                   "occurrences": 1
                 },
                 {
@@ -1682,6 +1818,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 28
     },
     {

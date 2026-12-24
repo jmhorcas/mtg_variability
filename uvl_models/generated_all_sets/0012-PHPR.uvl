@@ -47,46 +47,46 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Beginning of upkeep" 
-									"Trigger Blocks" 
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Blocks" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..2]
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
-									"Triggered Pump" 
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Vote or coin flip" 
+									"Triggered Vote or coin flip" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								or
-									"Cost Tap this permanent" 
-									"Cost Mana payment" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Add mana" 
-									"Activated Fight" {rule '701.14', doc 'A spell or ability may instruct a creature to fight another creature or it may instruct two creatures to fight each other. Each of those creatures deals damage equal to its power to the other creature.'}
-									"Activated Tap" 
+									"Activated Add mana" {pattern 1}
+									"Activated Fight" {pattern 1, rule '701.14', doc 'A spell or ability may instruct a creature to fight another creature or it may instruct two creatures to fight each other. Each of those creatures deals damage equal to its power to the other creature.'}
+									"Activated Tap" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[3]
-									"Spell Choose" 
-									"Spell Prevent damage" 
-									"Spell Restrict" 
+									"Spell Choose" {pattern 1}
+									"Spell Prevent damage" {pattern 1}
+									"Spell Restrict" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 2))
@@ -110,8 +110,26 @@ constraints
 	Land => ! "Mana Cost"
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Artifact => ! ((Creature | Instant) | Land)
+	Creature => ! (Instant | Land)
+	Instant => ! Land
+	"Activated Abilities" => (Artifact | Land)
+	"Color Identity" => (Creature | Instant)
+	Colors => (Creature | Instant)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => ((Artifact | Creature) | Instant)
+	"Spell Abilities" => Instant
+	"Triggered Abilities" => (Artifact | Creature)

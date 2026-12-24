@@ -54,30 +54,30 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							Improvise {rule '702.126', doc 'Improvise is a static ability that functions while the spell with improvise is on the stack. "Improvise" means "For each generic mana in this spells total cost, you may tap an untapped artifact you control rather than pay that mana."'}
-							Reach {rule '702.17', doc 'Reach is a static ability.'}
+							Improvise {pattern 1, rule '702.126', doc 'Improvise is a static ability that functions while the spell with improvise is on the stack. "Improvise" means "For each generic mana in this spells total cost, you may tap an untapped artifact you control rather than pay that mana."'}
+							Reach {pattern 1, rule '702.17', doc 'Reach is a static ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Enters the battlefield" 
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								alternative
-									"Triggered Other effect" 
-									"Triggered Return from graveyard" 
+									"Triggered Other effect" {pattern 1}
+									"Triggered Return from graveyard" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..2]
-									"Cost Discard as a cost" 
-									"Cost Other cost" 
-									"Cost Tap this permanent" 
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Other cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								alternative
-									"Activated Add mana" 
-									"Activated Pump" 
+									"Activated Add mana" {pattern 1}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -86,19 +86,19 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..2]
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Spell Create Value" 
-									"Spell Draw" 
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Exile" 
-									"Spell Grant abilities" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Exile" {pattern 1}
+									"Spell Grant abilities" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -125,12 +125,34 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! ((Instant | Land) | Sorcery)
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => (Creature | Land)
+	"Color Identity" => ((Creature | Instant) | Sorcery)
+	Colors => ((Creature | Instant) | Sorcery)
+	"Keyword Abilities" => (Creature | Sorcery)
+	"Mana Cost" => ((Creature | Instant) | Sorcery)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Triggered Abilities" => (Creature | Land)

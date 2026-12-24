@@ -11,10 +11,14 @@ Comprehensive Rules references are given in each docstring.
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping
+from itertools import combinations
 from typing import Protocol
 
 from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Attribute,
     Constraint,
+    Feature,
     FeatureModel,
     FeatureType,
 )
@@ -191,45 +195,99 @@ class BasicLandRule:
 
 
 class ColorIdentityRule:
-    """Rules 903.4 / 204: colors enter the color identity.
+    """Rules 903.4 and 305.6: the color identity of a card.
 
-    A color of the card, of its color indicator or of a colored mana symbol
-    in its cost is always part of the color identity. The reverse is not
-    imposed (identity also depends on rules text).
+    It has the colors of the card, of its color indicator, and of the mana symbols of
+    its cost and its rules text. A basic land type also counts: a Forest has the
+    ability "{T}: Add {G}". The other way round, each color of the identity needs one
+    of those causes, except in cards with another face or part whose characteristics
+    the model does not have (903.4d-e).
     """
+
+    LAND_TYPES = {"White": "Plains", "Blue": "Island", "Black": "Swamp", "Red": "Mountain", "Green": "Forest"}
+    OTHER_FACE_LAYOUTS = ("transform", "modal_dfc", "meld", "adventure", "prepare")
+    # Vanguard avatars are not used in Commander and have no color identity.
+    WITHOUT_IDENTITY = "Vanguard"
+    # The model does not say the colors of these symbols, only how many there are.
+    SYMBOLS_WITHOUT_COLOR = ("Hybrid Mana", "Phyrexian Mana", "Hybrid Phyrexian Mana", "Other Mana")
 
     def derive(self, model: FeatureModel) -> list[Constraint]:
         constraints: list[Constraint] = []
 
         for color in COLORS:
             identity = f"Color Identity {color}"
-
             if not _has(model, identity):
                 continue
 
-            for prefix in ("Color", "Color Indicator"):
-                source = f"{prefix} {color}"
+            causes = []
+            for source in (f"Color {color}", f"Color Indicator {color}", self.LAND_TYPES[color]):
                 if _has(model, source):
-                    constraints.append(
-                        h.constraint(
-                            f"{source}_in_identity".replace(" ", "_"),
-                            h.implies(h.feature(source), h.feature(identity)),
-                        )
-                    )
+                    causes.append(h.feature(source))
+                    constraints.append(self._enters(source, h.feature(source), h.feature(identity)))
+
+            symbol = f"Text Symbol {color}"
+            if _has(model, symbol):
+                causes.append(h.feature(symbol))
+                target = h.feature(identity)
+                if _has(model, self.WITHOUT_IDENTITY):
+                    target = h.disjunction([target, h.feature(self.WITHOUT_IDENTITY)])
+                constraints.append(self._enters(symbol, h.feature(symbol), target))
 
             mana = f"{color} Mana"
             mana_value = value_expression(model, mana)
             if mana_value is not None:
-                constraints.append(
-                    h.constraint(
-                        f"{mana}_in_identity".replace(" ", "_"),
-                        h.implies(
-                            h.greater(mana_value, h.literal(0)),
-                            h.feature(identity),
-                        ),
-                    )
-                )
+                in_cost = h.greater(mana_value, h.literal(0))
+                causes.append(in_cost)
+                constraints.append(self._enters(mana, in_cost, h.feature(identity)))
 
+            # Without these parts of the card, its identity cannot be explained.
+            if causes and _has(model, "Layout", "Text Rules", "Colors", "Mana Cost"):
+                causes += self._symbols_without_color(model)
+                causes += [h.feature(name) for name in self.OTHER_FACE_LAYOUTS if _has(model, name)]
+                constraints.append(h.constraint(
+                    f"{identity}_has_a_cause".replace(" ", "_"), h.implies(h.feature(identity), h.disjunction(causes)),
+                ))
+
+        return constraints
+
+    def _symbols_without_color(self, model: FeatureModel) -> list:
+        """A hybrid symbol gives its colors to the card, and they explain the identity. If an
+        ability defines the color of the card instead (a devoid card that costs {C/W}), nothing
+        in the model says which color the symbol has, so it may be any."""
+        amounts = [a for n in self.SYMBOLS_WITHOUT_COLOR if (a := value_expression(model, n)) is not None]
+        definers = [h.feature(name) for name in ColorRule.EXCEPTIONS if _has(model, name)]
+        if not amounts or not definers:
+            return []
+        in_cost = h.disjunction([h.greater(amount, h.literal(0)) for amount in amounts])
+        return [h.conjunction([in_cost, h.disjunction(definers)])]
+
+    @staticmethod
+    def _enters(source: str, condition, identity) -> Constraint:
+        return h.constraint(f"{source}_in_identity".replace(" ", "_"), h.implies(condition, identity))
+
+
+class ColorRule:
+    """Rule 202.2: a card has the colors of the mana symbols of its cost.
+
+    Unless a characteristic-defining ability says otherwise: devoid (702.114), or
+    "This card is colorless" (604.3).
+    """
+
+    EXCEPTIONS = ("Devoid", "Static Characteristic-defining")
+
+    def derive(self, model: FeatureModel) -> list[Constraint]:
+        exceptions = [h.feature(name) for name in self.EXCEPTIONS if _has(model, name)]
+        constraints = []
+        for color in COLORS:
+            mana_value = value_expression(model, f"{color} Mana")
+            if mana_value is None or not _has(model, f"Color {color}", "Text Rules"):
+                continue
+            constraints.append(h.constraint(
+                f"{color}_Mana_in_color",
+                h.implies(
+                    h.greater(mana_value, h.literal(0)), h.disjunction([h.feature(f"Color {color}"), *exceptions]),
+                ),
+            ))
         return constraints
 
 
@@ -301,6 +359,168 @@ class SharedSubtypesRule:
         return constraints
 
 
+PATTERN_ATTRIBUTE = "pattern"
+TEXT_ROOT, KEYWORDS = "Text Rules", "Keyword Abilities"
+_NOT_ABILITIES = "Ability Words"        # no rules meaning (207.2c)
+
+
+def abilities_per_card_constraints(
+    model: FeatureModel, maximum_abilities: int | None, maximum_patterns: int | None
+) -> list[Constraint]:
+    """Limit the rules text of a card to the most that a real card has.
+
+    The cardinality ``[a..b]`` of each group limits that group alone, so a card
+    could have the maximum of keywords, triggered, activated and static abilities
+    at once. Two limits on the whole card prevent it:
+
+    * abilities: keywords plus the counts of the other categories;
+    * patterns: keywords plus the conditions, costs and effects of those abilities.
+
+    Keywords and patterns carry ``pattern 1`` so that ``sum`` can count the selected ones.
+    """
+    root = model.get_feature_by_name(TEXT_ROOT)
+    if root is None:
+        return []
+
+    counts = []
+    patterns: list[Feature] = []
+    keywords = False
+    for category in root.get_children():
+        if category.name == KEYWORDS:
+            keywords = True
+            patterns.extend(category.get_children())
+        elif category.name != _NOT_ABILITIES:
+            for part in category.get_children():
+                if numeric_leaves(model, part.name):
+                    counts.append(value_expression(model, part.name))
+                else:
+                    patterns.extend(part.get_children())
+
+    constraints = []
+    if patterns:
+        for pattern in patterns:
+            pattern.add_attribute(Attribute(PATTERN_ATTRIBUTE, default_value=1))
+        if maximum_patterns is not None:
+            constraints.append(h.constraint(
+                "patterns_per_card",
+                h.lower_equals(h.attribute_sum(PATTERN_ATTRIBUTE, TEXT_ROOT), h.literal(maximum_patterns)),
+            ))
+
+    terms = counts + ([h.attribute_sum(PATTERN_ATTRIBUTE, KEYWORDS)] if keywords else [])
+    if terms and maximum_abilities is not None:
+        constraints.append(h.constraint(
+            "abilities_per_card", h.lower_equals(h.addition(terms), h.literal(maximum_abilities)),
+        ))
+    return constraints
+
+
+CARD_TYPES = "Card Types"
+
+
+def card_type_constraints(
+    model: FeatureModel, observed: Iterable[Iterable[str]] | None
+) -> list[Constraint]:
+    """Admit only the combinations of card types that some real card has.
+
+    The cardinality of the group says how many types a card has, not which ones, so
+    it would accept a Creature Planeswalker. Three kinds of constraint, which together
+    admit exactly the observed combinations:
+
+    * a type excludes the types that never appear with it;
+    * three or more types that appear in pairs, but never all together, are excluded;
+    * types that never appear on their own need another one (308.1: a kindred card
+      always has another card type).
+    """
+    group = model.get_feature_by_name(CARD_TYPES)
+    if group is None or not observed:
+        return []
+
+    types = [c.name for c in group.get_children()]      # without the excluded features
+    seen = {frozenset(combination).intersection(types) for combination in observed}
+    possible = {                                         # observed, or part of an observed one
+        frozenset(part) for s in seen for size in range(len(s) + 1) for part in combinations(s, size)
+    }
+    slug = lambda names: "_".join(n.lower().replace(" ", "_") for n in names)  # noqa: E731
+    selected = lambda names: h.conjunction([h.feature(n) for n in names])      # noqa: E731
+    constraints = []
+
+    for i, name in enumerate(types):
+        never = [t for t in types[i + 1:] if frozenset((name, t)) not in possible]
+        if never:
+            constraints.append(h.constraint(
+                f"{slug([name])}_never_with",
+                h.implies(h.feature(name), h.negate(h.disjunction([h.feature(t) for t in never]))),
+            ))
+
+    # Larger combinations than any observed one exceed the cardinality of the group.
+    for size in range(3, max(map(len, seen)) + 1):
+        for names in combinations(types, size):
+            if frozenset(names) not in possible and all(
+                frozenset(part) in possible for part in combinations(names, size - 1)
+            ):
+                constraints.append(h.constraint(f"never_together_{slug(names)}", h.negate(selected(names))))
+
+    for part in sorted(possible - seen - {frozenset()}, key=lambda p: (len(p), sorted(p))):
+        names = [t for t in types if t in part]
+        others = [t for t in types if t not in part and part | {t} in possible]
+        constraints.append(h.constraint(
+            f"{slug(names)}_needs_another_type",
+            h.implies(selected(names), h.disjunction([h.feature(t) for t in others])),
+        ))
+    return constraints
+
+
+# Characteristics whose card types the rules already state (see the rules above).
+_OWNED_BY_RULES = frozenset(
+    {"PowerToughness", "Power", "Toughness"} | {characteristic for characteristic, _, _ in CharacteristicOwnerRule.PAIRS}
+)
+
+
+def _owners(having: list[frozenset[str]]) -> list[str]:
+    """Few card types such that each combination has one: first the types seen alone."""
+    owners = sorted(next(iter(c)) for c in having if len(c) == 1)
+    left = [c for c in having if c and c.isdisjoint(owners)]
+    while left:
+        owners.append(min({t for c in left for t in c}, key=lambda t: (-sum(t in c for c in left), t)))
+        left = [c for c in left if owners[-1] not in c]
+    return owners
+
+
+def characteristic_constraints(
+    model: FeatureModel,
+    observed: Iterable[Iterable[str]] | None,
+    characteristics: Mapping[str, Iterable[Iterable[str]]] | None,
+) -> list[Constraint]:
+    """A characteristic needs one of the card types that have it on some real card.
+
+    ``characteristics`` goes from the feature name to the combinations of card types with
+    some card that has it. Nothing is added when every combination admits it.
+    """
+    group = model.get_feature_by_name(CARD_TYPES)
+    if group is None or not observed or not characteristics:
+        return []
+
+    types = [c.name for c in group.get_children()]      # without the excluded features
+    every = {frozenset(combination) for combination in observed}
+    constraints = []
+    for name, combinations_with_it in characteristics.items():
+        having = {frozenset(c) for c in combinations_with_it}
+        if name in _OWNED_BY_RULES or not _has(model, name):
+            continue
+        if not all(c <= set(types) for c in having):
+            continue                                     # on cards of an excluded type
+        owners = _owners(sorted(having, key=sorted))
+        if all(not c.isdisjoint(owners) for c in every):
+            continue
+        allowed = [h.feature(t) for t in types if t in owners]
+        if frozenset() in having:                        # also on some card without card types
+            allowed.append(h.negate(h.disjunction([h.feature(t) for t in types if t not in owners])))
+        constraints.append(h.constraint(
+            f"{name.lower().replace(' ', '_')}_card_types", h.implies(h.feature(name), h.disjunction(allowed)),
+        ))
+    return constraints
+
+
 def default_rules() -> tuple[ConstraintRule, ...]:
     """Rules applied by default, in a deterministic order."""
     return (
@@ -309,6 +529,7 @@ def default_rules() -> tuple[ConstraintRule, ...]:
         LandHasNoManaCostRule(),
         BasicLandRule(),
         ColorIdentityRule(),
+        ColorRule(),
         SharedSubtypesRule(),
         CharacteristicOwnerRule(),
     )

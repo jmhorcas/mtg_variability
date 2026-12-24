@@ -43,16 +43,16 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
 					"Spell Abilities" {abstract}
@@ -60,7 +60,7 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
 constraints
@@ -80,4 +80,12 @@ constraints
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	(("Activated Abilities Count" + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Creature => ! Instant
+	"Activated Abilities" => Creature
+	"Keyword Abilities" => Creature
+	"Spell Abilities" => Instant

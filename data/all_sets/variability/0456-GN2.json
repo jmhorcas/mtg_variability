@@ -188,6 +188,197 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1303,6 +1494,53 @@
         },
         {
           "category": "functional",
+          "missing_observations": 55,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 64,
+          "variants": [
+            {
+              "examples": [
+                "Dragon Egg",
+                "Lathliss, Dragon Queen",
+                "Sparktongue Dragon"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Accursed Horde",
+                "Lord of the Accursed"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Kytheon's Irregulars",
+                "Steppe Glider"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Thundering Spineback"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1620,6 +1858,14 @@
                 },
                 {
                   "examples": [
+                    "Fiend Binder",
+                    "Claustrophobia"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Torgaar, Famine Incarnate"
                   ],
                   "name": "Becomes or animates",
@@ -1672,13 +1918,6 @@
                     "Crow of Dark Tidings"
                   ],
                   "name": "Mill",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Claustrophobia"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1749,13 +1988,6 @@
                     "Relief Captain"
                   ],
                   "name": "Support",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Fiend Binder"
-                  ],
-                  "name": "Tap",
                   "occurrences": 1
                 }
               ]
@@ -2000,7 +2232,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 8
+              "total_observations": 9
             },
             {
               "category": "functional",
@@ -2010,20 +2242,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
               },
-              "total_observations": 8,
+              "total_observations": 9,
               "variants": [
-                {
-                  "examples": [
-                    "Claustrophobia",
-                    "Cryptic Serpent",
-                    "Kargan Dragonrider"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 4
-                },
                 {
                   "child_points": [
                     {
@@ -2118,10 +2341,11 @@
                 },
                 {
                   "examples": [
-                    "Torgaar, Famine Incarnate"
+                    "Torgaar, Famine Incarnate",
+                    "Thunderherd Migration"
                   ],
                   "name": "Alternative or additional cost",
-                  "occurrences": 1
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2148,20 +2372,20 @@
                   "examples": [
                     "Claustrophobia"
                   ],
-                  "name": "Optional untap",
+                  "name": "Restriction",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Claustrophobia"
+                    "Thunderherd Migration"
                   ],
-                  "name": "Restriction",
+                  "name": "Reveal or information",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 56,
+          "missing_observations": 55,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2192,8 +2416,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -2202,13 +2426,6 @@
                     "Fiendish Duo"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Fiendish Duo"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2245,7 +2462,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 15,
@@ -2339,10 +2556,26 @@
                 },
                 {
                   "examples": [
+                    "Take Vengeance",
+                    "Destructive Tampering"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Rise from the Grave",
                     "Thunderherd Migration"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Decision Paralysis",
+                    "Destructive Tampering"
+                  ],
+                  "name": "Restrict",
                   "occurrences": 2
                 },
                 {
@@ -2352,13 +2585,6 @@
                   ],
                   "name": "Return to hand",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Thunderherd Migration"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2424,13 +2650,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Take Vengeance"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2463,20 +2682,6 @@
                     "Engulf the Shore"
                   ],
                   "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Decision Paralysis"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Thunderherd Migration"
-                  ],
-                  "name": "Reveal",
                   "occurrences": 1
                 },
                 {
@@ -2516,6 +2721,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 5
+      },
       "total_observations": 64
     },
     {

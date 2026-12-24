@@ -161,6 +161,148 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -586,6 +728,35 @@
       "child_points": [
         {
           "category": "functional",
+          "missing_observations": 7,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 2
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Nin, the Pain Artist"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Nin, the Pain Artist"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -742,7 +913,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
@@ -782,13 +953,6 @@
                   ],
                   "name": "Draw",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Food Chain"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -991,6 +1155,13 @@
                   "examples": [
                     "Teferi's Protection"
                   ],
+                  "name": "Phase out",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Teferi's Protection"
+                  ],
                   "name": "Restrict",
                   "occurrences": 1
                 },
@@ -999,13 +1170,6 @@
                     "Merchant Scroll"
                   ],
                   "name": "Reveal",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Teferi's Protection"
-                  ],
-                  "name": "Transform",
                   "occurrences": 1
                 }
               ]
@@ -1024,6 +1188,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 8
     }
   ]

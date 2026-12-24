@@ -28,6 +28,7 @@ from typing import Any
 
 from mtg_variability.config import PipelineConfig
 from mtg_variability.rules.source import ensure_taxonomy, load_rules
+from mtg_variability.utils.faces import full_type_line
 from mtg_variability.utils.progress import tracked
 from mtg_variability.variability.extractors.type_system import TypeLineParser
 from mtg_variability.variability.taxonomy.loader import load_taxonomy
@@ -115,7 +116,7 @@ def audit_cards(
                 for word in parsed.unknown_subtypes:
                     result.type_words[("subtype", word)].add(order, code, date, name)
 
-                profile = classifier.classify(row.get("text", ""), name, row.get("type", ""))
+                profile = classifier.classify(row.get("text", ""), name, full_type_line(row))
                 for ability in profile.categories.values():
                     stats.ability_lines += ability.count
                     if any(v.startswith("Other") for vs in ability.groups.values() for v in vs):

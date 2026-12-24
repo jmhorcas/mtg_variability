@@ -43,35 +43,38 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+					"Mana Symbols" {abstract}
+						[2]
+							"Text Symbol Green" 
+							"Text Symbol Red" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Casts a spell" 
+									"Trigger Casts a spell" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Return from graveyard" 
+									"Triggered Return from graveyard" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Restrict" 
+									"Activated Restrict" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[2]
-									"Static Affects other permanents" 
-									"Static Restriction" 
+								mandatory
+									"Static Restriction" {pattern 1}
 constraints
 	"Hybrid Mana" => (("Hybrid Mana" >= 2) & ("Hybrid Mana" <= 5))
 	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 5))
@@ -86,6 +89,13 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Black" => "Color Identity Black"
+	"Color Identity Black" => "Color Black"
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | "Text Symbol Red")
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | "Text Symbol Green")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3

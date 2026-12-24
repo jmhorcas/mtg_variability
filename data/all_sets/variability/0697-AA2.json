@@ -185,6 +185,261 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Artifact",
+                "Land"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -985,6 +1240,54 @@
         },
         {
           "category": "functional",
+          "missing_observations": 18,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 25,
+          "variants": [
+            {
+              "examples": [
+                "Ignoble Hierarch",
+                "Rofellos, Llanowar Emissary",
+                "Tree of Tales"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Ignoble Hierarch",
+                "Pyrite Spellbomb",
+                "Great Furnace"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Damn",
+                "Ancient Den"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Ignoble Hierarch"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1362,13 +1665,6 @@
                 },
                 {
                   "examples": [
-                    "Mox Opal"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Grist, the Hunger Tide"
                   ],
                   "name": "Destroy",
@@ -1587,6 +1883,47 @@
               "total_observations": 8,
               "variants": [
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Fiery Confluence",
+                    "Flame Slash"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Damn",
+                    "Fiery Confluence"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
                   "examples": [
                     "Life // Death"
                   ],
@@ -1633,41 +1970,6 @@
                     "Empty the Warrens"
                   ],
                   "name": "Create",
-                  "occurrences": 1
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 4,
-                        "numeric_minimum": 4
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "4",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Flame Slash"
-                  ],
-                  "name": "Deal damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Damn"
-                  ],
-                  "name": "Destroy",
                   "occurrences": 1
                 },
                 {
@@ -1798,6 +2100,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 25
     },
     {

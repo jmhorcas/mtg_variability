@@ -175,6 +175,128 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -872,6 +994,43 @@
         },
         {
           "category": "functional",
+          "missing_observations": 12,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 15,
+          "variants": [
+            {
+              "examples": [
+                "Decree of Annihilation",
+                "Firespout"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Firespout"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Terminus"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -894,18 +1053,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
-                {
-                  "examples": [
-                    "Smokestack"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Smokestack"
@@ -1100,13 +1252,6 @@
                 },
                 {
                   "examples": [
-                    "Firespout"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Cataclysm"
                   ],
                   "name": "Choose",
@@ -1149,16 +1294,16 @@
                 },
                 {
                   "examples": [
-                    "Upheaval"
+                    "Wrath of God"
                   ],
-                  "name": "Other effect",
+                  "name": "Restrict",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Wrath of God"
+                    "Upheaval"
                   ],
-                  "name": "Restrict",
+                  "name": "Return to hand",
                   "occurrences": 1
                 }
               ]
@@ -1177,6 +1322,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 4
+      },
       "total_observations": 15
     }
   ]

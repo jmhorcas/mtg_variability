@@ -55,7 +55,7 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
 					"Triggered Abilities" {abstract}
@@ -63,11 +63,11 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Deals combat damage" 
+									"Trigger Deals combat damage" {pattern 1}
 							"Triggered Effect" {abstract}
 								[2]
-									"Triggered Deal damage" 
-									"Triggered Gain life" 
+									"Triggered Deal damage" {pattern 1}
+									"Triggered Gain life" {pattern 1}
 										mandatory
 											Integer "Triggered Gain life Value" 
 					"Activated Abilities" {abstract}
@@ -75,42 +75,41 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2..3]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Activated Mill" {pattern 1, rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
 										mandatory
 											Integer "Activated Mill Value" 
-									"Activated Untap" 
+									"Activated Untap" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..5]
-									"Static Other static" 
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
-									"Static Mana or lands" 
-									"Static Modifies power and toughness" 
+								[1..4]
+									"Static Other static" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Permission" 
-									"Static Protection or hexproof grant" 
+									"Static Permission" {pattern 1}
+									"Static Protection or hexproof grant" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement As it enters" 
+									"Replacement As it enters" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 6))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 6))
@@ -134,4 +133,21 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	Basic => Land
+	Plains => "Color Identity White"
+	Island => "Color Identity Blue"
+	Swamp => "Color Identity Black"
+	Mountain => "Color Identity Red"
+	Forest => "Color Identity Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 8
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Artifact => ! Land
+	Creature => ! Land
+	Creature => Artifact
+	"Activated Abilities" => Artifact
+	"Color Identity" => Land
+	"Keyword Abilities" => Artifact
+	"Mana Cost" => Artifact
+	"Replacement Effects" => Artifact
+	"Static Abilities" => Artifact
+	"Triggered Abilities" => Artifact

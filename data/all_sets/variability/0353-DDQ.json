@@ -150,6 +150,208 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -869,7 +1071,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 45,
+          "missing_observations": 44,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -893,7 +1095,7 @@
               "child_points": [
                 {
                   "category": "functional",
-                  "missing_observations": 0,
+                  "missing_observations": 1,
                   "name": "mana_value",
                   "source_attributes": [
                     "text"
@@ -902,7 +1104,7 @@
                     "numeric_maximum": 9,
                     "numeric_minimum": 4
                   },
-                  "total_observations": 5,
+                  "total_observations": 6,
                   "variants": [
                     {
                       "name": "4",
@@ -925,7 +1127,7 @@
                 "Forbidden Alchemy"
               ],
               "name": "Flashback",
-              "occurrences": 5
+              "occurrences": 6
             },
             {
               "child_points": [
@@ -1050,6 +1252,48 @@
               ],
               "name": "Fateful hour",
               "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 65,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 76,
+          "variants": [
+            {
+              "examples": [
+                "Momentary Blink",
+                "Captain of the Mists",
+                "Nephalia Smuggler"
+              ],
+              "name": "Blue",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Forbidden Alchemy",
+                "Moan of the Unhallowed",
+                "Sever the Bloodline"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Increasing Devotion",
+                "Moorland Inquisitor",
+                "Tranquil Cove"
+              ],
+              "name": "White",
+              "occurrences": 3
             }
           ]
         },
@@ -1662,7 +1906,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 13
+              "total_observations": 12
             },
             {
               "category": "functional",
@@ -1672,20 +1916,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 13,
+              "total_observations": 12,
               "variants": [
-                {
-                  "examples": [
-                    "Bonds of Faith",
-                    "Spectral Gateguards",
-                    "Butcher's Cleaver"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 8
-                },
                 {
                   "examples": [
                     "Bonds of Faith",
@@ -1702,6 +1937,15 @@
                     "Sharpened Pitchfork"
                   ],
                   "name": "Aura or equipment bonus",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Spectral Gateguards",
+                    "Butcher's Cleaver",
+                    "Sharpened Pitchfork"
+                  ],
+                  "name": "Grants abilities",
                   "occurrences": 4
                 },
                 {
@@ -1780,15 +2024,6 @@
                 },
                 {
                   "examples": [
-                    "Spectral Gateguards",
-                    "Sharpened Pitchfork",
-                    "Cobbled Wings"
-                  ],
-                  "name": "Grants abilities",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Bonds of Faith",
                     "Scrapskin Drake",
                     "Gravecrawler"
@@ -1798,10 +2033,11 @@
                 },
                 {
                   "examples": [
-                    "Unbreathing Horde"
+                    "Spectral Gateguards",
+                    "Diregraf Captain"
                   ],
-                  "name": "Other static",
-                  "occurrences": 1
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1820,7 +2056,7 @@
               ]
             }
           ],
-          "missing_observations": 63,
+          "missing_observations": 64,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1838,7 +2074,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 1,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
               "total_observations": 5
@@ -1899,6 +2135,13 @@
                     "Dearly Departed"
                   ],
                   "name": "As it enters",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Unbreathing Horde"
+                  ],
+                  "name": "Prevention",
                   "occurrences": 1
                 }
               ]
@@ -1997,15 +2240,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Barter in Blood",
-                    "Dread Return",
-                    "Tribute to Hunger"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2044,10 +2278,11 @@
                 },
                 {
                   "examples": [
-                    "Increasing Devotion"
+                    "Barter in Blood",
+                    "Tribute to Hunger"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
+                  "name": "Sacrifice",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2128,6 +2363,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 76
     },
     {

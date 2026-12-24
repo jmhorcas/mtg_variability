@@ -186,6 +186,153 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Planeswalker"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -984,6 +1131,36 @@
         },
         {
           "category": "functional",
+          "missing_observations": 13,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 16,
+          "variants": [
+            {
+              "examples": [
+                "Arguel's Blood Fast // Temple of Aclazotz",
+                "Bloodline Keeper // Lord of Lineage"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Kytheon, Hero of Akros // Gideon, Battle-Forged"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1092,7 +1269,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 12,
@@ -1104,7 +1281,7 @@
                     "Delver of Secrets // Insectile Aberration"
                   ],
                   "name": "Transform",
-                  "occurrences": 7
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -1186,13 +1363,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Huntmaster of the Fells // Ravager of the Fells"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1232,13 +1402,6 @@
                     "Gisela, the Broken Blade"
                   ],
                   "name": "Meld",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1288,6 +1451,13 @@
                     "Nissa, Vastwood Seer // Nissa, Sage Animist"
                   ],
                   "name": "Shuffle",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame"
+                  ],
+                  "name": "Untap",
                   "occurrences": 1
                 }
               ]
@@ -1431,7 +1601,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 8,
-                "minimum_cardinality": 3
+                "minimum_cardinality": 2
               },
               "total_observations": 9,
               "variants": [
@@ -1673,23 +1843,9 @@
                 },
                 {
                   "examples": [
-                    "Bloodline Keeper // Lord of Lineage"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Arguel's Blood Fast // Temple of Aclazotz"
                   ],
                   "name": "Add mana",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Jace, Vryn's Prodigy // Jace, Telepath Unbound"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1816,14 +1972,6 @@
               "total_observations": 3,
               "variants": [
                 {
-                  "examples": [
-                    "Bloodline Keeper // Lord of Lineage",
-                    "Elbrus, the Binding Blade // Withengar Unbound"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1881,6 +2029,13 @@
                 },
                 {
                   "examples": [
+                    "Bloodline Keeper // Lord of Lineage"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Elbrus, the Binding Blade // Withengar Unbound"
                   ],
                   "name": "Aura or equipment bonus",
@@ -1923,6 +2078,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 7,
+        "maximum_patterns": 11
+      },
       "total_observations": 16
     }
   ]

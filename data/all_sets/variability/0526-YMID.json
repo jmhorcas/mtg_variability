@@ -186,6 +186,267 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1286,6 +1547,46 @@
         },
         {
           "category": "functional",
+          "missing_observations": 58,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 63,
+          "variants": [
+            {
+              "examples": [
+                "Assemble from Parts",
+                "Ishkanah, Broodmother",
+                "Gitrog, Horror of Zhava"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Ishkanah, Broodmother",
+                "Lupine Harbingers",
+                "Gitrog, Horror of Zhava"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Tibalt, Wicked Tormentor"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1308,7 +1609,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 40,
@@ -1390,13 +1691,6 @@
                 },
                 {
                   "examples": [
-                    "Oglor, Devoted Assistant"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Gutmorn, Pactbound Servant"
                   ],
                   "name": "Discards a card",
@@ -1451,21 +1745,12 @@
                 },
                 {
                   "examples": [
-                    "Inquisitor Captain",
-                    "Geistchanneler",
-                    "Fearsome Whelp"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
+                    "Ethereal Escort",
                     "Clone Crafter",
-                    "Rimewall Protector",
-                    "Gutmorn, Pactbound Servant"
+                    "Rimewall Protector"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 6
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -1531,15 +1816,6 @@
                     "Wickerwing Effigy"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Inquisitor Captain",
-                    "Arms Scavenger",
-                    "Rahilda, Wanted Cutthroat // Rahilda, Feral Outlaw"
-                  ],
-                  "name": "Cast or play",
                   "occurrences": 3
                 },
                 {
@@ -1617,6 +1893,47 @@
                 },
                 {
                   "examples": [
+                    "Arms Scavenger",
+                    "Rahilda, Wanted Cutthroat // Rahilda, Feral Outlaw"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Geistchanneler",
+                    "Fearsome Whelp"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Slayer's Bounty",
                     "Oglor, Devoted Assistant"
                   ],
@@ -1688,6 +2005,13 @@
                 },
                 {
                   "examples": [
+                    "Bloodrage Alpha"
+                  ],
+                  "name": "Fight",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Antique Collector"
                   ],
                   "name": "Investigate",
@@ -1719,13 +2043,6 @@
                     "Sanguine Brushstroke"
                   ],
                   "name": "Lose life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Arms Scavenger"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1946,7 +2263,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 8,
+                "maximum_cardinality": 7,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
@@ -1959,14 +2276,6 @@
                   ],
                   "name": "Add mana",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Tibalt, Wicked Tormentor",
-                    "Garruk, Wrath of the Wilds"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2016,6 +2325,34 @@
                     "Garruk, Wrath of the Wilds"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Garruk, Wrath of the Wilds"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -2195,14 +2532,6 @@
               },
               "total_observations": 7,
               "variants": [
-                {
-                  "examples": [
-                    "Antique Collector",
-                    "Soulstealer Axe"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
-                },
                 {
                   "examples": [
                     "Angel of Eternal Dawn",
@@ -2485,21 +2814,46 @@
                 },
                 {
                   "examples": [
-                    "Divine Purge",
-                    "Absorb Energy",
-                    "Discover the Formula"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Break Expectations",
                     "Sap Vitality",
                     "Conductive Current"
                   ],
                   "name": "Choose",
                   "occurrences": 4
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Divine Purge",
+                    "Absorb Energy",
+                    "Discover the Formula"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2572,14 +2926,6 @@
                     "Kindred Denial"
                   ],
                   "name": "Counter",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Divine Purge",
-                    "Electrostatic Blast"
-                  ],
-                  "name": "Play",
                   "occurrences": 2
                 },
                 {
@@ -2719,6 +3065,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 63
     },
     {

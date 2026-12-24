@@ -93,139 +93,136 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Horsemanship {rule '702.31', doc 'Horsemanship is an evasion ability.'}
-							Landwalk {rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
-							Hexproof {rule '702.11', doc 'Hexproof is a static ability.'}
+							Horsemanship {pattern 1, rule '702.31', doc 'Horsemanship is an evasion ability.'}
+							Landwalk {pattern 1, rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Hexproof {pattern 1, rule '702.11', doc 'Hexproof is a static ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..2]
-									"Trigger Enters the battlefield" 
-									"Trigger Attacks" 
-									"Trigger Blocks" 
-									"Trigger Deals damage" 
-									"Trigger Cards change zone" 
-									"Trigger Is put into a graveyard" 
+								alternative
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Attacks" {pattern 1}
+									"Trigger Blocks" {pattern 1}
+									"Trigger Deals damage" {pattern 1}
+									"Trigger Dies" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..3]
-									"Triggered Pump" 
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Triggered Discard Value" 
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Triggered Deal damage" 
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Deal damage" {pattern 1}
 										optional
 											Integer "Triggered Deal damage Value" 
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Triggered Draw" 
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Gain life" 
+									"Triggered Gain life" {pattern 1}
 										mandatory
 											Integer "Triggered Gain life Value" 
-									"Triggered Restrict" 
-									"Triggered Return to hand" 
-									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Triggered Choose" 
-									"Triggered Lose life" 
+									"Triggered Restrict" {pattern 1}
+									"Triggered Return to hand" {pattern 1}
+									"Triggered Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Lose life" {pattern 1}
 										mandatory
 											Integer "Triggered Lose life Value" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Tap" 
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Tap" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
-								[1..3]
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Deal damage" 
+								[1..2]
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Activated Discard Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Return from graveyard" 
-									"Activated Draw" 
+									"Activated Return from graveyard" {pattern 1}
+									"Activated Return to hand" {pattern 1}
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Gain life" 
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Put onto battlefield or library" 
-									"Activated Restrict" 
-									"Activated Return to hand" 
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Restrict" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..3]
-									"Static Affects other permanents" 
-									"Static Restriction" 
-									"Static Conditional" 
-									"Static Modifies power and toughness" 
+								[1..2]
+									"Static Restriction" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Play restriction" {pattern 1}
+									"Static Affects other permanents" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Grants abilities" 
-									"Static Tribal lord" 
-									"Static Permission" 
-									"Static Characteristic-defining" 
+									"Static Grants abilities" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Characteristic-defining" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..3]
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Deal damage" 
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Deal damage" {pattern 1}
 										optional
 											Integer "Spell Deal damage Value" 
-									"Spell Draw" 
+									"Spell Draw" {pattern 1}
 										optional
 											Integer "Spell Draw Value" 
-									"Spell Gain life" 
+									"Spell Gain life" {pattern 1}
 										mandatory
 											Integer "Spell Gain life Value" 
-									"Spell Pump" 
+									"Spell Pump" {pattern 1}
 										mandatory
 											Integer "Spell Pump Power Modifier" 
 											Integer "Spell Pump Toughness Modifier" 
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Other effect" 
-									"Spell Put onto battlefield or library" 
-									"Spell Additional turn or phase" 
-									"Spell Choose" 
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Return to hand" {pattern 1}
+									"Spell Additional turn or phase" {pattern 1}
+									"Spell Choose" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										optional
 											Integer "Spell Discard Value" 
-									"Spell Grant abilities" 
-									"Spell Return from graveyard" 
-									"Spell Return to hand" 
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Spell Untap" 
-									"Spell Lose life" 
+									"Spell Grant abilities" {pattern 1}
+									"Spell Other effect" {pattern 1}
+									"Spell Return from graveyard" {pattern 1}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Untap" {pattern 1}
+									"Spell Lose life" {pattern 1}
 										mandatory
 											Integer "Spell Lose life Value" 
-									"Spell Restrict" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Prevent damage" 
+									"Spell Restrict" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Prevent damage" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -253,7 +250,7 @@ constraints
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
 	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= 1) & ("Static Modifies power and toughness Power Modifier" <= 2))
 	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= 1) & ("Static Modifies power and toughness Toughness Modifier" <= 2))
-	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
 	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 1) & ("Spell Deal damage Value" <= 5))
 	"Spell Draw Value" => (("Spell Draw Value" >= 1) & ("Spell Draw Value" <= 4))
 	"Spell Gain life Value" => (("Spell Gain life Value" >= 2) & ("Spell Gain life Value" <= 8))
@@ -271,13 +268,40 @@ constraints
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | Plains) | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	Island => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | Island) | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	Swamp => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | Swamp) | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | Mountain) | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	Forest => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | Forest) | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Blue Mana" > 0) => ("Color Blue" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Red Mana" > 0) => ("Color Red" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Creature => ! ((Instant | Land) | Sorcery)
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => Creature
+	Colors => ((Creature | Instant) | Sorcery)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => ((Creature | Instant) | Sorcery)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (Creature | Instant)
+	"Triggered Abilities" => Creature

@@ -151,6 +151,246 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1068,10 +1308,14 @@
                     "numeric_maximum": 3,
                     "numeric_minimum": 1
                   },
-                  "total_observations": 3,
+                  "total_observations": 4,
                   "variants": [
                     {
                       "name": "1",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "2",
                       "occurrences": 1
                     },
                     {
@@ -1084,10 +1328,10 @@
               "examples": [
                 "Decree of Justice",
                 "Gempalm Avenger",
-                "Secluded Steppe"
+                "Noble Templar"
               ],
               "name": "Cycling",
-              "occurrences": 3
+              "occurrences": 4
             },
             {
               "examples": [
@@ -1170,6 +1414,44 @@
                 "Grazing Gladehart"
               ],
               "name": "Landfall",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 60,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 65,
+          "variants": [
+            {
+              "examples": [
+                "Decree of Justice",
+                "Gempalm Avenger",
+                "Secluded Steppe"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Sealock Monster"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Nessian Asp"
+              ],
+              "name": "Green",
               "occurrences": 1
             }
           ]
@@ -1630,7 +1912,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -1719,13 +2001,6 @@
                 },
                 {
                   "examples": [
-                    "Temple of the False God"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Kiora, the Crashing Wave"
                   ],
                   "name": "Cast or play",
@@ -1792,13 +2067,6 @@
                     "Kiora, the Crashing Wave"
                   ],
                   "name": "Draw",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Kiora, the Crashing Wave"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1907,7 +2175,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1918,9 +2186,9 @@
               ],
               "statistics": {
                 "maximum_cardinality": 4,
-                "minimum_cardinality": 1
+                "minimum_cardinality": 2
               },
-              "total_observations": 6,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
@@ -1929,7 +2197,7 @@
                     "Veteran Armorsmith"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 5
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1999,11 +2267,11 @@
                 {
                   "examples": [
                     "Captain of the Watch",
-                    "Dictate of Heliod",
-                    "Veteran Armorsmith"
+                    "Veteran Armorsmith",
+                    "Veteran Swordsmith"
                   ],
                   "name": "Tribal lord",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2021,13 +2289,6 @@
                 },
                 {
                   "examples": [
-                    "Noble Templar"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Sealock Monster"
                   ],
                   "name": "Restriction",
@@ -2036,7 +2297,7 @@
               ]
             }
           ],
-          "missing_observations": 59,
+          "missing_observations": 60,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2240,6 +2501,15 @@
                 },
                 {
                   "examples": [
+                    "Aetherize",
+                    "Peel from Reality",
+                    "Whelming Wave"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Explore",
                     "Urban Evolution"
                   ],
@@ -2277,18 +2547,10 @@
                 },
                 {
                   "examples": [
-                    "Peel from Reality",
-                    "Whelming Wave"
+                    "Mighty Leap",
+                    "Mortal's Ardor"
                   ],
-                  "name": "Other effect",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Explore",
-                    "Urban Evolution"
-                  ],
-                  "name": "Play",
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -2377,13 +2639,6 @@
                 },
                 {
                   "examples": [
-                    "Mighty Leap"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Soul Parry"
                   ],
                   "name": "Prevent damage",
@@ -2394,13 +2649,6 @@
                     "Explosive Vegetation"
                   ],
                   "name": "Put onto battlefield or library",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Aetherize"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 1
                 },
                 {
@@ -2440,6 +2688,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 65
     },
     {

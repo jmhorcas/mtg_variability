@@ -136,6 +136,104 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Planeswalker"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -529,6 +627,49 @@
         {
           "category": "functional",
           "missing_observations": 4,
+          "name": "keyword_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 5,
+          "variants": [
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Ox of Agonas"
+              ],
+              "name": "Escape",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 4,
           "name": "ability_words",
           "source_attributes": [
             "text"
@@ -544,6 +685,36 @@
                 "Moraug, Fury of Akoum"
               ],
               "name": "Landfall",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 3,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 5,
+          "variants": [
+            {
+              "examples": [
+                "Sethron, Hurloon General",
+                "Ox of Agonas"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Sethron, Hurloon General"
+              ],
+              "name": "Black",
               "occurrences": 1
             }
           ]
@@ -948,7 +1119,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 3
@@ -961,7 +1132,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1040,13 +1211,6 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Moraug, Fury of Akoum"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1064,6 +1228,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 5
     },
     {

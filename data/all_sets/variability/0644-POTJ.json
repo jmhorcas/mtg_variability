@@ -179,6 +179,249 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1339,7 +1582,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 60,
+          "missing_observations": 58,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1559,6 +1802,36 @@
               "occurrences": 4
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 4,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 4
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Fblthp, Lost on the Range",
+                "Fblthp, Lost on the Range",
+                "Gisa, the Hellraiser"
+              ],
+              "name": "Ward",
+              "occurrences": 4
+            },
+            {
               "examples": [
                 "Seraphic Steed",
                 "Seraphic Steed"
@@ -1572,35 +1845,6 @@
                 "Lilah, Undefeated Slickshot"
               ],
               "name": "Prowess",
-              "occurrences": 2
-            },
-            {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 0,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 2,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 2,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 2
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Fblthp, Lost on the Range",
-                "Fblthp, Lost on the Range"
-              ],
-              "name": "Ward",
               "occurrences": 2
             }
           ]
@@ -1625,6 +1869,66 @@
               ],
               "name": "Landfall",
               "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 116,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 160,
+          "variants": [
+            {
+              "examples": [
+                "Bristly Bill, Spine Sower",
+                "Bristly Bill, Spine Sower",
+                "Colossal Rattlewurm"
+              ],
+              "name": "Green",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "High Noon",
+                "High Noon",
+                "Great Train Heist"
+              ],
+              "name": "Red",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Insatiable Avarice",
+                "Insatiable Avarice",
+                "Pitiless Carnage"
+              ],
+              "name": "Black",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "The Key to the Vault",
+                "The Key to the Vault",
+                "Step Between Worlds"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Dust Animus",
+                "Dust Animus",
+                "Final Showdown"
+              ],
+              "name": "White",
+              "occurrences": 8
             }
           ]
         },
@@ -1740,15 +2044,6 @@
                 },
                 {
                   "examples": [
-                    "Ornery Tumblewagg",
-                    "Ornery Tumblewagg",
-                    "Oko, the Ringleader"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Laughing Jasper Flint",
                     "Laughing Jasper Flint"
                   ],
@@ -1789,7 +2084,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 106,
@@ -1807,11 +2102,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 24,
+                      "total_observations": 26,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 16
+                          "occurrences": 18
                         },
                         {
                           "name": "2",
@@ -1826,7 +2121,7 @@
                     "Gisa, the Hellraiser"
                   ],
                   "name": "Create",
-                  "occurrences": 24
+                  "occurrences": 26
                 },
                 {
                   "examples": [
@@ -1835,16 +2130,7 @@
                     "Fortune, Loyal Steed"
                   ],
                   "name": "Exile",
-                  "occurrences": 22
-                },
-                {
-                  "examples": [
-                    "The Key to the Vault",
-                    "The Key to the Vault",
-                    "Kaervek, the Punisher"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 18
+                  "occurrences": 24
                 },
                 {
                   "examples": [
@@ -1853,7 +2139,7 @@
                     "Kaervek, the Punisher"
                   ],
                   "name": "Cast or play",
-                  "occurrences": 16
+                  "occurrences": 18
                 },
                 {
                   "child_points": [
@@ -1886,15 +2172,6 @@
                   "occurrences": 16
                 },
                 {
-                  "examples": [
-                    "Double Down",
-                    "Double Down",
-                    "Kaervek, the Punisher"
-                  ],
-                  "name": "Copy",
-                  "occurrences": 14
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1907,11 +2184,11 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 14,
+                      "total_observations": 16,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 12
+                          "occurrences": 14
                         }
                       ]
                     }
@@ -1922,6 +2199,15 @@
                     "Vadmir, New Blood"
                   ],
                   "name": "Put counters",
+                  "occurrences": 16
+                },
+                {
+                  "examples": [
+                    "Double Down",
+                    "Double Down",
+                    "Kaervek, the Punisher"
+                  ],
+                  "name": "Copy",
                   "occurrences": 14
                 },
                 {
@@ -2050,7 +2336,7 @@
                   "examples": [
                     "Archmage's Newt",
                     "Archmage's Newt",
-                    "Eriette, the Beguiler"
+                    "Oko, the Ringleader"
                   ],
                   "name": "Grant abilities",
                   "occurrences": 6
@@ -2175,15 +2461,6 @@
                     "Wylie Duke, Atiin Hero"
                   ],
                   "name": "Gain life",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Annie Flash, the Veteran",
-                    "Annie Flash, the Veteran",
-                    "Rakdos, the Muscle"
-                  ],
-                  "name": "Play",
                   "occurrences": 4
                 },
                 {
@@ -2333,7 +2610,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 32
+              "total_observations": 30
             },
             {
               "category": "functional",
@@ -2346,16 +2623,16 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 32,
+              "total_observations": 30,
               "variants": [
                 {
                   "examples": [
-                    "Ghired, Mirror of the Wilds",
-                    "Ghired, Mirror of the Wilds",
-                    "Selvala, Eager Trailblazer"
+                    "Selvala, Eager Trailblazer",
+                    "Selvala, Eager Trailblazer",
+                    "Taii Wakeen, Perfect Shot"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 16
+                  "occurrences": 14
                 },
                 {
                   "child_points": [
@@ -2427,10 +2704,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
-              "total_observations": 32,
+              "total_observations": 30,
               "variants": [
                 {
                   "examples": [
@@ -2443,21 +2720,21 @@
                 },
                 {
                   "examples": [
-                    "Magda, the Hoardmaster",
-                    "Magda, the Hoardmaster",
-                    "Akul the Unrepentant"
+                    "Selvala, Eager Trailblazer",
+                    "Selvala, Eager Trailblazer",
+                    "Jace Reawakened"
                   ],
-                  "name": "Activate",
-                  "occurrences": 6
+                  "name": "Choose",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Ghired, Mirror of the Wilds",
-                    "Ghired, Mirror of the Wilds",
-                    "Oko, the Ringleader"
+                    "Oko, the Ringleader",
+                    "Oko, the Ringleader",
+                    "Jace Reawakened"
                   ],
                   "name": "Copy",
-                  "occurrences": 6
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2472,11 +2749,11 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 6,
+                      "total_observations": 4,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 6
+                          "occurrences": 4
                         }
                       ]
                     }
@@ -2484,18 +2761,9 @@
                   "examples": [
                     "Magda, the Hoardmaster",
                     "Magda, the Hoardmaster",
-                    "Ghired, Mirror of the Wilds"
+                    "Oko, the Ringleader"
                   ],
                   "name": "Create",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Selvala, Eager Trailblazer",
-                    "Selvala, Eager Trailblazer",
-                    "Jace Reawakened"
-                  ],
-                  "name": "Choose",
                   "occurrences": 4
                 },
                 {
@@ -2615,14 +2883,6 @@
                 },
                 {
                   "examples": [
-                    "Jace Reawakened",
-                    "Jace Reawakened"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Bristly Bill, Spine Sower",
                     "Bristly Bill, Spine Sower"
                   ],
@@ -2660,11 +2920,19 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Rakdos, the Muscle",
+                    "Rakdos, the Muscle"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 2
                 }
               ]
             }
           ],
-          "missing_observations": 128,
+          "missing_observations": 130,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2685,7 +2953,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 32
+              "total_observations": 34
             },
             {
               "category": "functional",
@@ -2698,7 +2966,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 32,
+              "total_observations": 34,
               "variants": [
                 {
                   "examples": [
@@ -2713,15 +2981,6 @@
                   "examples": [
                     "Archangel of Tithes",
                     "Archangel of Tithes",
-                    "High Noon"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Archangel of Tithes",
-                    "Archangel of Tithes",
                     "Stoic Sphinx"
                   ],
                   "name": "Conditional",
@@ -2731,7 +2990,7 @@
                   "examples": [
                     "Fblthp, Lost on the Range",
                     "Fblthp, Lost on the Range",
-                    "Gisa, the Hellraiser"
+                    "Terror of the Peaks"
                   ],
                   "name": "Other static",
                   "occurrences": 8
@@ -2742,16 +3001,16 @@
                     "Archangel of Tithes",
                     "High Noon"
                   ],
-                  "name": "Restriction",
+                  "name": "Affects other permanents",
                   "occurrences": 6
                 },
                 {
                   "examples": [
-                    "Gisa, the Hellraiser",
-                    "Gisa, the Hellraiser",
-                    "Hellspur Posse Boss"
+                    "Archangel of Tithes",
+                    "Archangel of Tithes",
+                    "High Noon"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Restriction",
                   "occurrences": 6
                 },
                 {
@@ -2809,6 +3068,15 @@
                     "Stingerback Terror"
                   ],
                   "name": "Modifies power and toughness",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Gisa, the Hellraiser",
+                    "Gisa, the Hellraiser",
+                    "Bruse Tarl, Roving Rancher"
+                  ],
+                  "name": "Tribal lord",
                   "occurrences": 4
                 },
                 {
@@ -2875,7 +3143,7 @@
               ]
             }
           ],
-          "missing_observations": 128,
+          "missing_observations": 126,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2971,7 +3239,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 3,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 24
@@ -3353,6 +3621,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 160
     },
     {

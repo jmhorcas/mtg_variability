@@ -64,65 +64,71 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..3]
-							Bestow {rule '702.103', doc 'Bestow represents a static ability that functions in any zone from which you could play the card its on. "Bestow [cost]" means "As you cast this spell, you may choose to cast it bestowed. If you do, you pay [cost] rather than its mana cost." Casting a spell using its bestow ability follows the rules for paying alternative costs (see 601.2b and 601.2f-h).'}
+							Bestow {pattern 1, rule '702.103', doc 'Bestow represents a static ability that functions in any zone from which you could play the card its on. "Bestow [cost]" means "As you cast this spell, you may choose to cast it bestowed. If you do, you pay [cost] rather than its mana cost." Casting a spell using its bestow ability follows the rules for paying alternative costs (see 601.2b and 601.2f-h).'}
 								mandatory
 									Integer "Bestow Mana Value" 
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Defender {rule '702.3', doc 'Defender is a static ability.'}
-							"First Strike" {rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
-							Hexproof {rule '702.11', doc 'Hexproof is a static ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Defender {pattern 1, rule '702.3', doc 'Defender is a static ability.'}
+							"First Strike" {pattern 1, rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Hexproof {pattern 1, rule '702.11', doc 'Hexproof is a static ability.'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Blue" 
+							"Text Symbol Black" 
+							"Text Symbol Green" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[1..2]
-									"Trigger Casts a spell" 
-									"Trigger Level or status change" 
-									"Trigger Beginning of upkeep" 
-									"Trigger Deals combat damage" 
-									"Trigger Enters the battlefield" 
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Level or status change" {pattern 1}
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..3]
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Triggered Becomes or animates" 
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
-									"Triggered Draw" 
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Becomes or animates" {pattern 1}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
-									"Triggered Restrict" 
-									"Triggered Tap" 
-									"Triggered Untap" 
+									"Triggered Restrict" {pattern 1}
+									"Triggered Tap" {pattern 1}
+									"Triggered Untap" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								or
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								alternative
-									"Activated Add mana" 
-									"Activated Monstrosity" {rule '701.37', doc '"Monstrosity N" means "If this permanent isnt monstrous, put N +1/+1 counters on it and it becomes monstrous."'}
+									"Activated Add mana" {pattern 1}
+									"Activated Monstrosity" {pattern 1, rule '701.37', doc '"Monstrosity N" means "If this permanent isnt monstrous, put N +1/+1 counters on it and it becomes monstrous."'}
 										mandatory
 											Integer "Activated Monstrosity Value" 
-									"Activated Other effect" 
+									"Activated Other effect" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								or
-									"Static Modifies power and toughness" 
+									"Static Modifies power and toughness" {pattern 1}
 										optional
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -149,13 +155,35 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Artifact => ! Creature
+	Artifact => Enchantment
+	Enchantment => (Artifact | Creature)
+	"Keyword Abilities" => Creature
+	"Static Abilities" => Creature

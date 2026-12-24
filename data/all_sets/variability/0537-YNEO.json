@@ -155,6 +155,250 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Creature",
+                "Enchantment"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1100,6 +1344,53 @@
         },
         {
           "category": "functional",
+          "missing_observations": 22,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Kami of Bamboo Groves",
+                "Jukai Liberator",
+                "Runaway Growth"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Experimental Pilot",
+                "Holographic Double"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Foundry Beetle",
+                "Forgeborn Phoenix"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Swarm Saboteur"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1221,15 +1512,6 @@
                 },
                 {
                   "examples": [
-                    "Consuming Oni",
-                    "Foundry Beetle",
-                    "Junkyard Scrapper"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Saiba Syphoner",
                     "Kami of Mourning",
                     "Forgeborn Phoenix"
@@ -1243,6 +1525,35 @@
                     "Jukai Liberator"
                   ],
                   "name": "Choose",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Foundry Beetle",
+                    "Chronicler of Worship"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 2
                 },
                 {
@@ -1276,6 +1587,13 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Kami of Transmutation"
+                  ],
+                  "name": "Becomes or animates",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1562,20 +1880,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 11,
               "variants": [
-                {
-                  "examples": [
-                    "Inchblade Companion",
-                    "Mothrider Cavalry",
-                    "Saiba Syphoner"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 7
-                },
                 {
                   "examples": [
                     "Mothrider Cavalry",
@@ -1623,6 +1932,14 @@
                   ],
                   "name": "Cost modification",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Mothrider Cavalry",
+                    "Artillery Enthusiast"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1690,14 +2007,6 @@
                 },
                 {
                   "examples": [
-                    "Mothrider Cavalry",
-                    "Artillery Enthusiast"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Mothrider Cavalry"
                   ],
                   "name": "Play restriction",
@@ -1737,8 +2046,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -1747,13 +2056,6 @@
                     "Saiba Syphoner"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Saiba Syphoner"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -1791,7 +2093,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 6,
               "variants": [
@@ -1803,14 +2105,6 @@
                   ],
                   "name": "Grant abilities",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Painful Bond",
-                    "Molten Impact"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1963,6 +2257,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 30
     },
     {

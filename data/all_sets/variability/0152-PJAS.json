@@ -113,6 +113,94 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -523,6 +611,28 @@
         },
         {
           "category": "functional",
+          "missing_observations": 5,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 6,
+          "variants": [
+            {
+              "examples": [
+                "Shard Phoenix"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -685,18 +795,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 3
               },
               "total_observations": 2,
               "variants": [
-                {
-                  "examples": [
-                    "Shard Phoenix"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
                 {
                   "child_points": [
                     {
@@ -795,7 +898,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 3
+                "minimum_cardinality": 2
               },
               "total_observations": 2,
               "variants": [
@@ -861,13 +964,6 @@
                   ],
                   "name": "Grants abilities",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Glorious Anthem"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
@@ -885,6 +981,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 6
     }
   ]

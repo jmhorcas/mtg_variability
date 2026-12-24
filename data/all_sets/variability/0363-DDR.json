@@ -132,6 +132,219 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1164,6 +1377,39 @@
         },
         {
           "category": "functional",
+          "missing_observations": 54,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 70,
+          "variants": [
+            {
+              "examples": [
+                "Briarhorn",
+                "Citanul Woodreaders",
+                "Cloudthresher"
+              ],
+              "name": "Green",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Despoiler of Souls",
+                "Fetid Imp",
+                "Pestilence Demon"
+              ],
+              "name": "Black",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1222,13 +1468,6 @@
                     "Desecration Demon"
                   ],
                   "name": "Beginning of combat",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gaea's Blessing"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -1790,7 +2029,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 15,
@@ -1806,12 +2045,12 @@
                 },
                 {
                   "examples": [
-                    "Nissa, Voice of Zendikar",
                     "Oran-Rief Invoker",
-                    "Mosswort Bridge"
+                    "Mosswort Bridge",
+                    "Fetid Imp"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -1846,14 +2085,6 @@
                   ],
                   "name": "Lose life",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Shadows of the Past",
-                    "Leechridden Swamp"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1992,13 +2223,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Mosswort Bridge"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2132,7 +2356,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 3
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -2142,17 +2366,17 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 3,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
-                    "Woodborn Behemoth",
-                    "Despoiler of Souls"
+                    "Crop Rotation",
+                    "Altar's Reap"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Alternative or additional cost",
                   "occurrences": 2
                 },
                 {
@@ -2233,7 +2457,7 @@
               ]
             }
           ],
-          "missing_observations": 67,
+          "missing_observations": 65,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2264,7 +2488,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -2284,14 +2508,6 @@
                     "Nissa's Chosen"
                   ],
                   "name": "Instead",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Abundance",
-                    "Nissa's Chosen"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 },
                 {
@@ -2356,20 +2572,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 16,
               "variants": [
-                {
-                  "examples": [
-                    "Crop Rotation",
-                    "Altar's Reap",
-                    "Innocent Blood"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 4
-                },
                 {
                   "examples": [
                     "Crop Rotation",
@@ -2531,14 +2738,6 @@
                 },
                 {
                   "examples": [
-                    "Crop Rotation",
-                    "Altar's Reap"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Grim Discovery",
                     "Mire's Toll"
                   ],
@@ -2584,14 +2783,6 @@
                 },
                 {
                   "examples": [
-                    "Vines of the Recluse",
-                    "Tendrils of Corruption"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Crop Rotation",
                     "Natural Connection"
                   ],
@@ -2608,6 +2799,14 @@
                 },
                 {
                   "examples": [
+                    "Innocent Blood",
+                    "Smallpox"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Tendrils of Corruption"
                   ],
                   "name": "Deal damage",
@@ -2618,6 +2817,27 @@
                     "Tendrils of Corruption"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Vines of the Recluse"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Grim Discovery"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Grim Discovery"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 1
                 },
                 {
@@ -2643,6 +2863,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 70
     },
     {

@@ -193,6 +193,252 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1082,7 +1328,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 33,
+          "missing_observations": 32,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1139,6 +1385,34 @@
                 "The Wandering Rescuer"
               ],
               "name": "Double Strike",
+              "occurrences": 1
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 6,
+                    "numeric_minimum": 6
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "6",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Elspeth, Sun's Nemesis"
+              ],
+              "name": "Escape",
               "occurrences": 1
             },
             {
@@ -1272,6 +1546,62 @@
         },
         {
           "category": "functional",
+          "missing_observations": 34,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 46,
+          "variants": [
+            {
+              "examples": [
+                "Experimental Frenzy",
+                "Slickshot Show-Off",
+                "Realm-Scorcher Hellkite"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Pteramander",
+                "Fae of Wishes // Granted",
+                "Saw It Coming"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Nissa, Who Shakes the World",
+                "Ruby, Daring Tracker"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Elspeth, Sun's Nemesis",
+                "Giada, Font of Hope"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Vito, Thorn of the Dusk Rose"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1294,7 +1624,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -1319,17 +1649,16 @@
                 },
                 {
                   "examples": [
-                    "Inti, Seneschal of the Sun",
-                    "Kaya, Spirits' Justice"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Braids, Arisen Nightmare"
                   ],
                   "name": "Beginning of end step",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Kaya, Spirits' Justice"
+                  ],
+                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -1384,7 +1713,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -1684,13 +2013,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Inti, Seneschal of the Sun"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1946,6 +2268,15 @@
                   "occurrences": 9
                 },
                 {
+                  "examples": [
+                    "Nissa, Who Shakes the World",
+                    "Basri Ket",
+                    "Seasoned Hallowblade"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 6
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1981,15 +2312,6 @@
                 },
                 {
                   "examples": [
-                    "Nissa, Who Shakes the World",
-                    "Basri Ket",
-                    "Seasoned Hallowblade"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Faceless Haven",
                     "Giada, Font of Hope",
                     "Twitching Doll"
@@ -2022,15 +2344,6 @@
                     "Jace Reawakened"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Kaya the Inexorable",
-                    "Giada, Font of Hope",
-                    "Jace Reawakened"
-                  ],
-                  "name": "Cast",
                   "occurrences": 3
                 },
                 {
@@ -2097,14 +2410,6 @@
                   ],
                   "name": "Reveal",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Pteramander",
-                    "Twitching Doll"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2270,23 +2575,9 @@
                 },
                 {
                   "examples": [
-                    "Grand Master of Flowers"
-                  ],
-                  "name": "Double",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Liliana, Dreadhorde General"
                   ],
                   "name": "Gain control",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Vito, Thorn of the Dusk Rose"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -2402,7 +2693,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 11
+              "total_observations": 10
             },
             {
               "category": "functional",
@@ -2412,10 +2703,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 10,
               "variants": [
                 {
                   "examples": [
@@ -2436,37 +2727,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Grand Master of Flowers",
-                    "The Wandering Rescuer"
-                  ],
-                  "name": "Grants abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Elspeth, Sun's Nemesis",
-                    "Delney, Streetwise Lookout"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Experimental Frenzy",
-                    "Fae of Wishes // Granted"
-                  ],
-                  "name": "Reveal or information",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "The Wandering Rescuer"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2479,19 +2739,42 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 1,
+                      "total_observations": 2,
                       "variants": [
                         {
                           "name": "2",
-                          "occurrences": 1
+                          "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
+                    "Mystical Dispute",
                     "Aven Interrupter"
                   ],
                   "name": "Cost modification",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Grand Master of Flowers",
+                    "The Wandering Rescuer"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "The Wandering Rescuer"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Delney, Streetwise Lookout"
+                  ],
+                  "name": "Other static",
                   "occurrences": 1
                 },
                 {
@@ -2510,15 +2793,15 @@
                 },
                 {
                   "examples": [
-                    "The Wandering Rescuer"
+                    "Experimental Frenzy"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Reveal or information",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 35,
+          "missing_observations": 36,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2603,10 +2886,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 10
+              "total_observations": 11
             },
             {
               "category": "functional",
@@ -2616,10 +2899,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 10,
+              "total_observations": 11,
               "variants": [
                 {
                   "child_points": [
@@ -2681,10 +2964,11 @@
                 },
                 {
                   "examples": [
-                    "Mystical Dispute"
+                    "Farewell",
+                    "Strategic Betrayal"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
+                  "name": "Exile",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2712,13 +2996,6 @@
                     "Lightning Helix"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Strategic Betrayal"
-                  ],
-                  "name": "Exile",
                   "occurrences": 1
                 },
                 {
@@ -2798,15 +3075,50 @@
                 },
                 {
                   "examples": [
+                    "Glimpse the Core"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Glimpse the Core"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Into the Flood Maw"
                   ],
                   "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Fae of Wishes // Granted"
+                  ],
+                  "name": "Reveal",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Glimpse the Core"
+                  ],
+                  "name": "Search",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Glimpse the Core"
+                  ],
+                  "name": "Shuffle",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 36,
+          "missing_observations": 35,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -2819,6 +3131,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 10
+      },
       "total_observations": 46
     },
     {

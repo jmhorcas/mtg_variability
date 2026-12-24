@@ -67,29 +67,33 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Blue" 
+							"Text Symbol Red" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Enters the battlefield" 
-									"Trigger Attacks" 
-									"Trigger Dies" 
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Attacks" {pattern 1}
+									"Trigger Dies" {pattern 1}
 							"Triggered Effect" {abstract}
 								alternative
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Grant abilities" 
-									"Triggered Pump" 
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
 					"Activated Abilities" {abstract}
@@ -97,50 +101,49 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
-									"Activated Tap" 
+									"Activated Tap" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..4]
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Modifies power and toughness" 
+								[1..3]
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Characteristic-defining" 
-									"Static Grants abilities" 
+									"Static Characteristic-defining" {pattern 1}
+									"Static Grants abilities" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								alternative
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Spell Discard Value" 
-									"Spell Put counters" 
+									"Spell Put counters" {pattern 1}
 										mandatory
 											Integer "Spell Put counters Value" 
-									"Spell Return to hand" 
+									"Spell Return to hand" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 3))
@@ -176,12 +179,35 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Blue Mana" > 0) => ("Color Blue" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Red Mana" > 0) => ("Color Red" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Creature => ! ((Enchantment | Instant) | Sorcery)
+	Enchantment => ! (Instant | Sorcery)
+	Instant => ! Sorcery
+	"Activated Abilities" => Creature
+	"Keyword Abilities" => (Creature | Enchantment)
+	"Mana Symbols" => Creature
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (Creature | Enchantment)
+	"Triggered Abilities" => Creature

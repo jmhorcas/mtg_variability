@@ -186,6 +186,187 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Creature",
+                "Enchantment"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1176,13 +1357,6 @@
                 },
                 {
                   "examples": [
-                    "Reflector Mage"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Thought-Knot Seer"
                   ],
                   "name": "Choose",
@@ -1462,7 +1636,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 4
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1472,19 +1646,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 4,
+              "total_observations": 5,
               "variants": [
-                {
-                  "examples": [
-                    "Ethereal Armor",
-                    "Sliver Hivelord"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
-                },
                 {
                   "examples": [
                     "Ethereal Armor",
@@ -1500,6 +1666,13 @@
                   ],
                   "name": "Grants abilities",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sliver Hivelord"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -1557,6 +1730,13 @@
                 },
                 {
                   "examples": [
+                    "Rending Volley"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Courser of Kruphix"
                   ],
                   "name": "Reveal or information",
@@ -1572,7 +1752,7 @@
               ]
             }
           ],
-          "missing_observations": 21,
+          "missing_observations": 20,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1714,13 +1894,6 @@
                   ],
                   "name": "Grant abilities",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Rending Volley"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1738,6 +1911,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 25
     },
     {

@@ -161,6 +161,225 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1321,6 +1540,57 @@
         },
         {
           "category": "functional",
+          "missing_observations": 70,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 90,
+          "variants": [
+            {
+              "examples": [
+                "Blizzard Elemental",
+                "Giant Crab",
+                "Killer Whale"
+              ],
+              "name": "Blue",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Force of Nature",
+                "Llanowar Elves",
+                "Quirion Elves"
+              ],
+              "name": "Green",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Shivan Dragon",
+                "Shambling Strider",
+                "Dwarven Ruins"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Dark Ritual",
+                "Ebon Stronghold",
+                "Polluted Mire"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1744,7 +2014,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 20,
@@ -1821,14 +2091,6 @@
                 },
                 {
                   "examples": [
-                    "Clockwork Avian",
-                    "Clockwork Beast"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Giant Crab",
                     "Killer Whale"
                   ],
@@ -1890,7 +2152,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 8
             },
             {
               "category": "functional",
@@ -1900,20 +2162,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 8,
               "variants": [
-                {
-                  "examples": [
-                    "Cloud Djinn",
-                    "Cloud Elemental",
-                    "Leviathan"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 6
-                },
                 {
                   "examples": [
                     "Cloud Djinn",
@@ -1930,6 +2183,41 @@
                   ],
                   "name": "Conditional",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Sonic Burst"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Fireball"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1988,7 +2276,7 @@
               ]
             }
           ],
-          "missing_observations": 84,
+          "missing_observations": 82,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2019,7 +2307,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 13,
@@ -2079,13 +2367,6 @@
                   ],
                   "name": "Prevention",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gaseous Form"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 1
                 }
               ]
             }
@@ -2139,7 +2420,7 @@
                         "numeric_maximum": 5,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 6,
+                      "total_observations": 7,
                       "variants": [
                         {
                           "name": "2",
@@ -2151,7 +2432,7 @@
                         },
                         {
                           "name": "4",
-                          "occurrences": 1
+                          "occurrences": 2
                         },
                         {
                           "name": "5",
@@ -2166,7 +2447,7 @@
                     "Lava Axe"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 6
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -2176,36 +2457,6 @@
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 5
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Tolarian Winds",
-                    "Coercion",
-                    "Sonic Burst"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2252,14 +2503,6 @@
                 },
                 {
                   "examples": [
-                    "Fireball",
-                    "Sonic Burst"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Coercion",
                     "Thunderbolt"
                   ],
@@ -2280,6 +2523,14 @@
                     "Terror"
                   ],
                   "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Tolarian Winds",
+                    "Coercion"
+                  ],
+                  "name": "Discard",
                   "occurrences": 2
                 },
                 {
@@ -2408,6 +2659,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 90
     },
     {

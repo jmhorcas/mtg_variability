@@ -155,6 +155,241 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1400,6 +1635,64 @@
         },
         {
           "category": "functional",
+          "missing_observations": 99,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 122,
+          "variants": [
+            {
+              "examples": [
+                "Ali Baba",
+                "Brothers of Fire",
+                "Cave People"
+              ],
+              "name": "Red",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Cosmic Horror",
+                "Greed",
+                "Junún Efreet"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Apprentice Wizard",
+                "Flood",
+                "Ghost Ship"
+              ],
+              "name": "Blue",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Green Mana Battery",
+                "Killer Bees",
+                "Pradesh Gypsies"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "White Mana Battery"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1422,7 +1715,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 30,
@@ -1497,23 +1790,9 @@
                 },
                 {
                   "examples": [
-                    "Battering Ram"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Cyclopean Mummy"
                   ],
                   "name": "Dies",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Sylvan Library"
-                  ],
-                  "name": "Draws a card",
                   "occurrences": 1
                 },
                 {
@@ -1587,15 +1866,6 @@
                   "occurrences": 5
                 },
                 {
-                  "examples": [
-                    "Relic Bind",
-                    "Shapeshifter",
-                    "Sylvan Library"
-                  ],
-                  "name": "Choose",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1606,10 +1876,14 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 7,
-                        "numeric_minimum": 5
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 3,
+                      "total_observations": 4,
                       "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
                         {
                           "name": "5",
                           "occurrences": 1
@@ -1623,19 +1897,19 @@
                   ],
                   "examples": [
                     "Backfire",
-                    "Time Elemental",
-                    "Cosmic Horror"
+                    "Relic Bind",
+                    "Time Elemental"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Spirit Link",
-                    "Battering Ram",
-                    "Tetravus"
+                    "Relic Bind",
+                    "Shapeshifter",
+                    "Sylvan Library"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Choose",
                   "occurrences": 3
                 },
                 {
@@ -1682,6 +1956,43 @@
                     "Tetravus"
                   ],
                   "name": "Exile",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Spirit Link",
+                    "Relic Bind"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Battering Ram",
+                    "Tetravus"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -1753,13 +2064,6 @@
                     "Tetravus"
                   ],
                   "name": "Create",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Spirit Link"
-                  ],
-                  "name": "Gain life",
                   "occurrences": 1
                 },
                 {
@@ -2167,15 +2471,6 @@
                 },
                 {
                   "examples": [
-                    "Rag Man",
-                    "Vampire Bats",
-                    "Clockwork Avian"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Ghost Ship",
                     "The Brute",
                     "Clay Statue"
@@ -2398,15 +2693,6 @@
                   "examples": [
                     "Amrou Kithkin",
                     "Brainwash",
-                    "Divine Transformation"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 16
-                },
-                {
-                  "examples": [
-                    "Amrou Kithkin",
-                    "Brainwash",
                     "Seeker"
                   ],
                   "name": "Restriction",
@@ -2509,21 +2795,20 @@
                 },
                 {
                   "examples": [
-                    "Goblin Rock Sled",
-                    "Ashnod's Battle Gear",
-                    "Colossus of Sardia"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Tempest Efreet",
                     "Bronze Tablet",
                     "Cursed Rack"
                   ],
                   "name": "Other static",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Fortified Area",
+                    "Sunken City"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2539,6 +2824,14 @@
                     "Eternal Warrior"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Ashnod's Battle Gear",
+                    "Tawnos's Weaponry"
+                  ],
+                  "name": "Optional untap",
                   "occurrences": 2
                 },
                 {
@@ -2582,7 +2875,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -2644,14 +2937,6 @@
                     "Uncle Istvan"
                   ],
                   "name": "Prevention",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Gaseous Form",
-                    "Uncle Istvan"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 }
               ]
@@ -2919,6 +3204,20 @@
                 },
                 {
                   "examples": [
+                    "Alabaster Potion"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Alabaster Potion"
+                  ],
+                  "name": "Prevent damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Untamed Wilds"
                   ],
                   "name": "Put onto battlefield or library",
@@ -2975,6 +3274,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 122
     },
     {

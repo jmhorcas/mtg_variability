@@ -52,50 +52,53 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Morph {rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Morph {pattern 1, rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
 								mandatory
 									Integer "Morph Mana Value" 
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Deals damage" 
+									"Trigger Deals damage" {pattern 1}
 							"Triggered Effect" {abstract}
-								[2]
-									"Triggered Gain life" 
-									"Triggered Grant abilities" 
+								mandatory
+									"Triggered Gain life" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2..3]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										optional
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Exile as a cost" 
-									"Cost Sacrifice as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Exile as a cost" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								alternative
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Play restriction" 
-									"Static Restriction" 
+									"Static Play restriction" {pattern 1}
+									"Static Restriction" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement As it enters" 
+									"Replacement As it enters" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -119,13 +122,33 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! Enchantment
+	"Keyword Abilities" => Creature
+	"Mana Symbols" => Creature
+	"Replacement Effects" => Creature
+	"Static Abilities" => Creature
+	"Triggered Abilities" => Creature

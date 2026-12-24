@@ -31,31 +31,34 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							"Split Second" {rule '702.61', doc 'Split second is a static ability that functions only while the spell with split second is on the stack. "Split second" means "As long as this spell is on the stack, players cant cast other spells or activate abilities that arent mana abilities."'}
-							Suspend {rule '702.62', doc 'Suspend is a keyword that represents three abilities. The first is a static ability that functions while the card with suspend is in a players hand. The second and third are triggered abilities that function in the exile zone. "Suspend N-[cost]" means "If you could begin to cast this card by putting it onto the stack from your hand, you may pay [cost] and exile it with N time counters on it.'}
+							"Split Second" {pattern 1, rule '702.61', doc 'Split second is a static ability that functions only while the spell with split second is on the stack. "Split second" means "As long as this spell is on the stack, players cant cast other spells or activate abilities that arent mana abilities."'}
+							Suspend {pattern 1, rule '702.62', doc 'Suspend is a keyword that represents three abilities. The first is a static ability that functions while the card with suspend is in a players hand. The second and third are triggered abilities that function in the exile zone. "Suspend N-[cost]" means "If you could begin to cast this card by putting it onto the stack from your hand, you may pay [cost] and exile it with N time counters on it.'}
 								mandatory
 									Integer "Suspend Mana Value" 
 									Integer "Suspend Value" 
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[2]
-									"Activated Add mana" 
-									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Regenerate" {pattern 1, rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..2]
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
-									"Spell Draw" 
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Restrict" 
+									"Spell Restrict" {pattern 1}
 constraints
 	"White Mana" => (("White Mana" >= 1) & ("White Mana" <= 1))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 1))
@@ -70,5 +73,21 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	"Color Indicator Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Color Indicator Red") | "Text Symbol Red")
+	("White Mana" > 0) => "Color White"
+	sum(pattern, "Text Rules") <= 3
+	(("Activated Abilities Count" + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => Land
+	"Color Identity" => (Instant | Sorcery)
+	"Color Indicator" => Sorcery
+	Colors => (Instant | Sorcery)
+	"Keyword Abilities" => (Instant | Sorcery)
+	"Mana Cost" => Instant
+	"Mana Symbols" => Sorcery
+	"Spell Abilities" => (Instant | Sorcery)

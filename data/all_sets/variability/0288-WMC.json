@@ -148,6 +148,103 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -628,17 +725,10 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 2,
               "variants": [
-                {
-                  "examples": [
-                    "Vengevine"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
                 {
                   "child_points": [
                     {
@@ -808,7 +898,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 1
+              "total_observations": 2
             },
             {
               "category": "functional",
@@ -819,9 +909,9 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
-              "total_observations": 1,
+              "total_observations": 2,
               "variants": [
                 {
                   "examples": [
@@ -857,11 +947,18 @@
                   ],
                   "name": "Cost modification",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Abrupt Decay"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 4,
+          "missing_observations": 3,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -879,8 +976,8 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
-                "numeric_minimum": 2
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
               },
               "total_observations": 1
             },
@@ -892,8 +989,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -902,13 +999,6 @@
                     "Abrupt Decay"
                   ],
                   "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Abrupt Decay"
-                  ],
-                  "name": "Restrict",
                   "occurrences": 1
                 }
               ]
@@ -927,6 +1017,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 5
     },
     {

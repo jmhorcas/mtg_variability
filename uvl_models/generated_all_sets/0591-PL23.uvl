@@ -59,48 +59,50 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Modular {rule '702.43', doc 'Modular represents both a static ability and a triggered ability. "Modular N" means "This permanent enters with N +1/+1 counters on it" and "When this permanent is put into a graveyard from the battlefield, you may put a +1/+1 counter on target artifact creature for each +1/+1 counter on this permanent."'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Modular {pattern 1, rule '702.43', doc 'Modular represents both a static ability and a triggered ability. "Modular N" means "This permanent enters with N +1/+1 counters on it" and "When this permanent is put into a graveyard from the battlefield, you may put a +1/+1 counter on target artifact creature for each +1/+1 counter on this permanent."'}
 								mandatory
 									Integer "Modular Value" 
-							Reconfigure {rule '702.151', doc 'Reconfigure represents two activated abilities. Reconfigure [cost] means "[Cost]: Attach this permanent to another target creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and only as a sorcery."'}
+							Reconfigure {pattern 1, rule '702.151', doc 'Reconfigure represents two activated abilities. Reconfigure [cost] means "[Cost]: Attach this permanent to another target creature you control. Activate only as a sorcery" and "[Cost]: Unattach this permanent. Activate only if this permanent is attached to a creature and only as a sorcery."'}
 								mandatory
 									Integer "Reconfigure Mana Value" 
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Sacrifice as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Gain life" 
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[4]
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[3]
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Protection or hexproof grant" 
+									"Static Protection or hexproof grant" {pattern 1}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 2))
@@ -126,8 +128,25 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	(("Activated Abilities Count" + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! Enchantment
+	Creature => ! Enchantment
+	"Activated Abilities" => Creature
+	"Color Identity" => (Creature | Enchantment)
+	Colors => (Creature | Enchantment)
+	"Keyword Abilities" => (Artifact | Enchantment)
+	"Mana Symbols" => Artifact
+	"Static Abilities" => (Artifact | Enchantment)

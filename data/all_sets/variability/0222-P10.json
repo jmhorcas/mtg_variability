@@ -167,6 +167,145 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -853,7 +992,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -863,13 +1002,6 @@
                     "Sun Titan"
                   ],
                   "name": "Attacks",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Emrakul, the Aeons Torn"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -988,7 +1120,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 1
+              "total_observations": 3
             },
             {
               "category": "functional",
@@ -998,29 +1130,30 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
-              "total_observations": 1,
+              "total_observations": 3,
               "variants": [
                 {
                   "examples": [
-                    "Emrakul, the Aeons Torn"
+                    "Emrakul, the Aeons Torn",
+                    "Volcanic Fallout"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
+                  "name": "Restriction",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Emrakul, the Aeons Torn"
+                    "Harrow"
                   ],
-                  "name": "Restriction",
+                  "name": "Alternative or additional cost",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 12,
+          "missing_observations": 10,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1051,7 +1184,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -1093,13 +1226,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Harrow"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1241,20 +1367,6 @@
                 },
                 {
                   "examples": [
-                    "Volcanic Fallout"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Harrow"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Harrow"
                   ],
                   "name": "Search",
@@ -1283,6 +1395,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 8
+      },
       "total_observations": 13
     },
     {

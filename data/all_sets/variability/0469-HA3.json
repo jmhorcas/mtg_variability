@@ -179,6 +179,191 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1004,6 +1189,61 @@
         },
         {
           "category": "functional",
+          "missing_observations": 17,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 27,
+          "variants": [
+            {
+              "examples": [
+                "Devil's Play",
+                "Gempalm Incinerator",
+                "Tectonic Reformation"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Chainer's Edict",
+                "Gempalm Polluter"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Momentary Blink",
+                "Silent Departure"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Krosan Tusker",
+                "Roar of the Wurm"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Unburial Rites"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1372,7 +1612,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 4,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
@@ -1383,13 +1623,6 @@
                   ],
                   "name": "Add mana",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Ancient Ziggurat"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1481,7 +1714,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -1493,15 +1726,6 @@
                     "Akroma's Memorial"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Tempered Steel",
-                    "Mirari's Wake",
-                    "Akroma's Memorial"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 3
                 },
                 {
@@ -1662,7 +1886,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -1752,13 +1976,6 @@
                 },
                 {
                   "examples": [
-                    "Timely Reinforcements"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Unburial Rites"
                   ],
                   "name": "Return from graveyard",
@@ -1794,6 +2011,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 8
+      },
       "total_observations": 27
     },
     {

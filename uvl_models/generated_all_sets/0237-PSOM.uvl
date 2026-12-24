@@ -45,35 +45,34 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Deathtouch {rule '702.2', doc 'Deathtouch is a static ability.'}
-							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Deathtouch {pattern 1, rule '702.2', doc 'Deathtouch is a static ability.'}
+							Lifelink {pattern 1, rule '702.15', doc 'Lifelink is a static ability.'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Dies" 
-									"Trigger Enters the battlefield" 
+									"Trigger Dies" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								alternative
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
-								[3]
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Pump" 
+								[2]
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -82,10 +81,10 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[4]
-									"Spell Choose" 
-									"Spell Exile" 
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Choose" {pattern 1}
+									"Spell Exile" {pattern 1}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 3) & ("Generic Mana" <= 6))
@@ -107,6 +106,19 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! Sorcery
+	Creature => ! Sorcery
+	Artifact => Creature
+	"Activated Abilities" => Artifact
+	"Keyword Abilities" => Creature
+	"Spell Abilities" => Sorcery
+	"Triggered Abilities" => Creature

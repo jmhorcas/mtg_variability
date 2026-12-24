@@ -4,15 +4,16 @@ How large and structurally complex is the modeled variability space of MTG cards
 
 **In brief**
 
-- The global model has 1,155 features (189 of them numeric) and 216 cross-tree constraints, and admits up to 2.15 x 10^126 configurations.
-- Text Rules is the main driver, with 70% of the exponent of that number, followed by Type Line (16%) and Mana Cost (6%).
-- Within the rules text, Activated Abilities (10^24) and Triggered Abilities (10^21) contribute the most.
+- The global model has 1,174 features (198 of them numeric) and 260 constraints, and admits exactly 5.35 x 10^66 configurations.
+- Text Rules is the main driver, with 53% of the exponents of all the points, followed by Type Line (23%) and Mana Cost (11%).
+- The constraints between features matter: without them the space would be 4.65 x 10^127, 10^61 times larger.
+- Within the rules text, Activated Abilities (10^22) and Triggered Abilities (10^21) contribute the most.
 
 ## Modeled space of each characteristic
 
 `rq1_top_level_space`
 
-Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents add up to the exponent of the whole space, so the longest bars are the main drivers of complexity.
+Configurations that the global model allows for each top-level variation point, as a power of ten. Each one is counted on its own; the space of the whole model is roughly their product, so the longest bars are the main drivers of complexity.
 
 ## Modeled space inside the characteristics
 
@@ -38,10 +39,12 @@ What proportion of the modeled configuration space is realized by published card
 
 **In brief**
 
-- The 26,831 different cards realize 25,339 configurations: 1.18 x 10^-120 % of the modeled space.
+- The 26,831 different cards realize 25,476 configurations: 4.76 x 10^-61 % of the modeled space.
 - 97% of the realized configurations belong to a single card.
-- Use is very uneven: 54% of the features appear in fewer than 1 in 1,000 cards.
+- Use is very uneven: 55% of the features appear in fewer than 1 in 1,000 cards.
 - The simplest points are fully realized (Layout, Colors, Color Identity, Loyalty).
+- Cards concentrate on a few variants: 30 of the 173 keyword abilities add up to 80% of their uses. Flying, the most common, is in 25% of the cards with keywords, but in 0.39% of the configurations with keywords.
+- In the model, the variants that carry numbers weigh the most, because each value is a different configuration: Suspend is in 21% of the configurations with keywords and in 0.47% of the cards with keywords.
 
 ## Modeled and realized configurations of each variation point
 
@@ -67,6 +70,12 @@ Realized configurations by the number of concrete features they select. It shows
 
 Concrete features of the global model by the percentage of different cards that select them. Features on the left are almost never used.
 
+## Variants of each variation point: cards and models
+
+`rq2_variant_distribution`
+
+Variants of a variation point from the most to the least used in published cards. Each bar is a percentage of the cards, or of the configurations of a model, that use that variation point. Something can have several variants at once, so the bars can add up to more than 100%. In the models, variants that carry numbers weigh more, because each value is a different configuration.
+
 ## Repeated configurations within an expansion
 
 `rq2_duplicates`
@@ -79,9 +88,9 @@ How do the modeled variability space, realized configurations, and per-card stru
 
 **In brief**
 
-- From 1993 to 2026, the cumulative model grows from 10^48 to 10^126 configurations, and the realized ones from 276 to 25,339.
-- A card selects 24.6 features on average in the first five years and 28.3 in the last five (+15%).
-- In those periods, 48% and 82% of the configurations of an expansion had not appeared before.
+- From 1993 to 2026, the cumulative model grows from 10^23 to 10^67 configurations, and the realized ones from 276 to 25,476.
+- A card selects 24.6 features on average in the first five years and 28.6 in the last five (+16%).
+- In those periods, 48% and 83% of the configurations of an expansion had not appeared before.
 
 ## Modeled and realized configurations over time
 
@@ -133,13 +142,14 @@ To what extent can state-of-the-art automated analysis handle the resulting vari
 
 - Z3 decides the satisfiability of each of the 144 set models in at most 0.1 s, and of the global model in 0.5 s. No model has dead features.
 - Analyses that ask about every feature scale worse: core and dead features take 0.9 s in the median set and 107.1 s in the global model.
-- Enumeration is the main limitation: Z3 lists about 189 configurations per second, so it only counts small variation points (16 of 34 here). The complete space needs the structural counter, which leaves out the cross-tree constraints.
+- Enumeration is the main limitation: Z3 lists about 189 configurations per second, so it only counts small variation points (16 of 35 here).
+- Our counter obtains the exact size of the whole space, with every constraint and without listing it, in 1 ms for the global model.
 
 ## Time of each automated analysis
 
 `rq4_analysis_times`
 
-Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our structural counter, not Z3.
+Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our exact counter, not Z3.
 
 ## Analysis time and model size
 
@@ -159,10 +169,10 @@ To what extent do the findings for core and expansion sets hold when the analysi
 
 **In brief**
 
-- Going from 144 to 740 sets adds 8,705 different cards and 219 features, and the modeled space grows from 10^126 to 10^142.
-- Rules text provides 70% of the exponent in the main study and 66% in the complete catalog.
-- The realized share goes from 1.18 x 10^-120 % to 1.17 x 10^-136 %.
-- A card selects 28.2 features on average in the main sets and 27.9 in the complete catalog, with every card encoded in the same model.
+- Going from 144 to 740 sets adds 8,705 different cards and 222 features, and the modeled space grows from 10^67 to 10^72.
+- Rules text provides 53% of the exponent in the main study and 49% in the complete catalog.
+- The realized share goes from 4.76 x 10^-61 % to 1.07 x 10^-66 %.
+- A card selects 28.4 features on average in the main sets and 28.1 in the complete catalog, with every card encoded in the same model.
 
 ## Modeled space of each characteristic in both studies
 

@@ -211,6 +211,30 @@ class Figures:
         bins = rq.usage_histogram(self.main)
         return self._columns([b for b, _ in bins], [c for _, c in bins], "Cards that use the feature", "Features")
 
+    def variant_distribution(self, most: int = 8):
+        points = [(p, rows[:most], len(rows)) for p in rq.VARIANT_POINTS if (rows := rq.variants_of(self.main, p))]
+        fig, axes = plt.subplots(-(-len(points) // 2), 2, figsize=(9, 2.7 * -(-len(points) // 2) + 1), squeeze=False)
+        for ax, (point, rows, total) in zip(axes.flat, points, strict=False):
+            name = point.split(" > ")[-1]
+            prefix = f"{name.split()[0]} " if name.split()[0] in ("Trigger", "Triggered", "Spell") else ""
+            for i, (label, column) in enumerate((("Published cards", "cards_pct_of_point"),
+                                                 ("Global model", "model_pct_of_point"))):
+                bars = ax.barh([p + (i - 0.5) * 0.4 for p in range(len(rows))], [num(r, column) for r in rows], height=0.4,
+                               color=COLORS[i], edgecolor="white", linewidth=1, label=label)
+                ax.bar_label(bars, labels=[f"{num(r, column):.2g}" if num(r, column) < 10 else f"{num(r, column):.0f}"
+                                           for r in rows], fontsize=6, padding=2)
+            ax.set_yticks(range(len(rows)), [r["variant"].removeprefix(prefix) for r in rows], fontsize=7)
+            ax.invert_yaxis()
+            ax.grid(axis="y", visible=False)
+            ax.margins(x=0.12)
+            ax.set_title(f"{name} ({len(rows)} of {total})", fontsize=8.5, loc="left")
+            ax.set_xlabel("Share of the point (%)", fontsize=7.5)
+        for ax in list(axes.flat)[len(points):]:
+            ax.set_visible(False)
+        if points:
+            fig.legend(*axes.flat[0].get_legend_handles_labels(), fontsize=8, loc="upper left")
+        return fig
+
     def duplicates(self):
         return self._time_line([("", self.per_set, lambda r: num(r, "indistinguishable_cards_pct"))], "Cards (%)", scatter=True)
 
@@ -353,7 +377,7 @@ def main(argv=None) -> int:
 
     config = PipelineConfig.from_toml(args.config)
     main_data = rq.load_analysis(config.analysis_dir)
-    if main_data is None or not main_data["configurationFrequency"]:
+    if main_data is None or not main_data["variants"]:
         raise SystemExit(f"No up-to-date results in {config.analysis_dir}: run Phase 4 first.")
     other = rq.load_analysis(config.comparison_analysis_dir)
     folder = config.analysis_dir / "figures"

@@ -27,56 +27,59 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Chaos or planar event" 
-									"Trigger Beginning of end step" 
-									"Trigger Other trigger" 
+									"Trigger Chaos or planar event" {pattern 1}
+									"Trigger Beginning of end step" {pattern 1}
+									"Trigger Other trigger" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..4]
-									"Triggered Abandon" {rule '701.33', doc 'Only a face-up ongoing scheme card may be abandoned, and only during an Archenemy game. See rule 314, "Schemes," and rule 904, "Archenemy."'}
-									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Triggered Choose" 
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Abandon" {pattern 1, rule '701.33', doc 'Only a face-up ongoing scheme card may be abandoned, and only during an Archenemy game. See rule 314, "Schemes," and rule 904, "Archenemy."'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Cast or play" 
-									"Triggered Draw" 
+									"Triggered Cast or play" {pattern 1}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Triggered Grant abilities" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Add mana" 
-									"Triggered Deal damage" 
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Add mana" {pattern 1}
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Triggered Discard Value" 
-									"Triggered Exile" 
-									"Triggered Gain control" 
-									"Triggered Gain life" 
-									"Triggered Lose life" 
+									"Triggered Exile" {pattern 1}
+									"Triggered Gain control" {pattern 1}
+									"Triggered Gain life" {pattern 1}
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Lose life" {pattern 1}
 										mandatory
 											Integer "Triggered Lose life Value" 
-									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
-									"Triggered Prevent damage" 
-									"Triggered Restrict" 
-									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Triggered Untap" 
+									"Triggered Prevent damage" {pattern 1}
+									"Triggered Restrict" {pattern 1}
+									"Triggered Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Untap" {pattern 1}
 				optional
+					"Mana Symbols" {abstract}
+						[3]
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Red" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..2]
-									"Static Cost modification" 
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
-									"Static Other static" 
-									"Static Restriction" 
+									"Static Other static" {pattern 1}
+									"Static Restriction" {pattern 1}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
@@ -87,3 +90,8 @@ constraints
 	"Triggered Lose life Value" => (("Triggered Lose life Value" >= 7) & ("Triggered Lose life Value" <= 7))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
 	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
+	"Text Symbol Blue" => "Color Identity Blue"
+	"Text Symbol Black" => "Color Identity Black"
+	"Text Symbol Red" => "Color Identity Red"
+	sum(pattern, "Text Rules") <= 5
+	("Triggered Abilities Count" + "Static Abilities Count") <= 3

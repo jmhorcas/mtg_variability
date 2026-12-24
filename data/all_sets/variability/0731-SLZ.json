@@ -188,6 +188,279 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1492,7 +1765,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 283,
+          "missing_observations": 280,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1515,11 +1788,11 @@
             {
               "examples": [
                 "All That Glitters",
-                "Animate Dead",
-                "Cruel Reality"
+                "Imprisoned in the Moon",
+                "Animate Dead"
               ],
               "name": "Enchant",
-              "occurrences": 12
+              "occurrences": 15
             },
             {
               "examples": [
@@ -1929,6 +2202,57 @@
         },
         {
           "category": "functional",
+          "missing_observations": 349,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 380,
+          "variants": [
+            {
+              "examples": [
+                "High Tide",
+                "Mulldrifter",
+                "Quicksilver Elemental"
+              ],
+              "name": "Blue",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Simian Spirit Guide",
+                "Vandalblast",
+                "Simian Spirit Guide"
+              ],
+              "name": "Red",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Dark Ritual",
+                "Vito, Thorn of the Dusk Rose",
+                "Dark Ritual"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Llanowar Elves",
+                "Wild Growth",
+                "Llanowar Elves"
+              ],
+              "name": "Green",
+              "occurrences": 6
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1951,7 +2275,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 99,
@@ -1985,21 +2309,12 @@
                 },
                 {
                   "examples": [
-                    "Lord Skitter, Sewer King",
-                    "Copper Tablet",
-                    "Lord Skitter, Sewer King"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Narcomoeba",
                     "Mortuary",
-                    "Narcomoeba"
+                    "Sengir Vampire",
+                    "Skullclamp"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 6
+                  "name": "Dies",
+                  "occurrences": 9
                 },
                 {
                   "examples": [
@@ -2017,24 +2332,6 @@
                     "Thrummingbird"
                   ],
                   "name": "Deals combat damage",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Sengir Vampire",
-                    "Skullclamp",
-                    "Sengir Vampire"
-                  ],
-                  "name": "Dies",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Narcomoeba",
-                    "Mortuary",
-                    "Narcomoeba"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 6
                 },
                 {
@@ -2071,6 +2368,15 @@
                     "Vito, Thorn of the Dusk Rose"
                   ],
                   "name": "Gains or loses life",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Narcomoeba",
+                    "Narcomoeba",
+                    "Narcomoeba"
+                  ],
+                  "name": "Is put into a graveyard",
                   "occurrences": 3
                 }
               ]
@@ -2313,20 +2619,20 @@
                 },
                 {
                   "examples": [
-                    "Scythecat Cub",
-                    "Eternity Vessel",
-                    "Scythecat Cub"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
                     "Cruel Reality",
                     "Lord Skitter, Sewer King",
                     "Cruel Reality"
                   ],
                   "name": "Restrict",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Hullbreaker Horror",
+                    "Ruxa, Patient Professor",
+                    "Hullbreaker Horror"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 6
                 },
                 {
@@ -2398,15 +2704,6 @@
                     "Panoptic Mirror",
                     "Panoptic Mirror"
                   ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Panoptic Mirror",
-                    "Panoptic Mirror",
-                    "Panoptic Mirror"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 3
                 },
@@ -2469,6 +2766,15 @@
                 },
                 {
                   "examples": [
+                    "Scythecat Cub",
+                    "Scythecat Cub",
+                    "Scythecat Cub"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Wild Growth",
                     "Wild Growth",
                     "Wild Growth"
@@ -2492,15 +2798,6 @@
                     "Ruxa, Patient Professor"
                   ],
                   "name": "Return from graveyard",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Ruxa, Patient Professor",
-                    "Ruxa, Patient Professor",
-                    "Ruxa, Patient Professor"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 3
                 },
                 {
@@ -2536,7 +2833,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 83
+              "total_observations": 80
             },
             {
               "category": "functional",
@@ -2549,16 +2846,16 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 83,
+              "total_observations": 80,
               "variants": [
                 {
                   "examples": [
                     "Mother of Runes",
-                    "Imprisoned in the Moon",
-                    "Birds of Paradise"
+                    "Birds of Paradise",
+                    "Llanowar Elves"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 67
+                  "occurrences": 64
                 },
                 {
                   "child_points": [
@@ -2630,19 +2927,28 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 83,
+              "total_observations": 80,
               "variants": [
                 {
                   "examples": [
-                    "Imprisoned in the Moon",
                     "Simian Spirit Guide",
-                    "Birds of Paradise"
+                    "Birds of Paradise",
+                    "Llanowar Elves"
                   ],
                   "name": "Add mana",
-                  "occurrences": 46
+                  "occurrences": 43
+                },
+                {
+                  "examples": [
+                    "Mother of Runes",
+                    "Quicksilver Elemental",
+                    "Vito, Thorn of the Dusk Rose"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -2681,15 +2987,6 @@
                     "Soul-Guide Lantern"
                   ],
                   "name": "Exile",
-                  "occurrences": 9
-                },
-                {
-                  "examples": [
-                    "Mother of Runes",
-                    "Quicksilver Elemental",
-                    "The Jolly Balloon Man"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 9
                 },
                 {
@@ -2733,33 +3030,6 @@
                 },
                 {
                   "examples": [
-                    "Vito, Thorn of the Dusk Rose",
-                    "Obeka, Brute Chronologist",
-                    "Vito, Thorn of the Dusk Rose"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "The Jolly Balloon Man",
-                    "The Jolly Balloon Man",
-                    "The Jolly Balloon Man"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Garth One-Eye",
-                    "Garth One-Eye",
-                    "Garth One-Eye"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Garth One-Eye",
                     "Garth One-Eye",
                     "Garth One-Eye"
@@ -2774,6 +3044,15 @@
                     "Garth One-Eye"
                   ],
                   "name": "Choose",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Obeka, Brute Chronologist",
+                    "Obeka, Brute Chronologist",
+                    "Obeka, Brute Chronologist"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 3
                 },
                 {
@@ -2907,7 +3186,7 @@
               ]
             }
           ],
-          "missing_observations": 297,
+          "missing_observations": 300,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2928,7 +3207,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 57
+              "total_observations": 69
             },
             {
               "category": "functional",
@@ -2938,20 +3217,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 57,
+              "total_observations": 69,
               "variants": [
-                {
-                  "examples": [
-                    "All That Glitters",
-                    "Hullbreaker Horror",
-                    "Animate Dead"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 21
-                },
                 {
                   "examples": [
                     "Anger",
@@ -2959,6 +3229,15 @@
                     "Mycosynth Golem"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 15
+                },
+                {
+                  "examples": [
+                    "Quicksilver Elemental",
+                    "Pyrokinesis",
+                    "Chromatic Lantern"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 15
                 },
                 {
@@ -3025,19 +3304,58 @@
                 {
                   "examples": [
                     "All That Glitters",
-                    "Animate Dead",
-                    "Skullclamp"
+                    "Imprisoned in the Moon",
+                    "Animate Dead"
                   ],
                   "name": "Aura or equipment bonus",
+                  "occurrences": 12
+                },
+                {
+                  "examples": [
+                    "Anger",
+                    "Dueling Grounds",
+                    "Chromatic Lantern"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 9
                 },
                 {
                   "examples": [
-                    "Quicksilver Elemental",
-                    "Chromatic Orrery",
+                    "Cathartic Reunion",
+                    "Pyrokinesis",
                     "Darksteel Monolith"
                   ],
-                  "name": "Mana or lands",
+                  "name": "Alternative or additional cost",
+                  "occurrences": 9
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 9,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 9
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Fireball",
+                    "Cloud Key",
+                    "Foundry Inspector"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 9
                 },
                 {
@@ -3059,45 +3377,6 @@
                   "occurrences": 6
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "mana_value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 6
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Cloud Key",
-                    "Foundry Inspector",
-                    "Cloud Key"
-                  ],
-                  "name": "Cost modification",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Imprisoned in the Moon",
-                    "Urborg, Tomb of Yawgmoth",
-                    "Imprisoned in the Moon"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 6
-                },
-                {
                   "examples": [
                     "Hullbreaker Horror",
                     "Ward of Bones",
@@ -3105,15 +3384,6 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Darksteel Monolith",
-                    "Darksteel Monolith",
-                    "Darksteel Monolith"
-                  ],
-                  "name": "Alternative or additional cost",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -3126,17 +3396,17 @@
                 },
                 {
                   "examples": [
-                    "Anger",
-                    "Anger",
-                    "Anger"
+                    "Urborg, Tomb of Yawgmoth",
+                    "Urborg, Tomb of Yawgmoth",
+                    "Urborg, Tomb of Yawgmoth"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Other static",
                   "occurrences": 3
                 }
               ]
             }
           ],
-          "missing_observations": 323,
+          "missing_observations": 311,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3167,7 +3437,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 12,
@@ -3207,15 +3477,6 @@
                   ],
                   "name": "Instead",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Laboratory Maniac",
-                    "Laboratory Maniac",
-                    "Laboratory Maniac"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 3
                 }
               ]
             }
@@ -3251,11 +3512,20 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 135,
               "variants": [
+                {
+                  "examples": [
+                    "Generous Gift",
+                    "Split Up",
+                    "Cut Down"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 24
+                },
                 {
                   "examples": [
                     "Dispatch",
@@ -3263,7 +3533,7 @@
                     "Path to Exile"
                   ],
                   "name": "Exile",
-                  "occurrences": 27
+                  "occurrences": 24
                 },
                 {
                   "child_points": [
@@ -3310,15 +3580,6 @@
                     "Duress"
                   ],
                   "name": "Choose",
-                  "occurrences": 18
-                },
-                {
-                  "examples": [
-                    "Generous Gift",
-                    "Cut Down",
-                    "Feed the Swarm"
-                  ],
-                  "name": "Destroy",
                   "occurrences": 18
                 },
                 {
@@ -3373,6 +3634,15 @@
                   "occurrences": 18
                 },
                 {
+                  "examples": [
+                    "Mental Misstep",
+                    "An Offer You Can't Refuse",
+                    "Power Sink"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 15
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3417,45 +3687,6 @@
                 },
                 {
                   "examples": [
-                    "Mental Misstep",
-                    "An Offer You Can't Refuse",
-                    "Power Sink"
-                  ],
-                  "name": "Counter",
-                  "occurrences": 12
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 9,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 12,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 3
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Windfall",
-                    "Duress",
-                    "Cathartic Reunion"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 12
-                },
-                {
-                  "examples": [
                     "Path to Exile",
                     "Merchant Scroll",
                     "Doomsday"
@@ -3474,11 +3705,11 @@
                 },
                 {
                   "examples": [
-                    "Return to Dust",
-                    "Cathartic Reunion",
-                    "Fireball"
+                    "Windfall",
+                    "Duress",
+                    "Wheel of Misfortune"
                   ],
-                  "name": "Cast",
+                  "name": "Discard",
                   "occurrences": 9
                 },
                 {
@@ -3715,15 +3946,6 @@
                 },
                 {
                   "examples": [
-                    "Glimpse the Impossible",
-                    "Glimpse the Impossible",
-                    "Glimpse the Impossible"
-                  ],
-                  "name": "Play",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Disintegrate",
                     "Disintegrate",
                     "Disintegrate"
@@ -3747,6 +3969,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 380
     },
     {

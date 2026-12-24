@@ -141,258 +141,260 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..6]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Lifelink {rule '702.15', doc 'Lifelink is a static ability.'}
-							Deathtouch {rule '702.2', doc 'Deathtouch is a static ability.'}
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Menace {rule '702.111', doc 'Menace is an evasion ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Lifelink {pattern 1, rule '702.15', doc 'Lifelink is a static ability.'}
+							Deathtouch {pattern 1, rule '702.2', doc 'Deathtouch is a static ability.'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Menace {pattern 1, rule '702.111', doc 'Menace is an evasion ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
-							"First Strike" {rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
-							Reach {rule '702.17', doc 'Reach is a static ability.'}
-							Indestructible {rule '702.12', doc 'Indestructible is a static ability.'}
-							"Battle Cry" {rule '702.91', doc 'Battle cry is a triggered ability. "Battle cry" means "Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn."'}
-							Landwalk {rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
-							Mutate {rule '702.140', doc 'Mutate appears on some creature cards. It represents a static ability that functions while the spell with mutate is on the stack. "Mutate [cost]" means "You may pay [cost] rather than pay this spells mana cost.'}
-								mandatory
-									Integer "Mutate Mana Value" 
-							Protection {rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
-							Affinity {rule '702.41', doc 'Affinity is a static ability that functions while the spell with affinity is on the stack. "Affinity for [text]" means "This spell costs {1} less to cast for each [text] you control."'}
-							Bestow {rule '702.103', doc 'Bestow represents a static ability that functions in any zone from which you could play the card its on. "Bestow [cost]" means "As you cast this spell, you may choose to cast it bestowed. If you do, you pay [cost] rather than its mana cost." Casting a spell using its bestow ability follows the rules for paying alternative costs (see 601.2b and 601.2f-h).'}
-								mandatory
-									Integer "Bestow Mana Value" 
-							Cycling {rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
+							"First Strike" {pattern 1, rule '702.7', doc 'First strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Reach {pattern 1, rule '702.17', doc 'Reach is a static ability.'}
+							Indestructible {pattern 1, rule '702.12', doc 'Indestructible is a static ability.'}
+							"Battle Cry" {pattern 1, rule '702.91', doc 'Battle cry is a triggered ability. "Battle cry" means "Whenever this creature attacks, each other attacking creature gets +1/+0 until end of turn."'}
+							Cycling {pattern 1, rule '702.29', doc 'Cycling is an activated ability that functions only while the card with cycling is in a players hand. "Cycling [cost]" means "[Cost], Discard this card: Draw a card."'}
 								mandatory
 									Integer "Cycling Mana Value" 
-							"Double Strike" {rule '702.4', doc 'Double strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Flashback {rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
+							Landwalk {pattern 1, rule '702.14', doc 'Landwalk is a generic term that appears within an objects rules text as "[type]walk," where [type] is usually a land type, but it can also be the card type land plus any combination of land types, card types, and/or supertypes.'}
+							Mutate {pattern 1, rule '702.140', doc 'Mutate appears on some creature cards. It represents a static ability that functions while the spell with mutate is on the stack. "Mutate [cost]" means "You may pay [cost] rather than pay this spells mana cost.'}
+								mandatory
+									Integer "Mutate Mana Value" 
+							Protection {pattern 1, rule '702.16', doc 'Protection is a static ability, written "Protection from [quality]." This quality is usually a color (as in "protection from black") but can be any characteristic value or information. If the quality happens to be a card name, it is treated as such only if the protection ability specifies that the quality is a name.'}
+							Affinity {pattern 1, rule '702.41', doc 'Affinity is a static ability that functions while the spell with affinity is on the stack. "Affinity for [text]" means "This spell costs {1} less to cast for each [text] you control."'}
+							Bestow {pattern 1, rule '702.103', doc 'Bestow represents a static ability that functions in any zone from which you could play the card its on. "Bestow [cost]" means "As you cast this spell, you may choose to cast it bestowed. If you do, you pay [cost] rather than its mana cost." Casting a spell using its bestow ability follows the rules for paying alternative costs (see 601.2b and 601.2f-h).'}
+								mandatory
+									Integer "Bestow Mana Value" 
+							"Double Strike" {pattern 1, rule '702.4', doc 'Double strike is a static ability that modifies the rules for the combat damage step. (See rule 510, "Combat Damage Step.")'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Flashback {pattern 1, rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
 								mandatory
 									Integer "Flashback Mana Value" 
-							Fuse {rule '702.102', doc 'Fuse is a static ability found on some split cards (see rule 709, "Split Cards") that applies while the card with fuse is in a players hand. If a player casts a split card with fuse from their hand, the player may choose to cast both halves of that split card rather than choose one half. This choice is made before putting the split card with fuse onto the stack.'}
-							Kicker {rule '702.33', doc 'Kicker is a static ability that functions while the spell with kicker is on the stack. "Kicker [cost]" means "You may pay an additional [cost] as you cast this spell." Paying a spells kicker cost(s) follows the rules for paying additional costs in rules 601.2b and 601.2f-h.'}
+							Fuse {pattern 1, rule '702.102', doc 'Fuse is a static ability found on some split cards (see rule 709, "Split Cards") that applies while the card with fuse is in a players hand. If a player casts a split card with fuse from their hand, the player may choose to cast both halves of that split card rather than choose one half. This choice is made before putting the split card with fuse onto the stack.'}
+							Kicker {pattern 1, rule '702.33', doc 'Kicker is a static ability that functions while the spell with kicker is on the stack. "Kicker [cost]" means "You may pay an additional [cost] as you cast this spell." Paying a spells kicker cost(s) follows the rules for paying additional costs in rules 601.2b and 601.2f-h.'}
 								mandatory
 									Integer "Kicker Mana Value" 
-							Melee {rule '702.121', doc 'Melee is a triggered ability. "Melee" means "Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked with a creature this combat."'}
-							Suspend {rule '702.62', doc 'Suspend is a keyword that represents three abilities. The first is a static ability that functions while the card with suspend is in a players hand. The second and third are triggered abilities that function in the exile zone. "Suspend N-[cost]" means "If you could begin to cast this card by putting it onto the stack from your hand, you may pay [cost] and exile it with N time counters on it.'}
+							Melee {pattern 1, rule '702.121', doc 'Melee is a triggered ability. "Melee" means "Whenever this creature attacks, it gets +1/+1 until end of turn for each opponent you attacked with a creature this combat."'}
+							Suspend {pattern 1, rule '702.62', doc 'Suspend is a keyword that represents three abilities. The first is a static ability that functions while the card with suspend is in a players hand. The second and third are triggered abilities that function in the exile zone. "Suspend N-[cost]" means "If you could begin to cast this card by putting it onto the stack from your hand, you may pay [cost] and exile it with N time counters on it.'}
 								mandatory
 									Integer "Suspend Mana Value" 
 									Integer "Suspend Value" 
+					"Mana Symbols" {abstract}
+						or
+							"Text Symbol Black" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
+							"Text Symbol Green" 
+							"Text Symbol Blue" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..3]
-									"Trigger Enters the battlefield" 
-									"Trigger Casts a spell" 
-									"Trigger Attacks" 
-									"Trigger Deals combat damage" 
-									"Trigger Dies" 
-									"Trigger Other trigger" 
-									"Trigger Chaos or planar event" 
-									"Trigger Beginning of end step" 
-									"Trigger Blocks" 
-									"Trigger Deals damage" 
-									"Trigger Leaves the battlefield" 
-									"Trigger Beginning of combat" 
-									"Trigger Beginning of main phase" 
-									"Trigger Beginning of upkeep" 
-									"Trigger Cards change zone" 
-									"Trigger Draws a card" 
-									"Trigger Is put into a graveyard" 
-									"Trigger Is sacrificed" 
+								[1..2]
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Attacks" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
+									"Trigger Dies" {pattern 1}
+									"Trigger Other trigger" {pattern 1}
+									"Trigger Chaos or planar event" {pattern 1}
+									"Trigger Beginning of end step" {pattern 1}
+									"Trigger Blocks" {pattern 1}
+									"Trigger Deals damage" {pattern 1}
+									"Trigger Leaves the battlefield" {pattern 1}
+									"Trigger Beginning of combat" {pattern 1}
+									"Trigger Beginning of main phase" {pattern 1}
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Draws a card" {pattern 1}
+									"Trigger Is sacrificed" {pattern 1}
 							"Triggered Effect" {abstract}
-								[1..5]
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+								[1..4]
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										optional
 											Integer "Triggered Create Value" 
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										optional
 											Integer "Triggered Draw Value" 
-									"Triggered Exile" 
-									"Triggered Put counters" 
+									"Triggered Exile" {pattern 1}
+									"Triggered Put counters" {pattern 1}
 										optional
 											Integer "Triggered Put counters Value" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Choose" 
-									"Triggered Cast or play" 
-									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Triggered Copy" 
-									"Triggered Deal damage" 
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Cast or play" {pattern 1}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Deal damage" {pattern 1}
 										optional
 											Integer "Triggered Deal damage Value" 
-									"Triggered Lose life" 
+									"Triggered Copy" {pattern 1}
+									"Triggered Lose life" {pattern 1}
 										mandatory
 											Integer "Triggered Lose life Value" 
-									"Triggered Other effect" 
-									"Triggered Grant abilities" 
-									"Triggered Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Other effect" {pattern 1}
+									"Triggered Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Triggered Scry Value" 
-									"Triggered Pump" 
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Return to hand" 
-									"Triggered Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Triggered Return from graveyard" 
-									"Triggered Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Triggered Add mana" 
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Return to hand" {pattern 1}
+									"Triggered Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Triggered Return from graveyard" {pattern 1}
+									"Triggered Untap" {pattern 1}
+									"Triggered Activate" {pattern 1, rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
+									"Triggered Add mana" {pattern 1}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										optional
 											Integer "Triggered Discard Value" 
-									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
-									"Triggered Bolster" {rule '701.39', doc '"Bolster N" means "Choose a creature you control with the least toughness or tied for least toughness among creatures you control. Put N +1/+1 counters on that creature."'}
+									"Triggered Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Tap" {pattern 1}
+									"Triggered Attach" {pattern 1, rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Bolster" {pattern 1, rule '701.39', doc '"Bolster N" means "Choose a creature you control with the least toughness or tied for least toughness among creatures you control. Put N +1/+1 counters on that creature."'}
 										mandatory
 											Integer "Triggered Bolster Value" 
-									"Triggered Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
-									"Triggered Gain life" 
+									"Triggered Gain life" {pattern 1}
 										mandatory
 											Integer "Triggered Gain life Value" 
-									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..3]
-									"Cost Tap this permanent" 
-									"Cost Mana payment" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										optional
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Sacrifice as a cost" 
-									"Cost Loyalty cost" 
-									"Cost Exile as a cost" 
-									"Cost Remove counters" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Loyalty cost" {pattern 1}
+									"Cost Exile as a cost" {pattern 1}
+									"Cost Remove counters" {pattern 1}
 										mandatory
 											Integer "Cost Remove counters Value" 
-									"Cost Discard as a cost" 
-									"Cost Tap other permanents" 
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Tap other permanents" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..6]
-									"Activated Add mana" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Put onto battlefield or library" 
-									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Activated Draw" 
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Activated Grant abilities" 
-									"Activated Deal damage" 
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Grant abilities" {pattern 1}
+									"Activated Deal damage" {pattern 1}
 										optional
 											Integer "Activated Deal damage Value" 
-									"Activated Put counters" 
+									"Activated Put counters" {pattern 1}
 										optional
 											Integer "Activated Put counters Value" 
-									"Activated Becomes or animates" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Choose" 
-									"Activated Copy" 
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Other effect" 
-									"Activated Pump" 
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Copy" {pattern 1}
+									"Activated Other effect" {pattern 1}
+									"Activated Pump" {pattern 1}
 										optional
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Untap" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Gain control" 
-									"Activated Gain life" 
+									"Activated Untap" {pattern 1}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Gain control" {pattern 1}
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Restrict" 
-									"Activated Return from graveyard" 
-									"Activated Return to hand" 
-									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Activated Restrict" {pattern 1}
+									"Activated Return from graveyard" {pattern 1}
+									"Activated Return to hand" {pattern 1}
+									"Activated Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Activated Discard Value" 
-									"Activated Lose life" 
+									"Activated Lose life" {pattern 1}
 										mandatory
 											Integer "Activated Lose life Value" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..5]
-									"Static Affects other permanents" 
-									"Static Modifies power and toughness" 
+								[1..4]
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Grants abilities" 
-									"Static Tribal lord" 
-									"Static Other static" 
-									"Static Aura or equipment bonus" 
-									"Static Characteristic-defining" 
-									"Static Mana or lands" 
-									"Static Conditional" 
-									"Static Restriction" 
-									"Static Permission" 
-									"Static Cost modification" 
+									"Static Grants abilities" {pattern 1}
+									"Static Affects other permanents" {pattern 1}
+									"Static Other static" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Characteristic-defining" {pattern 1}
+									"Static Tribal lord" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Restriction" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
-									"Static Alternative or additional cost" 
-									"Static Reveal or information" 
+									"Static Reveal or information" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								[1..2]
-									"Replacement Enters tapped" 
-									"Replacement Instead" 
-									"Replacement Would event" 
-									"Replacement As it enters" 
-									"Replacement Enters as a copy" 
+									"Replacement Enters tapped" {pattern 1}
+									"Replacement Instead" {pattern 1}
+									"Replacement As it enters" {pattern 1}
+									"Replacement Enters as a copy" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
-								[1..4]
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Draw" 
+								[1..6]
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Draw" {pattern 1}
 										optional
 											Integer "Spell Draw Value" 
-									"Spell Put onto battlefield or library" 
-									"Spell Choose" 
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Lose life" 
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Choose" {pattern 1}
+									"Spell Exile" {pattern 1}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Deal damage" {pattern 1}
+										optional
+											Integer "Spell Deal damage Value" 
+									"Spell Lose life" {pattern 1}
 										optional
 											Integer "Spell Lose life Value" 
-									"Spell Exile" 
-									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Return to hand" {pattern 1}
+									"Spell Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Spell Create Value" 
-									"Spell Deal damage" 
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Spell Discard Value" 
-									"Spell Other effect" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Cast or play" 
-									"Spell Gain life" 
-									"Spell Grant abilities" 
-									"Spell Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
-									"Spell Put counters" 
-										mandatory
+									"Spell Phase out" {pattern 1}
+									"Spell Put counters" {pattern 1}
+										optional
 											Integer "Spell Put counters Value" 
-									"Spell Restrict" 
-									"Spell Return from graveyard" 
-									"Spell Return to hand" 
-									"Spell Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Spell Return from graveyard" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Cast or play" {pattern 1}
+									"Spell Gain life" {pattern 1}
+									"Spell Grant abilities" {pattern 1}
+									"Spell Restrict" {pattern 1}
+									"Spell Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Spell Scry Value" 
+									"Spell Tap" {pattern 1}
 constraints
 	Loyalty => ((Loyalty >= 4) & (Loyalty <= 5))
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
@@ -404,9 +406,9 @@ constraints
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 10))
 	"Equip Mana Value" => (("Equip Mana Value" >= 1) & ("Equip Mana Value" <= 7))
+	"Cycling Mana Value" => (("Cycling Mana Value" >= 2) & ("Cycling Mana Value" <= 2))
 	"Mutate Mana Value" => (("Mutate Mana Value" >= 6) & ("Mutate Mana Value" <= 7))
 	"Bestow Mana Value" => (("Bestow Mana Value" >= 7) & ("Bestow Mana Value" <= 7))
-	"Cycling Mana Value" => (("Cycling Mana Value" >= 2) & ("Cycling Mana Value" <= 2))
 	"Flashback Mana Value" => (("Flashback Mana Value" >= 3) & ("Flashback Mana Value" <= 3))
 	"Kicker Mana Value" => (("Kicker Mana Value" >= 6) & ("Kicker Mana Value" <= 6))
 	"Suspend Mana Value" => (("Suspend Mana Value" >= 1) & ("Suspend Mana Value" <= 1))
@@ -442,6 +444,7 @@ constraints
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 2))
 	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
 	"Spell Draw Value" => (("Spell Draw Value" >= 1) & ("Spell Draw Value" <= 3))
+	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 2) & ("Spell Deal damage Value" <= 3))
 	"Spell Lose life Value" => (("Spell Lose life Value" >= 2) & ("Spell Lose life Value" <= 3))
 	"Spell Create Value" => (("Spell Create Value" >= 1) & ("Spell Create Value" <= 1))
 	"Spell Discard Value" => (("Spell Discard Value" >= 1) & ("Spell Discard Value" <= 2))
@@ -456,16 +459,53 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ((("Color White" | Plains) | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	Island => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ((("Color Blue" | Island) | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	Swamp => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ((("Color Black" | Swamp) | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ((("Color Red" | Mountain) | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	Forest => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ((("Color Green" | Forest) | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Blue Mana" > 0) => ("Color Blue" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Red Mana" > 0) => ("Color Red" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Spell subtypes" => (Instant | Sorcery)
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 11
+	((((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 7
+	Artifact => ! ((((Enchantment | Instant) | Land) | Planeswalker) | Sorcery)
+	Creature => ! (((Instant | Land) | Planeswalker) | Sorcery)
+	Enchantment => ! (((Instant | Land) | Planeswalker) | Sorcery)
+	Instant => ! ((Land | Planeswalker) | Sorcery)
+	Land => ! (Planeswalker | Sorcery)
+	Planeswalker => ! Sorcery
+	"Activated Abilities" => ((((Artifact | Creature) | Enchantment) | Land) | Planeswalker)
+	Colors => (((((Artifact | Creature) | Enchantment) | Instant) | Planeswalker) | Sorcery)
+	"Keyword Abilities" => (((((Artifact | Creature) | Enchantment) | Instant) | Land) | Sorcery)
+	"Mana Cost" => (((((Artifact | Creature) | Enchantment) | Instant) | Planeswalker) | Sorcery)
+	"Mana Symbols" => ((((Artifact | Creature) | Enchantment) | Land) | Sorcery)
+	"Replacement Effects" => ((Artifact | Creature) | Land)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (((((Artifact | Creature) | Enchantment) | Instant) | Land) | Planeswalker)
+	"Triggered Abilities" => (((Artifact | Creature) | Enchantment) | Land)

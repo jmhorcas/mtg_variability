@@ -59,6 +59,38 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "layout": [
+                [
+                  "Scheme"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Scheme"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Scheme"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Scheme"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Scheme"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Scheme"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -189,7 +221,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 45,
@@ -202,6 +234,15 @@
                   ],
                   "name": "Choose",
                   "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Dance, Pathetic Marionette",
+                    "The Dead Shall Serve",
+                    "Every Last Vestige Shall Rot"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 8
                 },
                 {
                   "child_points": [
@@ -243,15 +284,6 @@
                 },
                 {
                   "examples": [
-                    "Dance, Pathetic Marionette",
-                    "The Dead Shall Serve",
-                    "Every Last Vestige Shall Rot"
-                  ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
                     "I Bask in Your Silent Awe",
                     "I Know All, I See All",
                     "My Undead Horde Awakens"
@@ -266,16 +298,16 @@
                     "I Call on the Ancient Magics"
                   ],
                   "name": "Reveal",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "examples": [
-                    "Choose Your Champion",
-                    "I Bask in Your Silent Awe",
-                    "My Wish Is Your Command"
+                    "Embrace My Diabolical Vision",
+                    "I Call on the Ancient Magics",
+                    "Introductions Are in Order"
                   ],
-                  "name": "Cast",
-                  "occurrences": 4
+                  "name": "Shuffle",
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -347,24 +379,6 @@
                 },
                 {
                   "examples": [
-                    "My Crushing Masterstroke",
-                    "My Genius Knows No Bounds",
-                    "Your Puny Minds Cannot Fathom"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Embrace My Diabolical Vision",
-                    "I Call on the Ancient Magics",
-                    "Nature Demands an Offering"
-                  ],
-                  "name": "Shuffle",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "All Shall Smolder in My Wake",
                     "Behold the Power of Destruction",
                     "Tooth, Claw, and Tail"
@@ -408,12 +422,38 @@
                 },
                 {
                   "examples": [
+                    "My Crushing Masterstroke",
+                    "Your Puny Minds Cannot Fathom",
+                    "Your Will Is Not Your Own"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Feed the Machine",
                     "May Civilization Collapse",
                     "Only Blood Ends Your Nightmares"
                   ],
                   "name": "Sacrifice",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "I Call on the Ancient Magics",
+                    "Introductions Are in Order",
+                    "Realms Befitting My Majesty"
+                  ],
+                  "name": "Search",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Choose Your Champion",
+                    "My Wish Is Your Command"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -429,14 +469,6 @@
                     "My Genius Knows No Bounds"
                   ],
                   "name": "Gain life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "I Call on the Ancient Magics",
-                    "Realms Befitting My Majesty"
-                  ],
-                  "name": "Search",
                   "occurrences": 2
                 },
                 {
@@ -463,16 +495,37 @@
                 },
                 {
                   "examples": [
-                    "My Wish Is Your Command"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Ignite the Cloneforge!"
                   ],
                   "name": "Copy",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "The Pieces Are Coming Together"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -602,7 +655,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 4
+              "total_observations": 3
             },
             {
               "category": "functional",
@@ -612,10 +665,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 4,
+              "total_observations": 3,
               "variants": [
                 {
                   "examples": [
@@ -687,30 +740,62 @@
                 },
                 {
                   "examples": [
-                    "Nothing Can Stop Me Now"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "I Bask in Your Silent Awe"
                   ],
                   "name": "Restriction",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "The Very Soil Shall Shake"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 41,
+          "missing_observations": 42,
           "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 45
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_effects_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "replacement_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Nothing Can Stop Me Now"
+                  ],
+                  "name": "Prevention",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 44,
+          "name": "replacement_effects",
           "source_attributes": [
             "text"
           ],
@@ -722,6 +807,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 6
+      },
       "total_observations": 45
     }
   ]

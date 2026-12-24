@@ -206,6 +206,291 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1874,13 +2159,13 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 234,
+          "missing_observations": 222,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
           ],
           "statistics": {
-            "maximum_cardinality": 3,
+            "maximum_cardinality": 4,
             "minimum_cardinality": 1
           },
           "total_observations": 453,
@@ -1893,6 +2178,52 @@
               ],
               "name": "Flying",
               "occurrences": 64
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 1,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 8,
+                    "numeric_minimum": 4
+                  },
+                  "total_observations": 35,
+                  "variants": [
+                    {
+                      "name": "4",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "5",
+                      "occurrences": 10
+                    },
+                    {
+                      "name": "6",
+                      "occurrences": 9
+                    },
+                    {
+                      "name": "7",
+                      "occurrences": 11
+                    },
+                    {
+                      "name": "8",
+                      "occurrences": 3
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Brave Brawler",
+                "Captain Marvel, Earth's Protector",
+                "Nick Fury, Agent of S.H.I.E.L.D."
+              ],
+              "name": "Power-up",
+              "occurrences": 35
             },
             {
               "examples": [
@@ -2112,44 +2443,6 @@
               "occurrences": 7
             },
             {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 1,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 8,
-                    "numeric_minimum": 5
-                  },
-                  "total_observations": 7,
-                  "variants": [
-                    {
-                      "name": "5",
-                      "occurrences": 1
-                    },
-                    {
-                      "name": "7",
-                      "occurrences": 4
-                    },
-                    {
-                      "name": "8",
-                      "occurrences": 1
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Stature, Size Shifter",
-                "Human Torch, Johnny Storm",
-                "Loki Laufeyson"
-              ],
-              "name": "Power-up",
-              "occurrences": 7
-            },
-            {
               "examples": [
                 "Agent of Atlas",
                 "Kree Commandos",
@@ -2157,6 +2450,36 @@
               ],
               "name": "Prowess",
               "occurrences": 7
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 5,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 5
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Borough Backup",
+                "A.I.M. Scientists",
+                "Roxxon Brutes"
+              ],
+              "name": "Cycling",
+              "occurrences": 5
             },
             {
               "examples": [
@@ -2261,6 +2584,14 @@
               ],
               "name": "Hexproof",
               "occurrences": 3
+            },
+            {
+              "examples": [
+                "Baron Helmut Zemo",
+                "Baron Helmut Zemo"
+              ],
+              "name": "Boast",
+              "occurrences": 2
             },
             {
               "examples": [
@@ -2426,6 +2757,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 356,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 453,
+          "variants": [
+            {
+              "examples": [
+                "Monica Rambeau // Photon, Living Light",
+                "Nick Fury, Agent of S.H.I.E.L.D.",
+                "Bruce Banner // The Incredible Hulk"
+              ],
+              "name": "Red",
+              "occurrences": 41
+            },
+            {
+              "examples": [
+                "Jennifer Walters // The Sensational She-Hulk",
+                "Nick Fury, Agent of S.H.I.E.L.D.",
+                "Bruce Banner // The Incredible Hulk"
+              ],
+              "name": "Green",
+              "occurrences": 37
+            },
+            {
+              "examples": [
+                "Brave Brawler",
+                "Captain Marvel, Earth's Protector",
+                "Jennifer Walters // The Sensational She-Hulk"
+              ],
+              "name": "White",
+              "occurrences": 37
+            },
+            {
+              "examples": [
+                "Nick Fury, Agent of S.H.I.E.L.D.",
+                "Aerial Doombot",
+                "Bold Biochemist"
+              ],
+              "name": "Blue",
+              "occurrences": 33
+            },
+            {
+              "examples": [
+                "Nick Fury, Agent of S.H.I.E.L.D.",
+                "Elektra, Daughter of the Hand",
+                "Grim Reaper, Lethal Legionnaire"
+              ],
+              "name": "Black",
+              "occurrences": 27
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -2448,7 +2839,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 254,
@@ -2495,7 +2886,7 @@
                     "Political Triumph",
                     "Rewrite History"
                   ],
-                  "name": "Counters change",
+                  "name": "Counter is placed",
                   "occurrences": 13
                 },
                 {
@@ -2518,15 +2909,6 @@
                 },
                 {
                   "examples": [
-                    "Leader, Super-Genius",
-                    "Tony Stark // The Invincible Iron Man",
-                    "Training Regimen"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
                     "Jennifer Walters // The Sensational She-Hulk",
                     "Bruce Banner // The Incredible Hulk",
                     "Red Hulk"
@@ -2541,15 +2923,6 @@
                     "The Ten Rings"
                   ],
                   "name": "Beginning of end step",
-                  "occurrences": 9
-                },
-                {
-                  "examples": [
-                    "Political Triumph",
-                    "Rewrite History",
-                    "Construct a Cosmic Cube"
-                  ],
-                  "name": "Counter is placed",
                   "occurrences": 9
                 },
                 {
@@ -2641,13 +3014,6 @@
                   "examples": [
                     "Robot Domination"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Robot Domination"
-                  ],
                   "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
@@ -2668,7 +3034,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 254,
@@ -2686,11 +3052,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 54,
+                      "total_observations": 56,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 47
+                          "occurrences": 49
                         },
                         {
                           "name": "2",
@@ -2709,7 +3075,37 @@
                     "Mockingbird, Ace Agent"
                   ],
                   "name": "Put counters",
-                  "occurrences": 54
+                  "occurrences": 56
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 48,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 46
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Agent Maria Hill",
+                    "Avengers Assemble!",
+                    "Hero in Training"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 48
                 },
                 {
                   "child_points": [
@@ -2724,11 +3120,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 42,
+                      "total_observations": 43,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 24
+                          "occurrences": 25
                         },
                         {
                           "name": "2",
@@ -2747,37 +3143,7 @@
                     "The Sentry, Golden Guardian"
                   ],
                   "name": "Create",
-                  "occurrences": 42
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 41,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 39
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Agent Maria Hill",
-                    "Avengers Assemble!",
-                    "Hero in Training"
-                  ],
-                  "name": "Draw",
-                  "occurrences": 41
+                  "occurrences": 43
                 },
                 {
                   "examples": [
@@ -2795,16 +3161,7 @@
                     "Stolen Stark Tech"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 26
-                },
-                {
-                  "examples": [
-                    "Night Nurse, Healer of Heroes",
-                    "White Widow, Free Agent",
-                    "Giant-Sized Flying Ant"
-                  ],
-                  "name": "Choose",
-                  "occurrences": 25
+                  "occurrences": 28
                 },
                 {
                   "child_points": [
@@ -2819,7 +3176,7 @@
                         "numeric_maximum": 7,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 25,
+                      "total_observations": 27,
                       "variants": [
                         {
                           "name": "1",
@@ -2827,7 +3184,7 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 5
+                          "occurrences": 7
                         },
                         {
                           "name": "4",
@@ -2846,6 +3203,15 @@
                     "Death to Our Enemies"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 27
+                },
+                {
+                  "examples": [
+                    "Night Nurse, Healer of Heroes",
+                    "White Widow, Free Agent",
+                    "Giant-Sized Flying Ant"
+                  ],
+                  "name": "Choose",
                   "occurrences": 25
                 },
                 {
@@ -2855,7 +3221,7 @@
                     "Moonstone, Harsh Mistress"
                   ],
                   "name": "Cast or play",
-                  "occurrences": 20
+                  "occurrences": 22
                 },
                 {
                   "child_points": [
@@ -2892,6 +3258,15 @@
                   "occurrences": 17
                 },
                 {
+                  "examples": [
+                    "Political Triumph",
+                    "Rewrite History",
+                    "Construct a Cosmic Cube"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 17
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2904,11 +3279,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 15,
+                      "total_observations": 16,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 5
+                          "occurrences": 6
                         },
                         {
                           "name": "2",
@@ -2927,7 +3302,7 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 0
                       },
-                      "total_observations": 15,
+                      "total_observations": 16,
                       "variants": [
                         {
                           "name": "0",
@@ -2935,7 +3310,7 @@
                         },
                         {
                           "name": "1",
-                          "occurrences": 8
+                          "occurrences": 9
                         },
                         {
                           "name": "2",
@@ -2950,15 +3325,40 @@
                     "Luke Cage, Power Man"
                   ],
                   "name": "Pump",
-                  "occurrences": 15
+                  "occurrences": 16
                 },
                 {
-                  "examples": [
-                    "Political Triumph",
-                    "Rewrite History",
-                    "Construct a Cosmic Cube"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 15,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 10
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 4
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Sacrifice",
+                  "examples": [
+                    "Doctor Doom",
+                    "Doom Reigns Supreme",
+                    "HYDRA Infiltration"
+                  ],
+                  "name": "Lose life",
                   "occurrences": 15
                 },
                 {
@@ -2981,54 +3381,11 @@
                 },
                 {
                   "examples": [
-                    "Black Widow, Super Spy",
-                    "Doom Reigns Supreme",
-                    "World War Hulk"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 13
-                },
-                {
-                  "examples": [
                     "A.I.M. Scientists",
                     "Leader, Super-Genius",
                     "Baron Helmut Zemo"
                   ],
                   "name": "Connive",
-                  "occurrences": 13
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 13,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 10
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Doctor Doom",
-                    "Doom Reigns Supreme",
-                    "HYDRA Infiltration"
-                  ],
-                  "name": "Lose life",
                   "occurrences": 13
                 },
                 {
@@ -3042,39 +3399,12 @@
                 },
                 {
                   "examples": [
-                    "Moonstone, Harsh Mistress",
-                    "Crimson Operative",
-                    "Thor, God of Thunder"
-                  ],
-                  "name": "Play",
-                  "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Origin of the Avengers",
-                    "Tony Stark // The Invincible Iron Man",
-                    "Cosmic Cube"
-                  ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
                     "Red Guardian, Super-Soldier",
                     "Elektra, Daughter of the Hand",
                     "The Coming of Galactus"
                   ],
                   "name": "Destroy",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "S.H.I.E.L.D. Spy Kit",
-                    "Bruce Banner // The Incredible Hulk",
-                    "Super Suit"
-                  ],
-                  "name": "Untap",
-                  "occurrences": 8
+                  "occurrences": 10
                 },
                 {
                   "child_points": [
@@ -3089,11 +3419,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 6,
+                      "total_observations": 10,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 4
+                          "occurrences": 8
                         },
                         {
                           "name": "2",
@@ -3108,15 +3438,42 @@
                     "Klaw, Sonic Subjugator"
                   ],
                   "name": "Discard",
-                  "occurrences": 6
+                  "occurrences": 10
                 },
                 {
                   "examples": [
-                    "Frozen in Ice",
-                    "Thunderbolts Conspiracy",
-                    "The Kingpin of Crime"
+                    "Origin of the Avengers",
+                    "Tony Stark // The Invincible Iron Man",
+                    "Cosmic Cube"
                   ],
-                  "name": "Other effect",
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "S.H.I.E.L.D. Spy Kit",
+                    "Bruce Banner // The Incredible Hulk",
+                    "Giant-Sized Flying Ant"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Quake, Agent of S.H.I.E.L.D.",
+                    "Frozen in Ice",
+                    "Giant-Sized Flying Ant"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Night Nurse, Healer of Heroes",
+                    "White Widow, Free Agent",
+                    "Justice, Vance Astrovik"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 6
                 },
                 {
@@ -3164,20 +3521,20 @@
                 },
                 {
                   "examples": [
-                    "Quake, Agent of S.H.I.E.L.D.",
-                    "The Wondrous Wasp",
-                    "Spider-Woman, Secret Agent"
+                    "Thunderbolts Conspiracy",
+                    "The Kingpin of Crime",
+                    "The Kingpin of Crime"
                   ],
-                  "name": "Tap",
-                  "occurrences": 6
+                  "name": "Other effect",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
-                    "Night Nurse, Healer of Heroes",
-                    "Justice, Vance Astrovik",
-                    "Rewrite History"
+                    "Hawkeye, Master Marksman",
+                    "Speed, Young Avenger",
+                    "Spider-Woman, Secret Agent"
                   ],
-                  "name": "Return to hand",
+                  "name": "Restrict",
                   "occurrences": 5
                 },
                 {
@@ -3187,15 +3544,6 @@
                     "Bruce Banner // The Incredible Hulk"
                   ],
                   "name": "Additional turn or phase",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "World War Hulk",
-                    "Super-Adaptoid",
-                    "World War Hulk"
-                  ],
-                  "name": "Double",
                   "occurrences": 4
                 },
                 {
@@ -3243,11 +3591,11 @@
                 },
                 {
                   "examples": [
-                    "Speed, Young Avenger",
-                    "Spider-Woman, Secret Agent",
-                    "Speed, Young Avenger"
+                    "White Widow, Free Agent",
+                    "Rewrite History",
+                    "Grim Reaper, Lethal Legionnaire"
                   ],
-                  "name": "Restrict",
+                  "name": "Return from graveyard",
                   "occurrences": 3
                 },
                 {
@@ -3285,19 +3633,48 @@
                   "occurrences": 3
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Armor Wars",
+                    "Armor Wars"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "World War Hulk",
+                    "World War Hulk"
+                  ],
+                  "name": "Double",
+                  "occurrences": 2
+                },
+                {
                   "examples": [
                     "The Super Hero Civil War",
                     "The Super Hero Civil War"
                   ],
                   "name": "Gain control",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Rewrite History",
-                    "Grim Reaper, Lethal Legionnaire"
-                  ],
-                  "name": "Return from graveyard",
                   "occurrences": 2
                 },
                 {
@@ -3331,7 +3708,7 @@
                 "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 132
+              "total_observations": 140
             },
             {
               "category": "functional",
@@ -3344,13 +3721,13 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 132,
+              "total_observations": 140,
               "variants": [
                 {
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 1,
                       "name": "mana_value",
                       "source_attributes": [
                         "text"
@@ -3359,11 +3736,11 @@
                         "numeric_maximum": 8,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 91,
+                      "total_observations": 97,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 4
+                          "occurrences": 3
                         },
                         {
                           "name": "2",
@@ -3379,7 +3756,7 @@
                         },
                         {
                           "name": "5",
-                          "occurrences": 14
+                          "occurrences": 15
                         },
                         {
                           "name": "6",
@@ -3387,11 +3764,11 @@
                         },
                         {
                           "name": "7",
-                          "occurrences": 7
+                          "occurrences": 11
                         },
                         {
                           "name": "8",
-                          "occurrences": 2
+                          "occurrences": 3
                         }
                       ]
                     }
@@ -3402,7 +3779,7 @@
                     "Jennifer Walters // The Sensational She-Hulk"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 91
+                  "occurrences": 97
                 },
                 {
                   "examples": [
@@ -3467,6 +3844,14 @@
                 },
                 {
                   "examples": [
+                    "Baron Helmut Zemo",
+                    "Baron Helmut Zemo"
+                  ],
+                  "name": "Exile as a cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "The Astonishing Ant-Man",
                     "The Astonishing Ant-Man"
                   ],
@@ -3490,20 +3875,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 132,
+              "total_observations": 140,
               "variants": [
-                {
-                  "examples": [
-                    "Jennifer Walters // The Sensational She-Hulk",
-                    "Monica Rambeau // Photon, Living Light",
-                    "Raft Security Officer"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 52
-                },
                 {
                   "examples": [
                     "The Mind Stone",
@@ -3517,16 +3893,16 @@
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 1,
                       "name": "value",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
+                        "numeric_maximum": 5,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 30,
+                      "total_observations": 37,
                       "variants": [
                         {
                           "name": "1",
@@ -3534,10 +3910,14 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 12
+                          "occurrences": 15
                         },
                         {
                           "name": "3",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "5",
                           "occurrences": 1
                         }
                       ]
@@ -3549,7 +3929,7 @@
                     "Captain Marvel, Earth's Protector"
                   ],
                   "name": "Put counters",
-                  "occurrences": 30
+                  "occurrences": 37
                 },
                 {
                   "examples": [
@@ -3648,12 +4028,12 @@
                 },
                 {
                   "examples": [
-                    "Hydraulic Helper",
                     "Ronin, Shadow Stalker",
-                    "Loki Laufeyson"
+                    "Shang-Chi, Master of Kung Fu",
+                    "Avengers Tower"
                   ],
-                  "name": "Cast",
-                  "occurrences": 10
+                  "name": "Activate",
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -3738,6 +4118,15 @@
                   "occurrences": 7
                 },
                 {
+                  "examples": [
+                    "Echo, Perceptive Prodigy",
+                    "Shuri, Wakandan Inventor",
+                    "Baron Helmut Zemo"
+                  ],
+                  "name": "Copy",
+                  "occurrences": 7
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3770,24 +4159,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Nick Fury, Agent of S.H.I.E.L.D.",
-                    "Quicksilver, Brash Blur",
-                    "Nick Fury, Agent of S.H.I.E.L.D."
-                  ],
-                  "name": "Double",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Echo, Perceptive Prodigy",
-                    "Shuri, Wakandan Inventor",
-                    "Loki Laufeyson"
-                  ],
-                  "name": "Copy",
-                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -3845,11 +4216,29 @@
                 },
                 {
                   "examples": [
+                    "Baron Helmut Zemo",
+                    "Jessica Jones, Private Eye",
+                    "Baron Helmut Zemo"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "The Mind Stone",
                     "The Mind Stone",
                     "The Mind Stone"
                   ],
                   "name": "Harness",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Powerful Broker",
+                    "Baxter Building",
+                    "Baxter Building"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 3
                 },
                 {
@@ -3878,26 +4267,11 @@
                 },
                 {
                   "examples": [
-                    "Baxter Building",
-                    "Baxter Building"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Project Deathlok Soldier",
                     "Unliving Legionnaire"
                   ],
                   "name": "Return to hand",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Jessica Jones, Private Eye"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -3992,13 +4366,6 @@
                 },
                 {
                   "examples": [
-                    "Jessica Jones, Private Eye"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "The Masters of Evil"
                   ],
                   "name": "Search",
@@ -4021,7 +4388,7 @@
               ]
             }
           ],
-          "missing_observations": 321,
+          "missing_observations": 313,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -4042,7 +4409,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 105
+              "total_observations": 103
             },
             {
               "category": "functional",
@@ -4055,7 +4422,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 105,
+              "total_observations": 103,
               "variants": [
                 {
                   "examples": [
@@ -4153,12 +4520,12 @@
                 },
                 {
                   "examples": [
-                    "S.H.I.E.L.D. Spy Kit",
-                    "Super-Soldier Serum",
-                    "Falcon's Wing Harness"
+                    "Captain America, Super-Soldier",
+                    "Captain Mar-Vell, Space-Born",
+                    "Jennifer Walters // The Sensational She-Hulk"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 20
+                  "name": "Conditional",
+                  "occurrences": 19
                 },
                 {
                   "examples": [
@@ -4171,48 +4538,12 @@
                 },
                 {
                   "examples": [
-                    "Captain America, Super-Soldier",
-                    "Captain Mar-Vell, Space-Born",
-                    "Jennifer Walters // The Sensational She-Hulk"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 17
-                },
-                {
-                  "examples": [
                     "The Mind Stone",
-                    "A.I.M. Scientists",
-                    "Roxxon Brutes"
+                    "Mjölnir, Hammer of Thor",
+                    "Quicksilver, Brash Blur"
                   ],
                   "name": "Other static",
-                  "occurrences": 17
-                },
-                {
-                  "examples": [
-                    "Captain Mar-Vell, Space-Born",
-                    "Baron Helmut Zemo",
-                    "Ka-Zar of the Savage Land"
-                  ],
-                  "name": "Permission",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Avengers Assemble!",
-                    "Captain America, Super-Soldier",
-                    "Okoye, Dora Milaje Leader"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Jennifer Walters // The Sensational She-Hulk",
-                    "Frozen in Ice",
-                    "Stature, Size Shifter"
-                  ],
-                  "name": "Restriction",
-                  "occurrences": 9
+                  "occurrences": 13
                 },
                 {
                   "child_points": [
@@ -4227,11 +4558,15 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 8,
+                      "total_observations": 12,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 4
+                          "occurrences": 5
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 3
                         },
                         {
                           "name": "3",
@@ -4241,11 +4576,38 @@
                     }
                   ],
                   "examples": [
+                    "Depower",
                     "Shuri, Wakandan Inventor",
-                    "Baron Strucker, HYDRA Overlord",
-                    "The Scarlet Witch"
+                    "Baron Strucker, HYDRA Overlord"
                   ],
                   "name": "Cost modification",
+                  "occurrences": 12
+                },
+                {
+                  "examples": [
+                    "Jennifer Walters // The Sensational She-Hulk",
+                    "Frozen in Ice",
+                    "Stature, Size Shifter"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Avengers Assemble!",
+                    "Captain America, Super-Soldier",
+                    "Attuma, Atlantean Warlord"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Captain Mar-Vell, Space-Born",
+                    "Ka-Zar of the Savage Land",
+                    "Mole Man, Moloid Master"
+                  ],
+                  "name": "Permission",
                   "occurrences": 8
                 },
                 {
@@ -4268,21 +4630,29 @@
                 },
                 {
                   "examples": [
-                    "Baron Helmut Zemo",
-                    "The Scarlet Witch",
-                    "The Scarlet Witch"
-                  ],
-                  "name": "Mana or lands",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Captain America, Super-Soldier",
                     "Kid Loki",
                     "Captain America, Super-Soldier"
                   ],
                   "name": "Protection or hexproof grant",
                   "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "The Scarlet Witch",
+                    "The Scarlet Witch",
+                    "The Scarlet Witch"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "M.O.D.O.K.",
+                    "M.O.D.O.K."
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -4302,7 +4672,7 @@
               ]
             }
           ],
-          "missing_observations": 348,
+          "missing_observations": 350,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -4333,7 +4703,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 29,
@@ -4346,15 +4716,6 @@
                   ],
                   "name": "Enters tapped",
                   "occurrences": 13
-                },
-                {
-                  "examples": [
-                    "Leader, Super-Genius",
-                    "Hawkeye, Young Avenger",
-                    "Doc Samson, Super Psychiatrist"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 10
                 },
                 {
                   "child_points": [
@@ -4425,7 +4786,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 3,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
               "total_observations": 52
@@ -4438,20 +4799,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 52,
               "variants": [
-                {
-                  "examples": [
-                    "Helicarrier Strike",
-                    "Murdock's Crusade",
-                    "Atlantis Attacks"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 19
-                },
                 {
                   "examples": [
                     "Murdock's Crusade",
@@ -4462,12 +4814,140 @@
                   "occurrences": 13
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 3,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 10,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
+                    "Helicarrier Strike",
+                    "Avengers Disassembled",
+                    "HULK SMASH!"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Panther Pounce",
+                    "Take Up the Shield",
+                    "I Am Iron Man"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Avengers Disassembled",
                     "Earth's Mightiest Heroes",
-                    "Restorative Technique",
-                    "Vision Quest"
+                    "Restorative Technique"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 10
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": -4
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "-4",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "-2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 3
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": -4
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "-4",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "-2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "0",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Panther Pounce",
+                    "Depower",
+                    "Dark Deed"
+                  ],
+                  "name": "Pump",
                   "occurrences": 8
                 },
                 {
@@ -4510,132 +4990,12 @@
                 },
                 {
                   "examples": [
-                    "Panther Pounce",
-                    "I Am Iron Man",
-                    "Pym Particles"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 7
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": -4
-                      },
-                      "total_observations": 7,
-                      "variants": [
-                        {
-                          "name": "-4",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 3
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": -4
-                      },
-                      "total_observations": 7,
-                      "variants": [
-                        {
-                          "name": "-4",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "0",
-                          "occurrences": 3
-                        },
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Panther Pounce",
-                    "Depower",
-                    "Dark Deed"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 7
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "4",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Helicarrier Strike",
-                    "Lightning Strike",
-                    "Photon Blast Barrage"
-                  ],
-                  "name": "Deal damage",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
+                    "Murdock's Crusade",
                     "Cruel Alliance",
-                    "Blazing Crescendo",
-                    "Hex Magic"
+                    "Blazing Crescendo"
                   ],
                   "name": "Exile",
-                  "occurrences": 6
+                  "occurrences": 7
                 },
                 {
                   "child_points": [
@@ -4650,22 +5010,22 @@
                         "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 5,
+                      "total_observations": 6,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Take Up the Shield",
-                    "Restorative Technique",
-                    "Vision Quest"
+                    "Go Nuts!",
+                    "Restorative Technique"
                   ],
                   "name": "Put counters",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -4680,11 +5040,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         },
                         {
                           "name": "2",
@@ -4695,11 +5055,38 @@
                   ],
                   "examples": [
                     "Borough Backup",
-                    "Multiversal Incursion",
-                    "Hire a Crew"
+                    "Atlantis Attacks",
+                    "Multiversal Incursion"
                   ],
                   "name": "Create",
-                  "occurrences": 4
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Hour of Defeat",
+                    "Avengers Disassembled",
+                    "HULK SMASH!"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Avengers Disassembled",
+                    "Restorative Technique",
+                    "Vision Quest"
+                  ],
+                  "name": "Search",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Avengers Disassembled",
+                    "Restorative Technique",
+                    "Vision Quest"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -4708,6 +5095,15 @@
                     "Blazing Crescendo"
                   ],
                   "name": "Cast or play",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Epic Fight",
+                    "Go Nuts!",
+                    "Epic Fight"
+                  ],
+                  "name": "Fight",
                   "occurrences": 3
                 },
                 {
@@ -4746,11 +5142,11 @@
                 },
                 {
                   "examples": [
-                    "Blazing Crescendo",
-                    "Hex Magic",
-                    "Blazing Crescendo"
+                    "Atlantis Attacks",
+                    "Decoy Ploy",
+                    "Call Damage Control"
                   ],
-                  "name": "Play",
+                  "name": "Return to hand",
                   "occurrences": 3
                 },
                 {
@@ -4760,24 +5156,6 @@
                     "Earth's Mightiest Heroes"
                   ],
                   "name": "Reveal",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Restorative Technique",
-                    "Vision Quest",
-                    "Vision Quest"
-                  ],
-                  "name": "Search",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Restorative Technique",
-                    "Vision Quest",
-                    "Vision Quest"
-                  ],
-                  "name": "Shuffle",
                   "occurrences": 3
                 },
                 {
@@ -4823,6 +5201,22 @@
                 },
                 {
                   "examples": [
+                    "Epic Fight",
+                    "Epic Fight"
+                  ],
+                  "name": "Double",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Decoy Ploy",
+                    "Call Damage Control"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Panther Pounce",
                     "Evil's Thrall"
                   ],
@@ -4848,20 +5242,6 @@
                     "We Say Thee Nay!"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Hour of Defeat"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Team Tactics"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -4936,7 +5316,7 @@
                 },
                 {
                   "examples": [
-                    "Borough Backup"
+                    "Call Damage Control"
                   ],
                   "name": "Other effect",
                   "occurrences": 1
@@ -4946,20 +5326,6 @@
                     "Pym Particles"
                   ],
                   "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Call Damage Control"
-                  ],
-                  "name": "Return from graveyard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Call Damage Control"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 1
                 },
                 {
@@ -5013,6 +5379,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 10
+      },
       "total_observations": 453
     },
     {

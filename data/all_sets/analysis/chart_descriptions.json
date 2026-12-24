@@ -1,7 +1,7 @@
 {
   "top_level_space": {
     "title": "Modeled space of each characteristic",
-    "description": "Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents add up to the exponent of the whole space, so the longest bars are the main drivers of complexity."
+    "description": "Configurations that the global model allows for each top-level variation point, as a power of ten. Each one is counted on its own; the space of the whole model is roughly their product, so the longest bars are the main drivers of complexity."
   },
   "nested_point_space": {
     "title": "Modeled space inside the characteristics",
@@ -30,6 +30,10 @@
   "feature_usage": {
     "title": "How many cards use each feature",
     "description": "Concrete features of the global model by the percentage of different cards that select them. Features on the left are almost never used."
+  },
+  "variant_distribution": {
+    "title": "Variants of each variation point: cards and models",
+    "description": "Variants of a variation point from the most to the least used in published cards. Each bar is a percentage of the cards, or of the configurations of a model, that use that variation point. Something can have several variants at once, so the bars can add up to more than 100%. In the models, variants that carry numbers weigh more, because each value is a different configuration."
   },
   "duplicates": {
     "title": "Repeated configurations within an expansion",
@@ -65,7 +69,7 @@
   },
   "analysis_times": {
     "title": "Time of each automated analysis",
-    "description": "Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our structural counter, not Z3."
+    "description": "Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. The axis is logarithmic. Counting uses our exact counter, not Z3."
   },
   "analysis_scaling": {
     "title": "Analysis time and model size",

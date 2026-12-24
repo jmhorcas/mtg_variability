@@ -62,41 +62,45 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Madness {rule '702.35', doc 'Madness is a keyword that represents two abilities. The first is a static ability that functions while the card with madness is in a players hand. The second is a triggered ability that functions when the first ability is applied.'}
+							Madness {pattern 1, rule '702.35', doc 'Madness is a keyword that represents two abilities. The first is a static ability that functions while the card with madness is in a players hand. The second is a triggered ability that functions when the first ability is applied.'}
 								mandatory
 									Integer "Madness Mana Value" 
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Flashback {rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Flashback {pattern 1, rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
 								mandatory
 									Integer "Flashback Mana Value" 
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Cycles a card" 
-									"Trigger Deals damage" 
+									"Trigger Cycles a card" {pattern 1}
+									"Trigger Deals damage" {pattern 1}
 							"Triggered Effect" {abstract}
-								[1..2]
-									"Triggered Exile" 
-									"Triggered Gain life" 
-									"Triggered Grant abilities" 
+								alternative
+									"Triggered Exile" {pattern 1}
+									"Triggered Gain life" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Discard as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[2]
-									"Activated Add mana" 
-									"Activated Becomes or animates" 
-									"Activated Deal damage" 
+									"Activated Add mana" {pattern 1}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -104,42 +108,41 @@ features
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[3..4]
-									"Static Grants abilities" 
-									"Static Affects other permanents" 
-									"Static Aura or equipment bonus" 
-									"Static Cost modification" 
+								[3]
+									"Static Grants abilities" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
-									"Static Modifies power and toughness" 
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Tribal lord" 
+									"Static Tribal lord" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..5]
-									"Spell Choose" 
-									"Spell Becomes or animates" 
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Deal damage" 
+									"Spell Choose" {pattern 1}
+									"Spell Becomes or animates" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Draw" 
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Exile" 
-									"Spell Lose life" 
-									"Spell Restrict" 
-									"Spell Return from graveyard" 
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Spell Tap" 
+									"Spell Exile" {pattern 1}
+									"Spell Lose life" {pattern 1}
+									"Spell Restrict" {pattern 1}
+									"Spell Return from graveyard" {pattern 1}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Tap" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 1))
@@ -171,12 +174,35 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Creature => ! ((Enchantment | Instant) | Sorcery)
+	Enchantment => ! (Instant | Sorcery)
+	Instant => ! Sorcery
+	"Activated Abilities" => Creature
+	"Mana Symbols" => ((Creature | Instant) | Sorcery)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (Creature | Enchantment)
+	"Triggered Abilities" => Enchantment

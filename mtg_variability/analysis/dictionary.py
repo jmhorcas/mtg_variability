@@ -39,9 +39,12 @@ EXPANSION_COLUMNS: tuple[tuple[str, str], ...] = (
     ("model_depth", "Depth of the feature tree."),
     ("new_model_features", "Features of this model that no earlier expansion's model had."),
     ("cumulative_model_features", "Features of the cumulative model (union of expansions 1..k)."),
-    ("model_space", "Exact number of configurations of the feature model of this expansion (integer), counting tree structure and numeric domains. Upper bound: cross-tree constraints are not applied."),
+    ("model_space", "Exact number of configurations of the feature model of this expansion (integer), with every constraint."),
     ("model_space_sci", "Same number written as a x 10^b."),
     ("model_space_log10", "log10 of model_space (exponent b): useful to plot numbers with hundreds of digits."),
+    ("model_space_upper_bound", "Configurations allowed by the tree structure and the numeric domains alone (integer). The difference with model_space is what the cross-tree constraints remove."),
+    ("model_space_upper_bound_sci", "Same number written as a x 10^b."),
+    ("model_space_upper_bound_log10", "log10 of model_space_upper_bound."),
     ("observed_pct_of_model_space", "Share of the model's configuration space that is actually observed, in percent (a x 10^b %). Tiny by construction: the model is an abstraction that allows many unseen combinations."),
     ("model_features_used_pct", "Percentage of the concrete (non-abstract) features of the model that at least one card of the expansion uses."),
     ("cards_accepted_by_model_pct", "Percentage of the validated cards that are valid configurations of the model according to the Z3 plugin (from Phase 3 --validate; empty if not run)."),
@@ -58,9 +61,9 @@ TOP_LEVEL_COLUMNS = (
     ("expansion_code", "Official set code."),
     ("release_year", "Release year."),
     ("variation_point", "Top-level variation point of the feature model (Type Line, Mana Cost, Text Rules...)."),
-    ("model_space", "Exact number of configurations of that subtree (integer)."),
+    ("model_space", "Exact number of configurations of that subtree on its own (integer), with the constraints internal to it."),
     ("model_space_log10", "log10 of model_space."),
-    ("share_of_total_log10", "Fraction of the model's total log10 space contributed by this point: where the complexity lives."),
+    ("share_of_total_log10", "log10 of this point divided by the sum of the log10 of every point: where the complexity lives."),
 )
 
 VARIATION_POINT_COLUMNS = (
@@ -68,16 +71,26 @@ VARIATION_POINT_COLUMNS = (
     ("depth", "Depth in the tree (1 = direct child of MTG Card)."),
     ("group_kind", "How its children are combined: mandatory, optional, alternative (exactly one), or (one or more), [a..b] or mixed."),
     ("concrete_features", "Concrete (non-abstract) features under the point."),
-    ("model_space", "Exact configurations of the point in the global model (integer, tree structure + numeric domains)."),
+    ("model_space", "Exact configurations of the point in the global model on its own (integer), with the constraints internal to it."),
     ("model_space_sci", "Same number as a x 10^b."),
     ("model_space_log10", "log10 of model_space."),
-    ("model_space_with_constraints_z3", "Configurations counted by the flamapy Z3 plugin including the constraints internal to the point (only when small enough to enumerate)."),
-    ("z3_matches_structural", "True when the Z3 plugin count equals model_space: independent verification of the counter."),
+    ("model_space_z3", "Configurations of the point listed one by one with the flamapy Z3 plugin (only when small enough to enumerate)."),
+    ("z3_matches", "True when the Z3 plugin count equals model_space: independent verification of the counter."),
     ("observed_distinct_configurations", "Different configurations of this point seen in all cards (the card projected on the point)."),
     ("observed_pct_of_model_space", "Observed distinct configurations of the point as a percentage of its model space (a x 10^b %)."),
     ("cards_using_point", "Cards that select the point (e.g. cards that have triggered abilities)."),
     ("cards_using_point_pct", "Percentage of all cards that select the point."),
     ("mean_features_when_used", "Average number of selected features inside the point, for the cards that use it."),
+)
+
+CARDINALITY_MAXIMA_COLUMNS = (
+    ("variation_point", "Path of the group [a..b] or counter in the global model. The last two rows are the limits on the whole card."),
+    ("counts", "What is counted in a card: different variants of the group (two abilities that deal damage are one variant) or abilities."),
+    ("model_maximum", "Upper bound in the global model."),
+    ("cards_maximum", "Largest value found in a card (must equal model_maximum)."),
+    ("cards_at_maximum", "Different cards (by name) with that value."),
+    ("example_cards", "Up to five of those cards, with the first set where they appear."),
+    ("variants_of_first_example", "Variants that the first of those cards has."),
 )
 
 POINT_EVOLUTION_COLUMNS = (
@@ -117,6 +130,26 @@ FEATURE_USAGE_COLUMNS = (
     ("cards_using_feature_pct", "Percentage of all different cards that select it."),
 )
 
+VARIANT_COLUMNS = (
+    ("variation_point", "Path of the group of variants in the global model, at any depth."),
+    ("variant", "Feature that can be chosen in that group."),
+    ("rank", "Position among the variants of the point, by number of cards (1 = the most used)."),
+    ("cards", "Different cards (by name) that have the variant."),
+    ("cards_pct", "Percentage of all the different cards that have it."),
+    ("cards_pct_of_point", "Percentage of the cards that use the variation point that have it. A card can have several variants, so a point can add up to more than 100%."),
+    ("model_configurations", "Exact number of configurations of the model that have the variant, with every constraint."),
+    ("model_configurations_sci", "The same number as a x 10^b."),
+    ("model_pct", "Percentage of all the configurations of the model that have it."),
+    ("model_pct_of_point", "Percentage of the configurations that use the variation point that have it."),
+    ("cards_to_model_ratio", "cards_pct_of_point / model_pct_of_point: above 1, the variant is more common in the cards than it would be if every configuration of the model were equally likely."),
+)
+
+# The exact integer is only written for the global model; here a x 10^b is enough.
+VARIANT_BY_EXPANSION_COLUMNS = (
+    ("expansion_order", "Position of the expansion."),
+    ("expansion_code", "Set code. The cards and the model are those of this set."),
+) + tuple(c for c in VARIANT_COLUMNS if c[0] != "model_configurations")
+
 FEATURES_BY_POINT_COLUMNS = (
     ("variation_point", "Top-level variation point of the global model."),
     ("features", "Features in its subtree, itself included."),
@@ -131,7 +164,7 @@ ANALYZABILITY_COLUMNS = (
     ("model_features", "Features of the model."),
     ("model_constraints", "Cross-tree constraints of the model."),
     ("read_seconds", "Reading and parsing the UVL file with Flamapy."),
-    ("count_seconds", "Counting the configurations with our structural counter (cross-tree constraints not applied)."),
+    ("count_seconds", "Counting the configurations exactly, with every constraint, with our counter."),
     ("translate_seconds", "Translating the feature model to Z3."),
     ("satisfiable_seconds", "Deciding whether the model has at least one configuration (Z3)."),
     ("card_seconds", "Checking whether one card is a valid configuration (Z3, average over a few cards)."),
@@ -153,11 +186,14 @@ FILES = {
     "expansions.csv": EXPANSION_COLUMNS,
     "top_level_space.csv": TOP_LEVEL_COLUMNS,
     "variation_points.csv": VARIATION_POINT_COLUMNS,
+    "cardinality_maxima.csv": CARDINALITY_MAXIMA_COLUMNS,
     "variation_point_evolution.csv": POINT_EVOLUTION_COLUMNS,
     "feature_first_seen.csv": FIRST_SEEN_COLUMNS,
     "configuration_frequency.csv": CONFIGURATION_FREQUENCY_COLUMNS,
     "configuration_size.csv": CONFIGURATION_SIZE_COLUMNS,
     "feature_usage.csv": FEATURE_USAGE_COLUMNS,
+    "variant_distribution.csv": VARIANT_COLUMNS,
+    "variant_distribution_by_expansion.csv": VARIANT_BY_EXPANSION_COLUMNS,
     "features_by_point.csv": FEATURES_BY_POINT_COLUMNS,
     "analyzability.csv": ANALYZABILITY_COLUMNS,
     "enumeration.csv": ENUMERATION_COLUMNS,
@@ -169,8 +205,9 @@ CHARTS: dict[str, tuple[str, str]] = {
     # RQ1
     "top_level_space": (
         "Modeled space of each characteristic",
-        "Configurations that the global model allows for each top-level variation point, as a power of ten. The exponents "
-        "add up to the exponent of the whole space, so the longest bars are the main drivers of complexity.",
+        "Configurations that the global model allows for each top-level variation point, as a power of ten. Each one is "
+        "counted on its own; the space of the whole model is roughly their product, so the longest bars are the main drivers "
+        "of complexity.",
     ),
     "nested_point_space": (
         "Modeled space inside the characteristics",
@@ -209,6 +246,15 @@ CHARTS: dict[str, tuple[str, str]] = {
         "How many cards use each feature",
         "Concrete features of the global model by the percentage of different cards that select them. Features on the left "
         "are almost never used.",
+    ),
+    "variant_distribution": (
+        "Variants of each variation point: cards and models",
+        "Variants of a variation point from the most to the least used in published cards. Each bar is a percentage of the "
+        "cards, or of the configurations of a model, that use that variation point. Something can have several variants at "
+        "once, so the bars can add up to more than 100%. The share of a model does not say how common a variant is, but where "
+        "its configurations concentrate: a variant weighs more the more choices it opens. For example, a creature also "
+        "chooses its subtypes, power and toughness, each value being a different configuration. Almost all the "
+        "configurations of a model are therefore creatures, although many of the cards are not.",
     ),
     "duplicates": (
         "Repeated configurations within an expansion",
@@ -254,7 +300,7 @@ CHARTS: dict[str, tuple[str, str]] = {
     "analysis_times": (
         "Time of each automated analysis",
         "Time of each analysis with Flamapy and Z3: in the median set model, in the slowest one, and in the global model. "
-        "The axis is logarithmic. Counting uses our structural counter, not Z3.",
+        "The axis is logarithmic. Counting uses our exact counter, not Z3.",
     ),
     "analysis_scaling": (
         "Analysis time and model size",

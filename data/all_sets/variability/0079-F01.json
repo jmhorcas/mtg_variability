@@ -139,6 +139,86 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -731,18 +811,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Quirion Ranger"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Quirion Ranger"
@@ -766,12 +839,65 @@
             {
               "category": "functional",
               "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Fireblast"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Fireblast"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 6,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 7
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
               "name": "spell_abilities_count",
               "source_attributes": [
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 3
@@ -785,7 +911,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
@@ -844,13 +970,6 @@
                   ],
                   "name": "Reveal",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Fireblast"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
                 }
               ]
             }
@@ -868,6 +987,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 3
+      },
       "total_observations": 7
     }
   ]

@@ -21,10 +21,10 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Beginning of upkeep" 
+									"Trigger Beginning of upkeep" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
 					"Activated Abilities" {abstract}
@@ -32,11 +32,11 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Sacrifice as a cost" 
-									"Cost Tap this permanent" 
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 2) & ("Generic Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 2))
@@ -46,3 +46,5 @@ constraints
 	"Mana Cost" => ("Mana Value" >= "Generic Mana")
 	("Mana Cost" & normal) => ("Mana Value" == "Generic Mana")
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
+	sum(pattern, "Text Rules") <= 5
+	("Triggered Abilities Count" + "Activated Abilities Count") <= 2

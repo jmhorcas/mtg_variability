@@ -55,39 +55,38 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[1..2]
-									"Trigger Attacks" 
-									"Trigger Dies" 
-									"Trigger Casts a spell" 
-									"Trigger Enters the battlefield" 
+									"Trigger Attacks" {pattern 1}
+									"Trigger Dies" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..4]
-									"Triggered Put onto battlefield or library" 
-									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
-									"Triggered Choose" 
-									"Triggered Draw" 
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Attach" {pattern 1, rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Pump" 
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Restrict" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Triggered Restrict" {pattern 1}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Triggered Scry Value" 
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[2]
-									"Replacement Prevention" 
-									"Replacement Would event" 
+								mandatory
+									"Replacement Prevention" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 3))
@@ -109,8 +108,16 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	(("Triggered Abilities Count" + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3

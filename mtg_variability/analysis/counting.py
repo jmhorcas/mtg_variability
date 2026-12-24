@@ -1,16 +1,15 @@
-"""Size of the configuration space of a feature model.
+"""Upper bound of the configuration space of a feature model.
 
 ``ConfigurationCounter`` counts the configurations allowed by the **tree
 structure** (mandatory / optional / or / alternative / cardinality groups) and
 by the **domains of the Integer features** (bounds and outlier values read
 from the model constraints). Cross-tree constraints that relate several
-features (mana value vs. cost, creature => power/toughness...) are *not*
-applied, so the result is an **upper bound** of the true number of
-configurations. Counting with those constraints is a #SAT problem that is
-intractable here (unbounded integers); the bound is exact for the structure
-and therefore good to compare models of different expansions.
+features (mana value vs. cost, creature => power/toughness, abilities per
+card...) are *not* applied, so the result is an **upper bound**.
+:mod:`exact_counting` gives the exact number; the difference between both is
+what the constraints remove.
 
-The count is done with Python big integers (exact) and reported as ``log10``.
+The count is done with Python big integers and reported as ``log10``.
 """
 
 from __future__ import annotations
@@ -20,6 +19,7 @@ from dataclasses import dataclass
 
 from flamapy.core.models.ast import ASTOperation, Node, NodeType
 from flamapy.metamodels.fm_metamodel.models.feature_model import (
+    Constraint,
     Feature,
     FeatureModel,
 )
@@ -41,26 +41,28 @@ class Domain:
 
 
 def extract_domains(model: FeatureModel) -> dict[str, Domain]:
-    """Read ``F => (F >= a & F <= b)`` and ``F => (F == v1 | F == v2 ...)``."""
-    domains: dict[str, Domain] = {}
+    """Domains of the Integer features, read from the constraints of the model."""
+    found = (domain_of_constraint(constraint) for constraint in model.get_constraints())
+    return dict(domain for domain in found if domain is not None)
 
-    for constraint in model.get_constraints():
-        root = constraint.ast.root
-        if not (_is_operation(root, ASTOperation.IMPLIES) and _is(root.left, NodeType.FEATURE)):
-            continue
-        name, body = root.left.data, root.right
-        if (
-            _is_operation(body, ASTOperation.AND)
-            and _is_cmp(body.left, ASTOperation.GREATER_EQUALS, name)
-            and _is_cmp(body.right, ASTOperation.LOWER_EQUALS, name)
-        ):
-            domains[name] = Domain(int(body.left.right.data), int(body.right.right.data))
-        else:
-            values = _listed_values(body, name)
-            if values:
-                domains[name] = Domain(min(values), max(values), frozenset(values))
 
-    return domains
+def domain_of_constraint(constraint: Constraint) -> tuple[str, Domain] | None:
+    """Read ``F => (F >= a & F <= b)`` or ``F => (F == v1 | F == v2 ...)``.
+
+    None if the constraint is anything else.
+    """
+    root = constraint.ast.root
+    if not (_is_operation(root, ASTOperation.IMPLIES) and _is(root.left, NodeType.FEATURE)):
+        return None
+    name, body = root.left.data, root.right
+    if (
+        _is_operation(body, ASTOperation.AND)
+        and _is_cmp(body.left, ASTOperation.GREATER_EQUALS, name)
+        and _is_cmp(body.right, ASTOperation.LOWER_EQUALS, name)
+    ):
+        return name, Domain(int(body.left.right.data), int(body.right.right.data))
+    values = _listed_values(body, name)
+    return (name, Domain(min(values), max(values), frozenset(values))) if values else None
 
 
 def _listed_values(node: object, name: str) -> set[int] | None:

@@ -29,14 +29,14 @@ from flamapy.metamodels.z3_metamodel.operations import (
     Z3Satisfiable,
     Z3SatisfiableConfiguration,
 )
-from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
 
 from mtg_variability.analysis import dictionary
-from mtg_variability.analysis.counting import ConfigurationCounter
+from mtg_variability.analysis.exact_counting import ExactCounter
 from mtg_variability.analysis.points import collect_points
 from mtg_variability.analysis.z3_count import z3_count
 from mtg_variability.config import PipelineConfig
 from mtg_variability.feature_model.validation import CardConfigurationEncoder, read_cards
+from mtg_variability.feature_model.z3_translation import to_z3
 from mtg_variability.rules.source import load_rules
 from mtg_variability.utils.expansion_files import split_stem
 from mtg_variability.utils.progress import progress, tracked
@@ -60,8 +60,8 @@ def timed(action: Callable[[], Any], repeat: int = 1) -> tuple[Any, float]:
 
 def measure_model(path: Path, cards: list, classifier: TextRuleClassifier, repeat: int) -> dict[str, Any]:
     model, read = timed(lambda: UVLReader(str(path)).transform(), repeat)
-    _, count = timed(lambda: ConfigurationCounter(model).count(), repeat)
-    z3_model, translate = timed(lambda: FmToZ3(model).transform(), repeat)
+    _, count = timed(lambda: ExactCounter(model).count(), repeat)
+    z3_model, translate = timed(lambda: to_z3(model), repeat)
     satisfiable, sat = timed(lambda: Z3Satisfiable().execute(z3_model).get_result(), repeat)
 
     encoder = CardConfigurationEncoder(model, classifier)
@@ -89,8 +89,8 @@ def measure_model(path: Path, cards: list, classifier: TextRuleClassifier, repea
 def measure_enumeration(global_path: Path, limit: int) -> list[dict[str, Any]]:
     """Time to enumerate with Z3 every variation point with up to ``limit`` configurations."""
     model = UVLReader(str(global_path)).transform()
-    counter = ConfigurationCounter(model)
-    sizes = [(point, counter.count_by_name(point.name)) for point in collect_points(model)]
+    counter = ExactCounter(model)
+    sizes = [(point, counter.subtree_count(point.name)) for point in collect_points(model)]
     small = [(point, size) for point, size in sizes if 1 < size <= limit]
     rows = []
     for point, size in tracked(small, "variation points enumerated", logger.info):

@@ -67,6 +67,16 @@ class GapOutlierPolicy:
         return magnitudes[-1] if magnitudes else 0
 
 
+class FirstSplitPolicy:
+    """The split of the first policy that finds outliers."""
+
+    def __init__(self, *policies: OutlierPolicy) -> None:
+        self._policies = policies
+
+    def split(self, weights: Mapping[int, int]) -> OutlierSplit | None:
+        return next((found for p in self._policies if (found := p.split(weights))), None)
+
+
 class TukeyOutlierPolicy:
     """Tukey fences over the card-weighted distribution.
 
@@ -125,3 +135,12 @@ class TukeyOutlierPolicy:
             if seen >= threshold:
                 return value
         return items[-1][0]
+
+
+def default_outlier_policy(k: float = 3.0) -> OutlierPolicy:
+    """Tukey fences and, when they split nothing, the first large gap.
+
+    In a small set two cards are already over the 1% that the fences tolerate: two mana
+    values of 1000000 among 168 cards (UNH) would leave the range 0..1000000.
+    """
+    return FirstSplitPolicy(TukeyOutlierPolicy(k=k), GapOutlierPolicy())

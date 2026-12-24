@@ -40,17 +40,17 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Deals combat damage" 
+									"Trigger Deals combat damage" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Conditional" 
-									"Static Forced combat" 
+									"Static Conditional" {pattern 1}
+									"Static Forced combat" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 4) & ("Generic Mana" <= 4))
 	"Green Mana" => (("Green Mana" >= 3) & ("Green Mana" <= 3))
@@ -66,4 +66,8 @@ constraints
 	PowerToughness => Creature
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	("Triggered Abilities Count" + "Static Abilities Count") <= 2

@@ -179,6 +179,185 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1398,6 +1577,58 @@
         },
         {
           "category": "functional",
+          "missing_observations": 111,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 118,
+          "variants": [
+            {
+              "examples": [
+                "Sanitarium Skeleton",
+                "Vampire Opportunist"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Jungle Delver",
+                "Woodland Mystic"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Frilled Sea Serpent"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Molten Ravager"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Moorland Inquisitor"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1504,7 +1735,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 34,
@@ -1784,30 +2015,9 @@
                 },
                 {
                   "examples": [
-                    "Soulhunter Rakshasa"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Soulhunter Rakshasa"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Siege Dragon"
                   ],
                   "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Goring Ceratops"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -1847,13 +2057,6 @@
                 },
                 {
                   "examples": [
-                    "Waterknot"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "World Shaper"
                   ],
                   "name": "Return from graveyard",
@@ -1864,6 +2067,13 @@
                     "Demon of Loathing"
                   ],
                   "name": "Sacrifice",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Waterknot"
+                  ],
+                  "name": "Tap",
                   "occurrences": 1
                 }
               ]
@@ -2205,7 +2415,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 19
             },
             {
               "category": "functional",
@@ -2215,20 +2425,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 19,
               "variants": [
-                {
-                  "examples": [
-                    "Angel of Vitality",
-                    "Angelic Reward",
-                    "Knight's Pledge"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 10
-                },
                 {
                   "examples": [
                     "Angelic Reward",
@@ -2322,14 +2523,53 @@
                     "Soulhunter Rakshasa"
                   ],
                   "name": "Restriction",
-                  "occurrences": 4
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Angel of Vitality",
+                    "Confront the Assault",
+                    "Winged Words"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
                     "Angelic Reward",
+                    "Eternal Thirst",
                     "Epic Proportions"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Warden of Evos Isle",
+                    "Winged Words"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 2
                 },
                 {
@@ -2348,41 +2588,6 @@
                 },
                 {
                   "examples": [
-                    "Angel of Vitality"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 1
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "mana_value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Warden of Evos Isle"
-                  ],
-                  "name": "Cost modification",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Prized Unicorn"
                   ],
                   "name": "Forced combat",
@@ -2390,9 +2595,9 @@
                 },
                 {
                   "examples": [
-                    "Waterknot"
+                    "Confront the Assault"
                   ],
-                  "name": "Optional untap",
+                  "name": "Play restriction",
                   "occurrences": 1
                 },
                 {
@@ -2405,7 +2610,7 @@
               ]
             }
           ],
-          "missing_observations": 102,
+          "missing_observations": 99,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2436,8 +2641,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -2446,13 +2651,6 @@
                     "Angel of Vitality"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Angel of Vitality"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2476,7 +2674,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 25
@@ -2618,6 +2816,15 @@
                   "occurrences": 5
                 },
                 {
+                  "examples": [
+                    "Bond of Discipline",
+                    "Glint",
+                    "Unlikely Aid"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 4
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2650,23 +2857,6 @@
                   ],
                   "name": "Draw",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Glint",
-                    "Unlikely Aid",
-                    "Storm Strike"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Confront the Assault",
-                    "Winged Words"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2703,14 +2893,6 @@
                     "Murder"
                   ],
                   "name": "Destroy",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Sleep",
-                    "Inescapable Blaze"
-                  ],
-                  "name": "Restrict",
                   "occurrences": 2
                 },
                 {
@@ -2830,6 +3012,13 @@
                 },
                 {
                   "examples": [
+                    "Sleep"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Raise Dead"
                   ],
                   "name": "Return from graveyard",
@@ -2879,6 +3068,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 118
     },
     {

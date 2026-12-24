@@ -80,6 +80,48 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Instant"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Instant"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Instant"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -204,13 +246,66 @@
             {
               "category": "functional",
               "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Force of Negation"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Force of Negation"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 1,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 2
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
               "name": "spell_abilities_count",
               "source_attributes": [
                 "text"
               ],
               "statistics": {
                 "numeric_maximum": 2,
-                "numeric_minimum": 2
+                "numeric_minimum": 1
               },
               "total_observations": 2
             },
@@ -286,6 +381,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 2
     }
   ]

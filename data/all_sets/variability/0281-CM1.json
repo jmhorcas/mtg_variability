@@ -179,6 +179,220 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -902,6 +1116,28 @@
         },
         {
           "category": "functional",
+          "missing_observations": 17,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 18,
+          "variants": [
+            {
+              "examples": [
+                "Decree of Pain"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -924,7 +1160,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -935,14 +1171,6 @@
                     "Rhystic Study"
                   ],
                   "name": "Casts a spell",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Mind's Eye",
-                    "Sylvan Library"
-                  ],
-                  "name": "Draws a card",
                   "occurrences": 2
                 },
                 {
@@ -971,6 +1199,13 @@
                     "Edric, Spymaster of Trest"
                   ],
                   "name": "Deals combat damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mind's Eye"
+                  ],
+                  "name": "Draws a card",
                   "occurrences": 1
                 },
                 {
@@ -1275,14 +1510,6 @@
               "variants": [
                 {
                   "examples": [
-                    "Diaochan, Artful Beauty",
-                    "Loyal Retainers"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Command Tower"
                   ],
                   "name": "Add mana",
@@ -1357,19 +1584,19 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
-                "minimum_cardinality": 3
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
               },
               "total_observations": 4,
               "variants": [
                 {
                   "examples": [
-                    "Duplicant",
                     "Maelstrom Wanderer",
-                    "Mirari's Wake"
+                    "Mirari's Wake",
+                    "Vela the Night-Clad"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1378,15 +1605,6 @@
                     "Vela the Night-Clad"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Maelstrom Wanderer",
-                    "Mirari's Wake",
-                    "Vela the Night-Clad"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 3
                 },
                 {
@@ -1622,6 +1840,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 18
     },
     {

@@ -37,7 +37,7 @@ re-run alone. The `NNNN` prefix is the chronological order of the expansions.
 
 ```bash
 pip install -r requirements.txt     # flamapy 2.9.0.dev0 (+ Z3 plugin), requests, matplotlib...
-python -m pytest                    # ~400 tests, a few seconds
+python -m pytest                    # ~750 tests, under a minute
 ```
 
 Python 3.12+ was used. The pinned Flamapy version matters: older ones write
@@ -212,6 +212,7 @@ last, is the slowest.
 | `--source {bulk,api}` | Override `[scryfall] source` |
 | `--sets CODE [CODE ...]` | Only these set codes (e.g. `LEA 2ED`) |
 | `--limit-sets N` | Only the first N sets (chronological): quick trial |
+| `--rebuild` | Write the CSVs again from the stored bulk file, without the network: same sets, same cards. Needed after a change in how the cards are read |
 | `--refresh` | Download again even if the CSV exists (already-downloaded sets are skipped otherwise) |
 
 Sets are ordered by release date (ties by code) and numbered `0001`,
@@ -219,7 +220,7 @@ Sets are ordered by release date (ties by code) and numbered `0001`,
 One row per printing, including Scryfall columns such as `keywords`,
 `oracle_id`, `type_line_full`, `set_type`, `defense` and `color_indicator`. For multi-face
 cards the type, mana cost, power/toughness and colors come from the card or, if it has none,
-from the **front face** (only split cards combine the cost of both halves); `text` joins the Oracle text of every face.
+from the **front face** (only split cards combine the cost of both halves); `text` has the Oracle text of every face, separated by a `//` line, because the text of an instant or sorcery face is read differently.
 
 ### `phase2_variability.py [EXPANSION] [--all]` — variation points
 
@@ -232,7 +233,8 @@ from the **front face** (only split cards combine the cost of both halves); `tex
 Extracts, per set: type line (types, supertypes, subtypes), mana cost components, mana value,
 colors, color identity, color indicator, layout, power/toughness (integers, halves, symbols),
 loyalty, defense, hand/life modifier, and the rules text (keywords, ability words and the
-triggered, activated, static, replacement and spell abilities with their patterns), plus
+triggered, activated, static, replacement and spell abilities with their patterns, and the
+colors of its mana symbols), plus
 rarity/border/watermark as non-functional points.
 
 ### `phase3_featuremodel.py` — feature models
@@ -245,7 +247,7 @@ rarity/border/watermark as non-functional points.
 | `--exclude-features NAME ...` | Leave these features out (overrides `[feature_model]`; give none to clear) |
 | `--list-features` | Print the names that can be excluded and exit |
 | `--no-outliers` | Do not model numeric outliers apart (one Integer from the minimum to the maximum) |
-| `--outlier-k K` | Tukey fence multiplier for outliers (default 3) |
+| `--outlier-k K` | Tukey fence multiplier for outliers (default 3); when the fences find none, values after a large gap are outliers |
 | `--no-compact` | One block per relation in the UVL (default: compact) |
 | `--no-doc` | Do not write the `doc` attribute |
 | `--no-rule` | Do not write `rule` (and therefore not `doc`) |
@@ -272,7 +274,7 @@ Writes `NNNN-CODE.uvl`, `ALL_EXPANSIONS.uvl`, `reports/phase3_timings.csv`,
 
 ### `phase4_analyzability.py` — cost of the automated analyses (RQ4)
 
-Times, for each set model and the global one: reading, structural count, translation to Z3,
+Times, for each set model and the global one: reading, exact count, translation to Z3,
 satisfiability, check of a card, core and dead features, and false-optional features. It also
 times the enumeration of the small variation points. It takes about ten minutes; close other
 programs, because it measures time.
@@ -305,7 +307,7 @@ explanation printed under it; `figures/captions.md` groups them by question, wit
 
 Open `docs/index.html` (or `python -m http.server -d docs`). There is one section per research
 question, with a direct link (`docs/index.html#rq1` ... `#rq5`), a brief answer computed from
-the data and its charts; and an explorer of sets, variation points and feature models. Every
+the data and its charts (RQ1 starts with a table of the cards and models of both studies); and an explorer of sets, variation points and feature models. Every
 chart has a table with its data and can be exported as SVG and PDF.
 
 Questions, answers and the charts of each one are defined in
@@ -326,7 +328,9 @@ Questions, answers and the charts of each one are defined in
 |--------|---------|
 | `dataset_stats.py [--csv FILE]` | How many sets, printings, Oracle cards and distinct names were downloaded, by set type and year |
 | `audit_mechanics.py [--limit N]` | Which Scryfall keywords, card types and subtypes the pipeline does **not** recognise, and the share of ability lines falling in "Other" buckets per year |
-| `benchmark_cardinality_groups.py [SIZES...]` | Time the Z3 translation of `[a..b]` groups (decides `RELAX_LARGE_GROUPS`) |
+| `cards_at_maximum.py [--set CODE] [--point NAME]` | Which cards reach the maximum of each cardinality `[a..b]`, of the global model or of one set. With `--point "Activated Effect"`, every card and its variants |
+| `benchmark_cardinality_groups.py [SIZES...]` | Time the Z3 translation of `[a..b]` groups: ours, or that of the Flamapy plugin with `--plugin` |
+| `check_count_with_bdd.py [MODELS...]` | Check our configuration counter against a BDD on complete models (Boolean part) |
 
 The `main_*.py` files in the root (inspector, profiler, report...) are inspection helpers
 inherited from the original project; they are not part of the pipeline.
@@ -345,9 +349,12 @@ inherited from the original project; they are not part of the pipeline.
 | `data/reports/phase3_validation.csv` | Cards checked / accepted per model (Z3) |
 | `data/reports/audit_*.csv` | Output of `audit_mechanics.py` |
 | `data/analysis/expansions.csv` | One row per set: cards, distinct configurations, novelty, card complexity, model size, **exact model space**, % observed, cumulative model |
-| `data/analysis/variation_points.csv` | Per variation point: space (structural and Z3), observed configurations, % |
+| `data/analysis/variation_points.csv` | Per variation point: space (exact, and by enumeration with Z3), observed configurations, % |
 | `data/analysis/variation_point_evolution.csv`, `top_level_space.csv`, `feature_first_seen.csv` | Evolution and breakdowns |
+| `data/analysis/cardinality_maxima.csv` | Cards that reach the maximum of each group `[a..b]` and counter of the global model (also in the web app, under *Variation points*) |
 | `data/analysis/configuration_frequency.csv`, `configuration_size.csv`, `feature_usage.csv` | How the cards are distributed over the space (RQ2) |
+| `data/analysis/variant_distribution.csv` | Per variant (Flying, Creature...) of each variation point, the most used first: cards that have it and **exact** configurations of the global model that have it, with their shares (RQ2) |
+| `data/analysis/variant_distribution_by_expansion.csv` | The same for each set: its cards against its own model |
 | `data/analysis/features_by_point.csv` | Boolean, Integer and abstract features of each characteristic (RQ1) |
 | `data/analysis/analyzability.csv`, `enumeration.csv` | Times of the automated analyses (RQ4) |
 | `data/all_sets/`, `uvl_models/generated_all_sets/` | The same outputs for the complete catalog (RQ5) |
@@ -356,9 +363,72 @@ inherited from the original project; they are not part of the pipeline.
 | `docs/` | Static web app, published with GitHub Pages (generated: do not edit) |
 
 Configuration-space sizes are exact integers (`model_space`) plus a readable `a x 10^b`
-form and their `log10`. The structural count is an **upper bound**: cross-tree constraints
-are not applied. The Z3 plugin counts small points *with* their constraints and checks the
-counter.
+form and their `log10`. `model_space_upper_bound` leaves out the constraints between features;
+the difference is what they remove. The next section explains how both are obtained.
+
+## How configurations are counted
+
+The model of a core or expansion set admits between 10^17 and 10^38 configurations, and the global one 10^66, so
+they cannot be listed: Z3 enumerates about 200 per second. A BDD counts without listing, but it
+only knows Boolean features, and our models have numbers and sums (`mana value = sum of the
+cost`, `at most 9 abilities`). `mtg_variability/analysis/exact_counting.py` obtains the **exact**
+number with every constraint, in well under a second per model.
+
+**1. Without constraints**, the parts of the tree are independent and their numbers multiply.
+From the leaves to the root, `N(feature) = (values of its number) x (product over its groups)`.
+For a group `[a..b]`, add up the ways of choosing `a`, `a+1`, ..., `b` children, each child
+weighted by its own `N`. This gives the upper bound (`analysis/counting.py`).
+
+**2. A constraint links distant parts of the tree**, but it does not need to know everything
+about each one. To check `mana value >= sum of the cost`, only the *total* of the cost matters.
+So, for each part of the tree, the configurations are grouped by what the pending constraints
+still need to know, and only the size of each group is kept. The constraints are first written as
+clauses (`A or B or not C`), all of which must be satisfied, so what each group needs is:
+
+- which of the pending clauses it already satisfies;
+- the partial value of each sum that a pending clause compares.
+
+**3. Joining two parts**: combine each group of one with each group of the other. A clause is
+satisfied if either of them satisfies it, the sums are added and the sizes multiplied.
+
+**4. Settling**: when a part covers everything that a clause mentions, the groups that do not
+satisfy it are removed. The clause is then forgotten, and the groups that are now equal are
+merged. At the root nothing is pending: the total is the exact number.
+
+*Example.* Up to three keywords out of {Flying, Haste, Trample}, zero to two triggered
+abilities, and at most three abilities in total:
+
+| Abilities | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Sets of keywords | 1 | 3 | 3 | 1 |
+| Ways to have that many triggered abilities | 1 | 1 | 1 | |
+
+The tree admits 8 x 3 = 24 combinations. Those with a sum of at most 3 are 8 (no triggered
+abilities) + 7 (one) + 4 (two) = **19**, obtained from 4 and 3 groups without writing any of them.
+
+**Why it is exact:** two configurations of the same group behave the same in every pending
+clause, so they can be completed in the same ways. **Why it is fast:** the cost depends on the
+number of groups, not of configurations; no part of our models needs more than about 3,000. The order in
+which the parts are joined does not change the result, only the time: at the root, one order per
+starting part is tried, and each is abandoned when it takes more work than the best so far.
+In general it could be exponential in the features that the constraints relate. A constraint
+that the algorithm does not support (a product of two numbers, for example) is an error; it is never ignored.
+
+**Configurations with a given variant** (how many have Flying?): those of the model minus those left
+when the variant is forbidden. The joins of the root are walked backwards once, to know in how many ways
+the rest of the card can complete each group of each part. Then only the ancestors of the feature are
+counted again: each of their groups is multiplied by its ways of being completed. Siblings with the same
+table need a single count. All the variants of the global model take about two seconds.
+
+**How it is checked:**
+
+- against the enumeration of Z3, on the small variation points (`z3_matches` in
+  `variation_points.csv`) and on random models with every kind of constraint
+  (`tests/feature_model/test_exact_counting.py`), also with each feature forced;
+- against listing every combination, on random models whose clauses link several branches
+  (same file);
+- against a BDD, on every complete model, leaving out numbers and sums on both sides
+  (`python scripts/check_count_with_bdd.py`).
 
 ## What a model contains
 
@@ -374,7 +444,8 @@ MTG Card
   [Text Rules]       keyword abilities and, per category (triggered / activated / static /
                      replacement / spell): a count plus groups of patterns. Abilities with a
                      number have bounded Integer children: "... Value" (Scry 3, draw two
-                     cards), "... Mana Value" (Ward {2}), "... Power/Toughness Modifier" (+2/-1)
+                     cards), "... Mana Value" (Ward {2}), "... Power/Toughness Modifier" (+2/-1).
+                     "Mana Symbols": colors of the mana symbols of the text (Text Symbol Green)
   [Rarity, Border, Watermark]   only with the matching categories included
 ```
 
@@ -382,7 +453,43 @@ Features carry `gameplay` (true/false), `rule` (Comprehensive Rules number) and 
 official excerpt of that rule). A characteristic that no card of the set has (e.g. `Loyalty` in
 Alpha) is not in its model. Cross-tree constraints are derived from the rules (mana
 value vs. cost, creature => power/toughness, planeswalker <=> loyalty, battle <=> defense,
-lands have no mana cost, colors enter the color identity, shared subtypes...).
+lands have no mana cost, color identity, shared subtypes...).
+
+**Colors and color identity** are linked in three ways (rules 202.2, 305.6 and 903.4):
+
+- the colors of the card, of its color indicator, of the mana symbols of its cost and text, and of its
+  basic land types are in its color identity: a card that costs `{W}{U}{B}{R}{G}` has all five;
+- each color of the identity needs one of those causes, or a layout with another face or part (`transform`,
+  `modal_dfc`, `meld`, `adventure`, `prepare`), whose cost and text are not in the model. Hybrid symbols
+  also explain it if an ability defines the color of the card, as the model does not store their colors;
+- a colored mana symbol in the cost gives the card that color, unless it has devoid or an ability that
+  defines its color ("This card is colorless").
+
+Reminder text does not count (903.4c), and Vanguard cards have no color identity.
+
+A group `[a..b]` counts the **different variants of one card**, with all its abilities together:
+`Activated Effect [1..9]` means that some card has nine kinds of effect in its activated
+abilities, not nine activated abilities (that is `Activated Abilities Count`).
+`python scripts/cards_at_maximum.py --point "Activated Effect"` says which cards.
+
+Two more constraints limit the rules text of a card to the most seen on one real card of the set:
+the number of abilities (keywords included) and the number of patterns (keywords plus conditions,
+costs and effects). The cardinality `[a..b]` of each group limits that group alone; without them a
+card could have the maximum of every group at once. Keywords and patterns carry the attribute
+`pattern 1`, which the constraints add with `sum(pattern, ...)`.
+
+Other constraints admit only the **combinations of card types** that some card of the set has
+(`Artifact Creature`, but not `Creature Planeswalker`): `Creature => !(Instant | Planeswalker | ...)`
+excludes the pairs never seen, `!(Artifact & Creature & Land)` the larger combinations, and
+`Kindred => (Artifact | Instant | ...)` the types that never appear alone. The global model admits
+the combinations of every set. They come from the cards, not from the rules of the game: a new
+combination enters the models when a card has it and Phases 2 and 3 are run again.
+
+The last ones say **which card types have each general characteristic** of a card (mana cost, colors,
+color indicator, layout, keywords, and each category of abilities) on some card of the set. In Alpha:
+`"Spell Abilities" => (Instant | Sorcery)`, `"Keyword Abilities" => (Creature | Enchantment)`. They stop
+there on purpose: a constraint per keyword or pattern (`Flying => Creature`) would often rest on one or
+two cards, and would describe those cards instead of the set.
 
 ## Recipes
 
@@ -410,7 +517,8 @@ python scripts/audit_mechanics.py
 | Scryfall HTTP 403/429 | Missing/generic User-Agent, or too many requests: set `[scryfall] contact`; the client already waits 30 s after a 429 |
 | `no download link ... found for bulk type` | Scryfall changed its bulk-data format: the message lists the fields received |
 | `UVLReader` errors reading a model | Use the pinned Flamapy; the files are ASCII, so an encoding problem would be on the reading side |
-| Z3 never finishes translating a model | Old flamapy-z3 with a large `[a..b]` group: upgrade it, or set `RELAX_LARGE_GROUPS = True` in `variation_points/cardinality.py` |
+| Z3 never finishes translating a model | The Flamapy plugin (up to 3.0.0.dev0) is exponential in large `[a..b]` groups. This project translates them itself: use `to_z3` of `feature_model/z3_translation.py` instead of `FmToZ3` |
+| `cannot import name 'MalformedModelError'` | The Flamapy plugins are newer than `flamapy_fw`: update all the repositories together |
 | A set type filter finds nothing | The catalog has no `type` column (incomplete or outdated): re-run Phase 1 |
 | Strange or missing new mechanics | Use a newer rules version ([`[rules]`](#rules--version-of-the-comprehensive-rules)); check with `scripts/audit_mechanics.py` |
 

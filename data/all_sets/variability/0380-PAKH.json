@@ -188,6 +188,229 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1475,6 +1698,64 @@
         },
         {
           "category": "functional",
+          "missing_observations": 60,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 77,
+          "variants": [
+            {
+              "examples": [
+                "Curator of Mysteries",
+                "Curator of Mysteries",
+                "Glyph Keeper"
+              ],
+              "name": "Blue",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Angel of Sanctions",
+                "Oketra the True",
+                "Trueheart Duelist"
+              ],
+              "name": "White",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Honored Hydra",
+                "Rhonas the Indomitable",
+                "Bounty of the Luxa"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Bontu the Glorified",
+                "Dread Wanderer"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Hazoret the Fervent",
+                "Heart-Piercer Manticore"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1548,14 +1829,6 @@
                 },
                 {
                   "examples": [
-                    "Hazoret's Favor",
-                    "Temmet, Vizier of Naktamun"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "As Foretold",
                     "Cruel Reality"
                   ],
@@ -1588,7 +1861,7 @@
                   "examples": [
                     "Hapatra, Vizier of Poisons"
                   ],
-                  "name": "Counters change",
+                  "name": "Counter is placed",
                   "occurrences": 1
                 },
                 {
@@ -2115,15 +2388,6 @@
               "variants": [
                 {
                   "examples": [
-                    "Dread Wanderer",
-                    "Oracle's Vault",
-                    "Oracle's Vault"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Channeler Initiate",
                     "Pyramid of the Pantheon",
                     "Cascading Cataracts"
@@ -2212,22 +2476,6 @@
                     "Oracle's Vault"
                   ],
                   "name": "Exile",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Dread Wanderer",
-                    "Rhonas the Indomitable"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Oracle's Vault",
-                    "Oracle's Vault"
-                  ],
-                  "name": "Play",
                   "occurrences": 2
                 },
                 {
@@ -2368,6 +2616,13 @@
                     "Bontu the Glorified"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Rhonas the Indomitable"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2574,21 +2829,21 @@
                 },
                 {
                   "examples": [
-                    "Kefnet the Mindful",
-                    "New Perspectives",
-                    "Hazoret the Fervent"
+                    "Glory-Bound Initiate",
+                    "Regal Caracal",
+                    "Kefnet the Mindful"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 5
+                  "occurrences": 7
                 },
                 {
                   "examples": [
                     "Trueheart Duelist",
                     "Combat Celebrant",
-                    "Prowling Serpopard"
+                    "Glorybringer"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 4
+                  "name": "Other static",
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -2658,16 +2913,15 @@
                     "Neheb, the Worthy"
                   ],
                   "name": "Tribal lord",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
-                    "Glorybringer",
-                    "Glorybringer",
-                    "Champion of Rhonas"
+                    "Prowling Serpopard",
+                    "Samut, Voice of Dissent"
                   ],
-                  "name": "Other static",
-                  "occurrences": 3
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2733,7 +2987,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 12,
@@ -2746,15 +3000,6 @@
                   ],
                   "name": "Enters tapped",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Anointed Procession",
-                    "Aven Mindcensor",
-                    "Aven Mindcensor"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -2932,14 +3177,6 @@
                   ],
                   "name": "Search",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Approach of the Second Sun",
-                    "Failure // Comply"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -3146,7 +3383,7 @@
                 },
                 {
                   "examples": [
-                    "Rags // Riches"
+                    "Prepare // Fight"
                   ],
                   "name": "Grant abilities",
                   "occurrences": 1
@@ -3188,6 +3425,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 9
+      },
       "total_observations": 77
     },
     {

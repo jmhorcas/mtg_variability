@@ -179,6 +179,243 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1485,6 +1722,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 76,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 90,
+          "variants": [
+            {
+              "examples": [
+                "Prism Array",
+                "Ruinous Path",
+                "Ruinous Path"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Part the Waterveil",
+                "Prism Array",
+                "Scatter to the Winds"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Prism Array",
+                "From Beyond",
+                "Brood Butcher"
+              ],
+              "name": "Green",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Prism Array",
+                "Barrage Tyrant",
+                "Barrage Tyrant"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Planar Outburst",
+                "Prism Array",
+                "Shambling Vent"
+              ],
+              "name": "White",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1822,11 +2119,11 @@
                 },
                 {
                   "examples": [
-                    "Felidar Sovereign",
-                    "Felidar Sovereign",
+                    "Hero of Goma Fada",
+                    "Hero of Goma Fada",
                     "Lantern Scout"
                   ],
-                  "name": "Other effect",
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -1873,18 +2170,18 @@
                 },
                 {
                   "examples": [
-                    "Hero of Goma Fada",
-                    "Hero of Goma Fada"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Defiant Bloodlord",
                     "Defiant Bloodlord"
                   ],
                   "name": "Lose life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Felidar Sovereign",
+                    "Felidar Sovereign"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 2
                 },
                 {
@@ -1970,7 +2267,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 20
+              "total_observations": 19
             },
             {
               "category": "functional",
@@ -1983,7 +2280,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 19,
               "variants": [
                 {
                   "child_points": [
@@ -2042,12 +2339,12 @@
                 },
                 {
                   "examples": [
-                    "Gruesome Slaughter",
                     "Beastcaller Savant",
-                    "Ally Encampment"
+                    "Ally Encampment",
+                    "Lumbering Falls"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 7
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -2060,11 +2357,10 @@
                 },
                 {
                   "examples": [
-                    "Gruesome Slaughter",
                     "Veteran Warleader"
                   ],
                   "name": "Other cost",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -2107,7 +2403,7 @@
                 "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 19,
               "variants": [
                 {
                   "examples": [
@@ -2125,24 +2421,6 @@
                     "Shambling Vent"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Beastcaller Savant",
-                    "Ally Encampment",
-                    "Shrine of the Forsaken Gods"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Gruesome Slaughter",
-                    "Barrage Tyrant",
-                    "Barrage Tyrant"
-                  ],
-                  "name": "Deal damage",
                   "occurrences": 3
                 },
                 {
@@ -2215,6 +2493,14 @@
                     "Kiora, Master of the Depths"
                   ],
                   "name": "Create",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Barrage Tyrant",
+                    "Barrage Tyrant"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 2
                 },
                 {
@@ -2328,13 +2614,6 @@
                 },
                 {
                   "examples": [
-                    "Shrine of the Forsaken Gods"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Fathom Feeder"
                   ],
                   "name": "Exile",
@@ -2413,7 +2692,7 @@
               ]
             }
           ],
-          "missing_observations": 70,
+          "missing_observations": 71,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2434,7 +2713,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -2447,7 +2726,7 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
@@ -2464,13 +2743,6 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Akoum Firebird"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2513,18 +2785,11 @@
                   ],
                   "name": "Forced combat",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Undergrowth Champion"
-                  ],
-                  "name": "Grants abilities",
-                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 84,
+          "missing_observations": 85,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2545,7 +2810,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 17
             },
             {
               "category": "functional",
@@ -2558,7 +2823,7 @@
                 "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 17,
               "variants": [
                 {
                   "examples": [
@@ -2598,11 +2863,18 @@
                   ],
                   "name": "Enters with counters",
                   "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Undergrowth Champion"
+                  ],
+                  "name": "Prevention",
+                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 74,
+          "missing_observations": 73,
           "name": "replacement_effects",
           "source_attributes": [
             "text"
@@ -2623,7 +2895,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 17
             },
             {
               "category": "functional",
@@ -2633,25 +2905,16 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 17,
               "variants": [
-                {
-                  "examples": [
-                    "Exert Influence",
-                    "Painful Truths",
-                    "Painful Truths"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
                 {
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 2,
+                      "missing_observations": 3,
                       "name": "value",
                       "source_attributes": [
                         "text"
@@ -2660,22 +2923,31 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 3,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "2",
-                          "occurrences": 1
+                          "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
+                    "Gruesome Slaughter",
                     "Serpentine Spike",
-                    "Radiant Flames",
                     "Radiant Flames"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 3
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Part the Waterveil",
+                    "Serpentine Spike",
+                    "Brutal Expulsion"
+                  ],
+                  "name": "Exile",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2714,15 +2986,6 @@
                     "Painful Truths"
                   ],
                   "name": "Draw",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Part the Waterveil",
-                    "Serpentine Spike",
-                    "Bring to Light"
-                  ],
-                  "name": "Exile",
                   "occurrences": 3
                 },
                 {
@@ -2814,13 +3077,6 @@
                 },
                 {
                   "examples": [
-                    "Exert Influence"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Nissa's Renewal"
                   ],
                   "name": "Put onto battlefield or library",
@@ -2835,6 +3091,13 @@
                 },
                 {
                   "examples": [
+                    "Brutal Expulsion"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Ugin's Insight"
                   ],
                   "name": "Scry",
@@ -2843,7 +3106,7 @@
               ]
             }
           ],
-          "missing_observations": 74,
+          "missing_observations": 73,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -2856,6 +3119,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 10
+      },
       "total_observations": 90
     },
     {

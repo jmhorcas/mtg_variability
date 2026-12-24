@@ -57,56 +57,61 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Deathtouch {rule '702.2', doc 'Deathtouch is a static ability.'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Reach {rule '702.17', doc 'Reach is a static ability.'}
+							Deathtouch {pattern 1, rule '702.2', doc 'Deathtouch is a static ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Reach {pattern 1, rule '702.17', doc 'Reach is a static ability.'}
+					"Mana Symbols" {abstract}
+						[5]
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Deals combat damage" 
+									"Trigger Deals combat damage" {pattern 1}
 							"Triggered Effect" {abstract}
-								[4]
-									"Triggered Copy" 
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+								[3]
+									"Triggered Copy" {pattern 1}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Exchange" {rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
-									"Triggered Gain control" 
+									"Triggered Exchange" {pattern 1, rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Loyalty cost" 
-									"Cost Tap this permanent" 
+									"Cost Loyalty cost" {pattern 1}
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
-								[4..6]
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Cast or play" 
-									"Activated Choose" 
-									"Activated Add mana" 
-									"Activated Becomes or animates" 
-									"Activated Copy" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+								[3..5]
+									"Activated Cast or play" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Add mana" {pattern 1}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Copy" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Grant abilities" 
-									"Activated Mill" {rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
+									"Activated Grant abilities" {pattern 1}
+									"Activated Mill" {pattern 1, rule '701.17', doc 'For a player to mill a number of cards, that player puts that many cards from the top of their library into their graveyard.'}
 										mandatory
 											Integer "Activated Mill Value" 
-									"Activated Other effect" 
-									"Activated Return from graveyard" 
-									"Activated Return to hand" 
+									"Activated Other effect" {pattern 1}
+									"Activated Return from graveyard" {pattern 1}
+									"Activated Return to hand" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..2]
-									"Static Other static" 
-									"Static Conditional" 
-									"Static Grants abilities" 
+									"Static Other static" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Grants abilities" {pattern 1}
 constraints
 	Loyalty => ((Loyalty >= 4) & (Loyalty <= 5))
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
@@ -130,15 +135,39 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
+	"Text Symbol White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | "Text Symbol White") | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 7
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Artifact => ! Planeswalker
+	Creature => ! Planeswalker
+	Artifact => Creature
+	Creature => Artifact
+	"Keyword Abilities" => Artifact
+	"Mana Symbols" => Artifact
+	"Triggered Abilities" => Artifact

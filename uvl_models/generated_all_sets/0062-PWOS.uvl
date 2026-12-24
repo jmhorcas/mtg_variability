@@ -37,8 +37,8 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						[2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 3) & ("Generic Mana" <= 3))
 	"White Mana" => (("White Mana" >= 2) & ("White Mana" <= 2))
@@ -52,4 +52,8 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
+	("White Mana" > 0) => "Color White"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	sum(pattern, "Keyword Abilities") <= 2

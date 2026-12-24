@@ -131,6 +131,242 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment",
+                "Kindred"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Instant",
+                "Kindred"
+              ],
+              [
+                "Kindred",
+                "Sorcery"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -839,6 +1075,39 @@
         },
         {
           "category": "functional",
+          "missing_observations": 46,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 62,
+          "variants": [
+            {
+              "examples": [
+                "Siege-Gang Commander",
+                "Akki Coalflinger",
+                "Flamewave Invoker"
+              ],
+              "name": "Red",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Ambush Commander",
+                "Gempalm Strider",
+                "Imperious Perfect"
+              ],
+              "name": "Green",
+              "occurrences": 7
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -861,7 +1130,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 15,
@@ -901,23 +1170,9 @@
                 },
                 {
                   "examples": [
-                    "Boggart Shenanigans"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Lys Alana Huntmaster"
                   ],
                   "name": "Casts a spell",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Boggart Shenanigans"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 }
               ]
@@ -1408,14 +1663,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Wirewood Symbiote",
-                    "Emberwilde Augur"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1535,14 +1782,6 @@
                   ],
                   "name": "Characteristic-defining",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Goblin Cohort",
-                    "Skirk Shaman"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1933,6 +2172,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 62
     },
     {

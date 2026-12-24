@@ -196,6 +196,273 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Plane"
+                ],
+                [
+                  "Scheme"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Plane"
+                ],
+                [
+                  "Scheme"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Plane"
+                ],
+                [
+                  "Scheme"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Plane"
+                ],
+                [
+                  "Scheme"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Plane"
+              ],
+              [
+                "Scheme"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1944,6 +2211,53 @@
         },
         {
           "category": "functional",
+          "missing_observations": 71,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 80,
+          "variants": [
+            {
+              "examples": [
+                "Fiery Temper",
+                "Reckless Wurm",
+                "Hellspark Elemental"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Llanowar Elves",
+                "Naya Sojourners"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Cenn's Tactician",
+                "Deathless Angel"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Kalastria Highborn"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1966,7 +2280,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 36,
@@ -2009,18 +2323,19 @@
                 },
                 {
                   "examples": [
+                    "Imprison This Insolent Wretch",
+                    "Circle of Flame"
+                  ],
+                  "name": "Attacks",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Hellspark Elemental",
                     "Your Inescapable Doom"
                   ],
                   "name": "Beginning of end step",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Circle of Flame"
-                  ],
-                  "name": "Attacks",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2034,13 +2349,6 @@
                     "Shrine of Burning Rage"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Oona's Blackguard"
-                  ],
-                  "name": "Counters change",
                   "occurrences": 1
                 },
                 {
@@ -2379,13 +2687,6 @@
                   "examples": [
                     "Mirrored Depths"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Mirrored Depths"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -2457,6 +2758,13 @@
                     "Celestine Reef"
                   ],
                   "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mirrored Depths"
+                  ],
+                  "name": "Vote or coin flip",
                   "occurrences": 1
                 }
               ]
@@ -2723,7 +3031,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 19
             },
             {
               "category": "functional",
@@ -2733,20 +3041,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 19,
               "variants": [
-                {
-                  "examples": [
-                    "Dauntless Dourbark",
-                    "Tazeem",
-                    "Pathrazer of Ulamog"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 7
-                },
                 {
                   "examples": [
                     "Tazeem",
@@ -2755,6 +3054,24 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Tazeem",
+                    "Tempered Steel",
+                    "Maul Splicer"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Fling",
+                    "Fling",
+                    "Fling"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2788,14 +3105,6 @@
                     "Cenn's Tactician"
                   ],
                   "name": "Other static",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Tempered Steel",
-                    "Maul Splicer"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 2
                 },
                 {
@@ -2861,15 +3170,15 @@
                 },
                 {
                   "examples": [
-                    "Imprison This Insolent Wretch"
+                    "Maul Splicer"
                   ],
-                  "name": "Optional untap",
+                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 64,
+          "missing_observations": 61,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2900,7 +3209,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -2947,13 +3256,6 @@
                   ],
                   "name": "Instead",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Nissa's Chosen"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 1
                 }
               ]
             }
@@ -2976,7 +3278,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 13
@@ -3031,24 +3333,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Slave of Bolas",
-                    "Fling",
-                    "Fling"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Fling",
-                    "Fling",
-                    "Fling"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -3188,6 +3472,13 @@
                 },
                 {
                   "examples": [
+                    "Slave of Bolas"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Path to Exile"
                   ],
                   "name": "Search",
@@ -3216,6 +3507,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 80
     },
     {

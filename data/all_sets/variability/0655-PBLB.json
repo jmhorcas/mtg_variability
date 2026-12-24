@@ -188,6 +188,234 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1484,6 +1712,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 128,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 160,
+          "variants": [
+            {
+              "examples": [
+                "Darkstar Augur",
+                "Darkstar Augur",
+                "Scavenger's Talent"
+              ],
+              "name": "Black",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Dour Port-Mage",
+                "Dour Port-Mage",
+                "Eluge, the Shoreless Sea"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Wick, the Whorled Mind",
+                "Wick, the Whorled Mind",
+                "Artist's Talent"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Innkeeper's Talent",
+                "Innkeeper's Talent",
+                "Thornvault Forager"
+              ],
+              "name": "Green",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Caretaker's Talent",
+                "Caretaker's Talent",
+                "Zoraline, Cosmos Caller"
+              ],
+              "name": "White",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1585,15 +1873,6 @@
                 },
                 {
                   "examples": [
-                    "Manifold Mouse",
-                    "Manifold Mouse",
-                    "Innkeeper's Talent"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Darkstar Augur",
                     "Darkstar Augur",
                     "Mistbreath Elder"
@@ -1638,26 +1917,10 @@
                 },
                 {
                   "examples": [
-                    "Ygra, Eater of All",
-                    "Ygra, Eater of All"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Essence Channeler",
                     "Essence Channeler"
                   ],
                   "name": "Gains or loses life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Ygra, Eater of All",
-                    "Ygra, Eater of All"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 2
                 },
                 {
@@ -1696,11 +1959,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 28,
+                      "total_observations": 30,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 22
+                          "occurrences": 24
                         },
                         {
                           "name": "2",
@@ -1719,7 +1982,7 @@
                     "Eluge, the Shoreless Sea"
                   ],
                   "name": "Put counters",
-                  "occurrences": 28
+                  "occurrences": 30
                 },
                 {
                   "child_points": [
@@ -1734,11 +1997,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 22,
+                      "total_observations": 24,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 14
+                          "occurrences": 16
                         },
                         {
                           "name": "2",
@@ -1753,7 +2016,7 @@
                     "Caretaker's Talent"
                   ],
                   "name": "Create",
-                  "occurrences": 22
+                  "occurrences": 24
                 },
                 {
                   "child_points": [
@@ -1768,11 +2031,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 18,
+                      "total_observations": 20,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 14
+                          "occurrences": 16
                         },
                         {
                           "name": "2",
@@ -1787,16 +2050,7 @@
                     "Caretaker's Talent"
                   ],
                   "name": "Draw",
-                  "occurrences": 18
-                },
-                {
-                  "examples": [
-                    "Beza, the Bounding Spring",
-                    "Beza, the Bounding Spring",
-                    "Azure Beastbinder"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 16
+                  "occurrences": 20
                 },
                 {
                   "examples": [
@@ -1805,6 +2059,15 @@
                     "Dragonhawk, Fate's Tempest"
                   ],
                   "name": "Exile",
+                  "occurrences": 14
+                },
+                {
+                  "examples": [
+                    "Beza, the Bounding Spring",
+                    "Beza, the Bounding Spring",
+                    "Azure Beastbinder"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 14
                 },
                 {
@@ -1932,12 +2195,61 @@
                   "occurrences": 8
                 },
                 {
-                  "examples": [
-                    "Dragonhawk, Fate's Tempest",
-                    "Dragonhawk, Fate's Tempest",
-                    "Emberheart Challenger"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 8
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 8
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Play",
+                  "examples": [
+                    "Warren Warleader",
+                    "Warren Warleader",
+                    "Valley Floodcaller"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Whiskervale Forerunner",
+                    "Whiskervale Forerunner",
+                    "Thundertrap Trainer"
+                  ],
+                  "name": "Put onto battlefield or library",
                   "occurrences": 8
                 },
                 {
@@ -1998,64 +2310,6 @@
                   "occurrences": 6
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 6
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 6
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Valley Floodcaller",
-                    "Valley Floodcaller",
-                    "Mabel, Heir to Cragflame"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Whiskervale Forerunner",
-                    "Whiskervale Forerunner",
-                    "Thundertrap Trainer"
-                  ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 6
-                },
-                {
                   "examples": [
                     "Stormchaser's Talent",
                     "Stormchaser's Talent",
@@ -2063,15 +2317,6 @@
                   ],
                   "name": "Return to hand",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Alania, Divergent Storm",
-                    "Alania, Divergent Storm",
-                    "The Infamous Cruelclaw"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2118,6 +2363,15 @@
                 },
                 {
                   "examples": [
+                    "Kitnap",
+                    "Kitnap",
+                    "Dreamdew Entrancer"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Muerra, Trash Tactician",
                     "Muerra, Trash Tactician"
                   ],
@@ -2138,14 +2392,6 @@
                     "Scrapshooter"
                   ],
                   "name": "Destroy",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Manifold Mouse",
-                    "Manifold Mouse"
-                  ],
-                  "name": "Double",
                   "occurrences": 2
                 },
                 {
@@ -2175,14 +2421,6 @@
                     "Valley Questcaller"
                   ],
                   "name": "Scry",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Dreamdew Entrancer",
-                    "Dreamdew Entrancer"
-                  ],
-                  "name": "Tap",
                   "occurrences": 2
                 },
                 {
@@ -2217,7 +2455,7 @@
                 "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 52
+              "total_observations": 48
             },
             {
               "category": "functional",
@@ -2230,7 +2468,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 48,
               "variants": [
                 {
                   "child_points": [
@@ -2245,7 +2483,7 @@
                         "numeric_maximum": 6,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 34,
+                      "total_observations": 32,
                       "variants": [
                         {
                           "name": "1",
@@ -2253,7 +2491,7 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 16
+                          "occurrences": 14
                         },
                         {
                           "name": "3",
@@ -2276,7 +2514,7 @@
                     "Dour Port-Mage"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 34
+                  "occurrences": 32
                 },
                 {
                   "examples": [
@@ -2285,16 +2523,7 @@
                     "Kitsa, Otterball Elite"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 26
-                },
-                {
-                  "examples": [
-                    "Wick, the Whorled Mind",
-                    "Wick, the Whorled Mind",
-                    "Ygra, Eater of All"
-                  ],
-                  "name": "Sacrifice as a cost",
-                  "occurrences": 8
+                  "occurrences": 22
                 },
                 {
                   "examples": [
@@ -2303,6 +2532,15 @@
                     "Baylen, the Haymaker"
                   ],
                   "name": "Other cost",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Wick, the Whorled Mind",
+                    "Wick, the Whorled Mind",
+                    "Fabled Passage"
+                  ],
+                  "name": "Sacrifice as a cost",
                   "occurrences": 6
                 },
                 {
@@ -2365,10 +2603,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 48,
               "variants": [
                 {
                   "examples": [
@@ -2377,7 +2615,7 @@
                     "Thornvault Forager"
                   ],
                   "name": "Add mana",
-                  "occurrences": 14
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -2412,15 +2650,6 @@
                   ],
                   "name": "Draw",
                   "occurrences": 12
-                },
-                {
-                  "examples": [
-                    "Wishing Well",
-                    "Wishing Well",
-                    "Osteomancer Adept"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -2464,15 +2693,6 @@
                   ],
                   "name": "Put counters",
                   "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Kitsa, Otterball Elite",
-                    "Kitsa, Otterball Elite",
-                    "Wishing Well"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -2617,35 +2837,6 @@
                   "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Ygra, Eater of All",
-                    "Ygra, Eater of All"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 2
-                },
-                {
                   "examples": [
                     "Fabled Passage",
                     "Fabled Passage"
@@ -2717,7 +2908,7 @@
               ]
             }
           ],
-          "missing_observations": 108,
+          "missing_observations": 112,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2738,7 +2929,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 40
+              "total_observations": 44
             },
             {
               "category": "functional",
@@ -2748,10 +2939,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 40,
+              "total_observations": 44,
               "variants": [
                 {
                   "examples": [
@@ -2760,6 +2951,15 @@
                     "Maha, Its Feathers Night"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Eluge, the Shoreless Sea",
+                    "Eluge, the Shoreless Sea",
+                    "Lumra, Bellow of the Woods"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 10
                 },
                 {
@@ -2829,38 +3029,11 @@
                 },
                 {
                   "examples": [
-                    "Caretaker's Talent",
-                    "Caretaker's Talent",
-                    "Valley Questcaller"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Azure Beastbinder",
-                    "Azure Beastbinder",
-                    "Maha, Its Feathers Night"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Essence Channeler",
                     "Essence Channeler",
                     "Festival of Embers"
                   ],
                   "name": "Conditional",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Eluge, the Shoreless Sea",
-                    "Eluge, the Shoreless Sea",
-                    "Lumra, Bellow of the Woods"
-                  ],
-                  "name": "Mana or lands",
                   "occurrences": 8
                 },
                 {
@@ -2871,6 +3044,24 @@
                   ],
                   "name": "Permission",
                   "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Valley Questcaller",
+                    "Valley Questcaller",
+                    "Camellia, the Seedmiser"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Maha, Its Feathers Night",
+                    "Maha, Its Feathers Night",
+                    "Sunspine Lynx"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2938,6 +3129,14 @@
                 },
                 {
                   "examples": [
+                    "Ygra, Eater of All",
+                    "Ygra, Eater of All"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Glarb, Calamity's Augur",
                     "Glarb, Calamity's Augur"
                   ],
@@ -2947,7 +3146,7 @@
               ]
             }
           ],
-          "missing_observations": 120,
+          "missing_observations": 116,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2978,7 +3177,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 16,
@@ -2990,15 +3189,6 @@
                     "Festival of Embers"
                   ],
                   "name": "Instead",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Artist's Talent",
-                    "Artist's Talent",
-                    "Festival of Embers"
-                  ],
-                  "name": "Would event",
                   "occurrences": 10
                 },
                 {
@@ -3067,7 +3257,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 4,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 22
@@ -3080,7 +3270,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 22,
@@ -3162,15 +3352,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Portent of Calamity",
-                    "Portent of Calamity",
-                    "Cruelclaw's Heist"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -3293,14 +3474,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Season of the Bold",
-                    "Season of the Bold"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3361,6 +3534,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 160
     },
     {

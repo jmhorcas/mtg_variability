@@ -68,75 +68,78 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Persist {rule '702.79', doc 'Persist is a triggered ability. "Persist" means "When this permanent is put into a graveyard from the battlefield, if it had no -1/-1 counters on it, return it to the battlefield under its owners control with a -1/-1 counter on it."'}
-							Affinity {rule '702.41', doc 'Affinity is a static ability that functions while the spell with affinity is on the stack. "Affinity for [text]" means "This spell costs {1} less to cast for each [text] you control."'}
-							Deathtouch {rule '702.2', doc 'Deathtouch is a static ability.'}
-							Equip {rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
+							Persist {pattern 1, rule '702.79', doc 'Persist is a triggered ability. "Persist" means "When this permanent is put into a graveyard from the battlefield, if it had no -1/-1 counters on it, return it to the battlefield under its owners control with a -1/-1 counter on it."'}
+							Affinity {pattern 1, rule '702.41', doc 'Affinity is a static ability that functions while the spell with affinity is on the stack. "Affinity for [text]" means "This spell costs {1} less to cast for each [text] you control."'}
+							Deathtouch {pattern 1, rule '702.2', doc 'Deathtouch is a static ability.'}
+							Equip {pattern 1, rule '702.6', doc 'Equip is an activated ability of Equipment cards. "Equip [cost]" means "[Cost]: Attach this permanent to target creature you control. Activate only as a sorcery."'}
 								mandatory
 									Integer "Equip Mana Value" 
-							Evoke {rule '702.74', doc 'Evoke represents two abilities: a static ability that functions in any zone from which the card with evoke can be cast and a triggered ability that functions on the battlefield.'}
+							Evoke {pattern 1, rule '702.74', doc 'Evoke represents two abilities: a static ability that functions in any zone from which the card with evoke can be cast and a triggered ability that functions on the battlefield.'}
 								mandatory
 									Integer "Evoke Mana Value" 
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Blue" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[1..2]
-									"Trigger Enters the battlefield" 
-									"Trigger Casts a spell" 
-									"Trigger Leaves the battlefield" 
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Leaves the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..2]
-									"Triggered Deal damage" 
-									"Triggered Draw" 
+									"Triggered Deal damage" {pattern 1}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Exile" 
-									"Triggered Gain life" 
+									"Triggered Exile" {pattern 1}
+									"Triggered Gain life" {pattern 1}
 										mandatory
 											Integer "Triggered Gain life Value" 
-									"Triggered Other effect" 
-									"Triggered Untap" 
+									"Triggered Other effect" {pattern 1}
+									"Triggered Untap" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Sacrifice as a cost" 
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								[3]
-									"Activated Put onto battlefield or library" 
-									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[2..4]
-									"Static Affects other permanents" 
-									"Static Alternative or additional cost" 
-									"Static Aura or equipment bonus" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[2..3]
+									"Static Affects other permanents" {pattern 1}
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Protection or hexproof grant" 
-									"Static Reveal or information" 
-									"Static Tribal lord" 
+									"Static Protection or hexproof grant" {pattern 1}
+									"Static Reveal or information" {pattern 1}
+									"Static Tribal lord" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[2]
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
-									"Spell Draw" 
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Scry" {rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
+									"Spell Scry" {pattern 1, rule '701.22', doc 'To "scry N" means to look at the top N cards of your library, then put any number of them on the bottom of your library in any order and the rest on top of your library in any order.'}
 										mandatory
 											Integer "Spell Scry Value" 
 constraints
@@ -168,11 +171,35 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
+	"Color Identity Black" => "Color Black"
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! ((Enchantment | Instant) | Sorcery)
+	Creature => ! ((Enchantment | Instant) | Sorcery)
+	Enchantment => ! (Instant | Sorcery)
+	Instant => ! Sorcery
+	"Activated Abilities" => Creature
+	"Color Identity" => (((Creature | Enchantment) | Instant) | Sorcery)
+	Colors => (((Creature | Enchantment) | Instant) | Sorcery)
+	"Keyword Abilities" => (Artifact | Creature)
+	"Mana Symbols" => Creature
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => (Artifact | Creature)
+	"Triggered Abilities" => (Creature | Enchantment)

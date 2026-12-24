@@ -88,6 +88,60 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Plane"
+                ]
+              ],
+              "layout": [
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Plane"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Plane"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Phenomenon"
+              ],
+              [
+                "Plane"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -491,6 +545,59 @@
       "child_points": [
         {
           "category": "functional",
+          "missing_observations": 82,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 86,
+          "variants": [
+            {
+              "examples": [
+                "Kilnspire District",
+                "Krosa",
+                "Shiv"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Krosa",
+                "Llanowar"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -582,14 +689,6 @@
                 },
                 {
                   "examples": [
-                    "Panopticon",
-                    "Sea of Sand"
-                  ],
-                  "name": "Draws a card",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Eloren Wilds",
                     "Tember City"
                   ],
@@ -619,13 +718,6 @@
                 },
                 {
                   "examples": [
-                    "The Dark Barony"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Aretopolis"
                   ],
                   "name": "Counters change",
@@ -647,9 +739,23 @@
                 },
                 {
                   "examples": [
+                    "Sea of Sand"
+                  ],
+                  "name": "Draws a card",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Glen Elendra"
                   ],
                   "name": "End of combat",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "The Dark Barony"
+                  ],
+                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -685,21 +791,21 @@
                 },
                 {
                   "examples": [
-                    "Academy at Tolaria West",
-                    "Bant",
-                    "Bloodhill Bastion"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 14
-                },
-                {
-                  "examples": [
                     "Interplanar Tunnel",
                     "Morphic Tide",
                     "Spatial Merging"
                   ],
                   "name": "Reveal",
                   "occurrences": 13
+                },
+                {
+                  "examples": [
+                    "Academy at Tolaria West",
+                    "Bant",
+                    "Bloodhill Bastion"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -1096,15 +1202,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Eloren Wilds",
-                    "Izzet Steam Maze",
-                    "Mirrored Depths"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1215,11 +1312,39 @@
                 },
                 {
                   "examples": [
-                    "Cliffside Market",
-                    "Glen Elendra"
+                    "Chaotic Aether",
+                    "Mirrored Depths"
                   ],
-                  "name": "Gain control",
+                  "name": "Vote or coin flip",
                   "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Izzet Steam Maze"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1230,16 +1355,9 @@
                 },
                 {
                   "examples": [
-                    "Bloodhill Bastion"
+                    "Glen Elendra"
                   ],
-                  "name": "Double",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Quicksilver Sea"
-                  ],
-                  "name": "Play",
+                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
@@ -1275,13 +1393,6 @@
                     "Quicksilver Sea"
                   ],
                   "name": "Scry",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Chaotic Aether"
-                  ],
-                  "name": "Vote or coin flip",
                   "occurrences": 1
                 }
               ]
@@ -1537,20 +1648,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
               "variants": [
-                {
-                  "examples": [
-                    "Edge of Malacol",
-                    "Kessig",
-                    "Selesnya Loft Gardens"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
-                },
                 {
                   "examples": [
                     "Edge of Malacol",
@@ -1590,6 +1692,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 86
     }
   ]

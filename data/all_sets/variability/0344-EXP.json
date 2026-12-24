@@ -118,6 +118,53 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Land"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Land"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Land"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -240,6 +287,66 @@
     {
       "category": "functional",
       "child_points": [
+        {
+          "category": "functional",
+          "missing_observations": 33,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 45,
+          "variants": [
+            {
+              "examples": [
+                "Mystic Gate",
+                "Wooded Bastion",
+                "Fetid Heath"
+              ],
+              "name": "White",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Fire-Lit Thicket",
+                "Wooded Bastion",
+                "Twilight Mire"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Sunken Ruins",
+                "Graven Cairns",
+                "Fetid Heath"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Mystic Gate",
+                "Sunken Ruins",
+                "Cascade Bluffs"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Graven Cairns",
+                "Fire-Lit Thicket",
+                "Cascade Bluffs"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            }
+          ]
+        },
         {
           "category": "functional",
           "child_points": [
@@ -509,13 +616,6 @@
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Tectonic Edge"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -725,6 +825,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 6
+      },
       "total_observations": 45
     }
   ]

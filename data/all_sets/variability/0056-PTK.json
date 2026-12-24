@@ -188,6 +188,127 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1235,7 +1356,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 28,
@@ -1281,15 +1402,7 @@
                     "Guan Yu, Sainted Warrior",
                     "Zodiac Dragon"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Guan Yu, Sainted Warrior",
-                    "Zodiac Dragon"
-                  ],
-                  "name": "Is put into a graveyard",
+                  "name": "Dies",
                   "occurrences": 2
                 }
               ]
@@ -1659,20 +1772,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 16,
               "variants": [
-                {
-                  "examples": [
-                    "Kongming's Contraptions",
-                    "Loyal Retainers",
-                    "Pang Tong, \"Young Phoenix\""
-                  ],
-                  "name": "Activate",
-                  "occurrences": 16
-                },
                 {
                   "child_points": [
                     {
@@ -1813,6 +1917,14 @@
                   "occurrences": 2
                 },
                 {
+                  "examples": [
+                    "Lady Sun",
+                    "Xiahou Dun, the One-Eyed"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 2
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1881,13 +1993,6 @@
                   ],
                   "name": "Restrict",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Xiahou Dun, the One-Eyed"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1913,7 +2018,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 20
+              "total_observations": 25
             },
             {
               "category": "functional",
@@ -1923,20 +2028,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 25,
               "variants": [
-                {
-                  "examples": [
-                    "Kongming, \"Sleeping Dragon\"",
-                    "Red Cliffs Armada",
-                    "Sun Quan, Lord of Wu"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 13
-                },
                 {
                   "examples": [
                     "Huang Zhong, Shu General",
@@ -1948,12 +2044,30 @@
                 },
                 {
                   "examples": [
+                    "Eightfold Maze",
                     "Liu Bei, Lord of Shu",
-                    "Red Cliffs Armada",
-                    "Wu Admiral"
+                    "Rally the Troops"
                   ],
                   "name": "Conditional",
+                  "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Eightfold Maze",
+                    "Rally the Troops",
+                    "Warrior's Stand"
+                  ],
+                  "name": "Play restriction",
                   "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Kongming, \"Sleeping Dragon\"",
+                    "Sun Quan, Lord of Wu",
+                    "Yuan Shao, the Indecisive"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2023,15 +2137,6 @@
                 },
                 {
                   "examples": [
-                    "Kongming, \"Sleeping Dragon\"",
-                    "Sun Quan, Lord of Wu",
-                    "Meng Huo, Barbarian King"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Lone Wolf",
                     "Wolf Pack"
                   ],
@@ -2048,7 +2153,7 @@
               ]
             }
           ],
-          "missing_observations": 160,
+          "missing_observations": 155,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2066,7 +2171,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 61
@@ -2298,29 +2403,20 @@
                 },
                 {
                   "examples": [
-                    "Eightfold Maze",
-                    "Rally the Troops",
-                    "Warrior's Stand"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Empty City Ruse",
-                    "Broken Dam",
-                    "Counterintelligence"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Forced Retreat",
                     "False Mourning",
                     "Spoils of Victory"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Champion's Victory",
+                    "Counterintelligence",
+                    "Sage's Knowledge"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 4
                 },
                 {
@@ -2395,20 +2491,20 @@
                 },
                 {
                   "examples": [
+                    "Empty City Ruse",
+                    "Broken Dam",
+                    "Taunting Challenge"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "False Defeat",
                     "Sage's Knowledge",
                     "Return to Battle"
                   ],
                   "name": "Return from graveyard",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Champion's Victory",
-                    "Sage's Knowledge",
-                    "Return to Battle"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 3
                 },
                 {
@@ -2510,6 +2606,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 180
     },
     {

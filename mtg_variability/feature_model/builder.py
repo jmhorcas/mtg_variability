@@ -18,6 +18,11 @@ from mtg_variability.feature_model.constraints import (
     ConstraintRule,
     default_rules,
 )
+from mtg_variability.feature_model.constraints.rules import (
+    abilities_per_card_constraints,
+    card_type_constraints,
+    characteristic_constraints,
+)
 from mtg_variability.feature_model.documentation import (
     RuleDocumenter,
     strip_attributes,
@@ -25,7 +30,7 @@ from mtg_variability.feature_model.documentation import (
 from mtg_variability.feature_model.outliers import (
     GapOutlierPolicy,
     OutlierPolicy,
-    TukeyOutlierPolicy,
+    default_outlier_policy,
 )
 from mtg_variability.feature_model.integration.integrator import (
     FeatureModelIntegrator,
@@ -57,7 +62,9 @@ class FeatureModelBuilder:
     4. Integrate it into a copy of the template, replacing the placeholder.
     5. Prune placeholders of excluded categories and of characteristics that no
        card of the expansion has.
-    6. Derive cross-tree constraints with the :class:`ConstraintRule` set.
+    6. Derive cross-tree constraints with the :class:`ConstraintRule` set, and the
+       limits of abilities and patterns per card from the observed maxima, and the
+       combinations of card types, and their characteristics, from the observed ones.
     """
 
     def __init__(
@@ -79,11 +86,11 @@ class FeatureModelBuilder:
             builders
             if builders is not None
             else self._default_builders(
-                TukeyOutlierPolicy() if outlier_policy is None else outlier_policy
+                default_outlier_policy() if outlier_policy is None else outlier_policy
             )
         )
         self._power_toughness = PowerToughnessVariationPointBuilder(
-            TukeyOutlierPolicy() if outlier_policy is None else outlier_policy
+            default_outlier_policy() if outlier_policy is None else outlier_policy
         )
         self._rules = tuple(rules if rules is not None else default_rules())
         self._included = frozenset(included_categories)
@@ -146,6 +153,16 @@ class FeatureModelBuilder:
 
         self._apply_exclusions(model)
         model.ctcs.extend(self._derive_constraints(model))
+        limits = (by_name.get("text_rules") or {}).get("statistics") or {}
+        model.ctcs.extend(abilities_per_card_constraints(
+            model, limits.get("maximum_abilities"), limits.get("maximum_patterns")
+        ))
+        card_types = self._card_type_statistics(by_name.get("type"))
+        model.ctcs.extend(card_type_constraints(model, card_types.get("combinations")))
+        model.ctcs.extend(characteristic_constraints(model, card_types.get("combinations"), {
+            naming.text_point_name(name): having
+            for name, having in sorted((card_types.get("characteristics") or {}).items())
+        }))
         self._validate_unique_names(model)
 
         self._abstract_text_groups(model)
@@ -384,6 +401,13 @@ class FeatureModelBuilder:
             if children and not naming.has_only_values(feature.name, children):
                 feature.is_abstract = True
             stack.extend(feature.get_children())
+
+    @staticmethod
+    def _card_type_statistics(type_point: VariationPoint | None) -> Mapping[str, Any]:
+        for child in (type_point or {}).get("child_points", []):
+            if child.get("name") == "card_types":
+                return child.get("statistics") or {}
+        return {}
 
     def _derive_constraints(self, model: FeatureModel) -> list[Any]:
         return [c for rule in self._rules for c in rule.derive(model)]

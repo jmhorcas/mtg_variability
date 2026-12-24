@@ -167,6 +167,161 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -685,6 +840,42 @@
         },
         {
           "category": "functional",
+          "missing_observations": 8,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 11,
+          "variants": [
+            {
+              "examples": [
+                "Syr Konrad, the Grim"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Lifecrafter's Bestiary"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Norn's Annex"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -930,7 +1121,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 2,
@@ -940,13 +1131,6 @@
                     "Unclaimed Territory"
                   ],
                   "name": "Add mana",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Unclaimed Territory"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1001,7 +1185,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 1
+              "total_observations": 2
             },
             {
               "category": "functional",
@@ -1012,9 +1196,9 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 3
+                "minimum_cardinality": 1
               },
-              "total_observations": 1,
+              "total_observations": 2,
               "variants": [
                 {
                   "examples": [
@@ -1031,6 +1215,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ice Out"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Norn's Annex"
                   ],
@@ -1040,7 +1252,7 @@
               ]
             }
           ],
-          "missing_observations": 10,
+          "missing_observations": 9,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1104,7 +1316,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 6
@@ -1122,6 +1334,24 @@
               },
               "total_observations": 6,
               "variants": [
+                {
+                  "examples": [
+                    "Drown in the Loch",
+                    "Ice Out",
+                    "Pyroblast"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Beast Within",
+                    "Drown in the Loch",
+                    "Pyroblast"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 3
+                },
                 {
                   "examples": [
                     "Drown in the Loch",
@@ -1155,20 +1385,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Ice Out"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ice Out"
-                  ],
-                  "name": "Counter",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1198,13 +1414,6 @@
                 },
                 {
                   "examples": [
-                    "Beast Within"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Cultivate"
                   ],
                   "name": "Reveal",
@@ -1226,6 +1435,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 4
+      },
       "total_observations": 11
     },
     {

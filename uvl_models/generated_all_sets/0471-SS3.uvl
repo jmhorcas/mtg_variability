@@ -51,24 +51,27 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flashback {rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
+							Flashback {pattern 1, rule '702.34', doc 'Flashback appears on some instants and sorceries. It represents two static abilities: one that functions while the card is in a players graveyard and another that functions while the card is on the stack.'}
 								mandatory
 									Integer "Flashback Mana Value" 
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								or
-									"Trigger Casts a spell" 
-									"Trigger Counters change" 
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Counters change" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..3]
-									"Triggered Choose" 
-									"Triggered Copy" 
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Copy" {pattern 1}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
 					"Activated Abilities" {abstract}
@@ -76,31 +79,37 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Loyalty cost" 
+									"Cost Loyalty cost" {pattern 1}
 							"Activated Effect" {abstract}
-								[5]
-									"Activated Add mana" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Cast or play" 
-									"Activated Deal damage" 
+								[4]
+									"Activated Add mana" {pattern 1}
+									"Activated Cast or play" {pattern 1}
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Exile" 
+									"Activated Exile" {pattern 1}
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								mandatory
+									"Static Alternative or additional cost" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..3]
-									"Spell Choose" 
-									"Spell Add mana" 
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Spell Choose" {pattern 1}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Add mana" {pattern 1}
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Deal damage" {pattern 1}
 										mandatory
-											Integer "Spell Discard Value" 
-									"Spell Draw" 
+											Integer "Spell Deal damage Value" 
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Grant abilities" 
+									"Spell Grant abilities" {pattern 1}
 constraints
 	Loyalty => ((Loyalty >= 4) & (Loyalty <= 4))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 3))
@@ -112,8 +121,9 @@ constraints
 	"Triggered Put counters Value" => (("Triggered Put counters Value" >= 1) & ("Triggered Put counters Value" <= 1))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 4) & ("Activated Abilities Count" <= 4))
 	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 5) & ("Activated Deal damage Value" <= 5))
-	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
-	"Spell Discard Value" => (("Spell Discard Value" >= 2) & ("Spell Discard Value" <= 2))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
+	"Spell Deal damage Value" => (("Spell Deal damage Value" >= 2) & ("Spell Deal damage Value" <= 2))
 	"Spell Draw Value" => (("Spell Draw Value" >= 3) & ("Spell Draw Value" <= 3))
 	"Power value" => (("Power value" >= 2) & ("Power value" <= 2))
 	"Toughness value" => (("Toughness value" >= 1) & ("Toughness value" <= 1))
@@ -123,7 +133,22 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 5
+	(((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Creature => ! (((Enchantment | Instant) | Planeswalker) | Sorcery)
+	Enchantment => ! ((Instant | Planeswalker) | Sorcery)
+	Instant => ! (Planeswalker | Sorcery)
+	Planeswalker => ! Sorcery
+	"Activated Abilities" => Planeswalker
+	"Keyword Abilities" => Sorcery
+	"Mana Symbols" => (Planeswalker | Sorcery)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => Sorcery
+	"Triggered Abilities" => (Creature | Enchantment)

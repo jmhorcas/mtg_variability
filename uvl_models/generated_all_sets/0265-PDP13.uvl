@@ -51,36 +51,35 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..6]
-									"Static Affects other permanents" 
-									"Static Conditional" 
-									"Static Grants abilities" 
-									"Static Characteristic-defining" 
-									"Static Modifies power and toughness" 
+									"Static Conditional" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Affects other permanents" {pattern 1}
+									"Static Characteristic-defining" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Reveal or information" 
-									"Static Tribal lord" 
+									"Static Reveal or information" {pattern 1}
+									"Static Tribal lord" {pattern 1}
 				optional
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..2]
-									"Trigger Beginning of upkeep" 
-									"Trigger Cards change zone" 
-									"Trigger Is put into a graveyard" 
+								alternative
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Is put into a graveyard" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..2]
-									"Triggered Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
-									"Triggered Put onto battlefield or library" 
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Double" {pattern 1, rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters with counters" 
+									"Replacement Enters with counters" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 3))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 4))
@@ -102,8 +101,16 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("White Mana" > 0) => ("Color White" | "Static Characteristic-defining")
+	("Black Mana" > 0) => ("Color Black" | "Static Characteristic-defining")
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	(("Triggered Abilities Count" + "Static Abilities Count") + "Replacement Effects Count") <= 3

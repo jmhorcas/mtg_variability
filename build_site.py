@@ -58,14 +58,38 @@ def write_js(path: Path, variable: str, payload) -> None:
     path.write_text(f"{variable} = {json.dumps(payload, separators=(',', ':'))};\n", encoding="utf-8")
 
 
+VARIANT_FIELDS = ("variant", "cards", "cards_pct", "cards_pct_of_point", "model_configurations_sci", "model_pct",
+                  "model_pct_of_point")
+
+
+def variants_by_point(rows: list[dict]) -> dict[str, list[list]]:
+    """Point -> its variants, the most used first, each with the values of ``VARIANT_FIELDS``."""
+    points: dict[str, list[list]] = {}
+    for r in rows:
+        points.setdefault(r["variation_point"], []).append(
+            [r[k] if k in ("variant", "model_configurations_sci") else float(r[k]) for k in VARIANT_FIELDS])
+    return points
+
+
+def write_variants(folder: Path, rows: list[dict]) -> set[str]:
+    """One file per set, loaded by the page when the set is chosen."""
+    sets: dict[str, list[dict]] = {}
+    for r in rows:
+        sets.setdefault(f"{int(r['expansion_order']):04d}-{r['expansion_code']}", []).append(r)
+    for stem, own in sets.items():
+        write_js(folder / f"{stem}.js", f"(window.VARIANTS=window.VARIANTS||{{}})['{stem}']", variants_by_point(own))
+    return {f"{stem}.js" for stem in sets}
+
+
 def site_data(main: dict, other: dict | None, dictionary: list[dict]) -> dict:
     """Everything the charts need; ``other`` is the study of the complete catalog (RQ5)."""
     findings = rq.findings(main, other)
     columns = ("expansion_order", "expansion_code", "release_year", "variation_point", "cumulative_observed_distinct")
     result = {
-        **{key: main[key] for key in ("summary", "expansions", "points", "configurationFrequency", "configurationSize",
+        **{key: main[key] for key in ("summary", "expansions", "points", "maxima", "configurationFrequency", "configurationSize",
                                       "featuresByPoint", "analyzability", "enumeration")},
         "pointEvolution": [{k: r[k] for k in columns} for r in main["pointEvolution"]],
+        "variants": variants_by_point(main["variants"]),
         "topLevel": [{k: r[k] for k in ("expansion_order", "variation_point", "model_space_log10")} for r in main["topLevel"]],
         "questions": [
             {"id": q.id, "title": q.title, "question": q.question, "charts": q.charts, "missing": q.missing,
@@ -76,6 +100,7 @@ def site_data(main: dict, other: dict | None, dictionary: list[dict]) -> dict:
             "spaceByPoint": rq.global_space_by_point(main), "usage": rq.usage_histogram(main),
             "analysisTimes": rq.analysis_times(main), "evolutionPoints": rq.EVOLUTION_POINTS,
         },
+        "corpus": rq.corpus_table(main, other),
         "charts": {key: {"title": title, "description": text} for key, (title, text) in CHARTS.items()},
         "dictionary": dictionary,
     }
@@ -100,11 +125,12 @@ def main(argv=None) -> int:
     config = PipelineConfig.from_toml(args.config)
     site, data = args.output, args.output / "data"
     (data / "trees").mkdir(parents=True, exist_ok=True)
+    (data / "variants").mkdir(exist_ok=True)
     for asset in ASSETS.iterdir():
         shutil.copy(asset, site / asset.name)
 
     main_data = rq.load_analysis(config.analysis_dir)
-    if main_data is None or not main_data["configurationFrequency"]:
+    if main_data is None or not main_data["variants"]:
         raise SystemExit(f"No up-to-date results in {config.analysis_dir}: run Phase 4 first.")
     other = rq.load_analysis(config.comparison_analysis_dir)
     write_js(data / "overview.js", "window.MTG", site_data(main_data, other, read_csv(config.analysis_dir / "data_dictionary.csv")))
@@ -112,6 +138,7 @@ def main(argv=None) -> int:
         if not rq.available(question, main_data, other):
             print(f"{question.id} has no data yet. Run first: {question.missing}")
 
+    prune_stale(data / "variants", "js", write_variants(data / "variants", main_data["variantsBySet"]))
     written: set[str] = set()
     if not args.no_trees:
         for path in tracked(sorted(config.uvl_output_dir.glob("*.uvl")), "feature trees written", print):

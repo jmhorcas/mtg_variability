@@ -13,61 +13,59 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..4]
-									"Static Level up stats" 
-									"Static Modifies power and toughness" 
+									"Static Level up stats" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										optional
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Protection or hexproof grant" 
-									"Static Conditional" 
-									"Static Grants abilities" 
-									"Static Mana or lands" 
-									"Static Tribal lord" 
-									"Static Permission" 
+									"Static Protection or hexproof grant" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Permission" {pattern 1}
 				optional
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
-									"Cost Sacrifice as a cost" 
-									"Cost Exile as a cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Exile as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..2]
-									"Activated Add mana" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Grant abilities" 
-									"Activated Pump" 
+									"Activated Add mana" {pattern 1}
+									"Activated Grant abilities" {pattern 1}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Choose" 
-									"Activated Deal damage" 
+									"Activated Choose" {pattern 1}
+									"Activated Deal damage" {pattern 1}
 										optional
 											Integer "Activated Deal damage Value" 
-									"Activated Draw" 
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
-									"Activated Cast or play" 
-									"Activated Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Activated Cast or play" {pattern 1}
+									"Activated Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										mandatory
 											Integer "Activated Discard Value" 
-									"Activated Exile" 
-									"Activated Gain life" 
+									"Activated Exile" {pattern 1}
+									"Activated Gain life" {pattern 1}
 										mandatory
 											Integer "Activated Gain life Value" 
-									"Activated Monstrosity" {rule '701.37', doc '"Monstrosity N" means "If this permanent isnt monstrous, put N +1/+1 counters on it and it becomes monstrous."'}
+									"Activated Monstrosity" {pattern 1, rule '701.37', doc '"Monstrosity N" means "If this permanent isnt monstrous, put N +1/+1 counters on it and it becomes monstrous."'}
 										mandatory
 											Integer "Activated Monstrosity Value" 
-									"Activated Other effect" 
-									"Activated Restrict" 
-									"Activated Tap" 
-									"Activated Untap" 
-									"Activated Vote or coin flip" 
+									"Activated Other effect" {pattern 1}
+									"Activated Restrict" {pattern 1}
+									"Activated Tap" {pattern 1}
+									"Activated Untap" {pattern 1}
+									"Activated Vote or coin flip" {pattern 1}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Activated Abilities Count" => (("Activated Abilities Count" >= 1) & ("Activated Abilities Count" <= 1))
@@ -82,3 +80,5 @@ constraints
 	"Static Abilities Count" => (("Static Abilities Count" >= 3) & ("Static Abilities Count" <= 4))
 	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -4) & ("Static Modifies power and toughness Power Modifier" <= 5))
 	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -4) & ("Static Modifies power and toughness Toughness Modifier" <= 5))
+	sum(pattern, "Text Rules") <= 8
+	("Activated Abilities Count" + "Static Abilities Count") <= 4

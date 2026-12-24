@@ -87,6 +87,48 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Plane"
+                ]
+              ],
+              "layout": [
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Plane"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Plane"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Plane"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Plane"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Plane"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -352,6 +394,58 @@
       "child_points": [
         {
           "category": "functional",
+          "missing_observations": 37,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 40,
+          "variants": [
+            {
+              "examples": [
+                "Krosa",
+                "Llanowar"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Krosa",
+                "Shiv"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Krosa"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -374,7 +468,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 40,
@@ -425,24 +519,9 @@
                 },
                 {
                   "examples": [
-                    "Panopticon",
-                    "Sea of Sand"
-                  ],
-                  "name": "Draws a card",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Panopticon"
                   ],
                   "name": "Beginning of draw step",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "The Dark Barony"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -457,6 +536,20 @@
                     "Agyrem"
                   ],
                   "name": "Dies",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sea of Sand"
+                  ],
+                  "name": "Draws a card",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "The Dark Barony"
+                  ],
+                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -488,7 +581,7 @@
                     "The Great Forest"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 7
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -719,14 +812,6 @@
                 },
                 {
                   "examples": [
-                    "Eloren Wilds",
-                    "Izzet Steam Maze"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Glimmervoid Basin",
                     "Izzet Steam Maze"
                   ],
@@ -907,6 +992,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Izzet Steam Maze"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Cliffside Market"
                   ],
@@ -918,13 +1031,6 @@
                     "Immersturm"
                   ],
                   "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Cliffside Market"
-                  ],
-                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
@@ -1202,7 +1308,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 2,
@@ -1219,13 +1325,6 @@
                     "The Eon Fog"
                   ],
                   "name": "Skip",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Stronghold Furnace"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -1244,6 +1343,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 40
     }
   ]

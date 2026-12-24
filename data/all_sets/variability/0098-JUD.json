@@ -179,6 +179,211 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1314,7 +1519,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 96,
+          "missing_observations": 91,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1326,19 +1531,10 @@
           "total_observations": 143,
           "variants": [
             {
-              "examples": [
-                "Battlewise Aven",
-                "Commander Eesha",
-                "Glory"
-              ],
-              "name": "Flying",
-              "occurrences": 14
-            },
-            {
               "child_points": [
                 {
                   "category": "functional",
-                  "missing_observations": 1,
+                  "missing_observations": 4,
                   "name": "mana_value",
                   "source_attributes": [
                     "text"
@@ -1347,7 +1543,7 @@
                     "numeric_maximum": 12,
                     "numeric_minimum": 1
                   },
-                  "total_observations": 10,
+                  "total_observations": 15,
                   "variants": [
                     {
                       "name": "1",
@@ -1355,7 +1551,7 @@
                     },
                     {
                       "name": "2",
-                      "occurrences": 2
+                      "occurrences": 4
                     },
                     {
                       "name": "7",
@@ -1369,12 +1565,21 @@
                 }
               ],
               "examples": [
-                "Ray of Revelation",
-                "Defy Gravity",
-                "Flaring Pain"
+                "Battle Screech",
+                "Prismatic Strands",
+                "Ray of Revelation"
               ],
               "name": "Flashback",
-              "occurrences": 10
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Battlewise Aven",
+                "Commander Eesha",
+                "Glory"
+              ],
+              "name": "Flying",
+              "occurrences": 14
             },
             {
               "examples": [
@@ -1482,6 +1687,64 @@
         },
         {
           "category": "functional",
+          "missing_observations": 119,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 143,
+          "variants": [
+            {
+              "examples": [
+                "Ray of Revelation",
+                "Anurid Swarmsnapper",
+                "Canopy Claws"
+              ],
+              "name": "Green",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Glory",
+                "Nomad Mythmaker",
+                "Spirit Cairn"
+              ],
+              "name": "White",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Firecat Blitz",
+                "Flaring Pain",
+                "Fledgling Dragon"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Defy Gravity",
+                "Flash of Insight",
+                "Telekinetic Bonds"
+              ],
+              "name": "Blue",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Balthor the Defiled"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1547,26 +1810,19 @@
                 },
                 {
                   "examples": [
-                    "Guiltfeeder",
-                    "Treacherous Vampire"
-                  ],
-                  "name": "Attacks",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Mist of Stagnation",
-                    "Web of Inertia"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
+                    "Soulcatchers' Aerie",
                     "Infectious Rage",
                     "Elephant Guide"
                   ],
                   "name": "Dies",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Guiltfeeder",
+                    "Treacherous Vampire"
+                  ],
+                  "name": "Attacks",
                   "occurrences": 2
                 },
                 {
@@ -1593,13 +1849,6 @@
                 },
                 {
                   "examples": [
-                    "Soulcatchers' Aerie"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Planar Chaos"
                   ],
                   "name": "Casts a spell",
@@ -1610,13 +1859,6 @@
                     "Phantom Nishoba"
                   ],
                   "name": "Deals damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Soulcatchers' Aerie"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -1747,15 +1989,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Scalpelexis",
-                    "Erhnam Djinn",
-                    "Phantom Nishoba"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1811,6 +2044,14 @@
                     "Spellgorger Barbarian"
                   ],
                   "name": "Draw",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Scalpelexis",
+                    "Erhnam Djinn"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -1994,7 +2235,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 37
+              "total_observations": 34
             },
             {
               "category": "functional",
@@ -2007,7 +2248,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 37,
+              "total_observations": 34,
               "variants": [
                 {
                   "examples": [
@@ -2016,7 +2257,7 @@
                     "Selfless Exorcist"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 17
+                  "occurrences": 15
                 },
                 {
                   "child_points": [
@@ -2031,11 +2272,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 10,
+                      "total_observations": 9,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 5
+                          "occurrences": 4
                         },
                         {
                           "name": "2",
@@ -2054,7 +2295,7 @@
                     "Mirror Wall"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 10
+                  "occurrences": 9
                 },
                 {
                   "examples": [
@@ -2073,15 +2314,6 @@
                   ],
                   "name": "Discard as a cost",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Vigilant Sentry",
-                    "Fledgling Dragon",
-                    "Riftstone Portal"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2117,7 +2349,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 37,
+              "total_observations": 34,
               "variants": [
                 {
                   "examples": [
@@ -2141,7 +2373,7 @@
                         "numeric_maximum": 5,
                         "numeric_minimum": -2
                       },
-                      "total_observations": 8,
+                      "total_observations": 6,
                       "variants": [
                         {
                           "name": "-2",
@@ -2149,7 +2381,7 @@
                         },
                         {
                           "name": "1",
-                          "occurrences": 2
+                          "occurrences": 1
                         },
                         {
                           "name": "2",
@@ -2157,7 +2389,7 @@
                         },
                         {
                           "name": "3",
-                          "occurrences": 2
+                          "occurrences": 1
                         },
                         {
                           "name": "5",
@@ -2176,11 +2408,11 @@
                         "numeric_maximum": 5,
                         "numeric_minimum": 0
                       },
-                      "total_observations": 8,
+                      "total_observations": 6,
                       "variants": [
                         {
                           "name": "0",
-                          "occurrences": 4
+                          "occurrences": 3
                         },
                         {
                           "name": "2",
@@ -2188,7 +2420,7 @@
                         },
                         {
                           "name": "3",
-                          "occurrences": 2
+                          "occurrences": 1
                         },
                         {
                           "name": "5",
@@ -2198,12 +2430,21 @@
                     }
                   ],
                   "examples": [
-                    "Vigilant Sentry",
                     "Cabal Trainee",
-                    "Barbarian Bully"
+                    "Barbarian Bully",
+                    "Dwarven Bloodboiler"
                   ],
                   "name": "Pump",
-                  "occurrences": 8
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Pulsemage Advocate",
+                    "Shieldmage Advocate",
+                    "Spurnmage Advocate"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2218,11 +2459,11 @@
                         "numeric_maximum": 4,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 6,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 2
+                          "occurrences": 1
                         },
                         {
                           "name": "2",
@@ -2237,29 +2478,11 @@
                   ],
                   "examples": [
                     "Selfless Exorcist",
-                    "Arcane Teachings",
-                    "Barbarian Bully"
+                    "Barbarian Bully",
+                    "Dwarven Driller"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Pulsemage Advocate",
-                    "Shieldmage Advocate",
-                    "Spurnmage Advocate"
-                  ],
-                  "name": "Return from graveyard",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Glory",
-                    "Barbarian Bully",
-                    "Battlefield Scrounger"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -2442,7 +2665,7 @@
               ]
             }
           ],
-          "missing_observations": 106,
+          "missing_observations": 109,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2463,7 +2686,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 31
+              "total_observations": 30
             },
             {
               "category": "functional",
@@ -2476,17 +2699,8 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 31,
+              "total_observations": 30,
               "variants": [
-                {
-                  "examples": [
-                    "Battlewise Aven",
-                    "Cagemail",
-                    "Silver Seraph"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 23
-                },
                 {
                   "examples": [
                     "Battlewise Aven",
@@ -2494,7 +2708,7 @@
                     "Valor"
                   ],
                   "name": "Conditional",
-                  "occurrences": 12
+                  "occurrences": 16
                 },
                 {
                   "child_points": [
@@ -2509,7 +2723,7 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 12,
+                      "total_observations": 15,
                       "variants": [
                         {
                           "name": "1",
@@ -2517,11 +2731,11 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 6
+                          "occurrences": 7
                         },
                         {
                           "name": "3",
-                          "occurrences": 1
+                          "occurrences": 3
                         }
                       ]
                     },
@@ -2536,7 +2750,7 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": -1
                       },
-                      "total_observations": 12,
+                      "total_observations": 15,
                       "variants": [
                         {
                           "name": "-1",
@@ -2548,11 +2762,11 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 5
+                          "occurrences": 6
                         },
                         {
                           "name": "3",
-                          "occurrences": 1
+                          "occurrences": 3
                         }
                       ]
                     }
@@ -2563,6 +2777,15 @@
                     "Silver Seraph"
                   ],
                   "name": "Modifies power and toughness",
+                  "occurrences": 15
+                },
+                {
+                  "examples": [
+                    "Silver Seraph",
+                    "Soulcatchers' Aerie",
+                    "Valor"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 12
                 },
                 {
@@ -2576,30 +2799,12 @@
                 },
                 {
                   "examples": [
-                    "Silver Seraph",
-                    "Valor",
-                    "Wonder"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
                     "Cagemail",
                     "Unquestioned Authority",
                     "Lost in Thought"
                   ],
                   "name": "Aura or equipment bonus",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Phantom Flock",
-                    "Phantom Nomad",
-                    "Phantom Centaur"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 6
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -2628,15 +2833,22 @@
                 },
                 {
                   "examples": [
-                    "Mist of Stagnation"
+                    "Riftstone Portal"
                   ],
-                  "name": "Optional untap",
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Seedtime"
+                  ],
+                  "name": "Play restriction",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 112,
+          "missing_observations": 113,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2667,11 +2879,20 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 9,
               "variants": [
+                {
+                  "examples": [
+                    "Phantom Flock",
+                    "Phantom Nomad",
+                    "Solitary Confinement"
+                  ],
+                  "name": "Prevention",
+                  "occurrences": 7
+                },
                 {
                   "child_points": [
                     {
@@ -2728,21 +2949,7 @@
                   "examples": [
                     "Solitary Confinement"
                   ],
-                  "name": "Prevention",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Solitary Confinement"
-                  ],
                   "name": "Skip",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Solitary Confinement"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2779,7 +2986,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 48,
@@ -2791,7 +2998,7 @@
                     "Cunning Wish"
                   ],
                   "name": "Exile",
-                  "occurrences": 12
+                  "occurrences": 11
                 },
                 {
                   "child_points": [
@@ -3026,29 +3233,11 @@
                 },
                 {
                   "examples": [
-                    "Laquatus's Disdain",
-                    "Shaman's Trance",
-                    "Seedtime"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Aven Warcraft",
                     "Guided Strike",
                     "Defy Gravity"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Battle Screech",
-                    "Prismatic Strands",
-                    "Canopy Claws"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 3
                 },
                 {
@@ -3140,26 +3329,10 @@
                 },
                 {
                   "examples": [
-                    "Spelljack",
-                    "Shaman's Trance"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Prismatic Strands",
                     "Serene Sunset"
                   ],
                   "name": "Prevent damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Cabal Therapy",
-                    "Firecat Blitz"
-                  ],
-                  "name": "Sacrifice",
                   "occurrences": 2
                 },
                 {
@@ -3213,6 +3386,13 @@
                 },
                 {
                   "examples": [
+                    "Canopy Claws"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Flash of Insight"
                   ],
                   "name": "Put onto battlefield or library",
@@ -3262,6 +3442,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 143
     },
     {

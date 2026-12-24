@@ -22,25 +22,27 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[3]
-									"Trigger Chaos or planar event" 
-									"Trigger Dice or coin" 
-									"Trigger Dies" 
+									"Trigger Chaos or planar event" {pattern 1}
+									"Trigger Dice or coin" {pattern 1}
+									"Trigger Dies" {pattern 1}
 							"Triggered Effect" {abstract}
 								[3]
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Affects other permanents" 
-									"Static Grants abilities" 
+									"Static Affects other permanents" {pattern 1}
+									"Static Grants abilities" {pattern 1}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 2) & ("Triggered Abilities Count" <= 2))
 	"Triggered Draw Value" => (("Triggered Draw Value" >= 1) & ("Triggered Draw Value" <= 1))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	sum(pattern, "Text Rules") <= 8
+	("Triggered Abilities Count" + "Static Abilities Count") <= 3

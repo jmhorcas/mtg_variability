@@ -37,6 +37,14 @@ class VariationStatistics:
     half_values: bool | None = None
     """True when values such as 2.5 are observed. The numeric bounds then
     refer to the integer part and Phase 3 adds an optional "half" feature."""
+    maximum_abilities: int | None = None
+    """Rules text only: most abilities (keywords included) seen on one card."""
+    maximum_patterns: int | None = None
+    """Rules text only: most keywords and ability patterns seen on one card."""
+    combinations: tuple[tuple[str, ...], ...] = ()
+    """Card types only: every set of card types seen together on one card."""
+    characteristics: Mapping[str, tuple[tuple[str, ...], ...]] = field(default_factory=dict)
+    """Card types only: characteristic -> the combinations with some card that has it."""
 
     def __post_init__(self) -> None:
         """Validate and normalize statistical information."""

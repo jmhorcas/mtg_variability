@@ -161,6 +161,159 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -733,6 +886,51 @@
         },
         {
           "category": "functional",
+          "missing_observations": 4,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Noble Hierarch",
+                "Karmic Guide",
+                "Karakas"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Noble Hierarch"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Noble Hierarch"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Sneak Attack"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -949,13 +1147,6 @@
                 },
                 {
                   "examples": [
-                    "Xiahou Dun, the One-Eyed"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Sneak Attack"
                   ],
                   "name": "Grant abilities",
@@ -1016,18 +1207,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 5
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 4
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Sword of Light and Shadow"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Sword of Light and Shadow"
@@ -1158,6 +1342,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 9
+      },
       "total_observations": 8
     }
   ]

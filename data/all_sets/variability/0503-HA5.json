@@ -179,6 +179,210 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -979,6 +1183,29 @@
         },
         {
           "category": "functional",
+          "missing_observations": 23,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 25,
+          "variants": [
+            {
+              "examples": [
+                "Ray of Revelation",
+                "Ancient Grudge"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1001,7 +1228,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
@@ -1032,21 +1259,7 @@
                   "examples": [
                     "Ichor Wellspring"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ichor Wellspring"
-                  ],
                   "name": "Dies",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ichor Wellspring"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -1366,7 +1579,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 5
+              "total_observations": 6
             },
             {
               "category": "functional",
@@ -1376,20 +1589,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 5,
+              "total_observations": 6,
               "variants": [
-                {
-                  "examples": [
-                    "Court Homunculus",
-                    "Elesh Norn, Grand Cenobite",
-                    "Urabrask the Hidden"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 3
-                },
                 {
                   "child_points": [
                     {
@@ -1450,11 +1654,10 @@
                 {
                   "examples": [
                     "Elesh Norn, Grand Cenobite",
-                    "Intangible Virtue",
                     "Urabrask the Hidden"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 3
+                  "name": "Affects other permanents",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1463,6 +1666,13 @@
                   ],
                   "name": "Grants abilities",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Trash for Treasure"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1481,7 +1691,7 @@
               ]
             }
           ],
-          "missing_observations": 20,
+          "missing_observations": 19,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1545,7 +1755,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 13
@@ -1558,7 +1768,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 7,
                 "minimum_cardinality": 1
               },
               "total_observations": 13,
@@ -1575,17 +1785,196 @@
                 {
                   "examples": [
                     "Ray of Revelation",
-                    "Ancient Grudge"
+                    "Ancient Grudge",
+                    "Silumgar's Command"
                   ],
                   "name": "Destroy",
-                  "occurrences": 2
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Stifle",
+                    "Ojutai's Command",
+                    "Silumgar's Command"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
                     "Dragonstorm",
-                    "Into the North"
+                    "Into the North",
+                    "Atarka's Command"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Trash for Treasure",
+                    "Ojutai's Command",
+                    "Kolaghan's Command"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Kolaghan's Command",
+                    "Atarka's Command"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Reverse Engineer",
+                    "Ojutai's Command"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 4
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ojutai's Command",
+                    "Atarka's Command"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Silumgar's Command",
+                    "Atarka's Command"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Silumgar's Command",
+                    "Kolaghan's Command"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -1605,17 +1994,52 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Trash for Treasure"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Cast",
+                  "examples": [
+                    "Kolaghan's Command"
+                  ],
+                  "name": "Discard",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Stifle"
+                    "Dromoka's Command"
                   ],
-                  "name": "Counter",
+                  "name": "Fight",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Atarka's Command"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Dromoka's Command"
+                  ],
+                  "name": "Prevent damage",
                   "occurrences": 1
                 },
                 {
@@ -1628,29 +2052,29 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
                       },
                       "total_observations": 1,
                       "variants": [
                         {
-                          "name": "3",
+                          "name": "1",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Reverse Engineer"
+                    "Dromoka's Command"
                   ],
-                  "name": "Draw",
+                  "name": "Put counters",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Trash for Treasure"
+                    "Atarka's Command"
                   ],
-                  "name": "Return from graveyard",
+                  "name": "Restrict",
                   "occurrences": 1
                 },
                 {
@@ -1662,7 +2086,7 @@
                 },
                 {
                   "examples": [
-                    "Trash for Treasure"
+                    "Dromoka's Command"
                   ],
                   "name": "Sacrifice",
                   "occurrences": 1
@@ -1683,6 +2107,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 25
     },
     {

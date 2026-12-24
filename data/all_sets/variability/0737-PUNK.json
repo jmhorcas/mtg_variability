@@ -179,6 +179,115 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Planeswalker"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1027,6 +1136,43 @@
         },
         {
           "category": "functional",
+          "missing_observations": 18,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 2
+          },
+          "total_observations": 20,
+          "variants": [
+            {
+              "examples": [
+                "Xantcha, Contains Multitudes",
+                "Segante, Doing Crimes"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Segante, Doing Crimes"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Xantcha, Contains Multitudes"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1049,7 +1195,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 12,
@@ -1092,25 +1238,9 @@
                 },
                 {
                   "examples": [
-                    "Alena, Frontline Rush",
-                    "Halana, Covering Fire",
-                    "Felothar, Rights and Wrongs"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Yuma, Plant Parent"
                   ],
                   "name": "Counter is placed",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Yuma, Plant Parent"
-                  ],
-                  "name": "Counters change",
                   "occurrences": 1
                 },
                 {
@@ -1401,9 +1531,9 @@
                 },
                 {
                   "examples": [
-                    "Felothar, Rights and Wrongs"
+                    "Zinnia, Born for the Stage"
                   ],
-                  "name": "Vote",
+                  "name": "Untap",
                   "occurrences": 1
                 },
                 {
@@ -1514,7 +1644,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 7,
-                "minimum_cardinality": 2
+                "minimum_cardinality": 1
               },
               "total_observations": 10,
               "variants": [
@@ -1553,15 +1683,6 @@
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Chandra, Pride of Avishkar",
-                    "Xantcha, Contains Multitudes",
-                    "Ral, Smitten with Order"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1597,11 +1718,11 @@
                 },
                 {
                   "examples": [
-                    "Niko, Spark of Victory",
-                    "Segante, Doing Crimes",
-                    "Rocco, Snack Supplier"
+                    "Chandra, Pride of Avishkar",
+                    "Xantcha, Contains Multitudes",
+                    "Ral, Smitten with Order"
                   ],
-                  "name": "Activate",
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -1737,13 +1858,6 @@
                   "examples": [
                     "Chandra, Pride of Avishkar"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Chandra, Pride of Avishkar"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -1759,13 +1873,6 @@
                     "Huatli, Inventor's Inspiration"
                   ],
                   "name": "Copy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ral, Smitten with Order"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -1936,6 +2043,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 9
+      },
       "total_observations": 20
     }
   ]

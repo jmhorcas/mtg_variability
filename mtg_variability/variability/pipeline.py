@@ -4,6 +4,7 @@
 from pathlib import Path
 from typing import Mapping
 
+from mtg_variability.variability.characteristics import add_characteristics
 from mtg_variability.variability.extractors.registry import ExtractorRegistry
 from mtg_variability.variability.models import VariabilitySpecification
 from mtg_variability.variability.protocols import (
@@ -58,6 +59,7 @@ class VariabilityPipeline:
             for extractor in self._registry
             for variation_point in extractor.extract(records)
         )
+        variation_points = add_characteristics(variation_points, records, self._registry)
 
         specification = VariabilitySpecification(
             expansion_code=expansion_code,

@@ -64,6 +64,16 @@ def test_adventure_uses_the_creature_as_front_face():
     assert row["cmc"] == "3.0" and "Damage can't be prevented" in row["text"]
 
 
+def test_faces_are_separated_and_keep_their_position():
+    def card(layout, *texts):
+        return card_to_attributes({**F.DELVER, "layout": layout, "card_faces": [{"oracle_text": t} for t in texts]})["text"]
+
+    assert card("adventure", "Flying", "Draw a card.") == "Flying\n//\nDraw a card."
+    assert card("transform", "", "Flying") == "\n//\nFlying"
+    assert card("transform", "", "") == ""
+    assert card("reversible_card", "Flying", "Flying") == "Flying"      # one card, printed twice
+
+
 def test_planeswalker_loyalty_vanguard_modifiers_and_half_mana():
     assert card_to_attributes(F.JACE)["loyalty"] == "3"
     vanguard = card_to_attributes(F.VANGUARD)

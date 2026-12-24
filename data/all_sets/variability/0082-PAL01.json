@@ -166,6 +166,112 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -599,18 +705,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Gaea's Blessing"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Gaea's Blessing"
@@ -671,7 +770,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 1
+              "total_observations": 2
             },
             {
               "category": "functional",
@@ -681,16 +780,16 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
-                "minimum_cardinality": 3
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
               },
-              "total_observations": 1,
+              "total_observations": 2,
               "variants": [
                 {
                   "examples": [
-                    "Empyrial Armor"
+                    "Fling"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Alternative or additional cost",
                   "occurrences": 1
                 },
                 {
@@ -750,7 +849,7 @@
               ]
             }
           ],
-          "missing_observations": 11,
+          "missing_observations": 10,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -781,7 +880,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
@@ -817,21 +916,6 @@
                 },
                 {
                   "examples": [
-                    "Fling",
-                    "Diabolic Edict"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Fling"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Dismiss"
                   ],
                   "name": "Counter",
@@ -849,6 +933,13 @@
                     "Creeping Mold"
                   ],
                   "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Diabolic Edict"
+                  ],
+                  "name": "Sacrifice",
                   "occurrences": 1
                 },
                 {
@@ -874,6 +965,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 12
     }
   ]

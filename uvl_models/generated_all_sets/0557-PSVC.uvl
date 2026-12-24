@@ -29,24 +29,24 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Rebound {rule '702.88', doc 'Rebound appears on some instants and sorceries. It represents a static ability that functions while the spell is on the stack and may create a delayed triggered ability. "Rebound" means "If this spell was cast from your hand, instead of putting it into your graveyard as it resolves, exile it and, at the beginning of your next upkeep, you may cast this card from exile without paying its mana cost."'}
+							Rebound {pattern 1, rule '702.88', doc 'Rebound appears on some instants and sorceries. It represents a static ability that functions while the spell is on the stack and may create a delayed triggered ability. "Rebound" means "If this spell was cast from your hand, instead of putting it into your graveyard as it resolves, exile it and, at the beginning of your next upkeep, you may cast this card from exile without paying its mana cost."'}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Add mana" 
+									"Activated Add mana" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[1..2]
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Spell Exile" 
-									"Spell Lose life" 
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Exile" {pattern 1}
+									"Spell Lose life" {pattern 1}
 										mandatory
 											Integer "Spell Lose life Value" 
 constraints
@@ -62,5 +62,17 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
+	sum(pattern, "Text Rules") <= 2
+	(("Activated Abilities Count" + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Artifact => ! Instant
+	"Activated Abilities" => Artifact
+	"Color Identity" => Instant
+	Colors => Instant
+	"Keyword Abilities" => Instant
+	"Spell Abilities" => Instant

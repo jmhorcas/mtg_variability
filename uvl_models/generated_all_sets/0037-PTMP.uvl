@@ -40,10 +40,10 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Plays a land" 
+									"Trigger Plays a land" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
 constraints
@@ -61,4 +61,8 @@ constraints
 	PowerToughness => Creature
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	"Triggered Abilities Count" <= 1

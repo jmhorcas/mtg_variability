@@ -89,6 +89,91 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -428,14 +513,14 @@
                   "examples": [
                     "Thing in the Ice // Awoken Horror"
                   ],
-                  "name": "Other effect",
+                  "name": "Put counters",
                   "occurrences": 1
                 },
                 {
                   "examples": [
                     "Thing in the Ice // Awoken Horror"
                   ],
-                  "name": "Put counters",
+                  "name": "Return to hand",
                   "occurrences": 1
                 },
                 {
@@ -450,6 +535,73 @@
           ],
           "missing_observations": 1,
           "name": "triggered_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 3
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Mystical Dispute"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 2,
+          "name": "static_abilities",
           "source_attributes": [
             "text"
           ],
@@ -533,8 +685,8 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
-                "numeric_minimum": 2
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
               },
               "total_observations": 1
             },
@@ -546,18 +698,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Mystical Dispute"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Mystical Dispute"
@@ -581,6 +726,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 3
     },
     {

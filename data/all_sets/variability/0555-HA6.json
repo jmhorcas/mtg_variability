@@ -173,6 +173,246 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Artifact",
+                "Land"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Creature",
+                "Enchantment"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -909,6 +1149,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 9,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 2
+          },
+          "total_observations": 20,
+          "variants": [
+            {
+              "examples": [
+                "Go-Shintai of Life's Origin",
+                "Darkmoss Bridge",
+                "Drossforge Bridge"
+              ],
+              "name": "Black",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Go-Shintai of Life's Origin",
+                "Mistvault Bridge",
+                "Razortide Bridge"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Go-Shintai of Life's Origin",
+                "Darkmoss Bridge",
+                "Slagwoods Bridge"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Go-Shintai of Life's Origin",
+                "Drossforge Bridge",
+                "Rustvale Bridge"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Go-Shintai of Life's Origin",
+                "Goldmire Bridge",
+                "Razortide Bridge"
+              ],
+              "name": "White",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -966,13 +1266,6 @@
                 },
                 {
                   "examples": [
-                    "Chalice of the Void"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Go-Shintai of Life's Origin"
                   ],
                   "name": "Enters the battlefield",
@@ -988,7 +1281,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -1041,13 +1334,6 @@
                     "Laelia, the Blade Reforged"
                   ],
                   "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Laelia, the Blade Reforged"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1266,7 +1552,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1338,13 +1624,6 @@
                     "Night of Souls' Betrayal"
                   ],
                   "name": "Modifies power and toughness",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Avacyn, Angel of Hope"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -1492,6 +1771,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 20
     },
     {

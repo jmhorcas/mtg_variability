@@ -179,6 +179,157 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1084,6 +1235,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 26,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 43,
+          "variants": [
+            {
+              "examples": [
+                "Soulfire Grand Master",
+                "Shu Yun, the Silent Tempest",
+                "Brutal Hordechief"
+              ],
+              "name": "Red",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Daghatar the Adamant",
+                "Torrent Elemental",
+                "Mardu Shadowspear"
+              ],
+              "name": "Black",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Mastery of the Unseen",
+                "Shu Yun, the Silent Tempest",
+                "Brutal Hordechief"
+              ],
+              "name": "White",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Soulfire Grand Master",
+                "Tasigur, the Golden Fang",
+                "Shaman of the Great Hunt"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Daghatar the Adamant",
+                "Torrent Elemental",
+                "Tasigur, the Golden Fang"
+              ],
+              "name": "Green",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1144,14 +1355,6 @@
                     "Yasova Dragonclaw"
                   ],
                   "name": "Beginning of combat",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Flamewake Phoenix",
-                    "Yasova Dragonclaw"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 2
                 },
                 {
@@ -1234,15 +1437,6 @@
                   ],
                   "name": "Bolster",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Shu Yun, the Silent Tempest",
-                    "Atarka, World Render",
-                    "Atarka, World Render"
-                  ],
-                  "name": "Double",
-                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1615,23 +1809,17 @@
               "variants": [
                 {
                   "examples": [
-                    "Torrent Elemental"
+                    "Daghatar the Adamant",
+                    "Soulfire Grand Master"
                   ],
-                  "name": "Activate",
-                  "occurrences": 1
+                  "name": "Other effect",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
                     "Warden of the First Tree"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Soulfire Grand Master"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1709,13 +1897,6 @@
                     "Tasigur, the Golden Fang"
                   ],
                   "name": "Mill",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Daghatar the Adamant"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1801,19 +1982,25 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
               },
               "total_observations": 4,
               "variants": [
                 {
                   "examples": [
                     "Soulfire Grand Master",
-                    "Jeskai Infiltrator",
-                    "Flamewake Phoenix"
+                    "Soulflayer"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Soulfire Grand Master"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 3
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1833,13 +2020,6 @@
                   "examples": [
                     "Soulflayer"
                   ],
-                  "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Soulflayer"
-                  ],
                   "name": "Protection or hexproof grant",
                   "occurrences": 1
                 },
@@ -1848,13 +2028,6 @@
                     "Jeskai Infiltrator"
                   ],
                   "name": "Restriction",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Soulfire Grand Master"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -1959,7 +2132,7 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 1
+                "minimum_cardinality": 2
               },
               "total_observations": 9,
               "variants": [
@@ -2085,6 +2258,13 @@
                 },
                 {
                   "examples": [
+                    "Crux of Fate"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Rally the Ancestors"
                   ],
                   "name": "Exile",
@@ -2127,6 +2307,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 43
     },
     {

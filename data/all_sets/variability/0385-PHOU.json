@@ -188,6 +188,255 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1425,6 +1674,64 @@
         },
         {
           "category": "functional",
+          "missing_observations": 49,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 62,
+          "variants": [
+            {
+              "examples": [
+                "Champion of Wits",
+                "Nimble Obstructionist",
+                "The Locust God"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Earthshaker Khenra",
+                "Neheb, the Eternal",
+                "The Locust God"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Adorned Pouncer",
+                "Adorned Pouncer",
+                "Angel of Condemnation"
+              ],
+              "name": "White",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Dreamstealer",
+                "The Scarab God",
+                "The Scorpion God"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Resilient Khenra"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1513,14 +1820,6 @@
                 },
                 {
                   "examples": [
-                    "Imminent Doom",
-                    "The Scorpion God"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Ammit Eternal",
                     "Dreamstealer"
                   ],
@@ -1532,13 +1831,6 @@
                     "Neheb, the Eternal"
                   ],
                   "name": "Beginning of main phase",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "God-Pharaoh's Gift"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 1
                 },
                 {
@@ -1617,14 +1909,6 @@
                   ],
                   "name": "Return to hand",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Wildfire Eternal",
-                    "Wildfire Eternal"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1785,13 +2069,6 @@
                     "Nimble Obstructionist"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Majestic Myriarch"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2018,7 +2295,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -2092,14 +2369,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Nicol Bolas, God-Pharaoh",
-                    "Nicol Bolas, God-Pharaoh"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2191,13 +2460,6 @@
                     "The Locust God"
                   ],
                   "name": "Discard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Samut, the Tested"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2301,7 +2563,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 13
+              "total_observations": 14
             },
             {
               "category": "functional",
@@ -2311,19 +2573,44 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 13,
+              "total_observations": 14,
               "variants": [
                 {
-                  "examples": [
-                    "Overwhelming Splendor",
-                    "Solemnity",
-                    "Pride Sovereign"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 5
+                  "examples": [
+                    "Hour of Revelation",
+                    "Hour of Revelation",
+                    "Unesh, Criosphinx Sovereign"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2349,35 +2636,6 @@
                     "Majestic Myriarch"
                   ],
                   "name": "Characteristic-defining",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "mana_value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Unesh, Criosphinx Sovereign",
-                    "Hollow One"
-                  ],
-                  "name": "Cost modification",
                   "occurrences": 2
                 },
                 {
@@ -2438,6 +2696,13 @@
                 },
                 {
                   "examples": [
+                    "Solemnity"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Overwhelming Splendor"
                   ],
                   "name": "Aura or equipment bonus",
@@ -2459,13 +2724,6 @@
                 },
                 {
                   "examples": [
-                    "Djeru, With Eyes Open"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Crested Sunmare"
                   ],
                   "name": "Tribal lord",
@@ -2474,7 +2732,7 @@
               ]
             }
           ],
-          "missing_observations": 49,
+          "missing_observations": 48,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2495,7 +2753,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 2
+              "total_observations": 3
             },
             {
               "category": "functional",
@@ -2505,10 +2763,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
-              "total_observations": 2,
+              "total_observations": 3,
               "variants": [
                 {
                   "child_points": [
@@ -2547,15 +2805,15 @@
                 },
                 {
                   "examples": [
-                    "Abandoned Sarcophagus"
+                    "Djeru, With Eyes Open"
                   ],
-                  "name": "Would event",
+                  "name": "Prevention",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 60,
+          "missing_observations": 59,
           "name": "replacement_effects",
           "source_attributes": [
             "text"
@@ -2586,7 +2844,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 20,
@@ -2608,6 +2866,49 @@
                   ],
                   "name": "Untap",
                   "occurrences": 5
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Abrade",
+                    "Hour of Devastation",
+                    "Refuse // Cooperate"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Hour of Revelation",
+                    "Hour of Revelation",
+                    "Bontu's Last Reckoning"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2649,15 +2950,6 @@
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Hour of Revelation",
-                    "Hour of Revelation",
-                    "Hazoret's Undying Fury"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2689,54 +2981,6 @@
                     "Rhonas's Last Stand"
                   ],
                   "name": "Create",
-                  "occurrences": 3
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 5
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Hour of Devastation",
-                    "Refuse // Cooperate",
-                    "Driven // Despair"
-                  ],
-                  "name": "Deal damage",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Hour of Revelation",
-                    "Hour of Revelation",
-                    "Bontu's Last Reckoning"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Kefnet's Last Word",
-                    "Uncage the Menagerie",
-                    "Driven // Despair"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -2800,6 +3044,14 @@
                     "Driven // Despair"
                   ],
                   "name": "Draw",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Uncage the Menagerie",
+                    "Driven // Despair"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -2955,6 +3207,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 62
     },
     {

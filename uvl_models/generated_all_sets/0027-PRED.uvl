@@ -37,24 +37,27 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						[2]
-							Banding {rule '702.22', doc 'Banding is a static ability that modifies the rules for combat.'}
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Banding {pattern 1, rule '702.22', doc 'Banding is a static ability that modifies the rules for combat.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								[3]
-									"Activated Grant abilities" 
-									"Activated Pump" 
+									"Activated Grant abilities" {pattern 1}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Sacrifice" {rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
+									"Activated Sacrifice" {pattern 1, rule '701.21', doc 'To sacrifice a permanent, its controller moves it from the battlefield directly to its owners graveyard. A player cant sacrifice something that isnt a permanent, or something thats a permanent they dont control. Sacrificing a permanent doesnt destroy it, so regeneration or other effects that replace destruction cant affect this action.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 2) & ("Generic Mana" <= 2))
 	"Red Mana" => (("Red Mana" >= 2) & ("Red Mana" <= 2))
@@ -71,5 +74,10 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | "Text Symbol Red") | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	("Activated Abilities Count" + sum(pattern, "Keyword Abilities")) <= 3

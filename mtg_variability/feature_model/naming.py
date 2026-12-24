@@ -104,6 +104,7 @@ TEXT_EFFECT_PREFIX = {
     "static_pattern": "Static",
     "replacement_pattern": "Replacement",
     "spell_effect": "Spell",
+    "mana_symbols": "Text Symbol",
 }
 
 TEXT_GROUPS_ABSTRACT = True

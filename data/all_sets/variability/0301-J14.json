@@ -187,6 +187,153 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -868,6 +1015,50 @@
         },
         {
           "category": "functional",
+          "missing_observations": 12,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 2
+          },
+          "total_observations": 14,
+          "variants": [
+            {
+              "examples": [
+                "Riku of Two Reflections",
+                "Hanna, Ship's Navigator"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Riku of Two Reflections"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Riku of Two Reflections"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Hanna, Ship's Navigator"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -890,7 +1081,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -900,13 +1091,6 @@
                     "Nekusar, the Mindrazer"
                   ],
                   "name": "Beginning of draw step",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Nekusar, the Mindrazer"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 1
                 },
                 {
@@ -1325,7 +1509,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 3
+              "total_observations": 4
             },
             {
               "category": "functional",
@@ -1335,20 +1519,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 3
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 2
               },
-              "total_observations": 3,
+              "total_observations": 4,
               "variants": [
-                {
-                  "examples": [
-                    "Karador, Ghost Chieftain",
-                    "Sword of Feast and Famine",
-                    "Elesh Norn, Grand Cenobite"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 3
-                },
                 {
                   "child_points": [
                     {
@@ -1396,6 +1571,20 @@
                   ],
                   "name": "Modifies power and toughness",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Elesh Norn, Grand Cenobite"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Force of Will"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1448,6 +1637,13 @@
                 },
                 {
                   "examples": [
+                    "Force of Will"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Karador, Ghost Chieftain"
                   ],
                   "name": "Permission",
@@ -1459,18 +1655,11 @@
                   ],
                   "name": "Protection or hexproof grant",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Elesh Norn, Grand Cenobite"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 11,
+          "missing_observations": 10,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1488,8 +1677,8 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
-                "numeric_minimum": 2
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
               },
               "total_observations": 1
             },
@@ -1501,8 +1690,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -1511,13 +1700,6 @@
                     "Force of Will"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Force of Will"
-                  ],
-                  "name": "Exile",
                   "occurrences": 1
                 }
               ]
@@ -1536,6 +1718,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 8
+      },
       "total_observations": 14
     },
     {

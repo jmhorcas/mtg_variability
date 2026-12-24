@@ -31,7 +31,7 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 1) & ("Black Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 1))
@@ -43,5 +43,11 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
+	sum(pattern, "Text Rules") <= 1
+	"Spell Abilities Count" <= 1

@@ -188,6 +188,240 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1644,6 +1878,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 119,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 156,
+          "variants": [
+            {
+              "examples": [
+                "Kraul Warrior",
+                "Thrashing Mossdog",
+                "Beetleform Mage"
+              ],
+              "name": "Green",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Pyrewild Shaman",
+                "Rubblebelt Maaka",
+                "Weapon Surge"
+              ],
+              "name": "Red",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Aetherling",
+                "Beetleform Mage",
+                "Dragonshift"
+              ],
+              "name": "Blue",
+              "occurrences": 13
+            },
+            {
+              "examples": [
+                "Hired Torturer",
+                "Carnage Gladiator",
+                "Rot Farm Skeleton"
+              ],
+              "name": "Black",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Haazda Snare Squad",
+                "Legion's Initiative",
+                "Azorius Cluestone"
+              ],
+              "name": "White",
+              "occurrences": 10
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1747,13 +2041,6 @@
                 },
                 {
                   "examples": [
-                    "Bred for the Hunt"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Blaze Commando"
                   ],
                   "name": "Deals damage",
@@ -1783,7 +2070,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 41,
@@ -1909,15 +2196,6 @@
                 },
                 {
                   "examples": [
-                    "Boros Mastiff",
-                    "Runner's Bane",
-                    "Fluxcharger"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Deadbridge Chant",
                     "Melek, Izzet Paragon",
                     "Sin Collector"
@@ -1957,28 +2235,21 @@
                 },
                 {
                   "examples": [
+                    "Boros Mastiff",
+                    "Smelt-Ward Gatekeepers",
+                    "Nivix Cyclops"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Pyrewild Shaman",
                     "Deputy of Acquittals",
                     "Species Gorger"
                   ],
                   "name": "Return to hand",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Scion of Vitu-Ghazi",
-                    "Possibility Storm"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Scion of Vitu-Ghazi",
-                    "Possibility Storm"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2022,14 +2293,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Smelt-Ward Gatekeepers",
-                    "Nivix Cyclops"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2060,6 +2323,14 @@
                     "Carnage Gladiator"
                   ],
                   "name": "Lose life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Fluxcharger",
+                    "Zhur-Taa Ancient"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 2
                 },
                 {
@@ -2109,9 +2380,24 @@
                 },
                 {
                   "examples": [
+                    "Haazda Snare Squad",
+                    "Runner's Bane"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Master of Cruelties"
                   ],
                   "name": "Becomes or animates",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Possibility Storm"
+                  ],
+                  "name": "Cast or play",
                   "occurrences": 1
                 },
                 {
@@ -2224,13 +2510,6 @@
                     "Boros Battleshaper"
                   ],
                   "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Haazda Snare Squad"
-                  ],
-                  "name": "Tap",
                   "occurrences": 1
                 },
                 {
@@ -2418,7 +2697,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 40,
@@ -2538,15 +2817,6 @@
                   ],
                   "name": "Pump",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Beetleform Mage",
-                    "Rot Farm Skeleton",
-                    "Savageborn Hydra"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2735,6 +3005,13 @@
                   ],
                   "name": "Untap",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ral Zarek"
+                  ],
+                  "name": "Vote or coin flip",
+                  "occurrences": 1
                 }
               ]
             }
@@ -2770,20 +3047,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 22,
               "variants": [
-                {
-                  "examples": [
-                    "Maze Sentinel",
-                    "Maze Glider",
-                    "Runner's Bane"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 17
-                },
                 {
                   "examples": [
                     "Maze Sentinel",
@@ -2799,8 +3067,8 @@
                     "Maze Glider",
                     "Maze Abomination"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 8
+                  "name": "Affects other permanents",
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -2945,9 +3213,9 @@
                 },
                 {
                   "examples": [
-                    "Runner's Bane"
+                    "Master of Cruelties"
                   ],
-                  "name": "Optional untap",
+                  "name": "Other static",
                   "occurrences": 1
                 },
                 {
@@ -2998,7 +3266,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 17,
@@ -3011,15 +3279,6 @@
                   ],
                   "name": "Enters tapped",
                   "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Blood Scrivener",
-                    "Emmara Tandris",
-                    "Notion Thief"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -3560,23 +3819,9 @@
                 },
                 {
                   "examples": [
-                    "Render Silent"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Lyev Decree"
                   ],
                   "name": "Detain",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Armed // Dangerous"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -3672,6 +3917,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 156
     },
     {

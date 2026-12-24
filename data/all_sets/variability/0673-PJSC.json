@@ -121,6 +121,110 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -652,14 +756,14 @@
                   "examples": [
                     "Sheltered by Ghosts"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Aura or equipment bonus",
                   "occurrences": 1
                 },
                 {
                   "examples": [
                     "Sheltered by Ghosts"
                   ],
-                  "name": "Aura or equipment bonus",
+                  "name": "Grants abilities",
                   "occurrences": 1
                 },
                 {
@@ -743,8 +847,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 1,
-                "minimum_cardinality": 1
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 3
               },
               "total_observations": 1,
               "variants": [
@@ -753,6 +857,41 @@
                     "Brotherhood's End"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Brotherhood's End"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Brotherhood's End"
+                  ],
+                  "name": "Destroy",
                   "occurrences": 1
                 }
               ]
@@ -771,6 +910,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 4
     }
   ]

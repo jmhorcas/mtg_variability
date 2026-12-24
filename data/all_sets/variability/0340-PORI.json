@@ -188,6 +188,184 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1184,6 +1362,53 @@
         },
         {
           "category": "functional",
+          "missing_observations": 46,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 54,
+          "variants": [
+            {
+              "examples": [
+                "Dark Petition",
+                "Dark Petition",
+                "Despoiler of Souls"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Pia and Kiran Nalaar",
+                "Pia and Kiran Nalaar"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Kytheon, Hero of Akros // Gideon, Battle-Forged",
+                "Kytheon's Irregulars"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Evolutionary Leap"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1206,7 +1431,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 32,
@@ -1262,22 +1487,6 @@
                     "Priest of the Blood Rite"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Kothophed, Soul Hoarder",
-                    "Kothophed, Soul Hoarder"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Kothophed, Soul Hoarder",
-                    "Kothophed, Soul Hoarder"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 2
                 },
                 {
@@ -1444,15 +1653,6 @@
                 },
                 {
                   "examples": [
-                    "Mizzium Meddler",
-                    "Mizzium Meddler",
-                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Relic Seeker",
                     "Relic Seeker",
                     "Nissa, Vastwood Seer // Nissa, Sage Animist"
@@ -1495,6 +1695,14 @@
                     "Dwynen, Gilt-Leaf Daen"
                   ],
                   "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Mizzium Meddler",
+                    "Mizzium Meddler"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 2
                 },
                 {
@@ -1634,20 +1842,6 @@
                 },
                 {
                   "examples": [
-                    "Willbreaker"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Abbot of Keral Keep"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Harbinger of the Tides"
                   ],
                   "name": "Return to hand",
@@ -1680,6 +1874,13 @@
                   ],
                   "name": "Scry",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
                 }
               ]
             }
@@ -1705,7 +1906,7 @@
                 "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 11
+              "total_observations": 10
             },
             {
               "category": "functional",
@@ -1718,7 +1919,7 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 10,
               "variants": [
                 {
                   "child_points": [
@@ -1779,24 +1980,16 @@
                 {
                   "examples": [
                     "Jace, Vryn's Prodigy // Jace, Telepath Unbound",
-                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame",
-                    "Honored Hierarch"
+                    "Chandra, Fire of Kaladesh // Chandra, Roaring Flame"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 3
+                  "occurrences": 2
                 },
                 {
                   "examples": [
                     "Despoiler of Souls"
                   ],
                   "name": "Exile as a cost",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Honored Hierarch"
-                  ],
-                  "name": "Other cost",
                   "occurrences": 1
                 }
               ]
@@ -1809,10 +2002,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 10,
               "variants": [
                 {
                   "child_points": [
@@ -1940,20 +2133,6 @@
                   ],
                   "name": "Untap",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Honored Hierarch"
-                  ],
-                  "name": "Add mana",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Jace, Vryn's Prodigy // Jace, Telepath Unbound"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2089,7 +2268,7 @@
               ]
             }
           ],
-          "missing_observations": 43,
+          "missing_observations": 44,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2110,7 +2289,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 12
+              "total_observations": 13
             },
             {
               "category": "functional",
@@ -2123,17 +2302,8 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 12,
+              "total_observations": 13,
               "variants": [
-                {
-                  "examples": [
-                    "Vryn Wingmare",
-                    "Despoiler of Souls",
-                    "Dwynen, Gilt-Leaf Daen"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 8
-                },
                 {
                   "examples": [
                     "Alhammarret, High Arbiter",
@@ -2142,6 +2312,15 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Vryn Wingmare",
+                    "Dwynen, Gilt-Leaf Daen",
+                    "Dwynen, Gilt-Leaf Daen"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2238,6 +2417,27 @@
                 },
                 {
                   "examples": [
+                    "Honored Hierarch"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Honored Hierarch"
+                  ],
+                  "name": "Grants abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Honored Hierarch"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Harbinger of the Tides"
                   ],
                   "name": "Permission",
@@ -2246,7 +2446,7 @@
               ]
             }
           ],
-          "missing_observations": 42,
+          "missing_observations": 41,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2277,7 +2477,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -2295,13 +2495,6 @@
                     "Embermaw Hellion"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Embermaw Hellion"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2456,13 +2649,6 @@
                   "examples": [
                     "Talent of the Telepath"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Talent of the Telepath"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -2580,6 +2766,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 11
+      },
       "total_observations": 54
     },
     {

@@ -145,6 +145,185 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -643,7 +822,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 10,
+          "missing_observations": 9,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -691,6 +870,13 @@
             },
             {
               "examples": [
+                "Cabal Therapy"
+              ],
+              "name": "Flashback",
+              "occurrences": 1
+            },
+            {
+              "examples": [
                 "Blastoderm"
               ],
               "name": "Shroud",
@@ -722,18 +908,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 2,
               "variants": [
-                {
-                  "examples": [
-                    "Rancor"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Rancor"
@@ -746,13 +925,6 @@
                     "Flametongue Kavu"
                   ],
                   "name": "Enters the battlefield",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Rancor"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 }
               ]
@@ -964,20 +1136,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
-                "minimum_cardinality": 3
+                "maximum_cardinality": 3,
+                "minimum_cardinality": 2
               },
               "total_observations": 3,
               "variants": [
-                {
-                  "examples": [
-                    "Rancor",
-                    "Juggernaut",
-                    "Kird Ape"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 3
-                },
                 {
                   "child_points": [
                     {
@@ -1090,7 +1253,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 4
@@ -1103,7 +1266,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 4,
@@ -1139,13 +1302,6 @@
                   ],
                   "name": "Counter",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Cabal Therapy"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1163,6 +1319,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 12
     }
   ]

@@ -51,23 +51,23 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						alternative
-							Enchant {rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
-							Undying {rule '702.93', doc 'Undying is a triggered ability. "Undying" means "When this permanent is put into a graveyard from the battlefield, if it had no +1/+1 counters on it, return it to the battlefield under its owners control with a +1/+1 counter on it."'}
+							Enchant {pattern 1, rule '702.5', doc 'Enchant is a static ability, written "Enchant [object or player]." The enchant ability restricts what an Aura spell can target and what an Aura can enchant.'}
+							Undying {pattern 1, rule '702.93', doc 'Undying is a triggered ability. "Undying" means "When this permanent is put into a graveyard from the battlefield, if it had no +1/+1 counters on it, return it to the battlefield under its owners control with a +1/+1 counter on it."'}
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Beginning of upkeep" 
+									"Trigger Beginning of upkeep" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Spell Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Spell Create Value" 
 constraints
@@ -88,8 +88,21 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	(("Triggered Abilities Count" + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2
+	Creature => ! (Enchantment | Sorcery)
+	Enchantment => ! Sorcery
+	"Keyword Abilities" => (Creature | Enchantment)
+	"Spell Abilities" => Sorcery
+	"Triggered Abilities" => Enchantment

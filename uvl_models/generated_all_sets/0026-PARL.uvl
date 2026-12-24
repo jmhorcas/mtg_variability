@@ -44,27 +44,56 @@ features
 					Integer "White Mana" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								mandatory
+									"Static Cost modification" {pattern 1}
+										mandatory
+											Integer "Static Cost modification Mana Value" 
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
-								[1..2]
-									"Spell Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Spell Deal damage" 
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+								alternative
+									"Spell Deal damage" {pattern 1}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 1))
 	"Red Mana" => (("Red Mana" >= 0) & ("Red Mana" <= 1))
 	"Variable Mana" => (("Variable Mana" >= 0) & ("Variable Mana" <= 1))
 	"White Mana" => (("White Mana" >= 0) & ("White Mana" <= 1))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 2))
-	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 1))
 	"Mana Cost" => ("Mana Value" >= (("Generic Mana" + "Red Mana") + "White Mana"))
 	("Mana Cost" & normal) => ("Mana Value" == (("Generic Mana" + "Red Mana") + "White Mana"))
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | Plains) | ("White Mana" > 0))
+	Island => "Color Identity Blue"
+	"Color Identity Blue" => Island
+	Swamp => "Color Identity Black"
+	"Color Identity Black" => Swamp
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | Mountain) | ("Red Mana" > 0))
+	Forest => "Color Identity Green"
+	"Color Identity Green" => Forest
+	("White Mana" > 0) => "Color White"
+	("Red Mana" > 0) => "Color Red"
+	sum(pattern, "Text Rules") <= 2
+	("Static Abilities Count" + "Spell Abilities Count") <= 2
+	Instant => ! (Land | Sorcery)
+	Land => ! Sorcery
+	Colors => (Instant | Sorcery)
+	"Mana Cost" => (Instant | Sorcery)
+	"Spell Abilities" => (Instant | Sorcery)
+	"Static Abilities" => Sorcery

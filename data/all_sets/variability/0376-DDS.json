@@ -152,6 +152,170 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1283,6 +1447,47 @@
         },
         {
           "category": "functional",
+          "missing_observations": 49,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 65,
+          "variants": [
+            {
+              "examples": [
+                "Desperate Ritual",
+                "Rift Bolt",
+                "Shivan Meteor"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Beast Attack",
+                "Call of the Herd",
+                "Increasing Savagery"
+              ],
+              "name": "Green",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Deep-Sea Kraken",
+                "Swiftwater Cliffs"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1868,14 +2073,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Deep-Sea Kraken",
-                    "Coat of Arms"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1930,6 +2127,13 @@
                   ],
                   "name": "Modifies power and toughness",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Coat of Arms"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2068,7 +2272,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 25,
@@ -2211,15 +2415,6 @@
                 },
                 {
                   "examples": [
-                    "Quicken",
-                    "Sift Through Sands",
-                    "Increasing Savagery"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Snap",
                     "Temporal Fissure",
                     "Volcanic Vision"
@@ -2235,6 +2430,14 @@
                   ],
                   "name": "Search",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Mind's Desire",
+                    "Quicken"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2264,13 +2467,6 @@
                     "Beacon of Tomorrows"
                   ],
                   "name": "Additional turn or phase",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Mind's Desire"
-                  ],
-                  "name": "Cast or play",
                   "occurrences": 1
                 },
                 {
@@ -2313,13 +2509,6 @@
                     "Sylvan Might"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Mind's Desire"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -2427,6 +2616,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 65
     },
     {

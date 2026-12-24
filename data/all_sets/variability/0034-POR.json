@@ -179,6 +179,130 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1979,20 +2103,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 3,
               "variants": [
-                {
-                  "examples": [
-                    "Stern Marshal",
-                    "Capricious Sorcerer",
-                    "King's Assassin"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
                 {
                   "child_points": [
                     {
@@ -2099,7 +2214,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 26
             },
             {
               "category": "functional",
@@ -2109,20 +2224,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 26,
               "variants": [
-                {
-                  "examples": [
-                    "Fleet-Footed Monk",
-                    "Sacred Knight",
-                    "Cloud Dragon"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 16
-                },
                 {
                   "examples": [
                     "Fleet-Footed Monk",
@@ -2134,15 +2240,34 @@
                 },
                 {
                   "examples": [
-                    "Deep-Sea Serpent"
+                    "Defiant Stand",
+                    "Harsh Justice",
+                    "Command of Unsummoning"
                   ],
                   "name": "Conditional",
-                  "occurrences": 1
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Defiant Stand",
+                    "Harsh Justice",
+                    "Command of Unsummoning"
+                  ],
+                  "name": "Play restriction",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Final Strike",
+                    "Natural Order"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
                 }
               ]
             }
           ],
-          "missing_observations": 241,
+          "missing_observations": 231,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2173,7 +2298,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 109,
@@ -2320,15 +2445,6 @@
                   ],
                   "name": "Gain life",
                   "occurrences": 13
-                },
-                {
-                  "examples": [
-                    "Defiant Stand",
-                    "Harsh Justice",
-                    "Command of Unsummoning"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 10
                 },
                 {
                   "child_points": [
@@ -2567,14 +2683,6 @@
                 },
                 {
                   "examples": [
-                    "Final Strike",
-                    "Natural Order"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Blinding Light",
                     "Tidal Surge"
                   ],
@@ -2611,13 +2719,6 @@
                 },
                 {
                   "examples": [
-                    "Summer Bloom"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Deep Wood"
                   ],
                   "name": "Prevent damage",
@@ -2639,6 +2740,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 4
+      },
       "total_observations": 257
     },
     {

@@ -42,28 +42,31 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								alternative
-									"Trigger Casts a spell" 
-									"Trigger Enters the battlefield" 
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..3]
-									"Triggered Exile" 
-									"Triggered Put counters" 
+									"Triggered Exile" {pattern 1}
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
-									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Prowl {rule '702.76', doc 'Prowl is a static ability that functions on the stack.'}
+							Prowl {pattern 1, rule '702.76', doc 'Prowl is a static ability that functions on the stack.'}
 								mandatory
 									Integer "Prowl Mana Value" 
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Black" 
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								mandatory
-									"Static Modifies power and toughness" 
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
@@ -72,7 +75,7 @@ features
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement As it enters" 
+									"Replacement As it enters" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 3) & ("Generic Mana" <= 4))
@@ -92,5 +95,17 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Black" => "Color Identity Black"
+	"Text Symbol Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => (("Color Black" | "Text Symbol Black") | ("Black Mana" > 0))
+	("Black Mana" > 0) => "Color Black"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	((("Triggered Abilities Count" + "Static Abilities Count") + "Replacement Effects Count") + sum(pattern, "Keyword Abilities")) <= 3
+	Artifact => ! Creature
+	"Color Identity" => Creature
+	Colors => Creature
+	"Keyword Abilities" => Creature
+	"Mana Symbols" => Creature
+	"Replacement Effects" => Artifact
+	"Static Abilities" => Artifact

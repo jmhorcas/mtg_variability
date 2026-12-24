@@ -180,6 +180,105 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -692,6 +791,49 @@
         },
         {
           "category": "functional",
+          "missing_observations": 7,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 4,
+            "minimum_cardinality": 4
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Invisible Woman"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Invisible Woman"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Invisible Woman"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Invisible Woman"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -746,14 +888,6 @@
                 },
                 {
                   "examples": [
-                    "Invisible Woman",
-                    "Doctor Doom, King of Latveria"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Huntmaster of the Fells // Ravager of the Fells"
                   ],
                   "name": "Beginning of upkeep",
@@ -790,20 +924,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
               },
               "total_observations": 6,
               "variants": [
-                {
-                  "examples": [
-                    "Anti-Venom, Horrifying Healer",
-                    "Huntmaster of the Fells // Ravager of the Fells",
-                    "Invisible Woman"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
                 {
                   "child_points": [
                     {
@@ -1242,7 +1367,7 @@
             {
               "category": "functional",
               "missing_observations": 0,
-              "name": "static_abilities_count",
+              "name": "replacement_effects_count",
               "source_attributes": [
                 "text"
               ],
@@ -1255,7 +1380,7 @@
             {
               "category": "functional",
               "missing_observations": 0,
-              "name": "static_pattern",
+              "name": "replacement_pattern",
               "source_attributes": [
                 "text"
               ],
@@ -1269,14 +1394,14 @@
                   "examples": [
                     "Anti-Venom, Horrifying Healer"
                   ],
-                  "name": "Other static",
+                  "name": "Prevention",
                   "occurrences": 1
                 }
               ]
             }
           ],
           "missing_observations": 7,
-          "name": "static_abilities",
+          "name": "replacement_effects",
           "source_attributes": [
             "text"
           ],
@@ -1288,6 +1413,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 8
     },
     {

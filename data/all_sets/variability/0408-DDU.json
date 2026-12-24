@@ -152,6 +152,264 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Artifact",
+                "Land"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -968,7 +1226,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 62,
+          "missing_observations": 61,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -992,10 +1250,14 @@
                     "numeric_maximum": 3,
                     "numeric_minimum": 1
                   },
-                  "total_observations": 2,
+                  "total_observations": 3,
                   "variants": [
                     {
                       "name": "1",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "2",
                       "occurrences": 1
                     },
                     {
@@ -1006,11 +1268,12 @@
                 }
               ],
               "examples": [
+                "Elvish Aberration",
                 "Krosan Tusker",
                 "Tranquil Thicket"
               ],
               "name": "Cycling",
-              "occurrences": 2
+              "occurrences": 3
             },
             {
               "child_points": [
@@ -1126,6 +1389,48 @@
         },
         {
           "category": "functional",
+          "missing_observations": 59,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 76,
+          "variants": [
+            {
+              "examples": [
+                "Ezuri, Renegade Leader",
+                "Elvish Aberration",
+                "Elvish Archdruid"
+              ],
+              "name": "Green",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Pia and Kiran Nalaar",
+                "Pyrite Spellbomb",
+                "Great Furnace"
+              ],
+              "name": "Red",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Neurok Replica",
+                "Seat of the Synod",
+                "Shivan Reef"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1148,7 +1453,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 33,
@@ -1181,22 +1486,6 @@
                 },
                 {
                   "examples": [
-                    "Ichor Wellspring",
-                    "Mycosynth Wellspring"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Ichor Wellspring",
-                    "Mycosynth Wellspring"
-                  ],
-                  "name": "Is put into a graveyard",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Thopter Assembly"
                   ],
                   "name": "Beginning of upkeep",
@@ -1214,13 +1503,6 @@
                     "Riddlesmith"
                   ],
                   "name": "Casts a spell",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gladehart Cavalry"
-                  ],
-                  "name": "Counters change",
                   "occurrences": 1
                 },
                 {
@@ -2039,20 +2321,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 11,
               "variants": [
-                {
-                  "examples": [
-                    "Dwynen, Gilt-Leaf Daen",
-                    "Elvish Archdruid",
-                    "Sylvan Advocate"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 6
-                },
                 {
                   "child_points": [
                     {
@@ -2116,7 +2389,7 @@
                     "Elvish Archdruid",
                     "Sylvan Advocate"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Affects other permanents",
                   "occurrences": 3
                 },
                 {
@@ -2134,6 +2407,21 @@
                   ],
                   "name": "Conditional",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Dwynen, Gilt-Leaf Daen",
+                    "Elvish Archdruid"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Shrapnel Blast"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2175,13 +2463,6 @@
                     "Darksteel Plate"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Elvish Aberration"
-                  ],
-                  "name": "Other static",
                   "occurrences": 1
                 },
                 {
@@ -2328,13 +2609,6 @@
                 },
                 {
                   "examples": [
-                    "Shrapnel Blast"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Nissa's Judgment"
                   ],
                   "name": "Choose",
@@ -2425,13 +2699,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Shrapnel Blast"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2475,6 +2742,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 76
     },
     {

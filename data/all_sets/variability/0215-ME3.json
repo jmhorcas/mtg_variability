@@ -197,6 +197,256 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "color_indicator": [
+                [
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1579,6 +1829,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 194,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 230,
+          "variants": [
+            {
+              "examples": [
+                "Cosmic Horror",
+                "Lesser Werewolf",
+                "Elves of Deep Shadow"
+              ],
+              "name": "Black",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Chain Lightning",
+                "Crimson Manticore",
+                "Fire Drake"
+              ],
+              "name": "Red",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Fire Sprites",
+                "Gaea's Touch",
+                "Killer Bees"
+              ],
+              "name": "Green",
+              "occurrences": 13
+            },
+            {
+              "examples": [
+                "Dance of Many",
+                "Spiny Starfish",
+                "Angus Mackenzie"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Exorcist",
+                "Angus Mackenzie",
+                "Arcades Sabboth"
+              ],
+              "name": "White",
+              "occurrences": 9
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1601,7 +1911,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 44,
@@ -1635,20 +1945,20 @@
                 },
                 {
                   "examples": [
+                    "Guan Yu, Sainted Warrior",
+                    "Takklemaggot",
+                    "Zodiac Dragon"
+                  ],
+                  "name": "Dies",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Spirit Shackle",
                     "Freyalise's Winds",
                     "Sorrow's Path"
                   ],
                   "name": "Becomes tapped",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Mana Vortex",
-                    "The Abyss",
-                    "Storm World"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 3
                 },
                 {
@@ -1678,14 +1988,6 @@
                 },
                 {
                   "examples": [
-                    "Guan Yu, Sainted Warrior",
-                    "Zodiac Dragon"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Mana Vortex",
                     "Nether Void"
                   ],
@@ -1694,26 +1996,10 @@
                 },
                 {
                   "examples": [
-                    "Takklemaggot",
-                    "Axelrod Gunnarson"
-                  ],
-                  "name": "Dies",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "The Wretched",
                     "Kjeldoran Frostbeast"
                   ],
                   "name": "End of combat",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Guan Yu, Sainted Warrior",
-                    "Zodiac Dragon"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 2
                 },
                 {
@@ -1869,15 +2155,6 @@
                     "Stangg"
                   ],
                   "name": "Exile",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "The Wretched",
-                    "Gabriel Angelfire",
-                    "Rohgahh of Kher Keep"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -2048,6 +2325,13 @@
                     "Dance of Many"
                   ],
                   "name": "Copy",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gabriel Angelfire"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2326,7 +2610,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 68,
@@ -2377,15 +2661,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 13
-                },
-                {
-                  "examples": [
-                    "Loyal Retainers",
-                    "Wu Longbowman",
-                    "Lesser Werewolf"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -2455,15 +2730,6 @@
                   ],
                   "name": "Pump",
                   "occurrences": 12
-                },
-                {
-                  "examples": [
-                    "Old Man of the Sea",
-                    "Willow Priestess",
-                    "Willow Satyr"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2544,15 +2810,6 @@
                 },
                 {
                   "examples": [
-                    "Old Man of the Sea",
-                    "Willow Satyr",
-                    "Rubinia Soulsinger"
-                  ],
-                  "name": "Gain control",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Gaea's Touch",
                     "Hua Tuo, Honored Physician",
                     "Willow Priestess"
@@ -2601,6 +2858,24 @@
                     "Bazaar of Baghdad"
                   ],
                   "name": "Draw",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Old Man of the Sea",
+                    "Willow Satyr",
+                    "Rubinia Soulsinger"
+                  ],
+                  "name": "Gain control",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Willow Priestess",
+                    "Wormwood Treefolk",
+                    "Illusionary Mask"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -2700,13 +2975,6 @@
                   "examples": [
                     "Illusionary Mask"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Illusionary Mask"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -2790,7 +3058,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 34
+              "total_observations": 38
             },
             {
               "category": "functional",
@@ -2803,16 +3071,16 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 34,
+              "total_observations": 38,
               "variants": [
                 {
                   "examples": [
-                    "Amrou Kithkin",
                     "Call to Arms",
-                    "Kongming, \"Sleeping Dragon\""
+                    "Kongming, \"Sleeping Dragon\"",
+                    "Sun Quan, Lord of Wu"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 21
+                  "occurrences": 14
                 },
                 {
                   "child_points": [
@@ -2894,21 +3162,12 @@
                 },
                 {
                   "examples": [
-                    "Kongming, \"Sleeping Dragon\"",
-                    "Sun Quan, Lord of Wu",
-                    "Kobold Drill Sergeant"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Call to Arms",
-                    "Ivory Guardians",
-                    "Liu Bei, Lord of Shu"
+                    "Eightfold Maze",
+                    "Ivory Guardians"
                   ],
                   "name": "Conditional",
-                  "occurrences": 7
+                  "occurrences": 11
                 },
                 {
                   "examples": [
@@ -2930,12 +3189,30 @@
                 },
                 {
                   "examples": [
+                    "Eightfold Maze",
+                    "Reset",
+                    "Disharmony"
+                  ],
+                  "name": "Play restriction",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Kobold Drill Sergeant",
+                    "Kobold Overlord",
+                    "Kobold Taskmaster"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Old Man of the Sea",
                     "Willow Satyr",
                     "Rubinia Soulsinger"
                   ],
                   "name": "Optional untap",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2948,7 +3225,7 @@
               ]
             }
           ],
-          "missing_observations": 196,
+          "missing_observations": 192,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2979,20 +3256,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
               "variants": [
-                {
-                  "examples": [
-                    "Land Equilibrium",
-                    "Demonic Torment",
-                    "Firestorm Phoenix"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
-                },
                 {
                   "examples": [
                     "Call to Arms",
@@ -3104,7 +3372,7 @@
                     "Eightfold Maze"
                   ],
                   "name": "Destroy",
-                  "occurrences": 10
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -3261,21 +3529,50 @@
                   "occurrences": 5
                 },
                 {
-                  "examples": [
-                    "Eightfold Maze",
-                    "Reset",
-                    "Disharmony"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Cast",
+                  "examples": [
+                    "Alabaster Potion",
+                    "Misfortune's Gain",
+                    "Peach Garden Oath"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Lightning Blow",
-                    "Blood Lust",
-                    "Disharmony"
+                    "Boomerang",
+                    "Flash Flood",
+                    "Recall"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Return to hand",
                   "occurrences": 4
                 },
                 {
@@ -3297,41 +3594,42 @@
                   "occurrences": 3
                 },
                 {
+                  "examples": [
+                    "Lightning Blow",
+                    "Blood Lust",
+                    "Riding the Dilu Horse"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 2,
                       "name": "value",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 2
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
                       },
                       "total_observations": 3,
                       "variants": [
                         {
-                          "name": "2",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "4",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "5",
+                          "name": "1",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Misfortune's Gain",
-                    "Peach Garden Oath",
-                    "Stolen Grain"
+                    "Alabaster Potion",
+                    "Heal",
+                    "Heavy Fog"
                   ],
-                  "name": "Gain life",
+                  "name": "Prevent damage",
                   "occurrences": 3
                 },
                 {
@@ -3393,43 +3691,6 @@
                     "Reincarnation"
                   ],
                   "name": "Gain control",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Heal",
-                    "Heavy Fog"
-                  ],
-                  "name": "Prevent damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Boomerang",
-                    "Recall"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -3504,6 +3765,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 230
     },
     {

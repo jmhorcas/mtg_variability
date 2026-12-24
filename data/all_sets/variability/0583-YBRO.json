@@ -194,6 +194,184 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1027,6 +1205,52 @@
         },
         {
           "category": "functional",
+          "missing_observations": 24,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 31,
+          "variants": [
+            {
+              "examples": [
+                "Forgefire Automaton",
+                "Gixian Recycler"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Fallaji Antiquarian",
+                "Tomakul Phoenix"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Norn's Disassembly",
+                "Patchplate Resolute"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Warzone Duplicator"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1092,15 +1316,6 @@
                 },
                 {
                   "examples": [
-                    "By Elspeth's Command",
-                    "Tomakul Phoenix",
-                    "Jarsyl, Dark Age Scion"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Kayla's Kindling",
                     "Great Desert Hellion",
                     "Forgefire Automaton"
@@ -1124,13 +1339,6 @@
                   ],
                   "name": "Leaves the battlefield",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Gixian Recycler"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1188,7 +1396,7 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": -1
                       },
-                      "total_observations": 6,
+                      "total_observations": 7,
                       "variants": [
                         {
                           "name": "-1",
@@ -1196,7 +1404,7 @@
                         },
                         {
                           "name": "1",
-                          "occurrences": 1
+                          "occurrences": 2
                         },
                         {
                           "name": "2",
@@ -1215,7 +1423,7 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": -1
                       },
-                      "total_observations": 6,
+                      "total_observations": 7,
                       "variants": [
                         {
                           "name": "-1",
@@ -1227,7 +1435,7 @@
                         },
                         {
                           "name": "1",
-                          "occurrences": 2
+                          "occurrences": 3
                         },
                         {
                           "name": "2",
@@ -1237,21 +1445,51 @@
                     }
                   ],
                   "examples": [
+                    "By Elspeth's Command",
                     "Hurkyl's Prodigy",
-                    "Penregon Besieged",
-                    "Tomakul Phoenix"
+                    "Penregon Besieged"
                   ],
                   "name": "Pump",
-                  "occurrences": 6
+                  "occurrences": 7
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 5,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 5
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "By Elspeth's Command",
+                    "Hurkyl's Prodigy",
+                    "Crucias, Titan of the Waves"
+                  ],
+                  "name": "Create",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
-                    "Kayla's Kindling",
-                    "Jarsyl, Dark Age Scion",
-                    "Richlau, Headmaster"
+                    "Raddic, Tal Zealot",
+                    "Yotian Courier",
+                    "Gixian Recycler"
                   ],
-                  "name": "Cast",
-                  "occurrences": 4
+                  "name": "Other effect",
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -1272,42 +1510,12 @@
                   "occurrences": 4
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 3
-                        }
-                      ]
-                    }
-                  ],
                   "examples": [
-                    "Hurkyl's Prodigy",
-                    "Crucias, Titan of the Waves",
-                    "History of Benalia"
+                    "By Elspeth's Command",
+                    "Fallaji Antiquarian",
+                    "Warzone Duplicator"
                   ],
-                  "name": "Create",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Raddic, Tal Zealot",
-                    "Gixian Recycler",
-                    "Urza's Construction Drone"
-                  ],
-                  "name": "Other effect",
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -1358,14 +1566,6 @@
                 },
                 {
                   "examples": [
-                    "Fallaji Antiquarian",
-                    "Warzone Duplicator"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Tomakul Phoenix",
                     "Forgefire Automaton"
                   ],
@@ -1377,6 +1577,34 @@
                     "Forgefire Automaton"
                   ],
                   "name": "Becomes or animates",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Richlau, Headmaster"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -1656,7 +1884,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1681,13 +1909,6 @@
                     "Legion of Clay"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Legion of Clay"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -1724,11 +1945,45 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 9,
               "variants": [
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Lonely End",
+                    "Argothian Uprooting",
+                    "Sylvan Smite"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 3
+                },
                 {
                   "examples": [
                     "Lonely End",
@@ -1771,32 +2026,55 @@
                     {
                       "category": "functional",
                       "missing_observations": 0,
-                      "name": "value",
+                      "name": "power_modifier",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
                       },
                       "total_observations": 2,
                       "variants": [
                         {
-                          "name": "1",
+                          "name": "-3",
                           "occurrences": 1
                         },
                         {
-                          "name": "2",
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Argothian Uprooting",
-                    "Sylvan Smite"
+                    "Tawnos Endures",
+                    "Lonely End"
                   ],
-                  "name": "Put counters",
+                  "name": "Pump",
                   "occurrences": 2
                 },
                 {
@@ -1913,53 +2191,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Tawnos Endures"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Assemble the Team"
                   ],
@@ -1989,6 +2220,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 31
     },
     {

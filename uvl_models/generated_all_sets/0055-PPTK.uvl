@@ -43,8 +43,8 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						[2]
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Horsemanship {rule '702.31', doc 'Horsemanship is an evasion ability.'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Horsemanship {pattern 1, rule '702.31', doc 'Horsemanship is an evasion ability.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 5) & ("Generic Mana" <= 5))
 	"Red Mana" => (("Red Mana" >= 1) & ("Red Mana" <= 1))
@@ -58,4 +58,8 @@ constraints
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	sum(pattern, "Keyword Abilities") <= 2

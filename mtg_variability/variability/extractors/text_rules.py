@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import logging
 from collections import Counter, defaultdict
 from collections.abc import Sequence
 
+from mtg_variability.utils.faces import full_type_line, lacks_face_separator
 from mtg_variability.variability.extractors.base import BaseVariationExtractor
 from mtg_variability.variability.models import (
     VariabilityCategory,
@@ -24,6 +26,8 @@ from mtg_variability.variability.text_rules.quantities import (
     card_value,
 )
 
+logger = logging.getLogger(__name__)
+
 POINT_NAME = "text_rules"
 
 
@@ -35,6 +39,7 @@ class TextRulesExtractor(BaseVariationExtractor):
         text_rules
           keyword_abilities           multi-valued (rule 702)
           ability_words               multi-valued (rule 207.2c)
+          mana_symbols                colors of the mana symbols, part of the color identity (903.4)
           triggered_abilities         optional, with
             triggered_abilities_count   number of such abilities in a card
             trigger_condition           multi-valued patterns
@@ -47,6 +52,9 @@ class TextRulesExtractor(BaseVariationExtractor):
     ``toughness_modifier``: +2/-1). Its missing observations are the cards that
     have the ability without that fixed number (``Scry X``).
 
+    The statistics of ``text_rules`` hold the most abilities and the most patterns
+    of a single card: the cardinality of each group says nothing about their total.
+
     A category is optional when some card lacks it; counts and pattern groups
     only describe the cards that have the category.
     """
@@ -56,13 +64,11 @@ class TextRulesExtractor(BaseVariationExtractor):
         classifier: TextRuleClassifier,
         *,
         text_attribute: str = "text",
-        type_attribute: str = "type",
         name_attribute: str = "name",
         max_examples: int = 3,
     ) -> None:
         self._classifier = classifier
         self._text_attribute = text_attribute
-        self._type_attribute = type_attribute
         self._name_attribute = name_attribute
         self._max_examples = max_examples
 
@@ -86,20 +92,26 @@ class TextRulesExtractor(BaseVariationExtractor):
             profiles.append(
                 (
                     card,
-                    self._classifier.classify(
-                        text, card, self._get_normalized_value(record, self._type_attribute)
-                    ),
+                    self._classifier.classify(text, card, full_type_line(record)),
                 )
             )
 
         if not profiles:
             return ()
 
+        unseparated = sum(map(lacks_face_separator, records))
+        if unseparated:
+            logger.warning(
+                "%d multi-face cards have no separator between their faces: all their text is read with the "
+                "type of the front face. Run 'python phase1_download.py --rebuild'.", unseparated,
+            )
+
         children: list[VariationPointSpec] = []
 
         for point, getter in (
             ("keyword_abilities", lambda p: (p.keywords, p.keyword_values)),
             ("ability_words", lambda p: (p.ability_words, {})),
+            ("mana_symbols", lambda p: (p.mana_colors, {})),
         ):
             child = self._multi(point, [(c, *getter(p)) for c, p in profiles], total)
             if child is not None:
@@ -121,6 +133,10 @@ class TextRulesExtractor(BaseVariationExtractor):
                 total_observations=total,
                 missing_observations=without_text,
                 category=VariabilityCategory.FUNCTIONAL,
+                statistics=VariationStatistics(
+                    maximum_abilities=max(p.ability_total for _, p in profiles),
+                    maximum_patterns=max(p.pattern_total for _, p in profiles),
+                ),
             ),
         )
 

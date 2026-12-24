@@ -206,6 +206,259 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1281,7 +1534,7 @@
             "text"
           ],
           "statistics": {
-            "maximum_cardinality": 3,
+            "maximum_cardinality": 4,
             "minimum_cardinality": 1
           },
           "total_observations": 158,
@@ -1340,6 +1593,44 @@
               ],
               "name": "Foretell",
               "occurrences": 20
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 5,
+                    "numeric_minimum": 1
+                  },
+                  "total_observations": 8,
+                  "variants": [
+                    {
+                      "name": "1",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "2",
+                      "occurrences": 4
+                    },
+                    {
+                      "name": "5",
+                      "occurrences": 2
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Eradicator Valkyrie",
+                "Eradicator Valkyrie",
+                "Varragoth, Bloodsky Sire"
+              ],
+              "name": "Boast",
+              "occurrences": 8
             },
             {
               "examples": [
@@ -1519,6 +1810,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 111,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 158,
+          "variants": [
+            {
+              "examples": [
+                "Egon, God of Death // Throne of Death",
+                "Eradicator Valkyrie",
+                "Eradicator Valkyrie"
+              ],
+              "name": "Black",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Valki, God of Lies // Tibalt, Cosmic Impostor",
+                "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+                "Dragonkin Berserker"
+              ],
+              "name": "Red",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Battle Mammoth",
+                "Battle Mammoth",
+                "Elvish Warmaster"
+              ],
+              "name": "Green",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Alrund's Epiphany",
+                "Alrund's Epiphany",
+                "Cosmos Charger"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Doomskar",
+                "Doomskar",
+                "Glorious Protector"
+              ],
+              "name": "White",
+              "occurrences": 10
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1541,7 +1892,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 86,
@@ -1644,22 +1995,6 @@
                   ],
                   "name": "Discards a card",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Sarulf, Realm Eater",
-                    "Sarulf, Realm Eater"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Sarulf, Realm Eater",
-                    "Sarulf, Realm Eater"
-                  ],
-                  "name": "Is put into a graveyard",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1790,15 +2125,6 @@
                   "occurrences": 16
                 },
                 {
-                  "examples": [
-                    "Cyclone Summoner",
-                    "Cyclone Summoner",
-                    "Cyclone Summoner"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 11
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1827,15 +2153,6 @@
                   ],
                   "name": "Put counters",
                   "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Cosima, God of the Voyage // The Omenkeel",
-                    "Cyclone Summoner",
-                    "Cyclone Summoner"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -1917,6 +2234,15 @@
                   "occurrences": 8
                 },
                 {
+                  "examples": [
+                    "Cosima, God of the Voyage // The Omenkeel",
+                    "In Search of Greatness",
+                    "In Search of Greatness"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 7
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1991,6 +2317,15 @@
                     "Harald Unites the Elves"
                   ],
                   "name": "Mill",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Halvar, God of Battle // Sword of the Realms",
+                    "Alrund, God of the Cosmos // Hakka, Whispering Raven",
+                    "Cyclone Summoner"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 5
                 },
                 {
@@ -2147,15 +2482,6 @@
                 },
                 {
                   "examples": [
-                    "Cosima, God of the Voyage // The Omenkeel",
-                    "Showdown of the Skalds",
-                    "Showdown of the Skalds"
-                  ],
-                  "name": "Play",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Icebreaker Kraken",
                     "Icebreaker Kraken",
                     "Egon, God of Death // Throne of Death"
@@ -2212,22 +2538,6 @@
                 },
                 {
                   "examples": [
-                    "Firja's Retribution",
-                    "Firja's Retribution"
-                  ],
-                  "name": "Double",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Halvar, God of Battle // Sword of the Realms",
-                    "Alrund, God of the Cosmos // Hakka, Whispering Raven"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Halvar, God of Battle // Sword of the Realms"
                   ],
                   "name": "Attach",
@@ -2264,7 +2574,7 @@
                 "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 52
+              "total_observations": 49
             },
             {
               "category": "functional",
@@ -2274,10 +2584,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 49,
               "variants": [
                 {
                   "child_points": [
@@ -2292,7 +2602,7 @@
                         "numeric_maximum": 10,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 27,
+                      "total_observations": 26,
                       "variants": [
                         {
                           "name": "1",
@@ -2300,7 +2610,7 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 8
+                          "occurrences": 7
                         },
                         {
                           "name": "3",
@@ -2331,7 +2641,7 @@
                     "Egon, God of Death // Throne of Death"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 27
+                  "occurrences": 26
                 },
                 {
                   "examples": [
@@ -2340,16 +2650,16 @@
                     "Tergrid, God of Fright // Tergrid's Lantern"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 25
+                  "occurrences": 20
                 },
                 {
                   "examples": [
                     "Eradicator Valkyrie",
                     "Eradicator Valkyrie",
-                    "Goldspan Dragon"
+                    "Magda, Brazen Outlaw"
                   ],
                   "name": "Sacrifice as a cost",
-                  "occurrences": 16
+                  "occurrences": 14
                 },
                 {
                   "examples": [
@@ -2359,15 +2669,6 @@
                   ],
                   "name": "Loyalty cost",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Lathril, Blade of the Elves",
-                    "Toralf, God of Fury // Toralf's Hammer",
-                    "The World Tree"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2389,6 +2690,13 @@
                     "Egon, God of Death // Throne of Death"
                   ],
                   "name": "Exile as a cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Lathril, Blade of the Elves"
+                  ],
+                  "name": "Other cost",
                   "occurrences": 1
                 },
                 {
@@ -2429,19 +2737,28 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 49,
               "variants": [
                 {
                   "examples": [
                     "Valki, God of Lies // Tibalt, Cosmic Impostor",
-                    "Goldspan Dragon",
-                    "Goldspan Dragon"
+                    "Esika, God of the Tree // The Prismatic Bridge",
+                    "Kolvori, God of Kinship // The Ringhart Crest"
                   ],
                   "name": "Add mana",
-                  "occurrences": 17
+                  "occurrences": 13
+                },
+                {
+                  "examples": [
+                    "Arni Brokenbrow",
+                    "Arni Brokenbrow",
+                    "Elvish Warmaster"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 12
                 },
                 {
                   "child_points": [
@@ -2471,15 +2788,6 @@
                     "Tyvar Kell"
                   ],
                   "name": "Create",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Arni Brokenbrow",
-                    "Arni Brokenbrow",
-                    "Elvish Warmaster"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 10
                 },
                 {
@@ -2527,15 +2835,6 @@
                 },
                 {
                   "examples": [
-                    "Icebreaker Kraken",
-                    "Icebreaker Kraken",
-                    "Toralf, God of Fury // Toralf's Hammer"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Varragoth, Bloodsky Sire",
                     "Varragoth, Bloodsky Sire",
                     "Magda, Brazen Outlaw"
@@ -2563,46 +2862,12 @@
                 },
                 {
                   "examples": [
-                    "Kolvori, God of Kinship // The Ringhart Crest",
-                    "Tyvar Kell",
-                    "Tyvar Kell"
+                    "Icebreaker Kraken",
+                    "Icebreaker Kraken",
+                    "Kaya the Inexorable"
                   ],
-                  "name": "Cast",
-                  "occurrences": 5
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 5,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Ascendant Spirit",
-                    "Ascendant Spirit",
-                    "Toralf, God of Fury // Toralf's Hammer"
-                  ],
-                  "name": "Deal damage",
-                  "occurrences": 5
+                  "name": "Return to hand",
+                  "occurrences": 7
                 },
                 {
                   "child_points": [
@@ -2648,6 +2913,36 @@
                   "occurrences": 4
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ascendant Spirit",
+                    "Ascendant Spirit",
+                    "Niko Aris"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 4
+                },
+                {
                   "examples": [
                     "Valki, God of Lies // Tibalt, Cosmic Impostor",
                     "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
@@ -2658,12 +2953,21 @@
                 },
                 {
                   "examples": [
-                    "Pyre of Heroes",
-                    "Pyre of Heroes",
-                    "Cleaving Reaper"
+                    "Koma, Cosmos Serpent",
+                    "Koma, Cosmos Serpent",
+                    "Niko Aris"
                   ],
-                  "name": "Activate",
-                  "occurrences": 3
+                  "name": "Restrict",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Immersturm Predator",
+                    "Immersturm Predator",
+                    "Koma, Cosmos Serpent"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2681,6 +2985,15 @@
                     "Tergrid, God of Fright // Tergrid's Lantern"
                   ],
                   "name": "Sacrifice",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Tergrid, God of Fright // Tergrid's Lantern",
+                    "Tyvar Kell",
+                    "Tyvar Kell"
+                  ],
+                  "name": "Untap",
                   "occurrences": 3
                 },
                 {
@@ -2714,14 +3027,6 @@
                     "Tergrid, God of Fright // Tergrid's Lantern"
                   ],
                   "name": "Lose life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
-                    "Jorn, God of Winter // Kaldring, the Rimestaff"
-                  ],
-                  "name": "Play",
                   "occurrences": 2
                 },
                 {
@@ -2770,22 +3075,6 @@
                     "Elvish Warmaster"
                   ],
                   "name": "Pump",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Niko Aris",
-                    "Niko Aris"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Tyvar Kell",
-                    "Tyvar Kell"
-                  ],
-                  "name": "Untap",
                   "occurrences": 2
                 },
                 {
@@ -2853,13 +3142,6 @@
                 },
                 {
                   "examples": [
-                    "Tergrid, God of Fright // Tergrid's Lantern"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Cleaving Reaper"
                   ],
                   "name": "Return from graveyard",
@@ -2875,7 +3157,7 @@
               ]
             }
           ],
-          "missing_observations": 106,
+          "missing_observations": 109,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2896,7 +3178,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 32
+              "total_observations": 39
             },
             {
               "category": "functional",
@@ -2906,11 +3188,20 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 32,
+              "total_observations": 39,
               "variants": [
+                {
+                  "examples": [
+                    "Reidane, God of the Worthy // Valkmira, Protector's Shield",
+                    "Runeforge Champion",
+                    "Runeforge Champion"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 12
+                },
                 {
                   "child_points": [
                     {
@@ -2982,20 +3273,11 @@
                 },
                 {
                   "examples": [
-                    "Halvar, God of Battle // Sword of the Realms",
                     "Righteous Valkyrie",
-                    "Righteous Valkyrie"
+                    "Righteous Valkyrie",
+                    "Birgi, God of Storytelling // Harnfel, Horn of Bounty"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 9
-                },
-                {
-                  "examples": [
-                    "Reidane, God of the Worthy // Valkmira, Protector's Shield",
-                    "Runeforge Champion",
-                    "Runeforge Champion"
-                  ],
-                  "name": "Mana or lands",
+                  "name": "Conditional",
                   "occurrences": 7
                 },
                 {
@@ -3005,6 +3287,15 @@
                     "Righteous Valkyrie"
                   ],
                   "name": "Grants abilities",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Righteous Valkyrie",
+                    "Righteous Valkyrie",
+                    "Birgi, God of Storytelling // Harnfel, Horn of Bounty"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 6
                 },
                 {
@@ -3015,15 +3306,6 @@
                   ],
                   "name": "Restriction",
                   "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Righteous Valkyrie",
-                    "Righteous Valkyrie",
-                    "Birgi, God of Storytelling // Harnfel, Horn of Bounty"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -3070,21 +3352,12 @@
                 },
                 {
                   "examples": [
-                    "Righteous Valkyrie",
-                    "Righteous Valkyrie",
-                    "Magda, Brazen Outlaw"
+                    "Magda, Brazen Outlaw",
+                    "Magda, Brazen Outlaw",
+                    "Tyvar Kell"
                   ],
                   "name": "Tribal lord",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Reidane, God of the Worthy // Valkmira, Protector's Shield",
-                    "Maskwood Nexus",
-                    "Maskwood Nexus"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -3112,6 +3385,14 @@
                 },
                 {
                   "examples": [
+                    "Maskwood Nexus",
+                    "Maskwood Nexus"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Realmwalker",
                     "Realmwalker"
                   ],
@@ -3121,7 +3402,7 @@
               ]
             }
           ],
-          "missing_observations": 126,
+          "missing_observations": 119,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3177,21 +3458,19 @@
                 },
                 {
                   "examples": [
-                    "Fiendish Duo",
-                    "Draugr Necromancer",
-                    "Draugr Necromancer"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Reidane, God of the Worthy // Valkmira, Protector's Shield",
                     "The World Tree",
                     "The World Tree"
                   ],
                   "name": "Enters tapped",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Reidane, God of the Worthy // Valkmira, Protector's Shield"
+                  ],
+                  "name": "Prevention",
+                  "occurrences": 1
                 }
               ]
             }
@@ -3227,20 +3506,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 28,
               "variants": [
-                {
-                  "examples": [
-                    "Search for Glory",
-                    "Search for Glory",
-                    "Graven Lore"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 12
-                },
                 {
                   "examples": [
                     "Mystic Reflection",
@@ -3283,6 +3553,15 @@
                   ],
                   "name": "Create",
                   "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Doomskar",
+                    "Doomskar",
+                    "Blood on the Snow"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -3411,14 +3690,6 @@
                     "Tundra Fumarole"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Doomskar",
-                    "Doomskar"
-                  ],
-                  "name": "Destroy",
                   "occurrences": 2
                 },
                 {
@@ -3570,6 +3841,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 11
+      },
       "total_observations": 158
     },
     {

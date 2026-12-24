@@ -186,6 +186,226 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1404,6 +1624,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 77,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 95,
+          "variants": [
+            {
+              "examples": [
+                "Djinn of Wishes",
+                "Mystic Archaeologist",
+                "Sai, Master Thopterist"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Dismissive Pyromancer",
+                "Lathliss, Dragon Queen",
+                "Lathliss, Dragon Queen"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Elvish Clancaller",
+                "Elvish Clancaller",
+                "Thorn Lieutenant"
+              ],
+              "name": "Green",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Bone Dragon",
+                "Graveyard Marshal",
+                "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Resplendent Angel",
+                "Resplendent Angel",
+                "Valiant Knight"
+              ],
+              "name": "White",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1520,13 +1800,6 @@
                     "Phylactery Lich"
                   ],
                   "name": "Controls no permanents",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Phylactery Lich"
-                  ],
-                  "name": "Counters change",
                   "occurrences": 1
                 },
                 {
@@ -1675,6 +1948,45 @@
                 },
                 {
                   "examples": [
+                    "Suncleanser",
+                    "Goreclaw, Terror of Qal Sisma",
+                    "Goreclaw, Terror of Qal Sisma"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Suncleanser",
+                    "Hungering Hydra",
+                    "Dragon's Hoard"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Militia Bugler",
                     "Elvish Rejuvenator",
                     "Vaevictis Asmadi, the Dire"
@@ -1697,14 +2009,6 @@
                     "Vaevictis Asmadi, the Dire"
                   ],
                   "name": "Choose",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Goreclaw, Terror of Qal Sisma",
-                    "Goreclaw, Terror of Qal Sisma"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -1753,35 +2057,6 @@
                     "Goreclaw, Terror of Qal Sisma"
                   ],
                   "name": "Pump",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Hungering Hydra",
-                    "Dragon's Hoard"
-                  ],
-                  "name": "Put counters",
                   "occurrences": 2
                 },
                 {
@@ -1927,6 +2202,13 @@
                 },
                 {
                   "examples": [
+                    "Suncleanser"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Spit Flame"
                   ],
                   "name": "Return to hand",
@@ -1956,7 +2238,7 @@
                 "numeric_maximum": 5,
                 "numeric_minimum": 1
               },
-              "total_observations": 38
+              "total_observations": 37
             },
             {
               "category": "functional",
@@ -1969,7 +2251,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 38,
+              "total_observations": 37,
               "variants": [
                 {
                   "child_points": [
@@ -2036,12 +2318,12 @@
                 },
                 {
                   "examples": [
-                    "Alpine Moon",
                     "Dismissive Pyromancer",
+                    "Elvish Clancaller",
                     "Elvish Clancaller"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 10
+                  "occurrences": 9
                 },
                 {
                   "examples": [
@@ -2101,13 +2383,6 @@
                   ],
                   "name": "Exile as a cost",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Alpine Moon"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 1
                 }
               ]
             },
@@ -2119,10 +2394,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 38,
+              "total_observations": 37,
               "variants": [
                 {
                   "child_points": [
@@ -2225,6 +2500,15 @@
                 },
                 {
                   "examples": [
+                    "Lena, Selfless Champion",
+                    "Resplendent Angel",
+                    "Resplendent Angel"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
                     "Remorseful Cleric",
                     "Remorseful Cleric",
                     "Djinn of Wishes"
@@ -2240,24 +2524,6 @@
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Lena, Selfless Champion",
-                    "Valiant Knight",
-                    "Vivien Reid"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Alpine Moon",
-                    "Sarkhan, Fireblood",
-                    "Dragon's Hoard"
-                  ],
-                  "name": "Add mana",
-                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -2308,11 +2574,11 @@
                 },
                 {
                   "examples": [
-                    "Mistcaller",
-                    "Liliana, Untouched by Death",
-                    "Sarkhan, Fireblood"
+                    "Sarkhan, Fireblood",
+                    "Dragon's Hoard",
+                    "Detection Tower"
                   ],
-                  "name": "Cast",
+                  "name": "Add mana",
                   "occurrences": 4
                 },
                 {
@@ -2352,14 +2618,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen",
-                    "Transmogrifying Wand"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2390,14 +2648,6 @@
                     "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Djinn of Wishes",
-                    "Dark-Dweller Oracle"
-                  ],
-                  "name": "Play",
                   "occurrences": 2
                 },
                 {
@@ -2477,13 +2727,6 @@
                     "Sarkhan, Fireblood"
                   ],
                   "name": "Discard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Valiant Knight"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2580,7 +2823,7 @@
               ]
             }
           ],
-          "missing_observations": 57,
+          "missing_observations": 58,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2601,7 +2844,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 25
+              "total_observations": 26
             },
             {
               "category": "functional",
@@ -2611,10 +2854,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 25,
+              "total_observations": 26,
               "variants": [
                 {
                   "child_points": [
@@ -2705,15 +2948,6 @@
                 },
                 {
                   "examples": [
-                    "Hungering Hydra",
-                    "Prodigious Growth",
-                    "Chromium, the Mutable"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Metamorphic Alteration",
                     "Prodigious Growth",
                     "Sigiled Sword of Valeron"
@@ -2769,6 +3003,14 @@
                 },
                 {
                   "examples": [
+                    "Omniscience",
+                    "Alpine Moon"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Hungering Hydra",
                     "Chromium, the Mutable"
                   ],
@@ -2784,13 +3026,6 @@
                 },
                 {
                   "examples": [
-                    "Omniscience"
-                  ],
-                  "name": "Mana or lands",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Palladia-Mors, the Ruiner"
                   ],
                   "name": "Protection or hexproof grant",
@@ -2799,7 +3034,7 @@
               ]
             }
           ],
-          "missing_observations": 70,
+          "missing_observations": 69,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2945,6 +3180,15 @@
                 },
                 {
                   "examples": [
+                    "Cleansing Nova",
+                    "Cleansing Nova",
+                    "Murder"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Isolate",
                     "Infernal Reckoning",
                     "Apex of Power"
@@ -2988,21 +3232,7 @@
                   "examples": [
                     "Apex of Power"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Apex of Power"
-                  ],
                   "name": "Cast or play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Murder"
-                  ],
-                  "name": "Destroy",
                   "occurrences": 1
                 },
                 {
@@ -3031,6 +3261,13 @@
                     "Infernal Reckoning"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Apex of Power"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -3070,6 +3307,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 7,
+        "maximum_patterns": 9
+      },
       "total_observations": 95
     },
     {

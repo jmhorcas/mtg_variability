@@ -74,7 +74,7 @@ def test_z3_counts_constraints_internal_to_the_point(tmp_path):
 def test_z3_count_is_skipped_above_the_limit(tmp_path):
     model = read(tmp_path, MODEL)
 
-    assert z3_count(model, "Cost", structural=10**6, limit=1000) is None
+    assert z3_count(model, "Cost", expected=10**6, limit=1000) is None
 
 
 def test_whole_model_count_is_enumerated_by_the_plugin(tmp_path):

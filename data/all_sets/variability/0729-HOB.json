@@ -206,6 +206,253 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1624,7 +1871,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 204,
+          "missing_observations": 197,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1657,7 +1904,7 @@
                     "numeric_maximum": 4,
                     "numeric_minimum": 1
                   },
-                  "total_observations": 18,
+                  "total_observations": 21,
                   "variants": [
                     {
                       "name": "1",
@@ -1665,7 +1912,7 @@
                     },
                     {
                       "name": "2",
-                      "occurrences": 4
+                      "occurrences": 7
                     },
                     {
                       "name": "3",
@@ -1684,7 +1931,7 @@
                 "Crude Bent Blade"
               ],
               "name": "Equip",
-              "occurrences": 18
+              "occurrences": 21
             },
             {
               "examples": [
@@ -1748,6 +1995,40 @@
               ],
               "name": "Deathtouch",
               "occurrences": 6
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 4,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 4,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 3
+                    },
+                    {
+                      "name": "4",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Last Light of Durin's Day",
+                "Hobbit Hole",
+                "Last Light of Durin's Day"
+              ],
+              "name": "Cycling",
+              "occurrences": 4
             },
             {
               "examples": [
@@ -1987,6 +2268,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 286,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 321,
+          "variants": [
+            {
+              "examples": [
+                "Burn, Burn, Tree and Fern",
+                "Glóin the Mighty // Easy Pickings",
+                "Stone-Giant of High Pass"
+              ],
+              "name": "Red",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Dwarven Provisioner",
+                "The Eagles Are Coming!",
+                "Gleaming Splendor"
+              ],
+              "name": "White",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Elrond, Moon-Reader",
+                "Elvenking's Harper",
+                "Plunder the Trollshaws"
+              ],
+              "name": "Blue",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Along the Crooked Way",
+                "Bolg's Company",
+                "Goblin-town"
+              ],
+              "name": "Black",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Beorn's Hospitality",
+                "Guardian of the Halls",
+                "Silvan Reveler"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -2009,7 +2350,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 189,
@@ -2106,24 +2447,6 @@
                 },
                 {
                   "examples": [
-                    "Lake-town Toymaker",
-                    "Beorn the Fierce",
-                    "Nasty Little Rabbit"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Along the Crooked Way",
-                    "Getaway Barrel",
-                    "Along the Crooked Way"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Elrond, Moon-Reader",
                     "The Great Goblin",
                     "The Great Goblin"
@@ -2142,10 +2465,18 @@
                 },
                 {
                   "examples": [
+                    "Along the Crooked Way",
+                    "Along the Crooked Way"
+                  ],
+                  "name": "Cards change zone",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "The Great Goblin",
                     "The Great Goblin"
                   ],
-                  "name": "Counters change",
+                  "name": "Counter is placed",
                   "occurrences": 2
                 },
                 {
@@ -2154,14 +2485,6 @@
                     "The Master of Lake-town"
                   ],
                   "name": "Gains or loses life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Getaway Barrel",
-                    "Getaway Barrel"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 2
                 },
                 {
@@ -2207,11 +2530,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 44,
+                      "total_observations": 47,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 33
+                          "occurrences": 36
                         },
                         {
                           "name": "2",
@@ -2226,7 +2549,7 @@
                     "Bilbo, Luckwearer // Burglar's Plot"
                   ],
                   "name": "Draw",
-                  "occurrences": 44
+                  "occurrences": 47
                 },
                 {
                   "child_points": [
@@ -2241,11 +2564,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 41,
+                      "total_observations": 43,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 35
+                          "occurrences": 37
                         },
                         {
                           "name": "2",
@@ -2260,7 +2583,7 @@
                     "Fíli the Pathfinder"
                   ],
                   "name": "Create",
-                  "occurrences": 41
+                  "occurrences": 43
                 },
                 {
                   "child_points": [
@@ -2275,11 +2598,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 33,
+                      "total_observations": 38,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 25
+                          "occurrences": 30
                         },
                         {
                           "name": "2",
@@ -2294,7 +2617,7 @@
                     "Enchanted River's Grasp"
                   ],
                   "name": "Put counters",
-                  "occurrences": 33
+                  "occurrences": 38
                 },
                 {
                   "child_points": [
@@ -2345,7 +2668,7 @@
                     "Mirkwood Meditator"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 18
+                  "occurrences": 19
                 },
                 {
                   "child_points": [
@@ -2529,12 +2852,71 @@
                   "occurrences": 12
                 },
                 {
-                  "examples": [
-                    "Bilbo, Thief in the Night",
-                    "Uncover the Moon-Letters",
-                    "Gundabad Opportunist"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 11,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 4
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 7
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Cast or play",
+                  "examples": [
+                    "Old Thrush",
+                    "Belladonna Took",
+                    "Roads Go Ever, Ever On"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 11
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 11,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 7
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 4
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Down, Down to Goblin-town",
+                    "Gollum, Riddle Master",
+                    "Gollum the Abandoned"
+                  ],
+                  "name": "Lose life",
                   "occurrences": 11
                 },
                 {
@@ -2575,83 +2957,6 @@
                 },
                 {
                   "examples": [
-                    "Bilbo, Thief in the Night",
-                    "Uncover the Moon-Letters",
-                    "Smaug, Wicked Worm"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 8
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 8,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 4
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 4
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Old Thrush",
-                    "Belladonna Took",
-                    "Roads Go Ever, Ever On"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 8
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 8,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 7
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Down, Down to Goblin-town",
-                    "Gollum the Abandoned",
-                    "The Sackville-Bagginses"
-                  ],
-                  "name": "Lose life",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Old Thrush",
                     "Roads Go Ever, Ever On",
                     "Last Light of Durin's Day"
@@ -2667,6 +2972,15 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Bilbo, Thief in the Night",
+                    "Gundabad Opportunist",
+                    "The Great Goblin"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -2713,6 +3027,15 @@
                 },
                 {
                   "examples": [
+                    "Elven Raft-Steerer",
+                    "Desert Were-Worm",
+                    "Little Bear"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
                     "Burn, Burn, Tree and Fern",
                     "Glóin the Mighty // Easy Pickings",
                     "Glóin the Mighty // Easy Pickings"
@@ -2736,15 +3059,6 @@
                     "Silvan Reveler"
                   ],
                   "name": "Return to hand",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Desert Were-Worm",
-                    "Little Bear",
-                    "Desert Were-Worm"
-                  ],
-                  "name": "Untap",
                   "occurrences": 4
                 },
                 {
@@ -2784,23 +3098,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Gundabad Opportunist",
-                    "The Great Goblin",
-                    "The Great Goblin"
-                  ],
-                  "name": "Play",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Dáin Ironfoot",
-                    "Dáin Ironfoot"
-                  ],
-                  "name": "Double",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2831,6 +3128,14 @@
                     "Giant's Boulder"
                   ],
                   "name": "Scry",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Elven Raft-Steerer",
+                    "Enchanted River's Grasp"
+                  ],
+                  "name": "Tap",
                   "occurrences": 2
                 },
                 {
@@ -3008,15 +3313,6 @@
               },
               "total_observations": 45,
               "variants": [
-                {
-                  "examples": [
-                    "Desolation Prowler",
-                    "Gollum the Abandoned",
-                    "Snowslope Hunter"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 14
-                },
                 {
                   "examples": [
                     "The Notary Hobbits",
@@ -3331,16 +3627,16 @@
                 },
                 {
                   "examples": [
-                    "Beorn's Hospitality"
+                    "Woodland Weavemaster"
                   ],
-                  "name": "Becomes or animates",
+                  "name": "Activate",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Woodland Weavemaster"
+                    "Beorn's Hospitality"
                   ],
-                  "name": "Cast",
+                  "name": "Becomes or animates",
                   "occurrences": 1
                 },
                 {
@@ -3355,13 +3651,6 @@
                     "Giant's Boulder"
                   ],
                   "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Snowslope Hunter"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -3392,10 +3681,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 4,
+                "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 105
+              "total_observations": 89
             },
             {
               "category": "functional",
@@ -3405,20 +3694,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 105,
+              "total_observations": 89,
               "variants": [
-                {
-                  "examples": [
-                    "Bofur, Reliable Guardian // Concerted Care",
-                    "Dáin, Lord of the Iron Hills",
-                    "Dwarven Shortsword"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 53
-                },
                 {
                   "child_points": [
                     {
@@ -3482,21 +3762,12 @@
                 },
                 {
                   "examples": [
-                    "Bofur, Reliable Guardian // Concerted Care",
                     "Dáin, Lord of the Iron Hills",
-                    "Fíli the Pathfinder"
+                    "Fíli the Pathfinder",
+                    "Kíli the Resourceful"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 34
-                },
-                {
-                  "examples": [
-                    "An Unexpected Party // At the Door",
-                    "Velvetwing Butterflies // Gaze in Wonder",
-                    "Bilbo, Luckwearer // Burglar's Plot"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 32
+                  "occurrences": 33
                 },
                 {
                   "examples": [
@@ -3505,7 +3776,7 @@
                     "Kíli the Resourceful"
                   ],
                   "name": "Conditional",
-                  "occurrences": 27
+                  "occurrences": 24
                 },
                 {
                   "examples": [
@@ -3514,15 +3785,6 @@
                     "Wizard's Staff"
                   ],
                   "name": "Aura or equipment bonus",
-                  "occurrences": 17
-                },
-                {
-                  "examples": [
-                    "Fíli the Pathfinder",
-                    "Beorn the Fierce",
-                    "Bard's Company"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 17
                 },
                 {
@@ -3547,11 +3809,11 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 12,
+                      "total_observations": 14,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         },
                         {
                           "name": "2",
@@ -3559,63 +3821,72 @@
                         },
                         {
                           "name": "3",
-                          "occurrences": 2
+                          "occurrences": 3
                         }
                       ]
                     }
                   ],
                   "examples": [
+                    "Magnificent End",
                     "Bilbo, Thief in the Night",
-                    "The Lord of the Eagles",
-                    "Dreaded Bat-Cloud"
+                    "The Lord of the Eagles"
                   ],
                   "name": "Cost modification",
+                  "occurrences": 14
+                },
+                {
+                  "examples": [
+                    "Dáin, Lord of the Iron Hills",
+                    "Fíli the Pathfinder",
+                    "Bard's Company"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 12
                 },
                 {
                   "examples": [
-                    "Gandalf, Goblins' Bane // Flameshape",
-                    "Beorn, Reluctant Host // Till and Tend",
-                    "Radagast of Rhosgobel"
+                    "Kíli the Resourceful",
+                    "Stir Up Trouble",
+                    "My Precious // Allure of Power"
                   ],
-                  "name": "Permission",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Gandalf, Goblins' Bane // Flameshape",
-                    "The Arkenstone // Seek the Heart",
-                    "The Arkenstone // Seek the Heart"
-                  ],
-                  "name": "Reveal or information",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Bofur, Reliable Guardian // Concerted Care",
-                    "My Precious // Allure of Power",
-                    "Bofur, Reliable Guardian // Concerted Care"
-                  ],
-                  "name": "Protection or hexproof grant",
+                  "name": "Alternative or additional cost",
                   "occurrences": 6
                 },
                 {
                   "examples": [
-                    "Kíli the Resourceful",
-                    "My Precious // Allure of Power",
-                    "My Precious // Allure of Power"
+                    "Radagast of Rhosgobel",
+                    "Bard's Company",
+                    "Thranduil's Company"
                   ],
-                  "name": "Alternative or additional cost",
-                  "occurrences": 5
+                  "name": "Permission",
+                  "occurrences": 6
                 },
                 {
                   "examples": [
-                    "Lake-town Mariners // Gone Fishing",
-                    "Beorn, Reluctant Host // Till and Tend",
-                    "Mirkwood Pathmaker"
+                    "Beorn the Fierce",
+                    "Thranduil, Sindarin Liege // Silvan Rally",
+                    "Beorn the Fierce"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Mirkwood Pathmaker",
+                    "Thranduil's Company",
+                    "Thranduil's Company"
                   ],
                   "name": "Mana or lands",
-                  "occurrences": 5
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "My Precious // Allure of Power",
+                    "My Precious // Allure of Power",
+                    "My Precious // Allure of Power"
+                  ],
+                  "name": "Protection or hexproof grant",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -3627,16 +3898,16 @@
                 },
                 {
                   "examples": [
-                    "Enchanted River's Grasp",
-                    "Bombur, Gentle Dreamer"
+                    "Wizard's Staff",
+                    "Wizard's Staff"
                   ],
-                  "name": "Optional untap",
+                  "name": "Other static",
                   "occurrences": 2
                 }
               ]
             }
           ],
-          "missing_observations": 216,
+          "missing_observations": 232,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3667,7 +3938,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 20,
@@ -3688,15 +3959,6 @@
                     "Head of the Hunt"
                   ],
                   "name": "Instead",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Head of the Hunt",
-                    "Bard, King of Dale",
-                    "Head of the Hunt"
-                  ],
-                  "name": "Would event",
                   "occurrences": 6
                 },
                 {
@@ -3732,7 +3994,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 41
+              "total_observations": 80
             },
             {
               "category": "functional",
@@ -3742,20 +4004,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 41,
+              "total_observations": 80,
               "variants": [
-                {
-                  "examples": [
-                    "Bilbo's Gambit",
-                    "Magnificent End",
-                    "Moment of Glory"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 14
-                },
                 {
                   "examples": [
                     "The Eagles Are Coming!",
@@ -3767,12 +4020,21 @@
                 },
                 {
                   "examples": [
-                    "Settle the Wreckage",
-                    "Supper for Spiders",
+                    "Riddles in the Dark",
+                    "Gandalf, Goblins' Bane // Flameshape",
                     "Through the Forest Gate"
                   ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 6
+                  "name": "Reveal",
+                  "occurrences": 12
+                },
+                {
+                  "examples": [
+                    "Settle the Wreckage",
+                    "Lake-town Mariners // Gone Fishing",
+                    "Thranduil's Decree"
+                  ],
+                  "name": "Exile",
+                  "occurrences": 11
                 },
                 {
                   "child_points": [
@@ -3785,17 +4047,21 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 5,
-                        "numeric_minimum": 3
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 5,
+                      "total_observations": 10,
                       "variants": [
                         {
-                          "name": "3",
+                          "name": "1",
                           "occurrences": 3
                         },
                         {
+                          "name": "3",
+                          "occurrences": 4
+                        },
+                        {
                           "name": "5",
-                          "occurrences": 1
+                          "occurrences": 2
                         }
                       ]
                     }
@@ -3803,18 +4069,281 @@
                   "examples": [
                     "Magnificent End",
                     "Desolation of Smaug",
-                    "Quarrel"
+                    "Glóin the Mighty // Easy Pickings"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 5
+                  "occurrences": 10
                 },
                 {
                   "examples": [
                     "Settle the Wreckage",
-                    "Thranduil's Decree",
-                    "Inside Information"
+                    "Through the Forest Gate",
+                    "The Arkenstone // Seek the Heart"
                   ],
-                  "name": "Exile",
+                  "name": "Shuffle",
+                  "occurrences": 9
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 6
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Confusticate and Bebother",
+                    "Plunder the Trollshaws",
+                    "Rage into the Valley"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 8
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 6,
+                        "numeric_minimum": 4
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "4",
+                          "occurrences": 6
+                        },
+                        {
+                          "name": "6",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Most Decrepit Old Bird // Speak Secrets",
+                    "Thranduil, Sindarin Liege // Silvan Rally",
+                    "Glamdring, Foe-hammer // Gleam of Death"
+                  ],
+                  "name": "Mill",
+                  "occurrences": 8
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 7,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 5
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Gathering of Darkness",
+                    "Great Ugly-Looking Goblin // Clap! Snap!",
+                    "Rage into the Valley"
+                  ],
+                  "name": "Amass",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Thranduil's Decree",
+                    "Inside Information",
+                    "Gandalf, Goblins' Bane // Flameshape"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Stone by Sunlight",
+                    "Thorin's Last Stand",
+                    "Bilbo's Deadly Slice"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 7
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 8,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 7,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 3
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "8",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Thorin's Last Stand",
+                    "Gollum, Silent Slinker // Meager Meal",
+                    "Supper for Spiders"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Bofur, Reliable Guardian // Concerted Care",
+                    "Stone by Sunlight",
+                    "Reverent Howl"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Settle the Wreckage",
+                    "The Arkenstone // Seek the Heart",
+                    "The Arkenstone // Seek the Heart"
+                  ],
+                  "name": "Search",
+                  "occurrences": 7
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": -5
+                      },
+                      "total_observations": 6,
+                      "variants": [
+                        {
+                          "name": "-5",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 4
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": -5
+                      },
+                      "total_observations": 6,
+                      "variants": [
+                        {
+                          "name": "-5",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "0",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Thorin's Last Stand",
+                    "Vow to Erebor",
+                    "Gnashing of Teeth"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Settle the Wreckage",
+                    "Supper for Spiders",
+                    "Through the Forest Gate"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Velvetwing Butterflies // Gaze in Wonder",
+                    "Uneasy Partings",
+                    "Desolation of Smaug"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 5
                 },
                 {
@@ -3830,34 +4359,30 @@
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 0,
+                      "missing_observations": 2,
                       "name": "value",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 2
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
                       },
                       "total_observations": 4,
                       "variants": [
                         {
-                          "name": "2",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "3",
+                          "name": "1",
                           "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Gathering of Darkness",
-                    "Rage into the Valley",
-                    "Tidings of War"
+                    "The Eagles Are Coming!",
+                    "An Unexpected Party // At the Door",
+                    "The Eagles Are Coming!"
                   ],
-                  "name": "Amass",
+                  "name": "Create",
                   "occurrences": 4
                 },
                 {
@@ -3870,55 +4395,46 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 8,
-                        "numeric_minimum": 3
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
                       },
                       "total_observations": 4,
                       "variants": [
                         {
-                          "name": "3",
-                          "occurrences": 2
+                          "name": "1",
+                          "occurrences": 3
                         },
                         {
-                          "name": "8",
-                          "occurrences": 2
+                          "name": "2",
+                          "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Supper for Spiders",
-                    "Through the Forest Gate",
-                    "Supper for Spiders"
+                    "Moment of Glory",
+                    "Gollum, Silent Slinker // Meager Meal",
+                    "Troll Negotiations"
                   ],
-                  "name": "Gain life",
+                  "name": "Put counters",
                   "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Riddles in the Dark",
-                    "Through the Forest Gate",
-                    "Riddles in the Dark"
+                    "Confusticate and Bebother",
+                    "Sound the Trumpets",
+                    "Thranduil's Decree"
                   ],
-                  "name": "Reveal",
-                  "occurrences": 4
+                  "name": "Counter",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
-                    "Settle the Wreckage",
-                    "Through the Forest Gate",
-                    "Settle the Wreckage"
+                    "Bilbo, Luckwearer // Burglar's Plot",
+                    "Bilbo, Luckwearer // Burglar's Plot",
+                    "Bilbo, Luckwearer // Burglar's Plot"
                   ],
-                  "name": "Shuffle",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Thranduil's Decree",
-                    "Inside Information",
-                    "Inside Information"
-                  ],
-                  "name": "Cast or play",
+                  "name": "Exchange",
                   "occurrences": 3
                 },
                 {
@@ -3948,192 +4464,12 @@
                     }
                   ],
                   "examples": [
-                    "Plunder the Trollshaws",
                     "Rage into the Valley",
-                    "Rage into the Valley"
-                  ],
-                  "name": "Draw",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Stir Up Trouble",
-                    "Supper for Spiders",
-                    "Supper for Spiders"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Sound the Trumpets",
-                    "Thranduil's Decree"
-                  ],
-                  "name": "Counter",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "The Eagles Are Coming!",
-                    "The Eagles Are Coming!"
-                  ],
-                  "name": "Create",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Bilbo's Deadly Slice",
-                    "Stir Up Trouble"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Rage into the Valley",
+                    "Reverent Howl",
                     "Rage into the Valley"
                   ],
                   "name": "Lose life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Inside Information",
-                    "Inside Information"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 0
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "0",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Vow to Erebor",
-                    "Smaug's Fury"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Moment of Glory",
-                    "Troll Negotiations"
-                  ],
-                  "name": "Put counters",
-                  "occurrences": 2
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -4145,10 +4481,10 @@
                 },
                 {
                   "examples": [
-                    "Settle the Wreckage",
-                    "Settle the Wreckage"
+                    "Supper for Spiders",
+                    "Supper for Spiders"
                   ],
-                  "name": "Search",
+                  "name": "Sacrifice",
                   "occurrences": 2
                 },
                 {
@@ -4160,23 +4496,44 @@
                 },
                 {
                   "examples": [
+                    "Stone by Sunlight"
+                  ],
+                  "name": "Becomes or animates",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Confusticate and Bebother"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Troll Negotiations"
                   ],
                   "name": "Fight",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Smaug's Fury"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Uneasy Partings"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -4194,6 +4551,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Bilbo Baggins, Burglar // Take a Glance"
+                  ],
+                  "name": "Scry",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Vow to Erebor"
                   ],
@@ -4203,7 +4588,7 @@
               ]
             }
           ],
-          "missing_observations": 280,
+          "missing_observations": 241,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -4216,6 +4601,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 321
     },
     {

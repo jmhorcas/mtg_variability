@@ -28,8 +28,8 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[2]
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Put onto battlefield or library" 
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Put onto battlefield or library" {pattern 1}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 1) & ("Blue Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 1))
@@ -40,3 +40,7 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	sum(pattern, "Text Rules") <= 2
+	"Spell Abilities Count" <= 1

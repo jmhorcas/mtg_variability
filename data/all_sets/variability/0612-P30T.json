@@ -92,6 +92,86 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -352,6 +432,28 @@
         },
         {
           "category": "functional",
+          "missing_observations": 1,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 2,
+          "variants": [
+            {
+              "examples": [
+                "Shivan Dragon"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -503,8 +605,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 1,
-                "minimum_cardinality": 1
+                "maximum_cardinality": 2,
+                "minimum_cardinality": 2
               },
               "total_observations": 1,
               "variants": [
@@ -513,6 +615,13 @@
                     "Destroy Evil"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Destroy Evil"
+                  ],
+                  "name": "Destroy",
                   "occurrences": 1
                 }
               ]
@@ -531,6 +640,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 3
+      },
       "total_observations": 2
     }
   ]

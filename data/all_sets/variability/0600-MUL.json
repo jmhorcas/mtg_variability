@@ -179,6 +179,175 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Creature",
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Creature",
+                "Enchantment"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1622,7 +1791,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 164,
+          "missing_observations": 136,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1633,6 +1802,15 @@
           },
           "total_observations": 260,
           "variants": [
+            {
+              "examples": [
+                "Gyruda, Doom of Depths",
+                "Jegantha, the Wellspring",
+                "Kaheera, the Orphanguard"
+              ],
+              "name": "Companion",
+              "occurrences": 40
+            },
             {
               "examples": [
                 "Horobi, Death's Wail",
@@ -1745,6 +1923,36 @@
               "occurrences": 4
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 4,
+                    "numeric_minimum": 4
+                  },
+                  "total_observations": 4,
+                  "variants": [
+                    {
+                      "name": "4",
+                      "occurrences": 4
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Kroxa, Titan of Death's Hunger",
+                "Kroxa, Titan of Death's Hunger",
+                "Kroxa, Titan of Death's Hunger"
+              ],
+              "name": "Escape",
+              "occurrences": 4
+            },
+            {
               "examples": [
                 "Thalia, Guardian of Thraben",
                 "Thalia, Guardian of Thraben",
@@ -1817,6 +2025,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 228,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 260,
+          "variants": [
+            {
+              "examples": [
+                "Kenrith, the Returned King",
+                "Skithiryx, the Blight Dragon",
+                "Tymaret, Chosen from Death"
+              ],
+              "name": "Black",
+              "occurrences": 20
+            },
+            {
+              "examples": [
+                "Kenrith, the Returned King",
+                "Ragavan, Nimble Pilferer",
+                "Jegantha, the Wellspring"
+              ],
+              "name": "Red",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Kenrith, the Returned King",
+                "Arixmethes, Slumbering Isle",
+                "Jegantha, the Wellspring"
+              ],
+              "name": "Blue",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Kenrith, the Returned King",
+                "Arixmethes, Slumbering Isle",
+                "Jegantha, the Wellspring"
+              ],
+              "name": "Green",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Kenrith, the Returned King",
+                "Jegantha, the Wellspring",
+                "Raff, Weatherlight Stalwart"
+              ],
+              "name": "White",
+              "occurrences": 12
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1839,7 +2107,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 176,
@@ -1879,15 +2147,6 @@
                   ],
                   "name": "Dies",
                   "occurrences": 20
-                },
-                {
-                  "examples": [
-                    "Seizan, Perverter of Truth",
-                    "Valduk, Keeper of the Flame",
-                    "Brudiclad, Telchor Engineer"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 16
                 },
                 {
                   "examples": [
@@ -2295,24 +2554,6 @@
                 },
                 {
                   "examples": [
-                    "Ragavan, Nimble Pilferer",
-                    "Lutri, the Spellchaser",
-                    "Ragavan, Nimble Pilferer"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Ragavan, Nimble Pilferer",
-                    "Lutri, the Spellchaser",
-                    "Ragavan, Nimble Pilferer"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 8
-                },
-                {
-                  "examples": [
                     "Horobi, Death's Wail",
                     "Grimgrin, Corpse-Born",
                     "Horobi, Death's Wail"
@@ -2496,11 +2737,11 @@
                 },
                 {
                   "examples": [
-                    "Reyav, Master Smith",
-                    "Reyav, Master Smith",
-                    "Reyav, Master Smith"
+                    "Ragavan, Nimble Pilferer",
+                    "Ragavan, Nimble Pilferer",
+                    "Ragavan, Nimble Pilferer"
                   ],
-                  "name": "Double",
+                  "name": "Cast or play",
                   "occurrences": 4
                 },
                 {
@@ -2850,15 +3091,6 @@
                     "Emry, Lurker of the Loch",
                     "Emry, Lurker of the Loch"
                   ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Emry, Lurker of the Loch",
-                    "Emry, Lurker of the Loch",
-                    "Emry, Lurker of the Loch"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 4
                 },
@@ -2897,6 +3129,15 @@
                   ],
                   "name": "Regenerate",
                   "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Grimgrin, Corpse-Born",
+                    "Grimgrin, Corpse-Born",
+                    "Grimgrin, Corpse-Born"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 4
                 }
               ]
             }
@@ -2922,7 +3163,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 132
+              "total_observations": 128
             },
             {
               "category": "functional",
@@ -2935,7 +3176,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 132,
+              "total_observations": 128,
               "variants": [
                 {
                   "examples": [
@@ -2944,16 +3185,7 @@
                     "Arixmethes, Slumbering Isle"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 44
-                },
-                {
-                  "examples": [
-                    "Daxos, Blessed by the Sun",
-                    "Jin-Gitaxias, Core Augur",
-                    "Tymaret, Chosen from Death"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 32
+                  "occurrences": 48
                 },
                 {
                   "examples": [
@@ -2975,12 +3207,12 @@
                 },
                 {
                   "examples": [
-                    "Elesh Norn, Grand Cenobite",
-                    "Urabrask the Hidden",
-                    "Brudiclad, Telchor Engineer"
+                    "Daxos, Blessed by the Sun",
+                    "Jin-Gitaxias, Core Augur",
+                    "Tymaret, Chosen from Death"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 24
+                  "name": "Other static",
+                  "occurrences": 28
                 },
                 {
                   "child_points": [
@@ -3116,7 +3348,7 @@
               ]
             }
           ],
-          "missing_observations": 128,
+          "missing_observations": 132,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3147,7 +3379,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 24,
@@ -3208,15 +3440,6 @@
                   ],
                   "name": "Instead",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Obosh, the Preypiercer",
-                    "Obosh, the Preypiercer",
-                    "Obosh, the Preypiercer"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
                 }
               ]
             }
@@ -3234,6 +3457,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 260
     },
     {

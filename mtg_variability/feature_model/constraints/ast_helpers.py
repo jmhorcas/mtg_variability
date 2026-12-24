@@ -61,6 +61,15 @@ def greater(left: Node, right: Node) -> Node:
     return _binary(ASTOperation.GREATER, left, right)
 
 
+def lower_equals(left: Node, right: Node) -> Node:
+    return _binary(ASTOperation.LOWER_EQUALS, left, right)
+
+
+def attribute_sum(attribute: str, root: str) -> Node:
+    """``sum(attribute, "root")``: total of an attribute over the *selected* features below ``root``."""
+    return _binary(ASTOperation.SUM, feature(attribute), feature(root))
+
+
 def constraint(name: str, root: Node) -> Constraint:
     ast = AST(root)
     return Constraint(name, ast)
@@ -73,6 +82,9 @@ def feature_names(node) -> set[str]:
     while stack:
         current = stack.pop()
         if isinstance(current, Node):
+            if current.data is ASTOperation.SUM:
+                stack.append(current.right)       # the left side names an attribute
+                continue
             if current.node_type == NodeType.FEATURE:
                 found.add(current.data)
             stack.extend([current.left, current.right])

@@ -50,19 +50,18 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[2]
-									"Trigger Attacks" 
-									"Trigger Deals combat damage" 
+									"Trigger Attacks" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
 							"Triggered Effect" {abstract}
-								[3]
-									"Triggered Double" {rule '701.10', doc 'Doubling a creatures power and/or toughness creates a continuous effect. This effect modifies that creatures power and/or toughness but doesnt set those characteristics to a specific value. See rule 613.4c.'}
-									"Triggered Grant abilities" 
-									"Triggered Return from graveyard" 
+								[2]
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Return from graveyard" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Spell Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Generic Mana" => (("Generic Mana" >= 2) & ("Generic Mana" <= 3))
@@ -79,6 +78,15 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Black Mana" > 0) => "Color Black"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	("Triggered Abilities Count" + "Spell Abilities Count") <= 2
+	Creature => ! Sorcery
+	"Spell Abilities" => Sorcery
+	"Triggered Abilities" => Creature

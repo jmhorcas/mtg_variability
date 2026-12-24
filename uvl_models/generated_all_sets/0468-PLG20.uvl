@@ -35,14 +35,14 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								or
-									"Cost Tap this permanent" 
-									"Cost Mana payment" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
 								alternative
-									"Activated Add mana" 
-									"Activated Put counters" 
+									"Activated Add mana" {pattern 1}
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
 				optional
@@ -51,10 +51,10 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Dies" 
+									"Trigger Dies" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
 					"Static Abilities" {abstract}
@@ -62,13 +62,13 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								mandatory
-									"Static Grants abilities" 
+									"Static Grants abilities" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters with counters" 
+									"Replacement Enters with counters" {pattern 1}
 constraints
 	"Variable Mana" => (("Variable Mana" >= 2) & ("Variable Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
@@ -85,3 +85,13 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") <= 3
+	Artifact => ! Land
+	Creature => ! Land
+	Artifact => Creature
+	Creature => Artifact
+	"Mana Cost" => Artifact
+	"Replacement Effects" => Artifact
+	"Static Abilities" => Land
+	"Triggered Abilities" => Artifact

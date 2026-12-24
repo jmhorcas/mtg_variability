@@ -12,167 +12,167 @@ features
 					vanguard 
 		optional
 			Integer "Hand Modifier" {gameplay true, rule '211.1', doc 'Each vanguard card has a hand modifier printed in its lower left corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting hand size and the maximum hand size of the vanguard cards owner are determined. See rule 103.5.'}
-			Integer "Life Modifier" {gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
+			"Life Modifier" {abstract, gameplay true, rule '212.1', doc 'Each vanguard card has a life modifier printed in its lower right corner. This is a number preceded by a plus sign, a number preceded by a minus sign, or a zero. This modifier is applied as the starting life total of the vanguard cards owner is determined. See rule 103.4.'}
+				alternative
+					Integer "Life Modifier Standard" 
+					Integer "Life Modifier Outlier" {outlier true, core_range '-7..12'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
+					"Mana Symbols" {abstract}
+						or
+							"Text Symbol Green" 
+							"Text Symbol Black" 
+							"Text Symbol Blue" 
+							"Text Symbol Red" 
+							"Text Symbol White" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..3]
-									"Trigger Beginning of upkeep" 
-									"Trigger Casts a spell" 
-									"Trigger Enters the battlefield" 
-									"Trigger Other trigger" 
-									"Trigger Dies" 
-									"Trigger Beginning of end step" 
-									"Trigger Deals combat damage" 
-									"Trigger Beginning of main phase" 
-									"Trigger Beginning of draw step" 
-									"Trigger Beginning of turn" 
-									"Trigger Counters change" 
-									"Trigger Draws a card" 
-									"Trigger End of combat" 
+								[1..2]
+									"Trigger Beginning of upkeep" {pattern 1}
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
+									"Trigger Other trigger" {pattern 1}
+									"Trigger Dies" {pattern 1}
+									"Trigger Beginning of end step" {pattern 1}
+									"Trigger Deals combat damage" {pattern 1}
+									"Trigger Beginning of main phase" {pattern 1}
+									"Trigger Beginning of draw step" {pattern 1}
+									"Trigger End of combat" {pattern 1}
 							"Triggered Effect" {abstract}
-								[1..5]
-									"Triggered Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+								[1..4]
+									"Triggered Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Triggered Create Value" 
-									"Triggered Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Triggered Lose life" 
+									"Triggered Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Triggered Lose life" {pattern 1}
 										optional
 											Integer "Triggered Lose life Value" 
-									"Triggered Choose" 
-									"Triggered Discard" {rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
+									"Triggered Choose" {pattern 1}
+									"Triggered Discard" {pattern 1, rule '701.9', doc 'To discard a card, move it from its owners hand to that players graveyard.'}
 										optional
 											Integer "Triggered Discard Value" 
-									"Triggered Draw" 
+									"Triggered Draw" {pattern 1}
 										optional
 											Integer "Triggered Draw Value" 
-									"Triggered Grant abilities" 
-									"Triggered Put onto battlefield or library" 
-									"Triggered Copy" 
-									"Triggered Deal damage" 
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Put onto battlefield or library" {pattern 1}
+									"Triggered Copy" {pattern 1}
+									"Triggered Deal damage" {pattern 1}
 										optional
 											Integer "Triggered Deal damage Value" 
-									"Triggered Gain life" 
+									"Triggered Gain life" {pattern 1}
 										mandatory
 											Integer "Triggered Gain life Value" 
-									"Triggered Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
-									"Triggered Cast or play" 
-									"Triggered Other effect" 
-									"Triggered Put counters" 
+									"Triggered Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Triggered Cast or play" {pattern 1}
+									"Triggered Other effect" {pattern 1}
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
-									"Triggered Add mana" 
-									"Triggered Additional turn or phase" 
-									"Triggered Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
-									"Triggered Becomes or animates" 
-									"Triggered Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Triggered Exchange" {rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
-									"Triggered Exile" 
-									"Triggered Gain control" 
-									"Triggered Play" {rule '701.18', doc 'To play a land means to put it onto the battlefield from the zone its in (usually the hand). A player may play a land if they have priority, its the main phase of their turn, the stack is empty, and they havent played a land this turn. Playing a land is a special action (see rule 116), so it doesnt use the stack; it simply happens.'}
-									"Triggered Pump" 
+									"Triggered Add mana" {pattern 1}
+									"Triggered Additional turn or phase" {pattern 1}
+									"Triggered Attach" {pattern 1, rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Triggered Becomes or animates" {pattern 1}
+									"Triggered Exchange" {pattern 1, rule '701.12', doc 'A spell or ability may instruct players to exchange something (for example, life totals or control of two permanents) as part of its resolution. When such a spell or ability resolves, if the entire exchange cant be completed, no part of the exchange occurs.'}
+									"Triggered Exile" {pattern 1}
+									"Triggered Pump" {pattern 1}
 										mandatory
 											Integer "Triggered Pump Power Modifier" 
 											Integer "Triggered Pump Toughness Modifier" 
-									"Triggered Return to hand" 
-									"Triggered Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Triggered Vote or coin flip" 
+									"Triggered Return to hand" {pattern 1}
+									"Triggered Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Triggered Vote or coin flip" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[1..2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										optional
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Discard as a cost" 
-									"Cost Sacrifice as a cost" 
-									"Cost Pay life" 
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Sacrifice as a cost" {pattern 1}
+									"Cost Pay life" {pattern 1}
 										optional
 											Integer "Cost Pay life Value" 
-									"Cost Tap this permanent" 
-									"Cost Return as a cost" 
-									"Cost Tap other permanents" 
+									"Cost Return as a cost" {pattern 1}
+									"Cost Tap other permanents" {pattern 1}
 							"Activated Effect" {abstract}
 								[1..4]
-									"Activated Activate" {rule '701.2', doc 'To activate an activated ability is to put it onto the stack and pay its costs, so that it will eventually resolve and have its effect. Only an objects controller (or its owner, if it doesnt have a controller) can activate its activated ability unless the object specifically says otherwise. A player may activate an ability if they have priority. See rule 602, "Activating Activated Abilities."'}
-									"Activated Copy" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Copy" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										optional
 											Integer "Activated Deal damage Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Pump" 
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Cast or play" {pattern 1}
+									"Activated Choose" {pattern 1}
+									"Activated Draw" {pattern 1}
+										optional
+											Integer "Activated Draw Value" 
+									"Activated Grant abilities" {pattern 1}
+									"Activated Prevent damage" {pattern 1}
+										optional
+											Integer "Activated Prevent damage Value" 
+									"Activated Pump" {pattern 1}
 										optional
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
-									"Activated Add mana" 
-									"Activated Cast" {rule '701.5', doc 'To cast a spell is to take it from the zone its in (usually the hand), put it on the stack, and pay its costs, so that it will eventually resolve and have its effect. A player may cast a spell if they have priority. See rule 601, "Casting Spells."'}
-									"Activated Cast or play" 
-									"Activated Choose" 
-									"Activated Draw" 
-										optional
-											Integer "Activated Draw Value" 
-									"Activated Grant abilities" 
-									"Activated Prevent damage" 
-										optional
-											Integer "Activated Prevent damage Value" 
-									"Activated Put counters" 
+									"Activated Put onto battlefield or library" {pattern 1}
+									"Activated Return to hand" {pattern 1}
+									"Activated Attach" {pattern 1, rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
+									"Activated Becomes or animates" {pattern 1}
+									"Activated Exile" {pattern 1}
+									"Activated Gain control" {pattern 1}
+									"Activated Other effect" {pattern 1}
+									"Activated Put counters" {pattern 1}
 										mandatory
 											Integer "Activated Put counters Value" 
-									"Activated Put onto battlefield or library" 
-									"Activated Return to hand" 
-									"Activated Attach" {rule '701.3', doc 'To attach an Aura, Equipment, or Fortification to an object or player means to take it from where it currently is and put it onto that object or player. If something is attached to a permanent on the battlefield, its customary to place it so that its physically touching the permanent.'}
-									"Activated Becomes or animates" 
-									"Activated Exile" 
-									"Activated Gain control" 
-									"Activated Regenerate" {rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
-									"Activated Restrict" 
-									"Activated Return from graveyard" 
-									"Activated Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Activated Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Activated Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Activated Regenerate" {pattern 1, rule '701.19', doc 'If the effect of a resolving spell or ability regenerates a permanent, it creates a replacement effect that protects the permanent the next time it would be destroyed this turn. In this case, "Regenerate [permanent]" means "The next time [permanent] would be destroyed this turn, instead remove all damage marked on it and its controller taps it.'}
+									"Activated Restrict" {pattern 1}
+									"Activated Return from graveyard" {pattern 1}
+									"Activated Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Activated Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Activated Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[1..5]
-									"Static Affects other permanents" 
-									"Static Tribal lord" 
-									"Static Grants abilities" 
-									"Static Modifies power and toughness" 
+								[1..4]
+									"Static Affects other permanents" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Conditional" 
-									"Static Mana or lands" 
-									"Static Restriction" 
-									"Static Cost modification" 
+									"Static Mana or lands" {pattern 1}
+									"Static Conditional" {pattern 1}
+									"Static Restriction" {pattern 1}
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
-									"Static Other static" 
-									"Static Alternative or additional cost" 
-									"Static Aura or equipment bonus" 
-									"Static Enters as a copy" 
-									"Static Permission" 
-									"Static Play restriction" 
-									"Static Reveal or information" 
+									"Static Other static" {pattern 1}
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Aura or equipment bonus" {pattern 1}
+									"Static Enters as a copy" {pattern 1}
+									"Static Permission" {pattern 1}
+									"Static Play restriction" {pattern 1}
+									"Static Reveal or information" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
-								[1..2]
-									"Replacement Instead" 
-									"Replacement Would event" 
-									"Replacement Skip" 
+								alternative
+									"Replacement Instead" {pattern 1}
+									"Replacement Skip" {pattern 1}
 constraints
 	"Hand Modifier" => (("Hand Modifier" >= -2) & ("Hand Modifier" <= 3))
-	"Life Modifier" => (("Life Modifier" >= -7) & ("Life Modifier" <= 30))
+	"Life Modifier Standard" => (("Life Modifier Standard" >= -7) & ("Life Modifier Standard" <= 12))
+	"Life Modifier Outlier" => ("Life Modifier Outlier" == 30)
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Triggered Abilities Count" => (("Triggered Abilities Count" >= 1) & ("Triggered Abilities Count" <= 2))
 	"Triggered Create Value" => (("Triggered Create Value" >= 1) & ("Triggered Create Value" <= 1))
@@ -189,17 +189,19 @@ constraints
 	"Cost Pay life Value" => (("Cost Pay life Value" >= 1) & ("Cost Pay life Value" <= 1))
 	"Activated Create Value" => (("Activated Create Value" >= 1) & ("Activated Create Value" <= 1))
 	"Activated Deal damage Value" => (("Activated Deal damage Value" >= 1) & ("Activated Deal damage Value" <= 1))
-	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= -1) & ("Activated Pump Power Modifier" <= 1))
-	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= -1) & ("Activated Pump Toughness Modifier" <= 1))
 	"Activated Draw Value" => (("Activated Draw Value" >= 3) & ("Activated Draw Value" <= 3))
 	"Activated Prevent damage Value" => (("Activated Prevent damage Value" >= 1) & ("Activated Prevent damage Value" <= 1))
+	"Activated Pump Power Modifier" => (("Activated Pump Power Modifier" >= 1) & ("Activated Pump Power Modifier" <= 1))
+	"Activated Pump Toughness Modifier" => (("Activated Pump Toughness Modifier" >= 1) & ("Activated Pump Toughness Modifier" <= 1))
 	"Activated Put counters Value" => (("Activated Put counters Value" >= 1) & ("Activated Put counters Value" <= 1))
 	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 2))
-	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= 1) & ("Static Modifies power and toughness Power Modifier" <= 2))
-	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= 0) & ("Static Modifies power and toughness Toughness Modifier" <= 1))
+	"Static Modifies power and toughness Power Modifier" => (("Static Modifies power and toughness Power Modifier" >= -1) & ("Static Modifies power and toughness Power Modifier" <= 2))
+	"Static Modifies power and toughness Toughness Modifier" => (("Static Modifies power and toughness Toughness Modifier" >= -1) & ("Static Modifies power and toughness Toughness Modifier" <= 1))
 	"Static Cost modification Mana Value" => (("Static Cost modification Mana Value" >= 1) & ("Static Cost modification Mana Value" <= 1))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
 	"Hand Modifier" => Vanguard
 	Vanguard => "Hand Modifier"
 	"Life Modifier" => Vanguard
 	Vanguard => "Life Modifier"
+	sum(pattern, "Text Rules") <= 7
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Replacement Effects Count") <= 3

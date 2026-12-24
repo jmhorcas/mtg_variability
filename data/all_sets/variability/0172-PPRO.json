@@ -175,6 +175,229 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -981,6 +1204,34 @@
               "occurrences": 1
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Eternal Dragon"
+              ],
+              "name": "Cycling",
+              "occurrences": 1
+            },
+            {
               "examples": [
                 "Noble Hierarch"
               ],
@@ -1044,10 +1295,83 @@
               "occurrences": 1
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 5,
+                    "numeric_minimum": 5
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "5",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Quicksilver, Brash Blur"
+              ],
+              "name": "Power-up",
+              "occurrences": 1
+            },
+            {
               "examples": [
                 "Emrakul, the Aeons Torn"
               ],
               "name": "Protection",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 14,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 18,
+          "variants": [
+            {
+              "examples": [
+                "Eternal Dragon",
+                "Treva, the Renewer",
+                "Noble Hierarch"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Noble Hierarch"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Noble Hierarch"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Quicksilver, Brash Blur"
+              ],
+              "name": "Red",
               "occurrences": 1
             }
           ]
@@ -1076,7 +1400,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
@@ -1094,13 +1418,6 @@
                     "Aether Vial"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Emrakul, the Aeons Torn"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -1428,13 +1745,6 @@
                 },
                 {
                   "examples": [
-                    "Eternal Dragon"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Nykthos, Shrine to Nyx"
                   ],
                   "name": "Choose",
@@ -1501,13 +1811,6 @@
                     "Liliana of the Veil"
                   ],
                   "name": "Discard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Quicksilver, Brash Blur"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -1639,7 +1942,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1649,27 +1952,17 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
-                    "Mirari's Wake",
-                    "Avatar of Woe",
-                    "Emrakul, the Aeons Torn"
+                    "Mirari's Wake"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Eternal Dragon",
-                    "Quicksilver, Brash Blur"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1755,22 +2048,22 @@
                 },
                 {
                   "examples": [
-                    "Emrakul, the Aeons Torn"
+                    "Quicksilver, Brash Blur"
                   ],
-                  "name": "Restriction",
+                  "name": "Other static",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Mirari's Wake"
+                    "Emrakul, the Aeons Torn"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Restriction",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 12,
+          "missing_observations": 13,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1801,7 +2094,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 1,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 2,
@@ -1811,6 +2104,13 @@
                     "Cryptic Command"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Counter",
                   "occurrences": 1
                 },
                 {
@@ -1840,6 +2140,48 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 1
                 }
               ]
             }
@@ -1857,6 +2199,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 8
+      },
       "total_observations": 18
     },
     {

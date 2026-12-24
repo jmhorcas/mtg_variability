@@ -186,6 +186,83 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -938,6 +1015,64 @@
         },
         {
           "category": "functional",
+          "missing_observations": 5,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Morophon, the Boundless",
+                "K'rrik, Son of Yawgmoth",
+                "Karlov of the Ghost Council"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Morophon, the Boundless",
+                "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen",
+                "Zacama, Primal Calamity"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Morophon, the Boundless",
+                "Karlov of the Ghost Council",
+                "Zacama, Primal Calamity"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Morophon, the Boundless",
+                "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Morophon, the Boundless",
+                "Zacama, Primal Calamity"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -960,7 +1095,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -999,30 +1134,9 @@
                 },
                 {
                   "examples": [
-                    "Ezuri, Claw of Progress"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "The Gitrog Monster"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "The Gitrog Monster"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Mizzix of the Izmagnus"
-                  ],
-                  "name": "Counters change",
                   "occurrences": 1
                 },
                 {
@@ -1049,7 +1163,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -1095,20 +1209,6 @@
                   ],
                   "name": "Other effect",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Zacama, Primal Calamity"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Zacama, Primal Calamity"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -1330,7 +1430,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1375,13 +1475,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Nicol Bolas, the Ravager // Nicol Bolas, the Arisen"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1665,6 +1758,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 7,
+        "maximum_patterns": 9
+      },
       "total_observations": 10
     },
     {

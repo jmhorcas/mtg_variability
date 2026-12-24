@@ -151,6 +151,227 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1040,6 +1261,57 @@
         },
         {
           "category": "functional",
+          "missing_observations": 40,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 58,
+          "variants": [
+            {
+              "examples": [
+                "Dark Ritual",
+                "Foul Familiar",
+                "Lim-Dûl's High Guard"
+              ],
+              "name": "Black",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Folk of the Pines",
+                "Fyndhorn Elves",
+                "Yavimaya Ancients"
+              ],
+              "name": "Green",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Storm Shaman",
+                "Storm Shaman",
+                "Giant Trap Door Spider"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Phantasmal Fiend",
+                "Phantasmal Fiend",
+                "Underground River"
+              ],
+              "name": "Blue",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1392,7 +1664,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 22,
@@ -1536,13 +1808,6 @@
                 },
                 {
                   "examples": [
-                    "Walking Wall"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Elkin Bottle"
                   ],
                   "name": "Cast or play",
@@ -1585,13 +1850,6 @@
                 },
                 {
                   "examples": [
-                    "Elkin Bottle"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Foul Familiar"
                   ],
                   "name": "Return to hand",
@@ -1621,7 +1879,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 4
+              "total_observations": 6
             },
             {
               "category": "functional",
@@ -1634,14 +1892,22 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 4,
+              "total_observations": 6,
               "variants": [
                 {
                   "examples": [
-                    "Foul Familiar",
-                    "Goblin Mutant"
+                    "Contagion",
+                    "Bounty of the Hunt"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Contagion",
+                    "Bounty of the Hunt"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 2
                 },
                 {
@@ -1669,7 +1935,7 @@
               ]
             }
           ],
-          "missing_observations": 54,
+          "missing_observations": 52,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1812,14 +2078,6 @@
                     "Contagion",
                     "Bounty of the Hunt"
                   ],
-                  "name": "Exile",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Contagion",
-                    "Bounty of the Hunt"
-                  ],
                   "name": "Put counters",
                   "occurrences": 2
                 },
@@ -1907,6 +2165,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 58
     },
     {

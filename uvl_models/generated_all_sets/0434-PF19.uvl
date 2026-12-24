@@ -46,16 +46,16 @@ features
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								mandatory
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Add mana" 
+									"Activated Add mana" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Deal damage" 
+									"Spell Deal damage" {pattern 1}
 										mandatory
 											Integer "Spell Deal damage Value" 
 constraints
@@ -70,5 +70,25 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	Land => ! "Mana Cost"
 	Basic => Land
+	Plains => "Color Identity White"
+	"Color Identity White" => Plains
+	Island => "Color Identity Blue"
+	"Color Identity Blue" => Island
+	Swamp => "Color Identity Black"
+	"Color Identity Black" => Swamp
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => (("Color Red" | Mountain) | ("Red Mana" > 0))
+	Forest => "Color Identity Green"
+	"Color Identity Green" => Forest
+	("Red Mana" > 0) => "Color Red"
+	sum(pattern, "Text Rules") <= 2
+	("Activated Abilities Count" + "Spell Abilities Count") <= 1
+	Artifact => ! (Instant | Land)
+	Instant => ! Land
+	"Activated Abilities" => Artifact
+	"Color Identity" => (Instant | Land)
+	Colors => Instant
+	"Mana Cost" => (Artifact | Instant)
+	"Spell Abilities" => Instant

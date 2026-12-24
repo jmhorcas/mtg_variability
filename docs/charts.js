@@ -65,7 +65,7 @@ const tableHtml = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${h}</
   `<tr>${r.map(c => `<td>${typeof c === "number" ? fmt(c) : bigText(c ?? "")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 /* Exported files always use the light colors, whatever the theme of the page. */
-const LIGHT = { "--s1": "#257de0", "--s2": "#f47230", "--s3": "#00b894", "--s4": "#f2a600", "--s5": "#ee7fac", "--s6": "#008a17", "--muted-mark": "#b9bfc7", "--line": "#e3e6ea", "--fg": "#191919", "--bg": "#ffffff" };
+const LIGHT = { "--s1": "#257de0", "--s2": "#f47230", "--s3": "#00b894", "--s4": "#f2a600", "--s5": "#ee7fac", "--s6": "#008a17", "--muted-mark": "#b9bfc7", "--line": "#e3e6ea", "--fg": "#191919", "--muted": "#5f6670", "--bg": "#ffffff" };
 function exportSvg(box, legend) {
   const svg = $(".plot svg", box).cloneNode(true);
   svg.querySelectorAll(".hit, .cross").forEach(e => e.remove());
@@ -152,16 +152,16 @@ function plot(host, id, spec) {
 
 /* ---------- horizontal bars ----------
    rows: [{label, indent, values: [..], muted, tip}] with one value per series;
-   scale "power": values are exponents (10^n) */
+   scale "power": values are exponents (10^n); annotate(value): text beside each bar */
 function bars(host, id, spec) {
-  const show = v => spec.scale === "power" ? power(v) : fmt(v);
+  const show = v => spec.scale === "power" ? power(v) : fmt(v) + (spec.unit || "");
   const n = spec.series.length, grouped = n > 1 && !spec.stacked;
   const thick = grouped ? 9 : 14, rh = grouped ? n * (thick + 2) + 8 : 24;
   const longest = Math.max(...spec.rows.map(r => r.label.length + (r.indent || 0) * 3));
   const W = 780, m = { l: Math.min(330, 24 + longest * 6.1), r: 64, t: 6, b: 40 }, H = m.t + m.b + spec.rows.length * rh;
   const ui = frame(host, id, {
     title: spec.title, legend: spec.series,
-    table: { head: [spec.item || "variation point", ...spec.series.map(s => s || spec.xlabel)], rows: spec.rows.map(r => [r.label, ...r.values.map(v => spec.scale === "power" ? power(v) : v)]) },
+    table: spec.table || { head: [spec.item || "variation point", ...spec.series.map(s => s || spec.xlabel)], rows: spec.rows.map(r => [r.label, ...r.values.map(v => spec.scale === "power" ? power(v) : v)]) },
   });
   const max = Math.max(...spec.rows.map(r => spec.stacked ? r.values.reduce((a, b) => a + b, 0) : Math.max(...r.values))) || 1;
   const X = v => m.l + v / max * (W - m.l - m.r);
@@ -170,11 +170,12 @@ function bars(host, id, spec) {
   spec.rows.forEach((r, i) => {
     const y = m.t + i * rh;
     let left = 0;
-    g += `<text x="${spec.tree ? 8 + (r.indent || 0) * 16 : m.l - 8}" y="${y + rh / 2 + 4}" ${spec.tree ? "" : 'text-anchor="end"'}>${esc(r.label)}</text>`;
+    g += `<text x="${spec.tree ? 8 + (r.indent || 0) * 16 : m.l - 8}" y="${y + rh / 2 + 4}" ${spec.tree ? "" : 'text-anchor="end"'}${r.strong ? ' font-weight="700"' : ""}>${esc(r.label)}</text>`;
     r.values.forEach((v, k) => {
       const top = grouped ? y + 4 + k * (thick + 2) : y + (rh - thick) / 2, from = X(left), width = Math.max(0, X(left + v) - from - (spec.stacked && v ? 2 : 0));
       if (width > 0) g += bar(from, top, width, thick, r.muted ? "var(--muted-mark)" : color(k), !spec.stacked);
       if (spec.stacked) left += v;
+      if (spec.annotate) g += `<text x="${from + width + 5}" y="${top + thick - 1}" font-size="9.5" fill="var(--muted)">${spec.annotate(v)}</text>`;
       if (n === 1) g += `<text x="${X(v) + 6}" y="${y + rh / 2 + 4}">${svgText(show(v))}</text>`;
     });
     g += `<rect class="hit" data-i="${i}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`;

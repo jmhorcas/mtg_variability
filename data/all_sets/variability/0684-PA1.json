@@ -151,6 +151,133 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -921,13 +1048,6 @@
                   "examples": [
                     "Kazuul's Toll Collector"
                   ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Kazuul's Toll Collector"
-                  ],
                   "name": "Attach",
                   "occurrences": 1
                 },
@@ -990,7 +1110,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 1
+              "total_observations": 2
             },
             {
               "category": "functional",
@@ -1000,16 +1120,16 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
-              "total_observations": 1,
+              "total_observations": 2,
               "variants": [
                 {
                   "examples": [
-                    "Triton Shorestalker"
+                    "Magmatic Insight"
                   ],
-                  "name": "Affects other permanents",
+                  "name": "Alternative or additional cost",
                   "occurrences": 1
                 },
                 {
@@ -1022,7 +1142,7 @@
               ]
             }
           ],
-          "missing_observations": 10,
+          "missing_observations": 9,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1040,7 +1160,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 6
@@ -1053,7 +1173,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
@@ -1064,6 +1184,47 @@
                     "Warping Wail"
                   ],
                   "name": "Choose",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Roast",
+                    "Rakdos Charm"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Nissa's Defeat",
+                    "Rakdos Charm"
+                  ],
+                  "name": "Destroy",
                   "occurrences": 2
                 },
                 {
@@ -1101,44 +1262,24 @@
                 },
                 {
                   "examples": [
-                    "Magmatic Insight"
+                    "Rakdos Charm",
+                    "Warping Wail"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
+                  "name": "Exile",
+                  "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 5
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
                   "examples": [
-                    "Roast"
+                    "Warping Wail"
                   ],
-                  "name": "Deal damage",
+                  "name": "Add mana",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Nissa's Defeat"
+                    "Warping Wail"
                   ],
-                  "name": "Destroy",
+                  "name": "Counter",
                   "occurrences": 1
                 },
                 {
@@ -1164,9 +1305,9 @@
                     }
                   ],
                   "examples": [
-                    "Magmatic Insight"
+                    "Warping Wail"
                   ],
-                  "name": "Discard",
+                  "name": "Create",
                   "occurrences": 1
                 },
                 {
@@ -1180,14 +1321,14 @@
                   "examples": [
                     "Battle at the Bridge"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Pump",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Battle at the Bridge"
+                    "Warping Wail"
                   ],
-                  "name": "Pump",
+                  "name": "Sacrifice",
                   "occurrences": 1
                 }
               ]
@@ -1206,6 +1347,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 11
     },
     {

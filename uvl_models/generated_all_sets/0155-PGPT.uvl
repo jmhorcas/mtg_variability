@@ -43,22 +43,26 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+					"Mana Symbols" {abstract}
+						[2]
+							"Text Symbol Green" 
+							"Text Symbol Red" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Sacrifice as a cost" 
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								[2]
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Pump" 
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -67,8 +71,8 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Grants abilities" 
-									"Static Mana or lands" 
+									"Static Grants abilities" {pattern 1}
+									"Static Mana or lands" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 5))
 	"Hybrid Mana" => (("Hybrid Mana" >= 2) & ("Hybrid Mana" <= 2))
@@ -86,6 +90,13 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
+	"Color Identity Blue" => "Color Blue"
 	"Color Red" => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | "Text Symbol Red")
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | "Text Symbol Green")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	(("Activated Abilities Count" + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 2

@@ -46,33 +46,33 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						[1..2]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Bloodthirst {rule '702.54', doc 'Bloodthirst is a static ability. "Bloodthirst N" means "If an opponent was dealt damage this turn, this permanent enters with N +1/+1 counters on it."'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Bloodthirst {pattern 1, rule '702.54', doc 'Bloodthirst is a static ability. "Bloodthirst N" means "If an opponent was dealt damage this turn, this permanent enters with N +1/+1 counters on it."'}
 								mandatory
 									Integer "Bloodthirst Value" 
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
-							Trample {rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
+							Trample {pattern 1, rule '702.19', doc 'Trample is a static ability that modifies the rules for assigning an attacking creatures combat damage. The ability has no effect when a creature with trample is blocking or is dealing noncombat damage. (See rule 510, "Combat Damage Step.")'}
 				optional
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								[1..2]
-									"Trigger Casts a spell" 
-									"Trigger Chaos or planar event" 
-									"Trigger Is dealt damage" 
+									"Trigger Casts a spell" {pattern 1}
+									"Trigger Chaos or planar event" {pattern 1}
+									"Trigger Is dealt damage" {pattern 1}
 							"Triggered Effect" {abstract}
 								[1..2]
-									"Triggered Grant abilities" 
-									"Triggered Return from graveyard" 
-									"Triggered Return to hand" 
+									"Triggered Grant abilities" {pattern 1}
+									"Triggered Return from graveyard" {pattern 1}
+									"Triggered Return to hand" {pattern 1}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Permission" 
-									"Static Reveal or information" 
+									"Static Permission" {pattern 1}
+									"Static Reveal or information" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 5))
@@ -91,8 +91,16 @@ constraints
 	PowerToughness => Creature
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Black Mana" > 0) => "Color Black"
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	(("Triggered Abilities Count" + "Static Abilities Count") + sum(pattern, "Keyword Abilities")) <= 3

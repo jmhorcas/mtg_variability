@@ -188,6 +188,249 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1526,6 +1769,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 67,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 90,
+          "variants": [
+            {
+              "examples": [
+                "Asylum Visitor",
+                "Elusive Tormentor // Insidious Mist",
+                "Elusive Tormentor // Insidious Mist"
+              ],
+              "name": "Black",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Geralf's Masterpiece",
+                "Nephalia Moondrakes",
+                "Nephalia Moondrakes"
+              ],
+              "name": "Blue",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Avacyn's Judgment",
+                "Incorrigible Youths",
+                "Wolf of Devil's Breach"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Drogskol Cavalry",
+                "Drogskol Cavalry",
+                "Fortified Village"
+              ],
+              "name": "White",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Deathcap Cultivator",
+                "Fortified Village",
+                "Game Trail"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1617,14 +1920,6 @@
                 },
                 {
                   "examples": [
-                    "Asylum Visitor",
-                    "Fevered Visions"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Archangel Avacyn // Avacyn, the Purifier",
                     "Thing in the Ice // Awoken Horror"
                   ],
@@ -1643,13 +1938,6 @@
                     "Odric, Lunarch Marshal"
                   ],
                   "name": "Beginning of combat",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "The Gitrog Monster"
-                  ],
-                  "name": "Cards change zone",
                   "occurrences": 1
                 },
                 {
@@ -1840,15 +2128,6 @@
                 },
                 {
                   "examples": [
-                    "Geier Reach Bandit // Vildin-Pack Alpha",
-                    "Harness the Storm",
-                    "Sage of Ancient Lore // Werewolf of Ancient Hunger"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Bygone Bishop",
                     "Tireless Tracker",
                     "Tamiyo's Journal"
@@ -1887,6 +2166,83 @@
                   "occurrences": 3
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Drogskol Cavalry",
+                    "Drogskol Cavalry",
+                    "Triskaidekaphobia"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Asylum Visitor",
+                    "Mindwrack Demon",
+                    "Triskaidekaphobia"
+                  ],
+                  "name": "Lose life",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Startled Awake // Persistent Nightmare",
+                    "Thing in the Ice // Awoken Horror",
+                    "Relentless Dead"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 3
+                },
+                {
                   "examples": [
                     "Harness the Storm",
                     "Prized Amalgam"
@@ -1903,81 +2259,11 @@
                   "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Drogskol Cavalry",
-                    "Drogskol Cavalry"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 2
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 4,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "4",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Asylum Visitor",
-                    "Mindwrack Demon"
-                  ],
-                  "name": "Lose life",
-                  "occurrences": 2
-                },
-                {
                   "examples": [
                     "Relentless Dead",
                     "Prized Amalgam"
                   ],
                   "name": "Return from graveyard",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Startled Awake // Persistent Nightmare",
-                    "Relentless Dead"
-                  ],
-                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -1992,13 +2278,6 @@
                     "Triskaidekaphobia"
                   ],
                   "name": "Choose",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Odric, Lunarch Marshal"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2027,13 +2306,6 @@
                     "Mindwrack Demon"
                   ],
                   "name": "Mill",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Thing in the Ice // Awoken Horror"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -2095,7 +2367,7 @@
                 "numeric_maximum": 5,
                 "numeric_minimum": 1
               },
-              "total_observations": 29
+              "total_observations": 28
             },
             {
               "category": "functional",
@@ -2108,7 +2380,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 29,
+              "total_observations": 28,
               "variants": [
                 {
                   "child_points": [
@@ -2162,12 +2434,12 @@
                 },
                 {
                   "examples": [
-                    "Cryptolith Rite",
                     "Deathcap Cultivator",
-                    "Brain in a Jar"
+                    "Brain in a Jar",
+                    "Corrupted Grafstone"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 13
+                  "occurrences": 12
                 },
                 {
                   "examples": [
@@ -2253,16 +2525,16 @@
                 "maximum_cardinality": 8,
                 "minimum_cardinality": 1
               },
-              "total_observations": 29,
+              "total_observations": 28,
               "variants": [
                 {
                   "examples": [
-                    "Cryptolith Rite",
                     "Deathcap Cultivator",
-                    "Corrupted Grafstone"
+                    "Corrupted Grafstone",
+                    "Choked Estuary"
                   ],
                   "name": "Add mana",
-                  "occurrences": 10
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -2301,7 +2573,7 @@
                     "Arlinn Kord // Arlinn, Embraced by the Moon"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 5
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2363,14 +2635,6 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Jace, Unraveler of Secrets",
-                    "Brain in a Jar"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2537,13 +2801,6 @@
                 },
                 {
                   "examples": [
-                    "Startled Awake // Persistent Nightmare"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Brain in a Jar"
                   ],
                   "name": "Cast or play",
@@ -2629,7 +2886,7 @@
               ]
             }
           ],
-          "missing_observations": 61,
+          "missing_observations": 62,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2650,7 +2907,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 16
+              "total_observations": 17
             },
             {
               "category": "functional",
@@ -2660,20 +2917,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 16,
+              "total_observations": 17,
               "variants": [
-                {
-                  "examples": [
-                    "Always Watching",
-                    "Geralf's Masterpiece",
-                    "Elusive Tormentor // Insidious Mist"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 9
-                },
                 {
                   "examples": [
                     "Always Watching",
@@ -2685,20 +2933,20 @@
                 },
                 {
                   "examples": [
+                    "Falkenrath Gorger",
+                    "Cryptolith Rite",
+                    "Ulvenwald Hydra"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Hanweir Militia Captain // Westvale Cult Leader",
                     "Sage of Ancient Lore // Werewolf of Ancient Hunger",
                     "Ulvenwald Hydra"
                   ],
                   "name": "Characteristic-defining",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Falkenrath Gorger",
-                    "Ulvenwald Hydra",
-                    "The Gitrog Monster"
-                  ],
-                  "name": "Mana or lands",
                   "occurrences": 3
                 },
                 {
@@ -2777,6 +3025,14 @@
                 },
                 {
                   "examples": [
+                    "Always Watching",
+                    "Cryptolith Rite"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Invocation of Saint Traft",
                     "Slayer's Plate"
                   ],
@@ -2801,23 +3057,22 @@
                 },
                 {
                   "examples": [
-                    "Always Watching",
                     "Sigarda, Heron's Grace"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 2
+                  "name": "Protection or hexproof grant",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
                     "Sigarda, Heron's Grace"
                   ],
-                  "name": "Protection or hexproof grant",
+                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 74,
+          "missing_observations": 73,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2917,13 +3172,6 @@
                     "Goldnight Castigator"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Goldnight Castigator"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -3082,14 +3330,6 @@
                     "Avacyn's Judgment"
                   ],
                   "name": "Choose",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Welcome to the Fold",
-                    "From Under the Floorboards"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -3261,6 +3501,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 7,
+        "maximum_patterns": 12
+      },
       "total_observations": 90
     },
     {

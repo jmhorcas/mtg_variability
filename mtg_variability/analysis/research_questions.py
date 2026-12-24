@@ -21,10 +21,13 @@ FILES = {
     "expansions": "expansions.csv",
     "topLevel": "top_level_space.csv",
     "points": "variation_points.csv",
+    "maxima": "cardinality_maxima.csv",
     "pointEvolution": "variation_point_evolution.csv",
     "configurationFrequency": "configuration_frequency.csv",
     "configurationSize": "configuration_size.csv",
     "featureUsage": "feature_usage.csv",
+    "variants": "variant_distribution.csv",
+    "variantsBySet": "variant_distribution_by_expansion.csv",
     "featuresByPoint": "features_by_point.csv",
     "analyzability": "analyzability.csv",
     "enumeration": "enumeration.csv",
@@ -36,7 +39,7 @@ GLOBAL_NAME = "ALL_EXPANSIONS"
 ANALYSES = (
     ("read_seconds", "Read the UVL file"),
     ("translate_seconds", "Translate to Z3"),
-    ("count_seconds", "Count configurations (tree only)"),
+    ("count_seconds", "Count configurations"),
     ("satisfiable_seconds", "Satisfiability"),
     ("card_seconds", "Check one card"),
     ("false_optional_seconds", "False-optional features"),
@@ -47,6 +50,14 @@ ANALYSES = (
 EVOLUTION_POINTS = (
     "Text Rules > Activated Abilities", "Text Rules > Triggered Abilities", "Type Line > Creature subtypes",
     "Text Rules > Spell Abilities", "Text Rules > Keyword Abilities", "Mana Cost",
+)
+
+# Points of the figure of RQ2 about variants (the web app shows all of them)
+KEYWORDS_POINT = "Text Rules > Keyword Abilities"
+VARIANT_POINTS = (
+    "Type Line > Card Types", "Type Line > Creature subtypes", KEYWORDS_POINT,
+    "Text Rules > Triggered Abilities > Trigger Condition", "Text Rules > Triggered Abilities > Triggered Effect",
+    "Text Rules > Spell Abilities > Spell Effect",
 )
 
 # Upper limits of the bins of the share of cards that use a feature (percent)
@@ -76,7 +87,8 @@ RESEARCH_QUESTIONS = (
         "RQ2", "Realization",
         "What proportion of the modeled configuration space is realized by published cards, and how are realized "
         "configurations distributed across the modeled variability space?",
-        ("point_space", "configuration_frequency", "configuration_size", "feature_usage", "duplicates"),
+        ("point_space", "configuration_frequency", "configuration_size", "feature_usage",
+         "variant_distribution", "duplicates"),
     ),
     ResearchQuestion(
         "RQ3", "Evolution",
@@ -157,6 +169,21 @@ def usage_histogram(data: dict[str, Any]) -> list[tuple[str, int]]:
     return [(label, count) for (_, label), count in zip(USAGE_BINS, counts)]
 
 
+def variants_of(data: dict[str, Any], point: str) -> list[Row]:
+    """Variants of a point in the global model, the most used first."""
+    return [r for r in data["variants"] if r["variation_point"] == point]
+
+
+def variants_covering(rows: list[Row], share: float) -> int:
+    """How many of the most used variants add up to ``share`` of the uses of a point."""
+    pending = share * sum(int(r["cards"]) for r in rows)
+    for number, row in enumerate(rows, start=1):
+        pending -= int(row["cards"])
+        if pending <= 0:
+            return number
+    return len(rows)
+
+
 def complexity_by_set_type(data: dict[str, Any], min_sets: int = 3) -> list[dict[str, Any]]:
     """Mean features per card (weighted by cards) of each set type, largest first."""
     groups: dict[str, list[Row]] = defaultdict(list)
@@ -201,11 +228,63 @@ def scope_table(main: dict[str, Any], other: dict[str, Any]) -> list[dict[str, s
 
     labels = (
         "Sets", "Different cards", "Realized configurations", "Features of the global model",
-        "Constraints of the global model", "Modeled space", "Share of the exponent due to rules text",
+        "Constraints of the global model", "Modeled space", "Share of the exponents due to rules text",
         "Realized share of the modeled space", "Mean features per card (encoded in the complete model)",
     )
     means = comparable_complexity(main, other)
     return [{"measure": m, "main": a, "all": b} for m, a, b in zip(labels, column(main, means[0]), column(other, means[1]))]
+
+
+def corpus_table(main: dict[str, Any], other: dict[str, Any] | None) -> dict[str, Any]:
+    """Cards and feature models of each study: what the answers are based on."""
+    def column(data: dict[str, Any]) -> list[list[str]]:
+        s, sets = data["summary"], [r for r in data["expansions"] if int(r["cards_in_expansion"])]
+
+        def usual(key: str, shown: str) -> str:
+            """Median of the sets, and the smallest and largest one."""
+            ordered = sorted(sets, key=lambda r: float(r[key]))
+            first, middle, last = (ordered[i][shown] for i in (0, (len(ordered) - 1) // 2, -1))
+            return f"{middle} ({first} to {last})".replace(" x 10^0", "")
+
+        return [
+            [f"{s['expansions']:,}", f"{s['cards']:,}", f"{s['distinct_card_names']:,}",
+             f"{s['distinct_configurations_observed']:,}"],
+            [usual("model_features", "model_features"), usual("model_constraints", "model_constraints"),
+             usual("model_space_log10", "model_space_sci")],
+            [f"{s['global_model_features']:,}", f"{s['global_model_integer_features']:,}",
+             f"{s['global_model_constraints']:,}", s["global_model_space_sci"]],
+        ]
+
+    groups = (
+        ("Cards", ("Sets", "Published cards, counting reprints", "Different cards", "Different configurations")),
+        ("Feature model of a set: median (smallest to largest)", ("Features", "Constraints", "Configurations")),
+        ("Global feature model", ("Features", "Of them, Integer", "Constraints", "Configurations")),
+    )
+    columns = [column(data) for data in (main, other) if data is not None]
+    note = (
+        "Published cards count every printing of a card, in the same set or in others. Different cards count each name "
+        "once. Cards that the model cannot tell apart share one configuration."
+    )
+    if other is not None:
+        extra = other["summary"]["distinct_card_names"] - main["summary"]["distinct_card_names"]
+        note += (
+            f" The research questions are answered with the core and expansion sets. The other {extra:,} different cards "
+            "were only published in other products (Commander decks, Masters sets, humorous sets...), and are studied in RQ5."
+        )
+        empty = sum(1 for r in other["expansions"] if not int(r["cards_in_expansion"]))
+        if empty:
+            note += (
+                f" {empty} sets of the catalog have no cards, only tokens and similar objects, so their models are not in "
+                "the medians and ranges."
+            )
+    return {
+        "head": ["", "core and expansion sets", "complete catalog"][:len(columns) + 1],
+        "groups": [
+            {"title": title, "rows": [[name, *(c[g][i] for c in columns)] for i, name in enumerate(names)]}
+            for g, (title, names) in enumerate(groups)
+        ],
+        "note": note,
+    }
 
 
 def text_rules_share(data: dict[str, Any]) -> float:
@@ -232,11 +311,16 @@ def _complexity(data: dict[str, Any]) -> list[str]:
     nested = [r for r in data["points"] if r["depth"] == "2" and r["variation_point"].startswith("Text Rules > ")]
     sentences = [
         f"The global model has {s['global_model_features']:,} features ({s['global_model_integer_features']} of them "
-        f"numeric) and {s['global_model_constraints']} cross-tree constraints, and admits up to "
+        f"numeric) and {s['global_model_constraints']} constraints, and admits exactly "
         f"{s['global_model_space_sci']} configurations.",
-        f"{top[0][0]} is the main driver, with {100 * top[0][1] / total:.0f}% of the exponent of that number, followed by "
+        f"{top[0][0]} is the main driver, with {100 * top[0][1] / total:.0f}% of the exponents of all the points, followed by "
         f"{top[1][0]} ({100 * top[1][1] / total:.0f}%) and {top[2][0]} ({100 * top[2][1] / total:.0f}%).",
     ]
+    if "global_model_space_upper_bound_log10" in s:
+        removed = s["global_model_space_upper_bound_log10"] - s["global_model_space_log10"]
+        sentences.append(
+            f"The constraints between features matter: without them the space would be {s['global_model_space_upper_bound_sci']}, "
+            f"10^{removed:.0f} times larger.")
     if len(nested) > 1:
         first, second = sorted(nested, key=lambda r: -float(r["model_space_log10"]))[:2]
         sentences.append(
@@ -263,6 +347,20 @@ def _realization(data: dict[str, Any]) -> list[str]:
     ]
     if full:
         sentences.append(f"The simplest points are fully realized ({', '.join(full)}).")
+    keywords = variants_of(data, KEYWORDS_POINT)
+    if keywords:
+        def shares(row: Row) -> tuple[float, float]:
+            return float(row["cards_pct_of_point"]), float(row["model_pct_of_point"])
+
+        first, modeled = keywords[0], max(keywords, key=lambda r: float(r["model_pct_of_point"]))
+        sentences.append(
+            f"Cards concentrate on a few variants: {variants_covering(keywords, 0.8)} of the {len(keywords)} keyword "
+            f"abilities add up to 80% of their uses. {first['variant']}, the most common, is in {shares(first)[0]:.0f}% of "
+            f"the cards with keywords, but in {shares(first)[1]:.2g}% of the configurations with keywords.")
+        sentences.append(
+            "In the model, the variants that carry numbers weigh the most, because each value is a different "
+            f"configuration: {modeled['variant']} is in {shares(modeled)[1]:.2g}% of the configurations with keywords and "
+            f"in {shares(modeled)[0]:.2g}% of the cards with keywords.")
     return sentences
 
 
@@ -313,8 +411,11 @@ def _analyzability(data: dict[str, Any]) -> list[str]:
         rate = found / max(1e-9, sum(float(r["seconds"]) for r in data["enumeration"]))
         sentences.append(
             f"Enumeration is the main limitation: Z3 lists about {rate:,.0f} configurations per second, so it only counts "
-            f"small variation points ({len(data['enumeration'])} of {data['summary']['variation_points']} here). The "
-            "complete space needs the structural counter, which leaves out the cross-tree constraints.")
+            f"small variation points ({len(data['enumeration'])} of {data['summary']['variation_points']} here).")
+    if whole:
+        sentences.append(
+            f"Our counter obtains the exact size of the whole space, with every constraint and without listing it, in "
+            f"{_seconds(float(whole['count_seconds']))} for the global model.")
     return sentences
 
 

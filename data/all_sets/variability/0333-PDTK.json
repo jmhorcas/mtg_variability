@@ -179,6 +179,157 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1181,6 +1332,63 @@
         },
         {
           "category": "functional",
+          "missing_observations": 39,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 51,
+          "variants": [
+            {
+              "examples": [
+                "Crater Elemental",
+                "Ire Shaman",
+                "Zurgo Bellstriker"
+              ],
+              "name": "Red",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Blood-Chin Fanatic",
+                "Pitiless Horde",
+                "Silumgar Assassin"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Den Protector",
+                "Harbinger of the Hunt",
+                "Harbinger of the Hunt"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Hidden Dragonslayer",
+                "Myth Realized"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Stratus Dancer"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1285,13 +1493,6 @@
                 },
                 {
                   "examples": [
-                    "Surrak, the Hunt Caller"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Pitiless Horde"
                   ],
                   "name": "Beginning of upkeep",
@@ -1326,16 +1527,7 @@
                     "Foe-Razer Regent"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Living Lore",
-                    "Deathbringer Regent",
-                    "Deathbringer Regent"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 4
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -1379,15 +1571,6 @@
                   ],
                   "name": "Destroy",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Living Lore",
-                    "Deathbringer Regent",
-                    "Deathbringer Regent"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1440,6 +1623,14 @@
                   ],
                   "name": "Untap",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Living Lore",
+                    "Ire Shaman"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1640,13 +1831,6 @@
                 },
                 {
                   "examples": [
-                    "Arashin Foremost"
-                  ],
-                  "name": "Double",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Ire Shaman"
                   ],
                   "name": "Exile",
@@ -1692,13 +1876,6 @@
                     "Sunscorch Regent"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Ire Shaman"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1848,7 +2025,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
@@ -1889,21 +2066,6 @@
                 },
                 {
                   "examples": [
-                    "Blood-Chin Fanatic",
-                    "Crater Elemental"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Crater Elemental"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Myth Realized"
                   ],
                   "name": "Becomes or animates",
@@ -1914,6 +2076,13 @@
                     "Blood-Chin Fanatic"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Crater Elemental"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2001,15 +2170,6 @@
                 },
                 {
                   "examples": [
-                    "Icefall Regent",
-                    "Dragonlord Dromoka",
-                    "Dragonlord Kolaghan"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Dragonlord Dromoka",
                     "Dragonlord Ojutai"
                   ],
@@ -2023,6 +2183,13 @@
                   ],
                   "name": "Grants abilities",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Dragonlord Kolaghan"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2085,13 +2252,6 @@
                     "Scaleguard Sentinels"
                   ],
                   "name": "Reveal or information",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Dragonlord Kolaghan"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -2203,8 +2363,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
-                "minimum_cardinality": 1
+                "maximum_cardinality": 7,
+                "minimum_cardinality": 2
               },
               "total_observations": 9,
               "variants": [
@@ -2219,6 +2379,135 @@
                 },
                 {
                   "examples": [
+                    "Volcanic Vision",
+                    "Kolaghan's Command",
+                    "Ojutai's Command"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Ojutai's Command",
+                    "Ojutai's Command",
+                    "Silumgar's Command"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Volcanic Vision",
+                    "Atarka's Command",
+                    "Kolaghan's Command"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Damnable Pact",
+                    "Ojutai's Command",
+                    "Ojutai's Command"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 4
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "4",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Atarka's Command",
+                    "Ojutai's Command",
+                    "Ojutai's Command"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Volcanic Vision",
+                    "Kolaghan's Command",
+                    "Silumgar's Command"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Kolaghan's Command",
+                    "Silumgar's Command"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Blessed Reincarnation",
                     "Volcanic Vision"
                   ],
@@ -2226,17 +2515,109 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Volcanic Vision"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Deal damage",
+                  "examples": [
+                    "Atarka's Command",
+                    "Silumgar's Command"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Blessed Reincarnation",
+                    "Atarka's Command"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Kolaghan's Command"
+                  ],
+                  "name": "Discard",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Damnable Pact"
+                    "Dromoka's Command"
                   ],
-                  "name": "Draw",
+                  "name": "Fight",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Atarka's Command"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2248,23 +2629,44 @@
                 },
                 {
                   "examples": [
-                    "Blessed Reincarnation"
+                    "Dromoka's Command"
                   ],
-                  "name": "Put onto battlefield or library",
+                  "name": "Prevent damage",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Dromoka's Command"
+                  ],
+                  "name": "Put counters",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Volcanic Vision"
+                    "Atarka's Command"
                   ],
-                  "name": "Return from graveyard",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Volcanic Vision"
-                  ],
-                  "name": "Return to hand",
+                  "name": "Restrict",
                   "occurrences": 1
                 },
                 {
@@ -2272,6 +2674,13 @@
                     "Blessed Reincarnation"
                   ],
                   "name": "Reveal",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Dromoka's Command"
+                  ],
+                  "name": "Sacrifice",
                   "occurrences": 1
                 },
                 {
@@ -2297,6 +2706,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 51
     },
     {

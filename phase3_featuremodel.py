@@ -32,8 +32,8 @@ from mtg_variability.feature_model.merging import merge_specifications
 from mtg_variability.feature_model.settings import FeatureModelSettings
 from mtg_variability.feature_model.outliers import (
     NoOutliers,
+    default_outlier_policy,
     OutlierPolicy,
-    TukeyOutlierPolicy,
 )
 from mtg_variability.feature_model.specification_loader import SpecificationLoader
 from mtg_variability.rules.source import load_rules
@@ -240,9 +240,9 @@ def validate_outputs(
     ``[scope]`` of config.toml): the global model only covers those sets.
     """
     from flamapy.metamodels.z3_metamodel.operations import Z3Satisfiable
-    from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
 
     from mtg_variability.feature_model.validation import check_coverage, read_cards
+    from mtg_variability.feature_model.z3_translation import to_z3
     from mtg_variability.utils.expansion_files import split_stem
 
     report = report or TimingReport()
@@ -265,7 +265,7 @@ def validate_outputs(
         with report.measure("phase3", code, "read_uvl"):
             model = UVLReader(str(path)).transform()
         with report.measure("phase3", code, "z3_satisfiable"):
-            satisfiable = bool(Z3Satisfiable().execute(FmToZ3(model).transform()).get_result())
+            satisfiable = bool(Z3Satisfiable().execute(to_z3(model)).get_result())
         targets = all_codes
 
         if code == GLOBAL_NAME:
@@ -426,7 +426,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         expansion_code=args.expansion,
         included_categories=args.include_categories,
         exclude_features=args.exclude_features,
-        outlier_policy=NoOutliers() if args.no_outliers else TukeyOutlierPolicy(k=args.outlier_k),
+        outlier_policy=NoOutliers() if args.no_outliers else default_outlier_policy(k=args.outlier_k),
         compact_relations=not args.no_compact,
         include_doc=not args.no_doc,
         include_rule=not args.no_rule,
@@ -439,6 +439,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     if options.validate_only:
         config = PipelineConfig.from_toml(args.config)
+        config.configure_logging()
         paths = (
             [config.uvl_output_dir / f"{GLOBAL_NAME}.uvl"]
             if args.global_only else existing_models(config, options.index_range)

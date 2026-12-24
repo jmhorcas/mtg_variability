@@ -185,6 +185,201 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1244,6 +1439,58 @@
         },
         {
           "category": "functional",
+          "missing_observations": 75,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 80,
+          "variants": [
+            {
+              "examples": [
+                "Siphon Insight",
+                "Terminal Agony"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Skewer the Critics",
+                "Terminal Agony"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Siphon Insight"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Thornado"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Fierce Retribution"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1312,7 +1559,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -1333,7 +1580,7 @@
                     "Detention Sphere"
                   ],
                   "name": "Other effect",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1397,6 +1644,34 @@
                     "Outlaws' Merriment"
                   ],
                   "name": "Create",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Outlaws' Merriment"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 1
                 }
               ]
@@ -1508,7 +1783,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -1556,14 +1831,6 @@
                     "Oko, Thief of Crowns"
                   ],
                   "name": "Exchange",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Oko, Thief of Crowns",
-                    "Oko, Thief of Crowns"
-                  ],
-                  "name": "Gain control",
                   "occurrences": 2
                 },
                 {
@@ -1656,7 +1923,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 3
+              "total_observations": 12
             },
             {
               "category": "functional",
@@ -1666,18 +1933,28 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 3,
+              "total_observations": 12,
               "variants": [
                 {
                   "examples": [
                     "Leyline Binding",
-                    "Leyline Binding"
+                    "Archive Trap",
+                    "Commandeer"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
+                  "name": "Mana or lands",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Archive Trap",
+                    "Commandeer",
+                    "Mindbreak Trap"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 7
                 },
                 {
                   "child_points": [
@@ -1710,10 +1987,10 @@
                 },
                 {
                   "examples": [
-                    "Leyline Binding",
-                    "Leyline Binding"
+                    "Abrupt Decay",
+                    "Void Rend"
                   ],
-                  "name": "Mana or lands",
+                  "name": "Restriction",
                   "occurrences": 2
                 },
                 {
@@ -1726,7 +2003,7 @@
               ]
             }
           ],
-          "missing_observations": 77,
+          "missing_observations": 68,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1757,8 +2034,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -1767,13 +2044,6 @@
                     "Pariah"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Pariah"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -1822,16 +2092,16 @@
                     "Murder"
                   ],
                   "name": "Destroy",
-                  "occurrences": 19
+                  "occurrences": 20
                 },
                 {
                   "examples": [
                     "Path to Exile",
-                    "Commandeer",
-                    "Mindbreak Trap"
+                    "Mindbreak Trap",
+                    "Surgical Extraction"
                   ],
                   "name": "Exile",
-                  "occurrences": 16
+                  "occurrences": 13
                 },
                 {
                   "examples": [
@@ -1841,6 +2111,15 @@
                   ],
                   "name": "Choose",
                   "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Archmage's Charm",
+                    "Essence Capture",
+                    "Mana Drain"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 8
                 },
                 {
                   "child_points": [
@@ -1855,7 +2134,7 @@
                         "numeric_maximum": 4,
                         "numeric_minimum": 2
                       },
-                      "total_observations": 7,
+                      "total_observations": 8,
                       "variants": [
                         {
                           "name": "2",
@@ -1867,17 +2146,102 @@
                         },
                         {
                           "name": "4",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Collective Defiance",
+                    "Electrodominance",
+                    "Fling"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 8
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 8,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 4
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "3",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Electrodominance",
-                    "Fling",
-                    "Skewer the Critics"
+                    "Archmage's Charm",
+                    "Repulse",
+                    "Overwhelming Forces"
                   ],
-                  "name": "Deal damage",
+                  "name": "Draw",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Path to Exile",
+                    "Reanimate",
+                    "Indomitable Creativity"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 8
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 4,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 7,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Heartless Pillage",
+                    "Thoughtseize",
+                    "Collective Defiance"
+                  ],
+                  "name": "Discard",
                   "occurrences": 7
                 },
                 {
@@ -1920,115 +2284,21 @@
                 },
                 {
                   "examples": [
-                    "Path to Exile",
-                    "Reanimate",
-                    "Indomitable Creativity"
+                    "Thoughtseize",
+                    "Indomitable Creativity",
+                    "Primal Command"
                   ],
-                  "name": "Put onto battlefield or library",
+                  "name": "Reveal",
                   "occurrences": 7
                 },
                 {
                   "examples": [
-                    "Mindbreak Trap",
-                    "Electrodominance",
-                    "Fling"
+                    "Path to Exile",
+                    "Surgical Extraction",
+                    "Indomitable Creativity"
                   ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Essence Capture",
-                    "Mana Drain",
-                    "Hindering Light"
-                  ],
-                  "name": "Counter",
-                  "occurrences": 6
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 3,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Heartless Pillage",
-                    "Thoughtseize",
-                    "Cruel Ultimatum"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 6
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 6,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 4
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Repulse",
-                    "Overwhelming Forces",
-                    "Cruel Ultimatum"
-                  ],
-                  "name": "Draw",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Thoughtseize",
-                    "Indomitable Creativity",
-                    "Humiliate"
-                  ],
-                  "name": "Reveal",
-                  "occurrences": 6
+                  "name": "Shuffle",
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -2062,20 +2332,49 @@
                 },
                 {
                   "examples": [
-                    "Archive Trap",
-                    "Crackle with Power",
-                    "Endless Detour"
+                    "Primal Might",
+                    "Back for More",
+                    "Decisive Denial"
                   ],
-                  "name": "Other effect",
+                  "name": "Fight",
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Path to Exile",
-                    "Surgical Extraction",
-                    "Indomitable Creativity"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 7,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "7",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Shuffle",
+                  "examples": [
+                    "Skullcrack",
+                    "Pest Infestation",
+                    "Primal Command"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 4
                 },
                 {
@@ -2089,45 +2388,11 @@
                 },
                 {
                   "examples": [
-                    "Primal Might",
-                    "Back for More",
-                    "Savage Smash"
+                    "Crackle with Power",
+                    "Endless Detour",
+                    "Crackle with Power"
                   ],
-                  "name": "Fight",
-                  "occurrences": 3
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Skullcrack",
-                    "Pest Infestation",
-                    "Cruel Ultimatum"
-                  ],
-                  "name": "Gain life",
+                  "name": "Other effect",
                   "occurrences": 3
                 },
                 {
@@ -2189,11 +2454,20 @@
                 },
                 {
                   "examples": [
-                    "Skullcrack",
-                    "Abrupt Decay",
-                    "Void Rend"
+                    "Repulse",
+                    "Cruel Ultimatum",
+                    "Tyrant's Scorn"
                   ],
-                  "name": "Restrict",
+                  "name": "Return to hand",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Path to Exile",
+                    "Surgical Extraction",
+                    "Primal Command"
+                  ],
+                  "name": "Search",
                   "occurrences": 3
                 },
                 {
@@ -2214,10 +2488,10 @@
                 },
                 {
                   "examples": [
-                    "Commandeer",
-                    "Ride Down"
+                    "Archmage's Charm",
+                    "Commandeer"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Gain control",
                   "occurrences": 2
                 },
                 {
@@ -2259,33 +2533,9 @@
                 },
                 {
                   "examples": [
-                    "Repulse",
-                    "Cruel Ultimatum"
+                    "Ride Down"
                   ],
-                  "name": "Return to hand",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Fling",
-                    "Cruel Ultimatum"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Path to Exile",
-                    "Surgical Extraction"
-                  ],
-                  "name": "Search",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Commandeer"
-                  ],
-                  "name": "Gain control",
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2318,9 +2568,16 @@
                 },
                 {
                   "examples": [
-                    "Siphon Insight"
+                    "Skullcrack"
                   ],
-                  "name": "Play",
+                  "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Cruel Ultimatum"
+                  ],
+                  "name": "Sacrifice",
                   "occurrences": 1
                 }
               ]
@@ -2339,6 +2596,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 80
     },
     {

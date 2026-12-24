@@ -188,6 +188,215 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1191,7 +1400,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 104,
+          "missing_observations": 100,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1304,6 +1513,44 @@
               "child_points": [
                 {
                   "category": "functional",
+                  "missing_observations": 5,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 4,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 8,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "3",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "4",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Hundred-Talon Strike",
+                "Veil of Secrecy",
+                "Goryo's Vengeance"
+              ],
+              "name": "Splice",
+              "occurrences": 8
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
                   "missing_observations": 0,
                   "name": "value",
                   "source_attributes": [
@@ -1385,44 +1632,6 @@
               "occurrences": 6
             },
             {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 1,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 4,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 4,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 1
-                    },
-                    {
-                      "name": "3",
-                      "occurrences": 1
-                    },
-                    {
-                      "name": "4",
-                      "occurrences": 1
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Goryo's Vengeance",
-                "Overblaze",
-                "Torrent of Stone"
-              ],
-              "name": "Splice",
-              "occurrences": 4
-            },
-            {
               "examples": [
                 "Opal-Eye, Konda's Yojimbo",
                 "Kaijin of the Vanishing Touch",
@@ -1481,6 +1690,65 @@
         },
         {
           "category": "functional",
+          "missing_observations": 144,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 165,
+          "variants": [
+            {
+              "examples": [
+                "Genju of the Fens",
+                "Goryo's Vengeance",
+                "Ink-Eyes, Servant of Oni"
+              ],
+              "name": "Black",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Mark of Sakiko",
+                "Sakiko, Mother of Summer",
+                "Sakura-Tribe Springcaller"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Higure, the Still Wind",
+                "Mistblade Shinobi",
+                "Ninja of the Deep Hours"
+              ],
+              "name": "Blue",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Opal-Eye, Konda's Yojimbo",
+                "Split-Tail Miko",
+                "Ward of Piety"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Mannichi, the Fevered Dream",
+                "Overblaze"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1503,7 +1771,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 68,
@@ -1519,30 +1787,30 @@
                 },
                 {
                   "examples": [
-                    "Genju of the Fields",
-                    "Yomiji, Who Bars the Way",
-                    "Genju of the Falls"
-                  ],
-                  "name": "Is put into a graveyard",
-                  "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Genju of the Fields",
-                    "Yomiji, Who Bars the Way",
-                    "Genju of the Falls"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
                     "Higure, the Still Wind",
                     "Mistblade Shinobi",
                     "Ninja of the Deep Hours"
                   ],
                   "name": "Deals combat damage",
                   "occurrences": 10
+                },
+                {
+                  "examples": [
+                    "Indebted Samurai",
+                    "Yomiji, Who Bars the Way",
+                    "Shirei, Shizo's Caretaker"
+                  ],
+                  "name": "Dies",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Genju of the Fields",
+                    "Genju of the Falls",
+                    "Genju of the Fens"
+                  ],
+                  "name": "Is put into a graveyard",
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -1560,15 +1828,6 @@
                     "Blessing of Leeches"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Indebted Samurai",
-                    "Yomiji, Who Bars the Way",
-                    "Toshiro Umezawa"
-                  ],
-                  "name": "Dies",
                   "occurrences": 6
                 },
                 {
@@ -1595,14 +1854,6 @@
                     "Shimmering Glasskite"
                   ],
                   "name": "Becomes the target",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Hokori, Dust Drinker",
-                    "Shizuko, Caller of Autumn"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 2
                 },
                 {
@@ -1756,15 +2007,6 @@
                   "occurrences": 5
                 },
                 {
-                  "examples": [
-                    "Kami of Tattered Shoji",
-                    "Kami of the Honored Dead",
-                    "In the Web of War"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1896,6 +2138,15 @@
                 },
                 {
                   "examples": [
+                    "Kami of Tattered Shoji",
+                    "In the Web of War",
+                    "Ronin Cliffrider"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Ink-Eyes, Servant of Oni",
                     "Iwamori of the Open Fist",
                     "Loam Dweller"
@@ -2010,13 +2261,6 @@
                   "examples": [
                     "Toshiro Umezawa"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Toshiro Umezawa"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -2107,7 +2351,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 52
+              "total_observations": 51
             },
             {
               "category": "functional",
@@ -2120,7 +2364,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 51,
               "variants": [
                 {
                   "child_points": [
@@ -2171,7 +2415,7 @@
                     "Split-Tail Miko"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 17
+                  "occurrences": 16
                 },
                 {
                   "child_points": [
@@ -2226,13 +2470,6 @@
                   ],
                   "name": "Discard as a cost",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Shuriken"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 1
                 }
               ]
             },
@@ -2244,10 +2481,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 52,
+              "total_observations": 51,
               "variants": [
                 {
                   "examples": [
@@ -2268,18 +2505,14 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
+                        "numeric_maximum": 1,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 7,
+                      "total_observations": 6,
                       "variants": [
                         {
                           "name": "1",
                           "occurrences": 3
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
                         }
                       ]
                     }
@@ -2290,16 +2523,68 @@
                     "Takeno's Cavalry"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 7
+                  "occurrences": 6
                 },
                 {
-                  "examples": [
-                    "Genju of the Fields",
-                    "Moonlit Strider",
-                    "Hired Muscle // Scarmaker"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 6,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 3
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 0
+                      },
+                      "total_observations": 6,
+                      "variants": [
+                        {
+                          "name": "0",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Grant abilities",
-                  "occurrences": 5
+                  "examples": [
+                    "Genju of the Fens",
+                    "Skullmane Baku",
+                    "Blademane Baku"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2333,67 +2618,6 @@
                     "Kitsune Palliator"
                   ],
                   "name": "Prevent damage",
-                  "occurrences": 5
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 5,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 2
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 0
-                      },
-                      "total_observations": 5,
-                      "variants": [
-                        {
-                          "name": "0",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Genju of the Fens",
-                    "Skullmane Baku",
-                    "Blademane Baku"
-                  ],
-                  "name": "Pump",
                   "occurrences": 5
                 },
                 {
@@ -2434,14 +2658,6 @@
                 },
                 {
                   "examples": [
-                    "Walker of Secret Ways",
-                    "Patron of the Orochi"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Nezumi Shadow-Watcher",
                     "Pus Kami"
                   ],
@@ -2449,11 +2665,40 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Cunning Bandit // Azamuki, Treachery Incarnate",
-                    "Shuriken"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Gain control",
+                  "examples": [
+                    "Genju of the Fields",
+                    "Umezawa's Jitte"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Moonlit Strider",
+                    "Hired Muscle // Scarmaker"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -2538,9 +2783,9 @@
                 },
                 {
                   "examples": [
-                    "Genju of the Fields"
+                    "Cunning Bandit // Azamuki, Treachery Incarnate"
                   ],
-                  "name": "Gain life",
+                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
@@ -2600,13 +2845,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Ornate Kanzashi"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2658,7 +2896,7 @@
               ]
             }
           ],
-          "missing_observations": 113,
+          "missing_observations": 114,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2679,7 +2917,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 25
+              "total_observations": 32
             },
             {
               "category": "functional",
@@ -2689,19 +2927,28 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 25,
+              "total_observations": 32,
               "variants": [
                 {
                   "examples": [
-                    "Day of Destiny",
-                    "Empty-Shrine Kannushi",
-                    "Hokori, Dust Drinker"
+                    "Kentaro, the Smiling Cat",
+                    "Shining Shoal",
+                    "Disrupting Shoal"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 12
+                  "name": "Alternative or additional cost",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Kentaro, the Smiling Cat",
+                    "Shining Shoal",
+                    "Disrupting Shoal"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -2728,6 +2975,15 @@
                     "Ronin Warclub"
                   ],
                   "name": "Aura or equipment bonus",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Day of Destiny",
+                    "Hokori, Dust Drinker",
+                    "Kira, Great Glass-Spinner"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 4
                 },
                 {
@@ -2802,34 +3058,19 @@
                 },
                 {
                   "examples": [
+                    "Goblin Cohort",
+                    "Shuriken"
+                  ],
+                  "name": "Conditional",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Threads of Disloyalty",
                     "Mark of the Oni"
                   ],
                   "name": "Control change",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Kentaro, the Smiling Cat",
-                    "Mark of Sakiko"
-                  ],
-                  "name": "Mana or lands",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Day of Destiny",
-                    "Kira, Great Glass-Spinner"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Kentaro, the Smiling Cat"
-                  ],
-                  "name": "Alternative or additional cost",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2840,23 +3081,9 @@
                 },
                 {
                   "examples": [
-                    "Goblin Cohort"
-                  ],
-                  "name": "Conditional",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Ashen Monstrosity"
                   ],
                   "name": "Forced combat",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Hokori, Dust Drinker"
-                  ],
-                  "name": "Optional untap",
                   "occurrences": 1
                 },
                 {
@@ -2869,7 +3096,7 @@
               ]
             }
           ],
-          "missing_observations": 140,
+          "missing_observations": 133,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2900,20 +3127,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
               "variants": [
-                {
-                  "examples": [
-                    "Heart of Light",
-                    "Tomorrow, Azami's Familiar",
-                    "Kumano's Blessing"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
-                },
                 {
                   "examples": [
                     "Tomorrow, Azami's Familiar",
@@ -2986,7 +3204,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 44
@@ -3008,18 +3226,9 @@
                   "examples": [
                     "Final Judgment",
                     "Scour",
-                    "Shining Shoal"
+                    "Quash"
                   ],
                   "name": "Exile",
-                  "occurrences": 13
-                },
-                {
-                  "examples": [
-                    "Hundred-Talon Strike",
-                    "Veil of Secrecy",
-                    "Goryo's Vengeance"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 7
                 },
                 {
@@ -3135,37 +3344,12 @@
                   "occurrences": 6
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 3,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 5,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
                   "examples": [
-                    "Terashi's Grasp",
-                    "Flames of the Blood Hand",
-                    "Nourishing Shoal"
+                    "Hundred-Talon Strike",
+                    "Veil of Secrecy",
+                    "Goryo's Vengeance"
                   ],
-                  "name": "Gain life",
+                  "name": "Grant abilities",
                   "occurrences": 5
                 },
                 {
@@ -3184,6 +3368,36 @@
                     "Hero's Demise"
                   ],
                   "name": "Destroy",
+                  "occurrences": 4
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 3,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Terashi's Grasp",
+                    "Flames of the Blood Hand",
+                    "Nourishing Shoal"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 4
                 },
                 {
@@ -3261,15 +3475,6 @@
                 },
                 {
                   "examples": [
-                    "Hundred-Talon Strike",
-                    "Shining Shoal",
-                    "Reduce to Dreams"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Minamo's Meddling",
                     "Psychic Spear",
                     "Enshrined Memories"
@@ -3303,14 +3508,6 @@
                 },
                 {
                   "examples": [
-                    "Call for Blood",
-                    "Crack the Earth"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Toils of Night and Day",
                     "Twist Allegiance"
                   ],
@@ -3322,13 +3519,6 @@
                     "Sway of the Stars"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Call for Blood"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -3409,6 +3599,13 @@
                   "occurrences": 1
                 },
                 {
+                  "examples": [
+                    "Shining Shoal"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 1
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3438,9 +3635,16 @@
                 },
                 {
                   "examples": [
-                    "Veil of Secrecy"
+                    "Reduce to Dreams"
                   ],
                   "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Crack the Earth"
+                  ],
+                  "name": "Sacrifice",
                   "occurrences": 1
                 }
               ]
@@ -3459,6 +3663,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 8
+      },
       "total_observations": 165
     },
     {

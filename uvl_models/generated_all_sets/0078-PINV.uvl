@@ -40,8 +40,8 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						[2]
-							Flash {rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
-							Haste {rule '702.10', doc 'Haste is a static ability.'}
+							Flash {pattern 1, rule '702.8', doc 'Flash is a static ability that functions in any zone from which you could play the card its on. "Flash" means "You may play this card any time you could cast an instant."'}
+							Haste {pattern 1, rule '702.10', doc 'Haste is a static ability.'}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 1))
 	"Green Mana" => (("Green Mana" >= 1) & ("Green Mana" <= 1))
@@ -56,6 +56,12 @@ constraints
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	sum(pattern, "Keyword Abilities") <= 2

@@ -41,9 +41,9 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[3]
-									"Static Alternative or additional cost" 
-									"Static Characteristic-defining" 
-									"Static Mana or lands" 
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Characteristic-defining" {pattern 1}
+									"Static Mana or lands" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 5) & ("Generic Mana" <= 5))
 	"Green Mana" => (("Green Mana" >= 2) & ("Green Mana" <= 2))
@@ -56,4 +56,8 @@ constraints
 	PowerToughness => Creature
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Green Mana" > 0) => ("Color Green" | "Static Characteristic-defining")
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	"Static Abilities Count" <= 2

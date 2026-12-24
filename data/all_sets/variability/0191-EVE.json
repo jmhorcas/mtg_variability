@@ -178,6 +178,253 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1883,6 +2130,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 136,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 180,
+          "variants": [
+            {
+              "examples": [
+                "Glen Elendra Archmage",
+                "Indigo Faerie",
+                "Razorfin Abolisher"
+              ],
+              "name": "Blue",
+              "occurrences": 19
+            },
+            {
+              "examples": [
+                "Talonrend",
+                "Duergar Cave-Guard",
+                "Hatchet Bully"
+              ],
+              "name": "Red",
+              "occurrences": 18
+            },
+            {
+              "examples": [
+                "Creakwood Ghoul",
+                "Swirling Spriggan",
+                "Twinblade Slasher"
+              ],
+              "name": "Green",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Kithkin Spellduster",
+                "Patrol Signaler",
+                "Suture Spirit"
+              ],
+              "name": "White",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Suture Spirit",
+                "Creakwood Ghoul",
+                "Batwing Brume"
+              ],
+              "name": "Black",
+              "occurrences": 12
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1977,23 +2284,9 @@
                 },
                 {
                   "examples": [
-                    "Necroskitter"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Stigma Lasher"
                   ],
                   "name": "Deals damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Overbeing of Myth"
-                  ],
-                  "name": "Draws a card",
                   "occurrences": 1
                 },
                 {
@@ -2389,13 +2682,6 @@
                 },
                 {
                   "examples": [
-                    "Dream Thief"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Dominus of Fealty"
                   ],
                   "name": "Gain control",
@@ -2460,7 +2746,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 60
+              "total_observations": 58
             },
             {
               "category": "functional",
@@ -2473,7 +2759,7 @@
                 "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 60,
+              "total_observations": 58,
               "variants": [
                 {
                   "child_points": [
@@ -2488,11 +2774,11 @@
                         "numeric_maximum": 6,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 49,
+                      "total_observations": 48,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 20
+                          "occurrences": 19
                         },
                         {
                           "name": "2",
@@ -2519,16 +2805,16 @@
                     "Suture Spirit"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 49
+                  "occurrences": 48
                 },
                 {
                   "examples": [
                     "Ballynock Trapper",
-                    "Banishing Knack",
-                    "Merrow Levitator"
+                    "Merrow Levitator",
+                    "Razorfin Abolisher"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 17
+                  "occurrences": 16
                 },
                 {
                   "examples": [
@@ -2547,15 +2833,6 @@
                   ],
                   "name": "Untap this permanent",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Banishing Knack",
-                    "Crackleburr",
-                    "Scourge of the Nobilis"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2589,6 +2866,14 @@
                 },
                 {
                   "examples": [
+                    "Crackleburr",
+                    "Altar Golem"
+                  ],
+                  "name": "Other cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Impelled Giant",
                     "Crackleburr"
                   ],
@@ -2612,10 +2897,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 60,
+              "total_observations": 58,
               "variants": [
                 {
                   "examples": [
@@ -2624,7 +2909,7 @@
                     "Stillmoon Cavalier"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 12
+                  "occurrences": 11
                 },
                 {
                   "child_points": [
@@ -2639,7 +2924,7 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": -2
                       },
-                      "total_observations": 12,
+                      "total_observations": 11,
                       "variants": [
                         {
                           "name": "-2",
@@ -2647,7 +2932,7 @@
                         },
                         {
                           "name": "1",
-                          "occurrences": 7
+                          "occurrences": 6
                         },
                         {
                           "name": "2",
@@ -2670,7 +2955,7 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": -1
                       },
-                      "total_observations": 12,
+                      "total_observations": 11,
                       "variants": [
                         {
                           "name": "-1",
@@ -2678,7 +2963,7 @@
                         },
                         {
                           "name": "0",
-                          "occurrences": 6
+                          "occurrences": 5
                         },
                         {
                           "name": "1",
@@ -2701,7 +2986,7 @@
                     "Duergar Cave-Guard"
                   ],
                   "name": "Pump",
-                  "occurrences": 12
+                  "occurrences": 11
                 },
                 {
                   "examples": [
@@ -2785,23 +3070,6 @@
                   ],
                   "name": "Regenerate",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Banishing Knack",
-                    "Razorfin Abolisher",
-                    "Crackleburr"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Twinblade Slasher",
-                    "Groundling Pouncer"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2908,6 +3176,14 @@
                 },
                 {
                   "examples": [
+                    "Razorfin Abolisher",
+                    "Crackleburr"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Mirror Sheen"
                   ],
                   "name": "Choose",
@@ -2972,7 +3248,7 @@
               ]
             }
           ],
-          "missing_observations": 120,
+          "missing_observations": 122,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -3008,15 +3284,6 @@
               },
               "total_observations": 25,
               "variants": [
-                {
-                  "examples": [
-                    "Light from Within",
-                    "Recumbent Bliss",
-                    "Thunderblust"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 14
-                },
                 {
                   "child_points": [
                     {
@@ -3101,7 +3368,7 @@
                     "Deathbringer Liege",
                     "Mindwrack Liege"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Affects other permanents",
                   "occurrences": 7
                 },
                 {
@@ -3111,7 +3378,7 @@
                     "Clout of the Dominus"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -3139,14 +3406,6 @@
                   ],
                   "name": "Mana or lands",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Nettle Sentinel",
-                    "Altar Golem"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -3285,7 +3544,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 39
+              "total_observations": 40
             },
             {
               "category": "functional",
@@ -3298,17 +3557,8 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 39,
+              "total_observations": 40,
               "variants": [
-                {
-                  "examples": [
-                    "Soul Reap",
-                    "Batwing Brume",
-                    "Unnerving Assault"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 6
-                },
                 {
                   "child_points": [
                     {
@@ -3573,15 +3823,6 @@
                 },
                 {
                   "examples": [
-                    "Glamerdye",
-                    "Inundate",
-                    "Inside Out"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Sanity Grinding",
                     "Talara's Bane",
                     "Phosphorescent Feast"
@@ -3628,6 +3869,14 @@
                 },
                 {
                   "examples": [
+                    "Glamerdye",
+                    "Inside Out"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Endure",
                     "Batwing Brume"
                   ],
@@ -3640,6 +3889,14 @@
                     "Sanity Grinding"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Banishing Knack",
+                    "Inundate"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
@@ -3676,13 +3933,6 @@
                     "Dream Fracture"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Double Cleave"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -3724,13 +3974,6 @@
                   "examples": [
                     "Moonhold"
                   ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Moonhold"
-                  ],
                   "name": "Restrict",
                   "occurrences": 1
                 },
@@ -3758,7 +4001,7 @@
               ]
             }
           ],
-          "missing_observations": 141,
+          "missing_observations": 140,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -3771,6 +4014,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 180
     },
     {

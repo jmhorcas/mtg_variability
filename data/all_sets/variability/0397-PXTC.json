@@ -159,6 +159,91 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "colors": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Enchantment"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -619,6 +704,56 @@
         },
         {
           "category": "functional",
+          "missing_observations": 5,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 10,
+          "variants": [
+            {
+              "examples": [
+                "Arguel's Blood Fast // Temple of Aclazotz"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Search for Azcanta // Azcanta, the Sunken Ruin"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Vance's Blasting Cannons // Spitfire Bastion"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Legion's Landing // Adanto, the First Fort"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -705,7 +840,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 9,
@@ -759,13 +894,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Vance's Blasting Cannons // Spitfire Bastion"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1076,13 +1204,6 @@
                   "examples": [
                     "Primal Amulet // Primal Wellspring"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Primal Amulet // Primal Wellspring"
-                  ],
                   "name": "Choose",
                   "occurrences": 1
                 },
@@ -1295,18 +1416,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 2,
               "variants": [
-                {
-                  "examples": [
-                    "Dowsing Dagger // Lost Vale"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Dowsing Dagger // Lost Vale"
@@ -1405,6 +1519,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 10
+      },
       "total_observations": 10
     }
   ]

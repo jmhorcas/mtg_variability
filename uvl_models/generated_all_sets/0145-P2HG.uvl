@@ -27,10 +27,10 @@ features
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
 								mandatory
-									"Trigger Draws a card" 
+									"Trigger Draws a card" {pattern 1}
 							"Triggered Effect" {abstract}
 								mandatory
-									"Triggered Deal damage" 
+									"Triggered Deal damage" {pattern 1}
 										mandatory
 											Integer "Triggered Deal damage Value" 
 constraints
@@ -43,3 +43,7 @@ constraints
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
+	("Black Mana" > 0) => "Color Black"
+	sum(pattern, "Text Rules") <= 2
+	"Triggered Abilities Count" <= 1

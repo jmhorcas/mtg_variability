@@ -50,40 +50,42 @@ features
 			Integer Loyalty {gameplay true, rule '209.1', doc 'Each planeswalker card has a loyalty number printed in its lower right corner. This indicates its loyalty while its not on the battlefield, and it also indicates that the planeswalker enters the battlefield with that many loyalty counters on it (see rule 306.5b).'}
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Green" 
 					"Triggered Abilities" {abstract}
 						mandatory
 							Integer "Triggered Abilities Count" 
 							"Trigger Condition" {abstract}
-								[1..2]
-									"Trigger Beginning of draw step" 
-									"Trigger Draws a card" 
-									"Trigger Enters the battlefield" 
+								alternative
+									"Trigger Beginning of draw step" {pattern 1}
+									"Trigger Enters the battlefield" {pattern 1}
 							"Triggered Effect" {abstract}
 								[2..3]
-									"Triggered Choose" 
-									"Triggered Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Triggered Draw" 
+									"Triggered Choose" {pattern 1}
+									"Triggered Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Triggered Draw" {pattern 1}
 										mandatory
 											Integer "Triggered Draw Value" 
-									"Triggered Put counters" 
+									"Triggered Put counters" {pattern 1}
 										mandatory
 											Integer "Triggered Put counters Value" 
-									"Triggered Put onto battlefield or library" 
+									"Triggered Put onto battlefield or library" {pattern 1}
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Tap this permanent" 
-									"Cost Loyalty cost" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Loyalty cost" {pattern 1}
 							"Activated Effect" {abstract}
 								or
-									"Activated Add mana" 
-									"Activated Create" {rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
+									"Activated Add mana" {pattern 1}
+									"Activated Create" {pattern 1, rule '701.7', doc 'To create one or more tokens with certain characteristics, put the specified number of tokens with the specified characteristics onto the battlefield.'}
 										mandatory
 											Integer "Activated Create Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Draw" 
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Draw" {pattern 1}
 										mandatory
 											Integer "Activated Draw Value" 
 					"Static Abilities" {abstract}
@@ -91,21 +93,21 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..2]
-									"Static Conditional" 
-									"Static Mana or lands" 
-									"Static Modifies power and toughness" 
+									"Static Conditional" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Other static" 
+									"Static Other static" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[3]
-									"Spell Reveal" {rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Reveal" {pattern 1, rule '701.20', doc 'To reveal a card, show that card to all players for a brief time. If an effect causes a card to be revealed, it remains revealed for as long as necessary to complete the parts of the effect that card is relevant to.'}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	Loyalty => ((Loyalty >= 3) & (Loyalty <= 3))
 	"Generic Mana" => (("Generic Mana" >= 0) & ("Generic Mana" <= 4))
@@ -130,7 +132,25 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
 	Loyalty => Planeswalker
 	Planeswalker => Loyalty
+	sum(pattern, "Text Rules") <= 6
+	((("Triggered Abilities Count" + "Activated Abilities Count") + "Static Abilities Count") + "Spell Abilities Count") <= 4
+	Artifact => ! ((((Creature | Enchantment) | Instant) | Land) | Planeswalker)
+	Creature => ! (((Enchantment | Instant) | Land) | Planeswalker)
+	Enchantment => ! ((Instant | Land) | Planeswalker)
+	Instant => ! (Land | Planeswalker)
+	Land => ! Planeswalker
+	"Activated Abilities" => ((Artifact | Land) | Planeswalker)
+	"Color Identity" => (((Creature | Enchantment) | Instant) | Planeswalker)
+	Colors => (((Creature | Enchantment) | Instant) | Planeswalker)
+	"Mana Cost" => ((((Artifact | Creature) | Enchantment) | Instant) | Planeswalker)
+	"Mana Symbols" => Planeswalker
+	"Spell Abilities" => Instant
+	"Static Abilities" => (Creature | Planeswalker)
+	"Triggered Abilities" => (Creature | Enchantment)

@@ -127,6 +127,133 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -763,7 +890,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 2
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -773,11 +900,20 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 3
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 1
               },
-              "total_observations": 2,
+              "total_observations": 5,
               "variants": [
+                {
+                  "examples": [
+                    "Gush",
+                    "Tinker",
+                    "Crop Rotation"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 3
+                },
                 {
                   "examples": [
                     "Dragon's Rage Channeler",
@@ -788,10 +924,11 @@
                 },
                 {
                   "examples": [
-                    "Dragon's Rage Channeler"
+                    "Gush",
+                    "Trinisphere"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
+                  "name": "Mana or lands",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -812,13 +949,6 @@
                     "Dragon's Rage Channeler"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Trinisphere"
-                  ],
-                  "name": "Mana or lands",
                   "occurrences": 1
                 },
                 {
@@ -871,7 +1001,7 @@
               ]
             }
           ],
-          "missing_observations": 8,
+          "missing_observations": 5,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -902,7 +1032,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
@@ -959,31 +1089,7 @@
                     "Tinker",
                     "Crop Rotation"
                   ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Tinker",
-                    "Crop Rotation"
-                  ],
                   "name": "Put onto battlefield or library",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Gush",
-                    "Life from the Loam"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Tinker",
-                    "Crop Rotation"
-                  ],
-                  "name": "Sacrifice",
                   "occurrences": 2
                 },
                 {
@@ -1066,6 +1172,13 @@
                 },
                 {
                   "examples": [
+                    "Life from the Loam"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Ponder"
                   ],
                   "name": "Reveal",
@@ -1087,6 +1200,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 6
+      },
       "total_observations": 10
     },
     {

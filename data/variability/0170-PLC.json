@@ -188,6 +188,185 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1400,7 +1579,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 96,
+          "missing_observations": 91,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1419,6 +1598,75 @@
               ],
               "name": "Flying",
               "occurrences": 19
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 5,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 3,
+                    "numeric_minimum": 1
+                  },
+                  "total_observations": 12,
+                  "variants": [
+                    {
+                      "name": "1",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "2",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "3",
+                      "occurrences": 3
+                    }
+                  ]
+                },
+                {
+                  "category": "functional",
+                  "missing_observations": 5,
+                  "name": "value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 10,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 12,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    },
+                    {
+                      "name": "3",
+                      "occurrences": 3
+                    },
+                    {
+                      "name": "4",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "10",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Benalish Commander",
+                "Heroes Remembered",
+                "Riftmarked Knight"
+              ],
+              "name": "Suspend",
+              "occurrences": 12
             },
             {
               "examples": [
@@ -1470,75 +1718,6 @@
               ],
               "name": "Vanishing",
               "occurrences": 10
-            },
-            {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 0,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 3,
-                    "numeric_minimum": 1
-                  },
-                  "total_observations": 7,
-                  "variants": [
-                    {
-                      "name": "1",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "2",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "3",
-                      "occurrences": 3
-                    }
-                  ]
-                },
-                {
-                  "category": "functional",
-                  "missing_observations": 0,
-                  "name": "value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 10,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 7,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 1
-                    },
-                    {
-                      "name": "3",
-                      "occurrences": 3
-                    },
-                    {
-                      "name": "4",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "10",
-                      "occurrences": 1
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Heroes Remembered",
-                "Riftmarked Knight",
-                "Shade of Trokair"
-              ],
-              "name": "Suspend",
-              "occurrences": 7
             },
             {
               "examples": [
@@ -1795,6 +1974,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 113,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 165,
+          "variants": [
+            {
+              "examples": [
+                "Akroma, Angel of Fury",
+                "Detritivore",
+                "Firefright Mage"
+              ],
+              "name": "Red",
+              "occurrences": 13
+            },
+            {
+              "examples": [
+                "Big Game Hunter",
+                "Brain Gorgers",
+                "Magus of the Coffers"
+              ],
+              "name": "Black",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Citanul Woodreaders",
+                "Fungal Behemoth",
+                "Giant Dustwasp"
+              ],
+              "name": "Green",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Aeon Chronicler",
+                "Aquamorph Entity",
+                "Dichotomancy"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Benalish Commander",
+                "Ghost Tactician",
+                "Heroes Remembered"
+              ],
+              "name": "White",
+              "occurrences": 9
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1945,13 +2184,6 @@
                 },
                 {
                   "examples": [
-                    "Braids, Conjurer Adept"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Bog Serpent"
                   ],
                   "name": "Controls no permanents",
@@ -1974,7 +2206,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 66,
@@ -1992,11 +2224,15 @@
                         "numeric_maximum": 6,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 10,
+                      "total_observations": 11,
                       "variants": [
                         {
                           "name": "1",
                           "occurrences": 8
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
                         },
                         {
                           "name": "6",
@@ -2008,10 +2244,10 @@
                   "examples": [
                     "Pallid Mycoderm",
                     "Mycologist",
-                    "Mirri the Cursed"
+                    "Timebender"
                   ],
                   "name": "Put counters",
-                  "occurrences": 10
+                  "occurrences": 11
                 },
                 {
                   "examples": [
@@ -2178,15 +2414,6 @@
                 },
                 {
                   "examples": [
-                    "Dash Hopes",
-                    "Muck Drubb",
-                    "Temporal Extortion"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Braids, Conjurer Adept",
                     "Shivan Wumpus",
                     "Wild Pair"
@@ -2239,11 +2466,21 @@
                 },
                 {
                   "examples": [
-                    "Wild Pair",
-                    "Intet, the Dreamer"
+                    "Dash Hopes",
+                    "Muck Drubb",
+                    "Temporal Extortion"
                   ],
-                  "name": "Cast or play",
-                  "occurrences": 2
+                  "name": "Other effect",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Melancholy",
+                    "Ana Battlemage",
+                    "Timbermare"
+                  ],
+                  "name": "Tap",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2344,14 +2581,6 @@
                 },
                 {
                   "examples": [
-                    "Ana Battlemage",
-                    "Timbermare"
-                  ],
-                  "name": "Tap",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Radha, Heir to Keld"
                   ],
                   "name": "Add mana",
@@ -2359,9 +2588,9 @@
                 },
                 {
                   "examples": [
-                    "Wild Pair"
+                    "Intet, the Dreamer"
                   ],
-                  "name": "Cast",
+                  "name": "Cast or play",
                   "occurrences": 1
                 },
                 {
@@ -2369,20 +2598,6 @@
                     "Chronozoa"
                   ],
                   "name": "Copy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Vampiric Link"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Intet, the Dreamer"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -2437,7 +2652,7 @@
                 "numeric_maximum": 5,
                 "numeric_minimum": 1
               },
-              "total_observations": 36
+              "total_observations": 35
             },
             {
               "category": "functional",
@@ -2450,7 +2665,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 36,
+              "total_observations": 35,
               "variants": [
                 {
                   "child_points": [
@@ -2509,7 +2724,7 @@
                     "Dreamscape Artist"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 18
+                  "occurrences": 17
                 },
                 {
                   "examples": [
@@ -2607,7 +2822,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 36,
+              "total_observations": 35,
               "variants": [
                 {
                   "child_points": [
@@ -2681,16 +2896,7 @@
                     "Magus of the Library"
                   ],
                   "name": "Add mana",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Jodah's Avenger",
-                    "Serendib Sorcerer",
-                    "Ridged Kusite"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 5
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2754,6 +2960,15 @@
                     "Psychotrope Thallid"
                   ],
                   "name": "Draw",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Jodah's Avenger",
+                    "Serendib Sorcerer",
+                    "Ridged Kusite"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 4
                 },
                 {
@@ -2902,23 +3117,9 @@
                 },
                 {
                   "examples": [
-                    "Magus of the Library"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Seal of Primordium"
                   ],
                   "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Jodah's Avenger"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2994,7 +3195,7 @@
               ]
             }
           ],
-          "missing_observations": 129,
+          "missing_observations": 130,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -3025,7 +3226,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 36,
@@ -3034,19 +3235,10 @@
                   "examples": [
                     "Crovax, Ascendant Hero",
                     "Magus of the Tabernacle",
-                    "Serra's Boon"
+                    "Sinew Sliver"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 20
-                },
-                {
-                  "examples": [
-                    "Benalish Commander",
-                    "Voidstone Gargoyle",
-                    "Aeon Chronicler"
-                  ],
-                  "name": "Restriction",
-                  "occurrences": 12
+                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -3137,6 +3329,15 @@
                 },
                 {
                   "examples": [
+                    "Voidstone Gargoyle",
+                    "Bog Serpent",
+                    "Melancholy"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
                     "Benalish Commander",
                     "Aeon Chronicler",
                     "Tidewalker"
@@ -3171,9 +3372,9 @@
                 },
                 {
                   "examples": [
-                    "Melancholy"
+                    "Utopia Vow"
                   ],
-                  "name": "Optional untap",
+                  "name": "Mana or lands",
                   "occurrences": 1
                 },
                 {
@@ -3181,13 +3382,6 @@
                     "Voidstone Gargoyle"
                   ],
                   "name": "Play restriction",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Gaea's Anthem"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
@@ -3224,7 +3418,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -3298,13 +3492,6 @@
                   ],
                   "name": "Skip",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Cautery Sliver"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 1
                 }
               ]
             }
@@ -3340,7 +3527,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 7,
                 "minimum_cardinality": 1
               },
               "total_observations": 38,
@@ -3356,12 +3543,21 @@
                 },
                 {
                   "examples": [
+                    "Ovinize",
+                    "Piracy Charm",
+                    "Midnight Charm"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Dawn Charm",
                     "Rebuff the Wicked",
-                    "Mana Tithe",
-                    "Dismal Failure"
+                    "Mana Tithe"
                   ],
                   "name": "Counter",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "examples": [
@@ -3370,7 +3566,7 @@
                     "Cradle to Grave"
                   ],
                   "name": "Destroy",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -3383,10 +3579,14 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 13,
-                        "numeric_minimum": 2
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
                         {
                           "name": "2",
                           "occurrences": 1
@@ -3408,81 +3608,11 @@
                   ],
                   "examples": [
                     "Sunlance",
-                    "Shivan Meteor",
-                    "Dead // Gone"
+                    "Midnight Charm",
+                    "Shivan Meteor"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Dichotomancy",
-                    "Erratic Mutation",
-                    "Treacherous Urge"
-                  ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Erratic Mutation",
-                    "Spellshift",
-                    "Venarian Glimmer"
-                  ],
-                  "name": "Reveal",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Dichotomancy",
-                    "Spellshift",
-                    "Extirpate"
-                  ],
-                  "name": "Shuffle",
-                  "occurrences": 4
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 4,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "4",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Dismal Failure",
-                    "Venarian Glimmer",
-                    "Wistful Thinking"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Ovinize",
-                    "Treacherous Urge",
-                    "Fatal Frenzy"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -3495,10 +3625,18 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 3,
-                        "numeric_minimum": 3
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 3,
+                      "total_observations": 5,
                       "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
                         {
                           "name": "3",
                           "occurrences": 1
@@ -3514,12 +3652,20 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 3,
-                        "numeric_minimum": 0
+                        "numeric_minimum": -1
                       },
-                      "total_observations": 3,
+                      "total_observations": 5,
                       "variants": [
                         {
+                          "name": "-1",
+                          "occurrences": 1
+                        },
+                        {
                           "name": "0",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
                           "occurrences": 1
                         },
                         {
@@ -3531,10 +3677,118 @@
                   ],
                   "examples": [
                     "Erratic Mutation",
-                    "Fatal Frenzy",
-                    "Brute Force"
+                    "Piracy Charm",
+                    "Fatal Frenzy"
                   ],
                   "name": "Pump",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Erratic Mutation",
+                    "Spellshift",
+                    "Venarian Glimmer"
+                  ],
+                  "name": "Reveal",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Dichotomancy",
+                    "Spellshift",
+                    "Extirpate"
+                  ],
+                  "name": "Shuffle",
+                  "occurrences": 5
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 4,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Dismal Failure",
+                    "Venarian Glimmer",
+                    "Wistful Thinking"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Dichotomancy",
+                    "Erratic Mutation",
+                    "Treacherous Urge"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Dichotomancy",
+                    "Extirpate",
+                    "Evolution Charm"
+                  ],
+                  "name": "Search",
+                  "occurrences": 4
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 20,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "20",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Heroes Remembered",
+                    "Midnight Charm",
+                    "Healing Leaves"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 3
                 },
                 {
@@ -3544,15 +3798,6 @@
                     "Shrouded Lore"
                   ],
                   "name": "Restrict",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Dichotomancy",
-                    "Extirpate",
-                    "Hunting Wilds"
-                  ],
-                  "name": "Search",
                   "occurrences": 3
                 },
                 {
@@ -3589,6 +3834,59 @@
                   "occurrences": 2
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Dawn Charm",
+                    "Healing Leaves"
+                  ],
+                  "name": "Prevent damage",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Fury Charm",
+                    "Timecrafting"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Retether",
+                    "Evolution Charm"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Dead // Gone",
+                    "Evolution Charm"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 2
+                },
+                {
                   "examples": [
                     "Treacherous Urge",
                     "Fatal Frenzy"
@@ -3608,13 +3906,6 @@
                     "Hunting Wilds"
                   ],
                   "name": "Becomes or animates",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Spellshift"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -3660,34 +3951,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 20,
-                        "numeric_minimum": 20
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "20",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Heroes Remembered"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Imp's Mischief"
                   ],
@@ -3703,16 +3966,16 @@
                 },
                 {
                   "examples": [
-                    "Retether"
+                    "Dawn Charm"
                   ],
-                  "name": "Return from graveyard",
+                  "name": "Regenerate",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Dead // Gone"
+                    "Midnight Charm"
                   ],
-                  "name": "Return to hand",
+                  "name": "Tap",
                   "occurrences": 1
                 },
                 {
@@ -3738,6 +4001,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 7
+      },
       "total_observations": 165
     },
     {

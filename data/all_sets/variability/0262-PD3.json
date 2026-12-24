@@ -176,6 +176,220 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -904,7 +1118,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 23,
+          "missing_observations": 20,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -937,20 +1151,29 @@
                     "numeric_maximum": 2,
                     "numeric_minimum": 2
                   },
-                  "total_observations": 1,
+                  "total_observations": 2,
                   "variants": [
                     {
                       "name": "2",
-                      "occurrences": 1
+                      "occurrences": 2
                     }
                   ]
                 }
               ],
               "examples": [
+                "Twisted Abomination",
                 "Polluted Mire"
               ],
               "name": "Cycling",
-              "occurrences": 1
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Cabal Therapy",
+                "Dread Return"
+              ],
+              "name": "Flashback",
+              "occurrences": 2
             },
             {
               "examples": [
@@ -1036,6 +1259,30 @@
               ],
               "name": "Threshold",
               "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 26,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Twisted Abomination",
+                "Crosis, the Purger",
+                "Ebon Stronghold"
+              ],
+              "name": "Black",
+              "occurrences": 4
             }
           ]
         },
@@ -1458,20 +1705,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
               "variants": [
-                {
-                  "examples": [
-                    "Putrid Imp",
-                    "Avatar of Woe",
-                    "Blazing Archon"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 4
-                },
                 {
                   "child_points": [
                     {
@@ -1538,6 +1776,20 @@
                 },
                 {
                   "examples": [
+                    "Blazing Archon"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sickening Dreams"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Animate Dead"
                   ],
                   "name": "Aura or equipment bonus",
@@ -1576,13 +1828,6 @@
                     "Avatar of Woe"
                   ],
                   "name": "Cost modification",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Twisted Abomination"
-                  ],
-                  "name": "Other static",
                   "occurrences": 1
                 }
               ]
@@ -1653,7 +1898,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 9
@@ -1666,7 +1911,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 9,
@@ -1675,10 +1920,10 @@
                   "examples": [
                     "Cabal Therapy",
                     "Duress",
-                    "Sickening Dreams"
+                    "Last Rites"
                   ],
-                  "name": "Discard",
-                  "occurrences": 4
+                  "name": "Choose",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1686,7 +1931,7 @@
                     "Duress",
                     "Last Rites"
                   ],
-                  "name": "Choose",
+                  "name": "Discard",
                   "occurrences": 3
                 },
                 {
@@ -1708,14 +1953,6 @@
                 },
                 {
                   "examples": [
-                    "Cabal Therapy",
-                    "Dread Return"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Entomb",
                     "Buried Alive"
                   ],
@@ -1729,13 +1966,6 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Sickening Dreams"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1774,6 +2004,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 30
     },
     {

@@ -54,23 +54,26 @@ features
 							Integer "Toughness value" 
 			"Text Rules" {abstract, gameplay true, rule '113.3', doc 'There are four general categories of abilities: Spell abilities are abilities that are followed as instructions while an instant or sorcery spell is resolving. Any text on an instant or sorcery spell is a spell ability unless its an activated ability, a triggered ability, or a static ability that fits the criteria described in rule 113.6. Activated abilities have a cost and an effect.'}
 				optional
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Red" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[3]
-									"Cost Discard as a cost" 
-									"Cost Mana payment" 
+									"Cost Discard as a cost" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Tap this permanent" 
+									"Cost Tap this permanent" {pattern 1}
 							"Activated Effect" {abstract}
 								[3]
-									"Activated Deal damage" 
+									"Activated Deal damage" {pattern 1}
 										mandatory
 											Integer "Activated Deal damage Value" 
-									"Activated Destroy" {rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
-									"Activated Restrict" 
+									"Activated Destroy" {pattern 1, rule '701.8', doc 'To destroy a permanent, move it from the battlefield to its owners graveyard.'}
+									"Activated Restrict" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 1))
 	"Red Mana" => (("Red Mana" >= 2) & ("Red Mana" <= 2))
@@ -87,6 +90,25 @@ constraints
 	PowerToughness => Creature
 	Land => ! "Mana Cost"
 	Basic => Land
+	Plains => "Color Identity White"
+	"Color Identity White" => Plains
+	Island => "Color Identity Blue"
+	"Color Identity Blue" => Island
+	Swamp => "Color Identity Black"
+	"Color Identity Black" => Swamp
 	"Color Red" => "Color Identity Red"
+	Mountain => "Color Identity Red"
+	"Text Symbol Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ((("Color Red" | Mountain) | "Text Symbol Red") | ("Red Mana" > 0))
+	Forest => "Color Identity Green"
+	"Color Identity Green" => Forest
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 6
+	"Activated Abilities Count" <= 3
+	Creature => ! Land
+	"Activated Abilities" => Creature
+	Colors => Creature
+	"Mana Cost" => Creature
+	"Mana Symbols" => Creature

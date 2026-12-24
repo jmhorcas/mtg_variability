@@ -44,7 +44,9 @@ th { position:sticky; top:0; background:var(--bg); } #view-expansions th { curso
 #view-expansions tbody tr, #view-points tbody tr { cursor:pointer; } #view-expansions tbody tr:hover, #view-points tbody tr:hover { background:var(--soft); }
 th[title] { text-decoration:underline dotted; }
 .tablewrap { max-height:560px; overflow:auto; margin:10px 0; } .scope { max-height:none; margin-bottom:28px; }
+.corpus { max-height:none; } .corpus tbody th { position:static; padding-top:14px; white-space:normal; }
 .text td { text-align:left; } .text td:last-child { white-space:normal; } .text th { text-align:left; }
+.maxima :is(th,td) { white-space:normal; } .maxima td { vertical-align:top; } .maxima td:nth-last-child(-n+2) { min-width:210px; }
 input, select { background:var(--bg); color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 8px; font:inherit; font-size:14px; max-width:100%; }
 .tree ul { list-style:none; margin:0; padding-left:16px; border-left:1px solid var(--line); } .tree li { margin:1px 0; }
 .tree .g, .tree .meta, .tree .doc { color:var(--muted); font-size:12px; } .tree .doc { margin-left:14px; max-width:90ch; }

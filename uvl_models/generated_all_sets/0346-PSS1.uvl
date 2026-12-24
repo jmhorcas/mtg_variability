@@ -33,7 +33,14 @@ features
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters tapped" 
+									"Replacement Enters tapped" {pattern 1}
 constraints
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 0))
 	"Replacement Effects Count" => (("Replacement Effects Count" >= 1) & ("Replacement Effects Count" <= 1))
+	Plains => "Color Identity White"
+	Island => "Color Identity Blue"
+	Swamp => "Color Identity Black"
+	Mountain => "Color Identity Red"
+	Forest => "Color Identity Green"
+	sum(pattern, "Text Rules") <= 1
+	"Replacement Effects Count" <= 1

@@ -1,9 +1,10 @@
 """Cardinality-group creation, with an optional solver-aware relaxation.
 
-Groups keep their exact observed cardinality ``[a..b]``. Old versions of the
-flamapy Z3 plugin encoded such a group in time exponential in its children
-(n=12 ~32 s, n=24 did not finish); the installed one needs ~0.01 s for 64
-children (``scripts/benchmark_cardinality_groups.py``). For an old plugin, set
+Groups keep their exact observed cardinality ``[a..b]``. The flamapy Z3 plugin
+encodes such a group in time exponential in its children (24 do not finish), so
+this project translates them itself (:mod:`z3_translation`), in ~0.01 s for 64
+children (``scripts/benchmark_cardinality_groups.py`` compares both). To analyse the
+UVL files with another tool that has the same problem, set
 ``RELAX_LARGE_GROUPS = True``: large groups become ``or`` groups, where
 
 * every observed selection remains valid (the model is still a superset);
@@ -22,7 +23,7 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
     Relation,
 )
 
-# True only for flamapy-z3 versions with the exponential encoding (see above).
+# True only for external tools with an exponential encoding (see above).
 RELAX_LARGE_GROUPS = False
 
 MAX_EXACT_CHILDREN = 6

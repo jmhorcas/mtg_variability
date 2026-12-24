@@ -123,3 +123,13 @@ def test_a_single_and_a_negative_outlier_survive_writing_and_reading(template, t
     assert ConfigurationCounter(model).count() == 8 + 1
     assert _accepts(model, {**BASE, "Mana Value Outlier": -40})
     assert not _accepts(model, {**BASE, "Mana Value Outlier": -39})
+
+
+def test_two_extreme_cards_of_a_small_set_are_outliers():
+    """UNH: two cards of 168 cost 1000000, over the share that the fences tolerate."""
+    from mtg_variability.feature_model.outliers import TukeyOutlierPolicy, default_outlier_policy
+
+    weights = {0: 7, 1: 17, 2: 29, 3: 48, 4: 36, 5: 14, 6: 6, 8: 4, 10: 1, 13: 1, 15: 2, 1000000: 2}
+    assert TukeyOutlierPolicy().split(weights) is None
+    split = default_outlier_policy().split(weights)
+    assert (split.core_minimum, split.core_maximum, split.outliers) == (0, 15, (1000000,))

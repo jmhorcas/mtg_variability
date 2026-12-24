@@ -37,21 +37,24 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						mandatory
-							Morph {rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
+							Morph {pattern 1, rule '702.37', doc 'Morph is a static ability that functions in any zone from which you could play the card its on, and the morph effect works any time the card is face down. "Morph [cost]" means "You may cast this card as a 2/2 face-down creature with no text, no name, no subtypes, and no mana cost by paying {3} rather than paying its mana cost." (See rule 708, "Face-Down Spells and Permanents.")'}
 								mandatory
 									Integer "Morph Mana Value" 
+					"Mana Symbols" {abstract}
+						mandatory
+							"Text Symbol Blue" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								[2]
-									"Cost Mana payment" 
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
-									"Cost Sacrifice as a cost" 
+									"Cost Sacrifice as a cost" {pattern 1}
 							"Activated Effect" {abstract}
 								mandatory
-									"Activated Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Activated Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 2) & ("Blue Mana" <= 2))
 	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 2))
@@ -66,5 +69,10 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 4
+	("Activated Abilities Count" + sum(pattern, "Keyword Abilities")) <= 2

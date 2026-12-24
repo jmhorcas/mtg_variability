@@ -177,6 +177,98 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 2
           },
@@ -885,6 +977,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 0,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 29,
+          "variants": [
+            {
+              "examples": [
+                "Prowl, Stoic Strategist // Prowl, Pursuit Vehicle",
+                "Ratchet, Field Medic // Ratchet, Rescue Racer",
+                "Arcee, Sharpshooter // Arcee, Acrobatic Coupe"
+              ],
+              "name": "White",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Slicer, Hired Muscle // Slicer, High-Speed Antagonist",
+                "Arcee, Sharpshooter // Arcee, Acrobatic Coupe",
+                "Blaster, Combat DJ // Blaster, Morale Booster"
+              ],
+              "name": "Red",
+              "occurrences": 13
+            },
+            {
+              "examples": [
+                "Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant",
+                "Starscream, Power Hungry // Starscream, Seeker Leader",
+                "Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter"
+              ],
+              "name": "Black",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Jetfire, Ingenious Scientist // Jetfire, Air Guardian",
+                "Cyclonus, the Saboteur // Cyclonus, Cybertronian Fighter",
+                "Goldbug, Humanity's Ally // Goldbug, Scrappy Scout"
+              ],
+              "name": "Blue",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Blaster, Combat DJ // Blaster, Morale Booster",
+                "Ultra Magnus, Tactician // Ultra Magnus, Armored Carrier",
+                "Blaster, Combat DJ // Blaster, Morale Booster"
+              ],
+              "name": "Green",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -907,7 +1059,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 27,
@@ -975,14 +1127,6 @@
                 },
                 {
                   "examples": [
-                    "Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant",
-                    "Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Slicer, Hired Muscle // Slicer, High-Speed Antagonist",
                     "Slicer, Hired Muscle // Slicer, High-Speed Antagonist"
                   ],
@@ -991,18 +1135,10 @@
                 },
                 {
                   "examples": [
-                    "Ratchet, Field Medic // Ratchet, Rescue Racer",
-                    "Ratchet, Field Medic // Ratchet, Rescue Racer"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Blaster, Combat DJ // Blaster, Morale Booster",
                     "Blaster, Combat DJ // Blaster, Morale Booster"
                   ],
-                  "name": "Counters change",
+                  "name": "Counter is placed",
                   "occurrences": 2
                 },
                 {
@@ -1031,14 +1167,6 @@
                 },
                 {
                   "examples": [
-                    "Ratchet, Field Medic // Ratchet, Rescue Racer",
-                    "Ratchet, Field Medic // Ratchet, Rescue Racer"
-                  ],
-                  "name": "Is put into a graveyard",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Starscream, Power Hungry // Starscream, Seeker Leader",
                     "Starscream, Power Hungry // Starscream, Seeker Leader"
                   ],
@@ -1063,7 +1191,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 27,
@@ -1250,14 +1378,6 @@
                 },
                 {
                   "examples": [
-                    "Soundwave, Sonic Spy // Soundwave, Superior Captain",
-                    "Soundwave, Sonic Spy // Soundwave, Superior Captain"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant",
                     "Blitzwing, Cruel Tormentor // Blitzwing, Adaptive Assailant"
                   ],
@@ -1306,14 +1426,6 @@
                 },
                 {
                   "examples": [
-                    "Prowl, Stoic Strategist // Prowl, Pursuit Vehicle",
-                    "Prowl, Stoic Strategist // Prowl, Pursuit Vehicle"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Ultra Magnus, Tactician // Ultra Magnus, Armored Carrier",
                     "Ultra Magnus, Tactician // Ultra Magnus, Armored Carrier"
                   ],
@@ -1342,6 +1454,14 @@
                     "Megatron, Tyrant // Megatron, Destructive Force"
                   ],
                   "name": "Sacrifice",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Slicer, Hired Muscle // Slicer, High-Speed Antagonist",
+                    "Slicer, Hired Muscle // Slicer, High-Speed Antagonist"
+                  ],
+                  "name": "Untap",
                   "occurrences": 2
                 }
               ]
@@ -1460,7 +1580,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 2
               },
               "total_observations": 7,
@@ -1473,15 +1593,6 @@
                   ],
                   "name": "Convert",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Blaster, Combat DJ // Blaster, Morale Booster",
-                    "Flamewar, Brash Veteran // Flamewar, Streetwise Operative",
-                    "Blaster, Combat DJ // Blaster, Morale Booster"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1510,14 +1621,6 @@
                     "Jetfire, Ingenious Scientist // Jetfire, Air Guardian"
                   ],
                   "name": "Adapt",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Jetfire, Ingenious Scientist // Jetfire, Air Guardian",
-                    "Jetfire, Ingenious Scientist // Jetfire, Air Guardian"
-                  ],
-                  "name": "Cast",
                   "occurrences": 2
                 },
                 {
@@ -1635,14 +1738,6 @@
                   ],
                   "name": "Grants abilities",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Blaster, Combat DJ // Blaster, Morale Booster",
-                    "Blaster, Combat DJ // Blaster, Morale Booster"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 2
                 }
               ]
             }
@@ -1678,8 +1773,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 2,
               "variants": [
@@ -1689,14 +1784,6 @@
                     "Goldbug, Humanity's Ally // Goldbug, Scrappy Scout"
                   ],
                   "name": "Prevention",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Goldbug, Humanity's Ally // Goldbug, Scrappy Scout",
-                    "Goldbug, Humanity's Ally // Goldbug, Scrappy Scout"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 }
               ]
@@ -1715,6 +1802,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 9,
+        "maximum_patterns": 13
+      },
       "total_observations": 29
     },
     {

@@ -196,6 +196,243 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1348,7 +1585,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 60,
+          "missing_observations": 58,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1367,6 +1604,36 @@
               ],
               "name": "Flying",
               "occurrences": 4
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 3,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 3
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Sylvan Bounty",
+                "Jhessian Zombies",
+                "Igneous Pouncer"
+              ],
+              "name": "Cycling",
+              "occurrences": 3
             },
             {
               "examples": [
@@ -1532,6 +1799,34 @@
                 }
               ],
               "examples": [
+                "Deep Analysis"
+              ],
+              "name": "Flashback",
+              "occurrences": 1
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
                 "Agonizing Demise"
               ],
               "name": "Kicker",
@@ -1572,6 +1867,66 @@
               ],
               "name": "Landfall",
               "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 58,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 80,
+          "variants": [
+            {
+              "examples": [
+                "Jade Mage",
+                "Briarhorn",
+                "Loxodon Hierarch"
+              ],
+              "name": "Green",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Nacatl Hunt-Pride",
+                "Firemane Angel",
+                "Jungle Shrine"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Brackwater Elemental",
+                "Morgue Toad",
+                "Fire-Field Ogre"
+              ],
+              "name": "Blue",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Nightscape Familiar",
+                "Fire-Field Ogre",
+                "Shriekmaw"
+              ],
+              "name": "Black",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Loxodon Hierarch",
+                "Firemane Angel",
+                "Graypelt Refuge"
+              ],
+              "name": "White",
+              "occurrences": 5
             }
           ]
         },
@@ -1792,22 +2147,6 @@
                   ],
                   "name": "Discard",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Steamcore Weird",
-                    "Ogre Savant"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Steamcore Weird",
-                    "Ogre Savant"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2143,7 +2482,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 20,
@@ -2165,14 +2504,6 @@
                   ],
                   "name": "Destroy",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Firemane Angel",
-                    "Sapseep Forest"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2346,13 +2677,6 @@
                 },
                 {
                   "examples": [
-                    "Nicol Bolas, Planeswalker"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Nacatl Hunt-Pride"
                   ],
                   "name": "Other effect",
@@ -2410,7 +2734,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 11
+              "total_observations": 9
             },
             {
               "category": "functional",
@@ -2420,20 +2744,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 9,
               "variants": [
-                {
-                  "examples": [
-                    "Kird Ape",
-                    "Wild Nacatl",
-                    "Loam Lion"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 7
-                },
                 {
                   "child_points": [
                     {
@@ -2527,14 +2842,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Jhessian Zombies",
-                    "Igneous Pouncer"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2579,7 +2886,7 @@
               ]
             }
           ],
-          "missing_observations": 69,
+          "missing_observations": 71,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2664,6 +2971,57 @@
               "total_observations": 18,
               "variants": [
                 {
+                  "examples": [
+                    "Naya Charm",
+                    "Vapor Snag",
+                    "Recoil"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 6
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 5,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Vapor Snag",
+                    "Countersquall",
+                    "Undermine"
+                  ],
+                  "name": "Lose life",
+                  "occurrences": 5
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2698,45 +3056,12 @@
                   "occurrences": 4
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 4,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
                   "examples": [
-                    "Vapor Snag",
-                    "Countersquall",
-                    "Undermine"
+                    "Naya Charm",
+                    "Cruel Ultimatum",
+                    "Profane Command"
                   ],
-                  "name": "Lose life",
+                  "name": "Return from graveyard",
                   "occurrences": 4
                 },
                 {
@@ -2755,6 +3080,36 @@
                     "Spite // Malice"
                   ],
                   "name": "Counter",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Lightning Helix",
+                    "Naya Charm",
+                    "Agonizing Demise"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 3
                 },
                 {
@@ -2806,11 +3161,11 @@
                 },
                 {
                   "examples": [
-                    "Vapor Snag",
-                    "Recoil",
-                    "Cruel Ultimatum"
+                    "Titanic Ultimatum",
+                    "Slave of Bolas",
+                    "Profane Command"
                   ],
-                  "name": "Return to hand",
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -2818,29 +3173,57 @@
                     {
                       "category": "functional",
                       "missing_observations": 1,
-                      "name": "value",
+                      "name": "power_modifier",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
+                        "numeric_maximum": 5,
+                        "numeric_minimum": -4
                       },
-                      "total_observations": 2,
+                      "total_observations": 3,
                       "variants": [
                         {
-                          "name": "3",
+                          "name": "-4",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": -4
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "-4",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Lightning Helix",
-                    "Agonizing Demise"
+                    "Titanic Ultimatum",
+                    "Grixis Charm",
+                    "Profane Command"
                   ],
-                  "name": "Deal damage",
-                  "occurrences": 2
+                  "name": "Pump",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2877,34 +3260,10 @@
                 },
                 {
                   "examples": [
-                    "Titanic Ultimatum",
-                    "Slave of Bolas"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Sylvan Bounty",
-                    "Deep Analysis"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Agonizing Demise",
                     "Spite // Malice"
                   ],
                   "name": "Restrict",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Cruel Ultimatum",
-                    "Rise // Fall"
-                  ],
-                  "name": "Return from graveyard",
                   "occurrences": 2
                 },
                 {
@@ -2931,57 +3290,17 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 5
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 5
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Titanic Ultimatum"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Lead the Stampede"
                   ],
                   "name": "Put onto battlefield or library",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Naya Charm"
+                  ],
+                  "name": "Tap",
                   "occurrences": 1
                 },
                 {
@@ -3007,6 +3326,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 80
     },
     {

@@ -186,6 +186,258 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1498,7 +1750,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 77,
+          "missing_observations": 76,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1732,6 +1984,34 @@
               "occurrences": 1
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Twisted Abomination"
+              ],
+              "name": "Cycling",
+              "occurrences": 1
+            },
+            {
               "examples": [
                 "Wall of Roots"
               ],
@@ -1876,6 +2156,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 94,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 121,
+          "variants": [
+            {
+              "examples": [
+                "Shadow Guildmage",
+                "Avalanche Riders",
+                "Dragon Whelp"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Call of the Herd",
+                "Hunting Moa",
+                "Jolrael, Empress of Beasts"
+              ],
+              "name": "Green",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Ghost Ship",
+                "Voidmage Prodigy",
+                "Willbender"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Sacred Mesa",
+                "Witch Hunter",
+                "Zhalfirin Commander"
+              ],
+              "name": "White",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Soul Collector",
+                "Twisted Abomination",
+                "Undertaker"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1933,10 +2273,11 @@
                 {
                   "examples": [
                     "Enduring Renewal",
-                    "Gaea's Blessing"
+                    "Soul Collector",
+                    "Hunting Moa"
                   ],
-                  "name": "Cards change zone",
-                  "occurrences": 2
+                  "name": "Dies",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -1960,22 +2301,6 @@
                     "Nicol Bolas"
                   ],
                   "name": "Deals damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Soul Collector",
-                    "Hunting Moa"
-                  ],
-                  "name": "Dies",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Enduring Renewal",
-                    "Gaea's Blessing"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 2
                 },
                 {
@@ -2005,6 +2330,13 @@
                     "Shadowmage Infiltrator"
                   ],
                   "name": "Deals combat damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Gaea's Blessing"
+                  ],
+                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -2117,15 +2449,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Essence Sliver",
-                    "Pandemonium",
-                    "Spitting Slug"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2189,6 +2512,14 @@
                     "Sol'kanar the Swamp King"
                   ],
                   "name": "Gain life",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Pandemonium",
+                    "Spitting Slug"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -2376,7 +2707,7 @@
                     "Witch Hunter"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 28
+                  "occurrences": 27
                 },
                 {
                   "child_points": [
@@ -2653,15 +2984,6 @@
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Dragon Whelp",
-                    "Merieke Ri Berit",
-                    "Vhati il-Dal"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 4
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2771,20 +3093,21 @@
                 },
                 {
                   "examples": [
+                    "Dragon Whelp",
+                    "Vhati il-Dal",
+                    "War Barge"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Defiant Vanguard",
                     "Feldon's Cane",
                     "Grinning Totem"
                   ],
                   "name": "Shuffle",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Wall of Roots",
-                    "Desert"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2888,13 +3211,6 @@
                 },
                 {
                   "examples": [
-                    "Grinning Totem"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Undertaker"
                   ],
                   "name": "Return from graveyard",
@@ -2953,15 +3269,6 @@
               },
               "total_observations": 27,
               "variants": [
-                {
-                  "examples": [
-                    "Consecrate Land",
-                    "Valor",
-                    "Dandân"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 16
-                },
                 {
                   "examples": [
                     "Consecrate Land",
@@ -3047,6 +3354,15 @@
                 },
                 {
                   "examples": [
+                    "Valor",
+                    "Bad Moon",
+                    "Undead Warchief"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
                     "Consecrate Land",
                     "Valor",
                     "Lord of Atlantis"
@@ -3056,12 +3372,12 @@
                 },
                 {
                   "examples": [
-                    "Celestial Dawn",
-                    "Mistform Ultimus",
-                    "Conspiracy"
+                    "Consecrate Land",
+                    "Unstable Mutation",
+                    "Fire Whip"
                   ],
-                  "name": "Other static",
-                  "occurrences": 4
+                  "name": "Aura or equipment bonus",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -3099,27 +3415,19 @@
                 },
                 {
                   "examples": [
-                    "Valor",
-                    "Undead Warchief",
-                    "Kobold Taskmaster"
+                    "Celestial Dawn",
+                    "Mistform Ultimus",
+                    "Conspiracy"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Other static",
                   "occurrences": 3
                 },
                 {
                   "examples": [
-                    "Consecrate Land",
-                    "Unstable Mutation"
+                    "Undead Warchief",
+                    "Kobold Taskmaster"
                   ],
-                  "name": "Aura or equipment bonus",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Giant Oyster",
-                    "Merieke Ri Berit"
-                  ],
-                  "name": "Optional untap",
+                  "name": "Tribal lord",
                   "occurrences": 2
                 },
                 {
@@ -3141,6 +3449,13 @@
                     "Celestial Dawn"
                   ],
                   "name": "Mana or lands",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Giant Oyster"
+                  ],
+                  "name": "Optional untap",
                   "occurrences": 1
                 },
                 {
@@ -3191,7 +3506,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 12,
@@ -3249,14 +3564,6 @@
                     "Dodecapod"
                   ],
                   "name": "Instead",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Enduring Renewal",
-                    "Uncle Istvan"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 },
                 {
@@ -3367,6 +3674,36 @@
                   "child_points": [
                     {
                       "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Funeral Charm",
+                    "Stupor",
+                    "Void"
+                  ],
+                  "name": "Discard",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
                       "missing_observations": 0,
                       "name": "value",
                       "source_attributes": [
@@ -3435,35 +3772,6 @@
                   "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Stupor",
-                    "Void"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 2
-                },
-                {
                   "examples": [
                     "Honorable Passage",
                     "Darkness"
@@ -3523,9 +3831,63 @@
                 },
                 {
                   "examples": [
+                    "Funeral Charm"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Coalition Victory"
                   ],
                   "name": "Other effect",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": -1,
+                        "numeric_minimum": -1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "-1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Funeral Charm"
+                  ],
+                  "name": "Pump",
                   "occurrences": 1
                 },
                 {
@@ -3579,6 +3941,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 8
+      },
       "total_observations": 121
     }
   ]

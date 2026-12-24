@@ -14,6 +14,7 @@ import scryfall_fixtures as F  # noqa: E402
 from mtg_variability.extraction.persistence.csv_repository import CSVRepository  # noqa: E402
 from mtg_variability.extraction.pipeline import DownloadPipeline  # noqa: E402
 from mtg_variability.extraction.scryfall.adapters import (  # noqa: E402
+    StoredBulkAdapter,
     ScryfallApiAdapter, ScryfallBulkAdapter,
 )
 from mtg_variability.extraction.scryfall.bulk import (  # noqa: E402
@@ -143,6 +144,24 @@ def test_pipeline_writes_indexed_csvs_with_the_phase2_columns(tmp_path, bulk_fil
     # a second run skips what exists; --refresh (force) downloads again
     assert DownloadPipeline(provider=adapter, repository=repository).run().skipped == 4
     assert DownloadPipeline(provider=adapter, repository=repository, force=True).run().downloaded == 4
+
+
+def test_rebuild_writes_the_same_files_without_the_network(tmp_path, bulk_file):
+    class Offline(FakeClient):
+        def get(self, url, params=None):
+            raise AssertionError("network")
+
+    catalog, folder = tmp_path / "all_expansions.csv", tmp_path / "cards"
+    repository = CSVRepository(products_dir=folder, expansions_file=catalog)
+    stored = StoredBulkAdapter(options(tmp_path), catalog)
+    stored._client = stored._store._client = Offline()
+    with pytest.raises(FileNotFoundError):
+        stored.get_expansions()
+
+    DownloadPipeline(ScryfallBulkAdapter(options(tmp_path), FakeClient(bulk_file)), repository).run()
+    before = {p: p.read_bytes() for p in [catalog, *folder.iterdir()]}
+    assert DownloadPipeline(stored, repository, force=True).run().downloaded == 4
+    assert {p: p.read_bytes() for p in [catalog, *folder.iterdir()]} == before
 
 
 class BulkApi:

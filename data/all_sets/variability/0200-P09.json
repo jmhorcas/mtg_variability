@@ -151,6 +151,154 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Instant",
+                "Kindred"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -938,18 +1086,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Feral Hydra"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
                 {
                   "child_points": [
                     {
@@ -1012,18 +1153,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
-                {
-                  "examples": [
-                    "Spellbreaker Behemoth"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
-                },
                 {
                   "examples": [
                     "Spellbreaker Behemoth"
@@ -1111,11 +1245,20 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
               "variants": [
+                {
+                  "examples": [
+                    "Cryptic Command",
+                    "Remove Soul",
+                    "Negate"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 3
+                },
                 {
                   "child_points": [
                     {
@@ -1149,14 +1292,6 @@
                   ],
                   "name": "Deal damage",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Remove Soul",
-                    "Negate"
-                  ],
-                  "name": "Counter",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1198,6 +1333,34 @@
                     "Blightning"
                   ],
                   "name": "Discard",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Draw",
                   "occurrences": 1
                 },
                 {
@@ -1270,6 +1433,13 @@
                 },
                 {
                   "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Rampant Growth"
                   ],
                   "name": "Search",
@@ -1280,6 +1450,13 @@
                     "Rampant Growth"
                   ],
                   "name": "Shuffle",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Cryptic Command"
+                  ],
+                  "name": "Tap",
                   "occurrences": 1
                 }
               ]
@@ -1298,6 +1475,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 2,
+        "maximum_patterns": 5
+      },
       "total_observations": 13
     },
     {

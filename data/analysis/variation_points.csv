@@ -1,6 +1,6 @@
-variation_point,depth,group_kind,concrete_features,model_space,model_space_sci,model_space_log10,model_space_with_constraints_z3,z3_matches_structural,observed_distinct_configurations,observed_pct_of_model_space,cards_using_point,cards_using_point_pct,mean_features_when_used
-Type Line,1,mixed,429,127768742285974498260,1.28 x 10^20,20.106,,,2925,2.29 x 10^-15 %,42291,100.0,5.0
-Type Line > Card Types,2,[1..2],108,1645923,1.65 x 10^6,6.216,,,152,9.23 x 10^-3 %,42291,100.0,2.33
+variation_point,depth,group_kind,concrete_features,model_space,model_space_sci,model_space_log10,model_space_z3,z3_matches,observed_distinct_configurations,observed_pct_of_model_space,cards_using_point,cards_using_point_pct,mean_features_when_used
+Type Line,1,mixed,429,13786628313662000,1.38 x 10^16,16.139,,,2925,2.12 x 10^-11 %,42291,100.0,5.0
+Type Line > Card Types,2,[1..2],108,250391,2.5 x 10^5,5.399,,,152,6.07 x 10^-2 %,42291,100.0,2.33
 Type Line > Card Types > Artifact,3,optional,13,80,8 x 10^1,1.903,80,True,18,2.25 x 10^1 %,4491,10.62,1.47
 Type Line > Card Types > Enchantment,3,optional,11,57,5.7 x 10^1,1.756,57,True,11,1.93 x 10^1 %,4941,11.68,1.88
 Type Line > Card Types > Land,3,optional,17,698,6.98 x 10^2,2.844,698,True,37,5.3 x 10^0 %,3746,8.86,2.31
@@ -19,17 +19,18 @@ PowerToughness,1,mandatory,10,962,9.62 x 10^2,2.983,962,True,139,1.44 x 10^1 %,2
 PowerToughness > Power,2,alternative,4,26,2.6 x 10^1,1.415,26,True,22,8.46 x 10^1 %,21558,50.98,2.0
 PowerToughness > Toughness,2,alternative,6,37,3.7 x 10^1,1.568,37,True,26,7.03 x 10^1 %,21558,50.98,2.0
 Loyalty,1,alternative,2,7,7 x 10^0,0.845,7,True,7,1 x 10^2 %,492,1.16,2.0
-Text Rules,1,optional,628,1255544064557207094053563258065948545129359390788572621027096759728013911755877827409380,1.26 x 10^87,87.099,,,16970,1.35 x 10^-81 %,39697,93.87,10.18
-Text Rules > Keyword Abilities,2,[1..7],257,4157029253166179,4.16 x 10^15,15.619,,,1395,3.36 x 10^-11 %,14682,34.72,2.5
-Text Rules > Triggered Abilities,2,mandatory,133,3118870891037882397000,3.12 x 10^21,21.494,,,3991,1.28 x 10^-16 %,15232,36.02,7.66
-Text Rules > Triggered Abilities > Trigger Condition,3,[1..5],40,760098,7.6 x 10^5,5.881,,,307,4.04 x 10^-2 %,15232,36.02,2.21
-Text Rules > Triggered Abilities > Triggered Effect,3,[1..8],92,820649677025300,8.21 x 10^14,14.914,,,1849,2.25 x 10^-10 %,15232,36.02,3.45
-Text Rules > Activated Abilities,2,mandatory,112,397157605525403227565520,3.97 x 10^23,23.599,,,3787,9.54 x 10^-19 %,11240,26.58,8.73
-Text Rules > Activated Abilities > Activation Cost,3,[1..5],19,457493,4.57 x 10^5,5.66,,,294,6.43 x 10^-2 %,11240,26.58,3.16
-Text Rules > Activated Abilities > Activated Effect,3,[1..10],92,144686223077148440,1.45 x 10^17,17.16,,,1538,1.06 x 10^-12 %,11240,26.58,3.57
-Text Rules > Static Abilities,2,mandatory,25,672754650,6.73 x 10^8,8.828,,,770,1.14 x 10^-4 %,7884,18.64,6.27
-Text Rules > Static Abilities > Static Pattern,3,[1..7],24,112125775,1.12 x 10^8,8.05,,,659,5.88 x 10^-4 %,7884,18.64,4.27
-Text Rules > Replacement Effects,2,mandatory,10,2790,2.79 x 10^3,3.446,,,44,1.58 x 10^0 %,2840,6.72,4.45
-Text Rules > Replacement Effects > Replacement Pattern,3,[1..4],9,930,9.3 x 10^2,2.968,930,True,39,4.19 x 10^0 %,2840,6.72,2.45
-Text Rules > Spell Abilities,2,mandatory,91,129858999513180,1.3 x 10^14,14.113,,,2222,1.71 x 10^-9 %,8987,21.25,5.66
-Text Rules > Spell Abilities > Spell Effect,3,[1..7],90,32464749878295,3.25 x 10^13,13.511,,,2041,6.29 x 10^-9 %,8987,21.25,3.66
+Text Rules,1,optional,645,87793962225869433966611403244170879744,8.78 x 10^37,37.943,,,17922,2.04 x 10^-32 %,39697,93.87,10.63
+Text Rules > Keyword Abilities,2,[1..7],267,8657581598873903,8.66 x 10^15,15.937,,,1499,1.73 x 10^-11 %,14901,35.23,2.53
+Text Rules > Mana Symbols,2,or,5,31,3.1 x 10^1,1.491,31,True,28,9.03 x 10^1 %,8190,19.37,2.3
+Text Rules > Triggered Abilities,2,mandatory,135,437040929075323768000,4.37 x 10^20,20.641,,,3980,9.11 x 10^-16 %,15270,36.11,7.68
+Text Rules > Triggered Abilities > Trigger Condition,3,[1..4],39,92170,9.22 x 10^4,4.965,,,276,2.99 x 10^-1 %,15270,36.11,2.14
+Text Rules > Triggered Abilities > Triggered Effect,3,[1..8],95,948336615114080,9.48 x 10^14,14.977,,,1904,2.01 x 10^-10 %,15270,36.11,3.54
+Text Rules > Activated Abilities,2,mandatory,113,25919026169959194334330,2.59 x 10^22,22.414,,,3473,1.34 x 10^-17 %,10997,26.0,8.6
+Text Rules > Activated Abilities > Activation Cost,3,[1..5],19,457493,4.57 x 10^5,5.66,,,289,6.32 x 10^-2 %,10997,26.0,3.16
+Text Rules > Activated Abilities > Activated Effect,3,[1..9],93,11330895191821162,1.13 x 10^16,16.054,,,1337,1.18 x 10^-11 %,10997,26.0,3.43
+Text Rules > Static Abilities,2,mandatory,25,169008428,1.69 x 10^8,8.228,,,693,4.1 x 10^-4 %,8320,19.67,5.75
+Text Rules > Static Abilities > Static Pattern,3,[1..6],24,42252107,4.23 x 10^7,7.626,,,593,1.4 x 10^-3 %,8320,19.67,3.75
+Text Rules > Replacement Effects,2,mandatory,9,981,9.81 x 10^2,2.992,981,True,52,5.3 x 10^0 %,2922,6.91,4.26
+Text Rules > Replacement Effects > Replacement Pattern,3,[1..3],8,327,3.27 x 10^2,2.515,327,True,46,1.41 x 10^1 %,2922,6.91,2.26
+Text Rules > Spell Abilities,2,mandatory,91,52137670947245508,5.21 x 10^16,16.717,,,2168,4.16 x 10^-12 %,9319,22.04,5.74
+Text Rules > Spell Abilities > Spell Effect,3,[1..9],90,13034417736811377,1.3 x 10^16,16.115,,,2022,1.55 x 10^-11 %,9319,22.04,3.74

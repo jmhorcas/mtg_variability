@@ -59,25 +59,28 @@ features
 				optional
 					"Keyword Abilities" {abstract}
 						[3]
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
-							Indestructible {rule '702.12', doc 'Indestructible is a static ability.'}
-							Vigilance {rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
+							Indestructible {pattern 1, rule '702.12', doc 'Indestructible is a static ability.'}
+							Vigilance {pattern 1, rule '702.20', doc 'Vigilance is a static ability that modifies the rules for the declare attackers step.'}
+					"Mana Symbols" {abstract}
+						alternative
+							"Text Symbol Blue" 
+							"Text Symbol Green" 
 					"Activated Abilities" {abstract}
 						mandatory
 							Integer "Activated Abilities Count" 
 							"Activation Cost" {abstract}
 								alternative
-									"Cost Tap this permanent" 
-									"Cost Mana payment" 
+									"Cost Tap this permanent" {pattern 1}
+									"Cost Mana payment" {pattern 1}
 										mandatory
 											Integer "Cost Mana payment Mana Value" 
 							"Activated Effect" {abstract}
-								[1..3]
-									"Activated Add mana" 
-									"Activated Gain control" 
-									"Activated Grant abilities" 
-									"Activated Other effect" 
-									"Activated Pump" 
+								[1..2]
+									"Activated Add mana" {pattern 1}
+									"Activated Gain control" {pattern 1}
+									"Activated Other effect" {pattern 1}
+									"Activated Pump" {pattern 1}
 										mandatory
 											Integer "Activated Pump Power Modifier" 
 											Integer "Activated Pump Toughness Modifier" 
@@ -86,25 +89,24 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[1..3]
-									"Static Other static" 
-									"Static Affects other permanents" 
-									"Static Grants abilities" 
-									"Static Mana or lands" 
-									"Static Play restriction" 
-									"Static Restriction" 
-									"Static Tribal lord" 
+									"Static Other static" {pattern 1}
+									"Static Affects other permanents" {pattern 1}
+									"Static Grants abilities" {pattern 1}
+									"Static Mana or lands" {pattern 1}
+									"Static Play restriction" {pattern 1}
+									"Static Restriction" {pattern 1}
 					"Replacement Effects" {abstract}
 						mandatory
 							Integer "Replacement Effects Count" 
 							"Replacement Pattern" {abstract}
 								mandatory
-									"Replacement Enters tapped" 
+									"Replacement Enters tapped" {pattern 1}
 					"Spell Abilities" {abstract}
 						mandatory
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								mandatory
-									"Spell Additional turn or phase" 
+									"Spell Additional turn or phase" {pattern 1}
 constraints
 	"Black Mana" => (("Black Mana" >= 0) & ("Black Mana" <= 1))
 	"Blue Mana" => (("Blue Mana" >= 0) & ("Blue Mana" <= 2))
@@ -129,10 +131,34 @@ constraints
 	Land => ! "Mana Cost"
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
 	"Color Blue" => "Color Identity Blue"
+	"Text Symbol Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => (("Color Blue" | "Text Symbol Blue") | ("Blue Mana" > 0))
 	"Color Black" => "Color Identity Black"
 	("Black Mana" > 0) => "Color Identity Black"
+	"Color Identity Black" => ("Color Black" | ("Black Mana" > 0))
 	"Color Green" => "Color Identity Green"
+	"Text Symbol Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => (("Color Green" | "Text Symbol Green") | ("Green Mana" > 0))
+	("White Mana" > 0) => "Color White"
+	("Blue Mana" > 0) => "Color Blue"
+	("Black Mana" > 0) => "Color Black"
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 5
+	(((("Activated Abilities Count" + "Static Abilities Count") + "Replacement Effects Count") + "Spell Abilities Count") + sum(pattern, "Keyword Abilities")) <= 4
+	Artifact => ! (Land | Sorcery)
+	Creature => ! (Land | Sorcery)
+	Land => ! Sorcery
+	"Activated Abilities" => (Artifact | Land)
+	"Color Identity" => ((Creature | Land) | Sorcery)
+	Colors => (Creature | Sorcery)
+	"Keyword Abilities" => Creature
+	"Mana Cost" => ((Artifact | Creature) | Sorcery)
+	"Mana Symbols" => (Artifact | Land)
+	"Replacement Effects" => Artifact
+	"Spell Abilities" => Sorcery
+	"Static Abilities" => Creature

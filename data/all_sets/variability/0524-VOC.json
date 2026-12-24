@@ -177,6 +177,261 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1266,7 +1521,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 112,
+          "missing_observations": 109,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1296,6 +1551,40 @@
               "occurrences": 10
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 1,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 3,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 6,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 2
+                    },
+                    {
+                      "name": "3",
+                      "occurrences": 3
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Shadowgrange Archfiend",
+                "Shadowgrange Archfiend",
+                "Anje's Ravager"
+              ],
+              "name": "Madness",
+              "occurrences": 6
+            },
+            {
               "examples": [
                 "Hollowhenge Overlord",
                 "Hollowhenge Overlord",
@@ -1323,38 +1612,13 @@
               "occurrences": 4
             },
             {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 1,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 3,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 4,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 2
-                    },
-                    {
-                      "name": "3",
-                      "occurrences": 1
-                    }
-                  ]
-                }
-              ],
               "examples": [
-                "Anje's Ravager",
-                "Avacyn's Judgment",
-                "Stensia Masquerade"
+                "Darksteel Mutation",
+                "Imprisoned in the Moon",
+                "Underworld Connections"
               ],
-              "name": "Madness",
-              "occurrences": 4
+              "name": "Enchant",
+              "occurrences": 3
             },
             {
               "examples": [
@@ -1371,14 +1635,6 @@
                 "Millicent, Restless Revenant"
               ],
               "name": "Affinity",
-              "occurrences": 2
-            },
-            {
-              "examples": [
-                "Darksteel Mutation",
-                "Underworld Connections"
-              ],
-              "name": "Enchant",
               "occurrences": 2
             },
             {
@@ -1615,6 +1871,57 @@
         },
         {
           "category": "functional",
+          "missing_observations": 148,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 188,
+          "variants": [
+            {
+              "examples": [
+                "Scion of Opulence",
+                "Scion of Opulence",
+                "Anje's Ravager"
+              ],
+              "name": "Red",
+              "occurrences": 15
+            },
+            {
+              "examples": [
+                "Glass-Cast Heart",
+                "Shadowgrange Archfiend",
+                "Glass-Cast Heart"
+              ],
+              "name": "Black",
+              "occurrences": 14
+            },
+            {
+              "examples": [
+                "Spectral Shepherd",
+                "Midnight Clock",
+                "Spectral Sailor"
+              ],
+              "name": "Blue",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Custodi Soulbinders",
+                "Hanged Executioner",
+                "Karmic Guide"
+              ],
+              "name": "White",
+              "occurrences": 12
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1658,7 +1965,7 @@
                     "Haunted Library"
                   ],
                   "name": "Dies",
-                  "occurrences": 22
+                  "occurrences": 23
                 },
                 {
                   "examples": [
@@ -1707,20 +2014,20 @@
                 },
                 {
                   "examples": [
-                    "Ethereal Investigator",
-                    "Wedding Ring",
-                    "Ethereal Investigator"
-                  ],
-                  "name": "Draws a card",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Rhoda, Geist Avenger",
                     "Rhoda, Geist Avenger",
                     "Ghostly Pilferer"
                   ],
                   "name": "Becomes tapped",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Ethereal Investigator",
+                    "Wedding Ring",
+                    "Ethereal Investigator"
+                  ],
+                  "name": "Draws a card",
                   "occurrences": 4
                 },
                 {
@@ -1742,14 +2049,6 @@
                 },
                 {
                   "examples": [
-                    "Kami of the Crescent Moon",
-                    "Crimson Honor Guard"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Wedding Ring",
                     "Wedding Ring"
                   ],
@@ -1765,30 +2064,9 @@
                 },
                 {
                   "examples": [
-                    "Field of Souls"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Midnight Clock"
                   ],
                   "name": "Counter is placed",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Midnight Clock"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Field of Souls"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -1808,7 +2086,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 91,
@@ -1965,20 +2243,20 @@
                 },
                 {
                   "examples": [
-                    "Strefan, Maurer Progenitor",
-                    "Wedding Ring",
-                    "Strefan, Maurer Progenitor"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
                     "Donal, Herald of Wings",
                     "Wedding Ring",
                     "Donal, Herald of Wings"
                   ],
                   "name": "Copy",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Strefan, Maurer Progenitor",
+                    "Strefan, Maurer Progenitor",
+                    "Rattlechains"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 5
                 },
                 {
@@ -2028,15 +2306,6 @@
                   ],
                   "name": "Tap",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Spectral Arcanist",
-                    "Wedding Ring",
-                    "Spectral Arcanist"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2190,13 +2459,6 @@
                 },
                 {
                   "examples": [
-                    "Stromkirk Occultist"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Boreas Charger"
                   ],
                   "name": "Reveal",
@@ -2206,7 +2468,7 @@
                   "examples": [
                     "Custodi Squire"
                   ],
-                  "name": "Vote",
+                  "name": "Vote or coin flip",
                   "occurrences": 1
                 }
               ]
@@ -2233,7 +2495,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 53
+              "total_observations": 51
             },
             {
               "category": "functional",
@@ -2246,16 +2508,16 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 53,
+              "total_observations": 51,
               "variants": [
                 {
                   "examples": [
                     "Glass-Cast Heart",
                     "Glass-Cast Heart",
-                    "Imprisoned in the Moon"
+                    "Midnight Clock"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 32
+                  "occurrences": 30
                 },
                 {
                   "child_points": [
@@ -2333,11 +2595,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 3,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 2
                         },
                         {
                           "name": "2",
@@ -2352,7 +2614,7 @@
                     "Bloodtracker"
                   ],
                   "name": "Pay life",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2426,16 +2688,16 @@
                 "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
-              "total_observations": 53,
+              "total_observations": 51,
               "variants": [
                 {
                   "examples": [
-                    "Imprisoned in the Moon",
                     "Midnight Clock",
-                    "Arcane Signet"
+                    "Arcane Signet",
+                    "Azorius Locket"
                   ],
                   "name": "Add mana",
-                  "occurrences": 29
+                  "occurrences": 28
                 },
                 {
                   "child_points": [
@@ -2523,11 +2785,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 3,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 2
                         },
                         {
                           "name": "2",
@@ -2538,19 +2800,10 @@
                   ],
                   "examples": [
                     "Spectral Sailor",
-                    "Underworld Connections",
-                    "Azorius Locket"
+                    "Azorius Locket",
+                    "Commander's Sphere"
                   ],
                   "name": "Draw",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Stromkirk Condemned",
-                    "Tainted Peak",
-                    "Temple of the False God"
-                  ],
-                  "name": "Activate",
                   "occurrences": 3
                 },
                 {
@@ -2586,14 +2839,6 @@
                   ],
                   "name": "Gain life",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Path of Ancestry",
-                    "Unclaimed Territory"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2667,14 +2912,6 @@
                     "Glass-Cast Heart"
                   ],
                   "name": "Lose life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Scion of Opulence",
-                    "Scion of Opulence"
-                  ],
-                  "name": "Play",
                   "occurrences": 2
                 },
                 {
@@ -2821,7 +3058,7 @@
               ]
             }
           ],
-          "missing_observations": 135,
+          "missing_observations": 137,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2874,33 +3111,6 @@
                   ],
                   "name": "Conditional",
                   "occurrences": 12
-                },
-                {
-                  "examples": [
-                    "Rhoda, Geist Avenger",
-                    "Timin, Youthful Geist",
-                    "Kamber, the Plunderer"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Ghostly Prison",
-                    "Windborn Muse",
-                    "Shacklegeist"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
-                    "Drogskol Reinforcements",
-                    "Crossway Troublemakers",
-                    "Drogskol Reinforcements"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -2965,6 +3175,42 @@
                 },
                 {
                   "examples": [
+                    "Rhoda, Geist Avenger",
+                    "Timin, Youthful Geist",
+                    "Kamber, the Plunderer"
+                  ],
+                  "name": "Other static",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
+                    "Drogskol Reinforcements",
+                    "Crossway Troublemakers",
+                    "Drogskol Reinforcements"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 7
+                },
+                {
+                  "examples": [
+                    "Ghostly Prison",
+                    "Windborn Muse",
+                    "Bloodsworn Steward"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Darksteel Mutation",
+                    "Imprisoned in the Moon",
+                    "Underworld Connections"
+                  ],
+                  "name": "Aura or equipment bonus",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
                     "Breath of the Sleepless",
                     "Breath of the Sleepless",
                     "Rattlechains"
@@ -2983,19 +3229,39 @@
                 },
                 {
                   "examples": [
-                    "Darksteel Mutation",
-                    "Swiftfoot Boots"
-                  ],
-                  "name": "Aura or equipment bonus",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Drogskol Captain",
                     "Swiftfoot Boots"
                   ],
                   "name": "Protection or hexproof grant",
                   "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Blasphemous Act"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -3078,14 +3344,6 @@
                 },
                 {
                   "examples": [
-                    "Drogskol Reinforcements",
-                    "Drogskol Reinforcements"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Custodi Soulbinders"
                   ],
                   "name": "Enters with counters",
@@ -3125,7 +3383,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 7,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 36,
@@ -3184,7 +3442,7 @@
                     "Disorder in the Court"
                   ],
                   "name": "Exile",
-                  "occurrences": 7
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -3235,10 +3493,14 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 13,
-                        "numeric_minimum": 2
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
                         {
                           "name": "2",
                           "occurrences": 1
@@ -3256,7 +3518,7 @@
                     "Avacyn's Judgment"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -3265,16 +3527,7 @@
                     "Feed the Swarm"
                   ],
                   "name": "Destroy",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Occult Epiphany",
-                    "Imposing Grandeur",
-                    "Occult Epiphany"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -3283,6 +3536,15 @@
                     "Haunting Imitation"
                   ],
                   "name": "Grant abilities",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Occult Epiphany",
+                    "Imposing Grandeur",
+                    "Occult Epiphany"
+                  ],
+                  "name": "Discard",
                   "occurrences": 4
                 },
                 {
@@ -3327,15 +3589,6 @@
                   ],
                   "name": "Reveal",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Predators' Hour",
-                    "Predators' Hour",
-                    "Blasphemous Act"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -3397,6 +3650,15 @@
                 },
                 {
                   "examples": [
+                    "Haunting Imitation",
+                    "Haunting Imitation",
+                    "Flood of Tears"
+                  ],
+                  "name": "Return to hand",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Predators' Hour",
                     "Predators' Hour"
                   ],
@@ -3409,6 +3671,14 @@
                     "Haunting Imitation"
                   ],
                   "name": "Copy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Distant Melody",
+                    "Mob Rule"
+                  ],
+                  "name": "Gain control",
                   "occurrences": 2
                 },
                 {
@@ -3450,14 +3720,6 @@
                 },
                 {
                   "examples": [
-                    "Predators' Hour",
-                    "Predators' Hour"
-                  ],
-                  "name": "Play",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Storm of Souls",
                     "Storm of Souls"
                   ],
@@ -3466,24 +3728,9 @@
                 },
                 {
                   "examples": [
-                    "Haunting Imitation",
-                    "Haunting Imitation"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Arcane Denial"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Distant Melody"
-                  ],
-                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
@@ -3520,6 +3767,13 @@
                   ],
                   "name": "Restrict",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Mob Rule"
+                  ],
+                  "name": "Untap",
+                  "occurrences": 1
                 }
               ]
             }
@@ -3537,6 +3791,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 11
+      },
       "total_observations": 188
     },
     {

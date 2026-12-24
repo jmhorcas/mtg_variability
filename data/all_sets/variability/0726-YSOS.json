@@ -194,6 +194,263 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1013,7 +1270,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 22,
+          "missing_observations": 21,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1040,6 +1297,34 @@
               ],
               "name": "Deathtouch",
               "occurrences": 2
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Unbreakable Remnant"
+              ],
+              "name": "Escape",
+              "occurrences": 1
             },
             {
               "examples": [
@@ -1173,6 +1458,65 @@
         },
         {
           "category": "functional",
+          "missing_observations": 24,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 32,
+          "variants": [
+            {
+              "examples": [
+                "Feed the Bog",
+                "Advanced Floral Invocations",
+                "Head of the Class"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Anina, Natural Parallelist",
+                "Inspiring Easel",
+                "Summitfest Closing Ceremony"
+              ],
+              "name": "Blue",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Archaeomancer's Spade",
+                "Inspiring Easel",
+                "Summitfest Closing Ceremony"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Unbreakable Remnant",
+                "Archaeomancer's Spade",
+                "Head of the Class"
+              ],
+              "name": "White",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Advanced Floral Invocations",
+                "Anina, Natural Parallelist"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1221,11 +1565,18 @@
                 {
                   "examples": [
                     "Crescendo Conductor // Boltwave",
-                    "Blood Age Muster",
-                    "Bridge from Below"
+                    "Blood Age Muster"
                   ],
                   "name": "Cards change zone",
-                  "occurrences": 3
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Distracted Botanist",
+                    "Bridge from Below"
+                  ],
+                  "name": "Dies",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1247,20 +1598,6 @@
                   ],
                   "name": "Beginning of main phase",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Distracted Botanist"
-                  ],
-                  "name": "Dies",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Bridge from Below"
-                  ],
-                  "name": "Is put into a graveyard",
-                  "occurrences": 1
                 }
               ]
             },
@@ -1279,20 +1616,20 @@
               "variants": [
                 {
                   "examples": [
-                    "Galathul Galecaller // Corvid Squall",
-                    "Crescendo Conductor // Boltwave",
-                    "Ursine Guide // Ranger's Merit"
-                  ],
-                  "name": "Becomes or animates",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Corpseweaver Prodigy",
                     "Archaeomancer's Spade",
                     "Glorifying Verse"
                   ],
                   "name": "Other effect",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
+                    "Galathul Galecaller // Corvid Squall",
+                    "Crescendo Conductor // Boltwave",
+                    "Ursine Guide // Ranger's Merit"
+                  ],
+                  "name": "Becomes or animates",
                   "occurrences": 4
                 },
                 {
@@ -1347,15 +1684,6 @@
                 {
                   "examples": [
                     "Phoenix of Iteration",
-                    "Scalar Scholar",
-                    "Summitfest Closing Ceremony"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Phoenix of Iteration",
                     "Sundering Sentinel",
                     "Bridge from Below"
                   ],
@@ -1370,14 +1698,6 @@
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Phoenix of Iteration",
-                    "Summitfest Closing Ceremony"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -1407,6 +1727,34 @@
                   ],
                   "name": "Gain life",
                   "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Scalar Scholar"
+                  ],
+                  "name": "Cost modification",
+                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -1597,7 +1945,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
@@ -1610,22 +1958,6 @@
                   ],
                   "name": "Add mana",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Anina, Natural Parallelist",
-                    "Archaeomancer's Spade",
-                    "Inspiring Easel"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Inspiring Easel"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1725,10 +2057,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 3
             },
             {
               "category": "functional",
@@ -1741,24 +2073,22 @@
                 "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 3,
               "variants": [
                 {
                   "examples": [
-                    "Unbreakable Remnant",
-                    "Galathul Galecaller // Corvid Squall",
-                    "Crescendo Conductor // Boltwave"
+                    "Ursine Guide // Ranger's Merit",
+                    "Sundering Sentinel"
                   ],
                   "name": "Other static",
-                  "occurrences": 4
+                  "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Ursine Guide // Ranger's Merit",
                     "Head of the Class"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1797,13 +2127,6 @@
                 },
                 {
                   "examples": [
-                    "Ursine Guide // Ranger's Merit"
-                  ],
-                  "name": "Grants abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Head of the Class"
                   ],
                   "name": "Mana or lands",
@@ -1819,7 +2142,7 @@
               ]
             }
           ],
-          "missing_observations": 26,
+          "missing_observations": 29,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1850,7 +2173,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1896,13 +2219,6 @@
                   ],
                   "name": "Instead",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Corpseweaver Prodigy"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1928,7 +2244,7 @@
                 "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 11
+              "total_observations": 14
             },
             {
               "category": "functional",
@@ -1941,8 +2257,26 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 14,
               "variants": [
+                {
+                  "examples": [
+                    "Galathul Galecaller // Corvid Squall",
+                    "Variable Solutions",
+                    "Expansive Reapplication"
+                  ],
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "Consumed by History",
+                    "Algorithmic Ferocity",
+                    "Ursine Guide // Ranger's Merit"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
                 {
                   "child_points": [
                     {
@@ -2001,13 +2335,33 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Variable Solutions",
-                    "Expansive Reapplication",
-                    "Grave Studies"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 3
+                  "examples": [
+                    "Consumed by History",
+                    "Crescendo Conductor // Boltwave"
+                  ],
+                  "name": "Deal damage",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2040,14 +2394,6 @@
                     "Variable Solutions"
                   ],
                   "name": "Gain life",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Consumed by History",
-                    "Algorithmic Ferocity"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -2086,34 +2432,6 @@
                     "Expansive Reapplication"
                   ],
                   "name": "Counter",
-                  "occurrences": 1
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Consumed by History"
-                  ],
-                  "name": "Deal damage",
                   "occurrences": 1
                 },
                 {
@@ -2166,6 +2484,34 @@
                   "occurrences": 1
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ursine Guide // Ranger's Merit"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 1
+                },
+                {
                   "examples": [
                     "Expansive Reapplication"
                   ],
@@ -2175,7 +2521,7 @@
               ]
             }
           ],
-          "missing_observations": 21,
+          "missing_observations": 18,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -2188,6 +2534,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 32
     },
     {

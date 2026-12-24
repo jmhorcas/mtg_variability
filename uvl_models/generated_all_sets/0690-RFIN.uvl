@@ -28,19 +28,32 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[2]
-									"Spell Counter" {rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
-									"Spell Draw" 
+									"Spell Counter" {pattern 1, rule '701.6', doc 'To counter a spell or ability means to cancel it, removing it from the stack. It doesnt resolve and none of its effects occur. A countered spell is put into its owners graveyard.'}
+									"Spell Draw" {pattern 1}
 										mandatory
 											Integer "Spell Draw Value" 
-									"Spell Exile" 
+									"Spell Exile" {pattern 1}
+				optional
+					"Static Abilities" {abstract}
+						mandatory
+							Integer "Static Abilities Count" 
+							"Static Pattern" {abstract}
+								[2]
+									"Static Alternative or additional cost" {pattern 1}
+									"Static Mana or lands" {pattern 1}
 constraints
 	"Blue Mana" => (("Blue Mana" >= 1) & ("Blue Mana" <= 2))
 	"Generic Mana" => (("Generic Mana" >= 1) & ("Generic Mana" <= 1))
 	"Mana Value" => (("Mana Value" >= 2) & ("Mana Value" <= 3))
-	"Spell Abilities Count" => (("Spell Abilities Count" >= 2) & ("Spell Abilities Count" <= 2))
+	"Static Abilities Count" => (("Static Abilities Count" >= 1) & ("Static Abilities Count" <= 1))
+	"Spell Abilities Count" => (("Spell Abilities Count" >= 1) & ("Spell Abilities Count" <= 2))
 	"Spell Draw Value" => (("Spell Draw Value" >= 2) & ("Spell Draw Value" <= 2))
 	"Mana Cost" => ("Mana Value" >= ("Blue Mana" + "Generic Mana"))
 	("Mana Cost" & normal) => ("Mana Value" == ("Blue Mana" + "Generic Mana"))
 	(! "Mana Cost" & normal) => ("Mana Value" == 0)
 	"Color Blue" => "Color Identity Blue"
 	("Blue Mana" > 0) => "Color Identity Blue"
+	"Color Identity Blue" => ("Color Blue" | ("Blue Mana" > 0))
+	("Blue Mana" > 0) => "Color Blue"
+	sum(pattern, "Text Rules") <= 4
+	("Static Abilities Count" + "Spell Abilities Count") <= 2

@@ -186,6 +186,237 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1139,6 +1370,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 28,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 40,
+          "variants": [
+            {
+              "examples": [
+                "Sisay, Weatherlight Captain",
+                "Urza, Lord High Artificer",
+                "Ingenious Infiltrator"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Sisay, Weatherlight Captain",
+                "Llanowar Tribe",
+                "Scale Up"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Sisay, Weatherlight Captain",
+                "Ingenious Infiltrator",
+                "Talisman of Hierarchy"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Sisay, Weatherlight Captain",
+                "Goblin Engineer",
+                "Talisman of Conviction"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Sisay, Weatherlight Captain",
+                "Talisman of Conviction",
+                "Talisman of Hierarchy"
+              ],
+              "name": "White",
+              "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1251,6 +1542,40 @@
                   "occurrences": 3
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Ayula, Queen Among Bears",
+                    "Soulherder",
+                    "Sword of Truth and Justice"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 3
+                },
+                {
                   "examples": [
                     "Ranger-Captain of Eos",
                     "Tribute Mage",
@@ -1302,35 +1627,6 @@
                   "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Soulherder",
-                    "Sword of Truth and Justice"
-                  ],
-                  "name": "Put counters",
-                  "occurrences": 2
-                },
-                {
                   "examples": [
                     "Ranger-Captain of Eos",
                     "Tribute Mage"
@@ -1357,6 +1653,13 @@
                     "Soulherder"
                   ],
                   "name": "Exile",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Ayula, Queen Among Bears"
+                  ],
+                  "name": "Fight",
                   "occurrences": 1
                 },
                 {
@@ -1609,7 +1912,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -1689,13 +1992,6 @@
                 },
                 {
                   "examples": [
-                    "Ranger-Captain of Eos"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Urza, Lord High Artificer"
                   ],
                   "name": "Cast or play",
@@ -1706,13 +2002,6 @@
                     "Urza, Lord High Artificer"
                   ],
                   "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Urza, Lord High Artificer"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1753,7 +2042,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 11
+              "total_observations": 13
             },
             {
               "category": "functional",
@@ -1763,10 +2052,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 11,
+              "total_observations": 13,
               "variants": [
                 {
                   "child_points": [
@@ -1835,15 +2124,6 @@
                 },
                 {
                   "examples": [
-                    "Changeling Outcast",
-                    "Ice-Fang Coatl",
-                    "Lavabelly Sliver"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "The First Sliver",
                     "Ice-Fang Coatl",
                     "Sword of Sinew and Steel"
@@ -1862,10 +2142,26 @@
                 },
                 {
                   "examples": [
+                    "Force of Negation",
+                    "Force of Vigor"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Sword of Sinew and Steel",
                     "Sword of Truth and Justice"
                   ],
                   "name": "Aura or equipment bonus",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Force of Negation",
+                    "Force of Vigor"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 2
                 },
                 {
@@ -1875,6 +2171,13 @@
                   ],
                   "name": "Protection or hexproof grant",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Lavabelly Sliver"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1893,7 +2196,7 @@
               ]
             }
           ],
-          "missing_observations": 29,
+          "missing_observations": 27,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1958,7 +2261,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 10
@@ -1971,7 +2274,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -1987,12 +2290,19 @@
                 },
                 {
                   "examples": [
+                    "Archmage's Charm",
+                    "Force of Negation"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Ephemerate",
-                    "Force of Negation",
-                    "Force of Vigor"
+                    "Force of Negation"
                   ],
                   "name": "Exile",
-                  "occurrences": 3
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2006,13 +2316,6 @@
                     "Archmage's Charm"
                   ],
                   "name": "Choose",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Force of Negation"
-                  ],
-                  "name": "Counter",
                   "occurrences": 1
                 },
                 {
@@ -2069,6 +2372,41 @@
                     "Magmatic Sinkhole"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Archmage's Charm"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Archmage's Charm"
+                  ],
+                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
@@ -2162,6 +2500,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 9
+      },
       "total_observations": 40
     },
     {

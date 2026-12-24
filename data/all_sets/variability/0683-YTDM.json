@@ -188,6 +188,227 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Enchantment",
+                  "Kindred"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Enchantment",
+                "Kindred"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -918,7 +1139,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 19,
+          "missing_observations": 18,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -991,6 +1212,34 @@
                 "Stormforged Armor"
               ],
               "name": "Equip",
+              "occurrences": 1
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 3,
+                    "numeric_minimum": 3
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "3",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Audacious Knuckleblade"
+              ],
+              "name": "Exhaust",
               "occurrences": 1
             },
             {
@@ -1138,6 +1387,61 @@
         },
         {
           "category": "functional",
+          "missing_observations": 24,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Pampered Loamfrill",
+                "Audacious Knuckleblade",
+                "Call the Crash"
+              ],
+              "name": "Green",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Ureni's Counsel",
+                "Dragon Typhoon",
+                "Audacious Knuckleblade"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Sibsig's Artisan",
+                "Call the Crash"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Audacious Knuckleblade"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Call the Crash"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1206,13 +1510,6 @@
                 },
                 {
                   "examples": [
-                    "Hardened Bonds"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Runeblade Raiser"
                   ],
                   "name": "Dies",
@@ -1266,15 +1563,6 @@
                   "occurrences": 4
                 },
                 {
-                  "examples": [
-                    "Runeblade Raiser",
-                    "Oasis of Renewal",
-                    "Stonehide Ancient // Warning Tremor"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 3
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1301,6 +1589,14 @@
                     "Hamza, Might of the Yathan"
                   ],
                   "name": "Endure",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Runeblade Raiser",
+                    "Oasis of Renewal"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 2
                 },
                 {
@@ -1361,16 +1657,37 @@
                 },
                 {
                   "examples": [
-                    "Xho Cai, Flickering Talon"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Cunning Azurescale // Divining Dive"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Xho Cai, Flickering Talon"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -1413,6 +1730,13 @@
                     "Hamza, Might of the Yathan"
                   ],
                   "name": "Manifest",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Stonehide Ancient // Warning Tremor"
+                  ],
+                  "name": "Return to hand",
                   "occurrences": 1
                 }
               ]
@@ -1538,14 +1862,6 @@
                   ],
                   "name": "Grant abilities",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Sibsig's Artisan",
-                    "Pampered Loamfrill"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1721,10 +2037,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 8
+              "total_observations": 9
             },
             {
               "category": "functional",
@@ -1734,26 +2050,26 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 8,
+              "total_observations": 9,
               "variants": [
                 {
                   "examples": [
-                    "Cunning Azurescale // Divining Dive",
-                    "Pearl Lake Warden // Nesting Instinct",
-                    "Dragonblood Twins"
+                    "Draconic Fealty",
+                    "Territorial Strike"
                   ],
-                  "name": "Other static",
-                  "occurrences": 5
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Stormforged Armor"
+                    "Dragonblood Twins",
+                    "Amber-Plate Ainok"
                   ],
-                  "name": "Affects other permanents",
-                  "occurrences": 1
+                  "name": "Other static",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1786,20 +2102,20 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
                       },
                       "total_observations": 1,
                       "variants": [
                         {
-                          "name": "2",
+                          "name": "1",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Stonehide Ancient // Warning Tremor"
+                    "Ureni's Counsel"
                   ],
                   "name": "Cost modification",
                   "occurrences": 1
@@ -1864,18 +2180,11 @@
                   ],
                   "name": "Reveal or information",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Waystone's Guidance"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 22,
+          "missing_observations": 21,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1957,7 +2266,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 7
+              "total_observations": 10
             },
             {
               "category": "functional",
@@ -1967,26 +2276,51 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 7,
+              "total_observations": 10,
               "variants": [
                 {
                   "examples": [
-                    "Ureni's Counsel",
-                    "Draconic Fealty",
-                    "Swiftspear's Teachings"
+                    "Pearl Lake Warden // Nesting Instinct",
+                    "Call the Crash",
+                    "Song of Seasons"
                   ],
-                  "name": "Cast",
-                  "occurrences": 5
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Draconic Fealty",
-                    "Territorial Strike"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Behold",
+                  "examples": [
+                    "Illuminating Lash",
+                    "Stonehide Ancient // Warning Tremor"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 2
                 },
                 {
@@ -2020,38 +2354,37 @@
                 },
                 {
                   "examples": [
-                    "Call the Crash",
-                    "Song of Seasons"
+                    "Cunning Azurescale // Divining Dive"
                   ],
-                  "name": "Put onto battlefield or library",
-                  "occurrences": 2
+                  "name": "Choose",
+                  "occurrences": 1
                 },
                 {
                   "child_points": [
                     {
                       "category": "functional",
                       "missing_observations": 0,
-                      "name": "value",
+                      "name": "mana_value",
                       "source_attributes": [
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
                       },
                       "total_observations": 1,
                       "variants": [
                         {
-                          "name": "3",
+                          "name": "2",
                           "occurrences": 1
                         }
                       ]
                     }
                   ],
                   "examples": [
-                    "Illuminating Lash"
+                    "Stonehide Ancient // Warning Tremor"
                   ],
-                  "name": "Deal damage",
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -2160,7 +2493,7 @@
               ]
             }
           ],
-          "missing_observations": 23,
+          "missing_observations": 20,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -2173,6 +2506,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 30
     },
     {

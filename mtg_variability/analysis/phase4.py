@@ -9,6 +9,9 @@ Configuration-space sizes are written as **exact integers** plus a readable
 * ``top_level_space.csv``           space per top-level variation point and expansion
 * ``variation_points.csv``          every variation point of the global model
 * ``variation_point_evolution.csv`` observed configurations per point, expansion by expansion
+* ``cardinality_maxima.csv``        cards that reach the maximum of each cardinality
+* ``variant_distribution.csv``      cards and configurations with each variant (global model)
+* ``variant_distribution_by_expansion.csv``  the same for the model and the cards of each expansion
 * ``feature_first_seen.csv``        first expansion using each feature
 * ``cards.csv``                     (optional) one row per card
 * ``summary.json``, ``chart_descriptions.json``, ``data_dictionary.csv``
@@ -29,9 +32,11 @@ from flamapy.metamodels.fm_metamodel.transformations import UVLReader
 
 from mtg_variability.analysis import dictionary
 from mtg_variability.analysis.counting import ConfigurationCounter
+from mtg_variability.analysis.exact_counting import ExactCounter
 from mtg_variability.analysis.formatting import log10_int, log10_percent, percent_sci, sci
 from mtg_variability.analysis.observed import ObservedSpace
 from mtg_variability.analysis.points import collect_points
+from mtg_variability.analysis.variants import variant_points, variant_rows
 from mtg_variability.analysis.z3_count import z3_count
 from mtg_variability.config import PipelineConfig
 from mtg_variability.feature_model.builder import FeatureModelBuilder
@@ -163,12 +168,14 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     with report.measure("phase4", GLOBAL_STEM, "read_model"):
         global_model = UVLReader(str(config.uvl_output_dir / f"{GLOBAL_STEM}.uvl")).transform()
     with report.measure("phase4", GLOBAL_STEM, "count_space"):
-        global_counter = ConfigurationCounter(global_model)
+        global_counter = ExactCounter(global_model)
         global_space = global_counter.count()
+        global_upper_bound = ConfigurationCounter(global_model).count()
     points = collect_points(global_model)
+    groups_of_variants = variant_points(global_model)
     observed_space = ObservedSpace(global_model, classifier, points)
 
-    point_space = {p.path: global_counter.count_by_name(p.name) for p in points}
+    point_space = {p.path: global_counter.subtree_count(p.name) for p in points}
     z3_counts: dict[str, int | None] = {}
     if options.z3_limit:
         with report.measure("phase4", GLOBAL_STEM, "z3_count_points", limit=options.z3_limit):
@@ -204,6 +211,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
     rows: list[dict[str, Any]] = []
     top_rows: list[dict[str, Any]] = []
     evolution_rows: list[dict[str, Any]] = []
+    variants_by_expansion: list[dict[str, Any]] = []
     card_rows: list[dict[str, Any]] = []
     total_cards = 0
 
@@ -223,8 +231,9 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         with report.measure("phase4", code, "read_model"):
             model = UVLReader(str(path)).transform()
         with report.measure("phase4", code, "count_space"):
-            counter = ConfigurationCounter(model)
+            counter = ExactCounter(model)
             model_space = counter.count()
+            upper_bound = ConfigurationCounter(model).count()
             contributions = counter.contributions()
         with report.measure("phase4", code, "observe_cards"):
             observation = observed_space.observe(read_cards(csv_files[0]))
@@ -248,6 +257,13 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         seen_model_features |= feature_names
         for feature in sorted(observation.used_features):
             first_seen.setdefault(feature, (index, code, date))
+
+        with report.measure("phase4", code, "count_variants"):
+            cards_here = Counter(f for selected in observation.features_of.values() for f in selected)
+            variants_by_expansion.extend(
+                {"expansion_order": index, "expansion_code": code, **row}
+                for row in variant_rows(groups_of_variants, model, counter, cards_here, len(oracle))
+            )
 
         top = max(observation.multiplicity.items(), key=lambda kv: kv[1]) if distinct else ("", 0)
         sizes = [m.size for m in measures]
@@ -279,6 +295,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
             "model_constraints": len(model.get_constraints()), "model_depth": _depth(model.root),
             "new_model_features": len(new_features),
             **_space_fields("model_space", model_space),
+            **_space_fields("model_space_upper_bound", upper_bound),
             "observed_pct_of_model_space": percent_sci(distinct, model_space),
             "model_features_used_pct": round(
                 100 * len(observation.used_features & feature_names) / max(1, concrete), 2),
@@ -293,7 +310,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
             if len(rows) % options.cumulative_step == 0 or path == models[-1]:
                 with report.measure("phase4", code, "cumulative_model"):
                     cumulative_model = cumulative_builder.build(merged_spec)
-                    cumulative_space = ConfigurationCounter(cumulative_model).count()
+                    cumulative_space = ExactCounter(cumulative_model).count()
                 row["cumulative_model_features"] = len(cumulative_model.get_features())
                 row.update(_space_fields("cumulative_model_space", cumulative_space))
                 row["cumulative_observed_pct_of_model_space"] = percent_sci(len(seen_configs), cumulative_space)
@@ -314,7 +331,7 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
             seen |= signatures
             point_total_cards[point_index] = point_total_cards.get(point_index, 0) + observation.point_cards[point_index]
             point_total_features[point_index] = point_total_features.get(point_index, 0) + observation.point_features[point_index]
-            own = counter.count_by_name(point.name)
+            own = counter.subtree_count(point.name)
             evolution_rows.append({
                 "expansion_order": index, "expansion_code": code, "release_year": year,
                 "variation_point": point.path, "cards_using_point": observation.point_cards[point_index],
@@ -341,8 +358,8 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         point_rows.append({
             "variation_point": point.path, "depth": point.depth, "group_kind": point.kind,
             "concrete_features": point.concrete_features, **_space_fields("model_space", space),
-            "model_space_with_constraints_z3": "" if z3 is None else z3,
-            "z3_matches_structural": "" if z3 is None else z3 == space,
+            "model_space_z3": "" if z3 is None else z3,
+            "z3_matches": "" if z3 is None else z3 == space,
             "observed_distinct_configurations": observed,
             "observed_pct_of_model_space": percent_sci(observed, space),
             "cards_using_point": used,
@@ -369,6 +386,18 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
                _feature_usage_rows(global_model, cards_of_feature, len(seen_oracle)))
     _write_csv(out / "features_by_point.csv", [c for c, _ in dictionary.FEATURES_BY_POINT_COLUMNS],
                _features_by_point_rows(global_model))
+    with report.measure("phase4", GLOBAL_STEM, "count_variants"):
+        variants = variant_rows(groups_of_variants, global_model, global_counter, cards_of_feature, len(seen_oracle))
+    _write_csv(out / "variant_distribution.csv", [c for c, _ in dictionary.VARIANT_COLUMNS], variants)
+    _write_csv(out / "variant_distribution_by_expansion.csv", [c for c, _ in dictionary.VARIANT_BY_EXPANSION_COLUMNS],
+               variants_by_expansion)
+    maxima = observed_space.maxima.rows()
+    _write_csv(out / "cardinality_maxima.csv", [c for c, _ in dictionary.CARDINALITY_MAXIMA_COLUMNS], maxima)
+    if not options.limit:
+        for r in maxima:
+            if r["model_maximum"] != r["cards_maximum"]:
+                logger.warning("%s: the model allows %s but no card has more than %s. Are Phases 2 and 3 up to date?",
+                               r["variation_point"], r["model_maximum"], r["cards_maximum"])
     if options.card_level and card_rows:
         _write_csv(out / "cards.csv", list(card_rows[0]), card_rows)
     _write_csv(out / "data_dictionary.csv", ["file", "column", "description"],
@@ -388,15 +417,17 @@ def run_phase4(config_path: str | Path = "config.toml", options: Phase4Options |
         "global_model_space": str(global_space),
         "global_model_space_sci": sci(global_space),
         "global_model_space_log10": round(log10_int(global_space), 3),
+        "global_model_space_upper_bound_sci": sci(global_upper_bound),
+        "global_model_space_upper_bound_log10": round(log10_int(global_upper_bound), 3),
         "observed_pct_of_global_model_space": percent_sci(observed_total, global_space),
         "observed_pct_log10": round(log10_percent(observed_total, global_space), 3),
         "global_model_features": len(global_model.get_features()),
         "global_model_constraints": len(global_model.get_constraints()),
         "variation_points": len(points),
-        "z3_verified_points": sum(1 for r in point_rows if r["z3_matches_structural"] is True),
-        "z3_mismatched_points": sum(1 for r in point_rows if r["z3_matches_structural"] is False),
-        "model_space_note": "Exact number of configurations allowed by the tree structure and numeric domains; "
-                            "cross-tree constraints are not applied (upper bound).",
+        "z3_verified_points": sum(1 for r in point_rows if r["z3_matches"] is True),
+        "z3_mismatched_points": sum(1 for r in point_rows if r["z3_matches"] is False),
+        "model_space_note": "Exact number of configurations, with every constraint. The upper bound applies only the "
+                            "tree structure and the numeric domains.",
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     report.write_csv(config.reports_dir / "phase4_timings.csv")

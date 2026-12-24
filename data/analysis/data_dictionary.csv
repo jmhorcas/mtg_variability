@@ -28,9 +28,12 @@ expansions.csv,model_constraints,Cross-tree constraints of the model.
 expansions.csv,model_depth,Depth of the feature tree.
 expansions.csv,new_model_features,Features of this model that no earlier expansion's model had.
 expansions.csv,cumulative_model_features,Features of the cumulative model (union of expansions 1..k).
-expansions.csv,model_space,"Exact number of configurations of the feature model of this expansion (integer), counting tree structure and numeric domains. Upper bound: cross-tree constraints are not applied."
+expansions.csv,model_space,"Exact number of configurations of the feature model of this expansion (integer), with every constraint."
 expansions.csv,model_space_sci,Same number written as a x 10^b.
 expansions.csv,model_space_log10,log10 of model_space (exponent b): useful to plot numbers with hundreds of digits.
+expansions.csv,model_space_upper_bound,Configurations allowed by the tree structure and the numeric domains alone (integer). The difference with model_space is what the cross-tree constraints remove.
+expansions.csv,model_space_upper_bound_sci,Same number written as a x 10^b.
+expansions.csv,model_space_upper_bound_log10,log10 of model_space_upper_bound.
 expansions.csv,observed_pct_of_model_space,"Share of the model's configuration space that is actually observed, in percent (a x 10^b %). Tiny by construction: the model is an abstraction that allows many unseen combinations."
 expansions.csv,model_features_used_pct,Percentage of the concrete (non-abstract) features of the model that at least one card of the expansion uses.
 expansions.csv,cards_accepted_by_model_pct,Percentage of the validated cards that are valid configurations of the model according to the Z3 plugin (from Phase 3 --validate; empty if not run).
@@ -43,23 +46,30 @@ top_level_space.csv,expansion_order,Position of the expansion in Phase 1 order.
 top_level_space.csv,expansion_code,Official set code.
 top_level_space.csv,release_year,Release year.
 top_level_space.csv,variation_point,"Top-level variation point of the feature model (Type Line, Mana Cost, Text Rules...)."
-top_level_space.csv,model_space,Exact number of configurations of that subtree (integer).
+top_level_space.csv,model_space,"Exact number of configurations of that subtree on its own (integer), with the constraints internal to it."
 top_level_space.csv,model_space_log10,log10 of model_space.
-top_level_space.csv,share_of_total_log10,Fraction of the model's total log10 space contributed by this point: where the complexity lives.
+top_level_space.csv,share_of_total_log10,log10 of this point divided by the sum of the log10 of every point: where the complexity lives.
 variation_points.csv,variation_point,Path of the variation point in the feature tree (Parent > Child).
 variation_points.csv,depth,Depth in the tree (1 = direct child of MTG Card).
 variation_points.csv,group_kind,"How its children are combined: mandatory, optional, alternative (exactly one), or (one or more), [a..b] or mixed."
 variation_points.csv,concrete_features,Concrete (non-abstract) features under the point.
-variation_points.csv,model_space,"Exact configurations of the point in the global model (integer, tree structure + numeric domains)."
+variation_points.csv,model_space,"Exact configurations of the point in the global model on its own (integer), with the constraints internal to it."
 variation_points.csv,model_space_sci,Same number as a x 10^b.
 variation_points.csv,model_space_log10,log10 of model_space.
-variation_points.csv,model_space_with_constraints_z3,Configurations counted by the flamapy Z3 plugin including the constraints internal to the point (only when small enough to enumerate).
-variation_points.csv,z3_matches_structural,True when the Z3 plugin count equals model_space: independent verification of the counter.
+variation_points.csv,model_space_z3,Configurations of the point listed one by one with the flamapy Z3 plugin (only when small enough to enumerate).
+variation_points.csv,z3_matches,True when the Z3 plugin count equals model_space: independent verification of the counter.
 variation_points.csv,observed_distinct_configurations,Different configurations of this point seen in all cards (the card projected on the point).
 variation_points.csv,observed_pct_of_model_space,Observed distinct configurations of the point as a percentage of its model space (a x 10^b %).
 variation_points.csv,cards_using_point,Cards that select the point (e.g. cards that have triggered abilities).
 variation_points.csv,cards_using_point_pct,Percentage of all cards that select the point.
 variation_points.csv,mean_features_when_used,"Average number of selected features inside the point, for the cards that use it."
+cardinality_maxima.csv,variation_point,Path of the group [a..b] or counter in the global model. The last two rows are the limits on the whole card.
+cardinality_maxima.csv,counts,What is counted in a card: different variants of the group (two abilities that deal damage are one variant) or abilities.
+cardinality_maxima.csv,model_maximum,Upper bound in the global model.
+cardinality_maxima.csv,cards_maximum,Largest value found in a card (must equal model_maximum).
+cardinality_maxima.csv,cards_at_maximum,Different cards (by name) with that value.
+cardinality_maxima.csv,example_cards,"Up to five of those cards, with the first set where they appear."
+cardinality_maxima.csv,variants_of_first_example,Variants that the first of those cards has.
 variation_point_evolution.csv,expansion_order,Position of the expansion in Phase 1 order.
 variation_point_evolution.csv,expansion_code,Official set code.
 variation_point_evolution.csv,release_year,Release year.
@@ -82,6 +92,29 @@ feature_usage.csv,feature,Concrete feature of the global model.
 feature_usage.csv,variation_point,Top-level variation point it belongs to.
 feature_usage.csv,cards_using_feature,Different cards (by name) that select the feature.
 feature_usage.csv,cards_using_feature_pct,Percentage of all different cards that select it.
+variant_distribution.csv,variation_point,"Path of the group of variants in the global model, at any depth."
+variant_distribution.csv,variant,Feature that can be chosen in that group.
+variant_distribution.csv,rank,"Position among the variants of the point, by number of cards (1 = the most used)."
+variant_distribution.csv,cards,Different cards (by name) that have the variant.
+variant_distribution.csv,cards_pct,Percentage of all the different cards that have it.
+variant_distribution.csv,cards_pct_of_point,"Percentage of the cards that use the variation point that have it. A card can have several variants, so a point can add up to more than 100%."
+variant_distribution.csv,model_configurations,"Exact number of configurations of the model that have the variant, with every constraint."
+variant_distribution.csv,model_configurations_sci,The same number as a x 10^b.
+variant_distribution.csv,model_pct,Percentage of all the configurations of the model that have it.
+variant_distribution.csv,model_pct_of_point,Percentage of the configurations that use the variation point that have it.
+variant_distribution.csv,cards_to_model_ratio,"cards_pct_of_point / model_pct_of_point: above 1, the variant is more common in the cards than it would be if every configuration of the model were equally likely."
+variant_distribution_by_expansion.csv,expansion_order,Position of the expansion.
+variant_distribution_by_expansion.csv,expansion_code,Set code. The cards and the model are those of this set.
+variant_distribution_by_expansion.csv,variation_point,"Path of the group of variants in the global model, at any depth."
+variant_distribution_by_expansion.csv,variant,Feature that can be chosen in that group.
+variant_distribution_by_expansion.csv,rank,"Position among the variants of the point, by number of cards (1 = the most used)."
+variant_distribution_by_expansion.csv,cards,Different cards (by name) that have the variant.
+variant_distribution_by_expansion.csv,cards_pct,Percentage of all the different cards that have it.
+variant_distribution_by_expansion.csv,cards_pct_of_point,"Percentage of the cards that use the variation point that have it. A card can have several variants, so a point can add up to more than 100%."
+variant_distribution_by_expansion.csv,model_configurations_sci,The same number as a x 10^b.
+variant_distribution_by_expansion.csv,model_pct,Percentage of all the configurations of the model that have it.
+variant_distribution_by_expansion.csv,model_pct_of_point,Percentage of the configurations that use the variation point that have it.
+variant_distribution_by_expansion.csv,cards_to_model_ratio,"cards_pct_of_point / model_pct_of_point: above 1, the variant is more common in the cards than it would be if every configuration of the model were equally likely."
 features_by_point.csv,variation_point,Top-level variation point of the global model.
 features_by_point.csv,features,"Features in its subtree, itself included."
 features_by_point.csv,boolean_features,"Of those, concrete Boolean features (variants)."
@@ -92,7 +125,7 @@ analyzability.csv,expansion_code,"Set code, or ALL_EXPANSIONS for the global mod
 analyzability.csv,model_features,Features of the model.
 analyzability.csv,model_constraints,Cross-tree constraints of the model.
 analyzability.csv,read_seconds,Reading and parsing the UVL file with Flamapy.
-analyzability.csv,count_seconds,Counting the configurations with our structural counter (cross-tree constraints not applied).
+analyzability.csv,count_seconds,"Counting the configurations exactly, with every constraint, with our counter."
 analyzability.csv,translate_seconds,Translating the feature model to Z3.
 analyzability.csv,satisfiable_seconds,Deciding whether the model has at least one configuration (Z3).
 analyzability.csv,card_seconds,"Checking whether one card is a valid configuration (Z3, average over a few cards)."

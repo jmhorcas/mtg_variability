@@ -178,6 +178,216 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Artifact",
+                "Land"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -953,6 +1163,44 @@
         },
         {
           "category": "functional",
+          "missing_observations": 16,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 20,
+          "variants": [
+            {
+              "examples": [
+                "Kalitas, Traitor of Ghet",
+                "Shadowborn Apostle",
+                "Alesha, Who Smiles at Death"
+              ],
+              "name": "Black",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Elvish Mystic"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Alesha, Who Smiles at Death"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1442,7 +1690,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 2
+              "total_observations": 4
             },
             {
               "category": "functional",
@@ -1455,8 +1703,16 @@
                 "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
-              "total_observations": 2,
+              "total_observations": 4,
               "variants": [
+                {
+                  "examples": [
+                    "Slaughter Games",
+                    "Supreme Verdict"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 2
+                },
                 {
                   "examples": [
                     "Ensoul Artifact"
@@ -1474,7 +1730,7 @@
               ]
             }
           ],
-          "missing_observations": 18,
+          "missing_observations": 16,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1505,7 +1761,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 3,
@@ -1516,14 +1772,6 @@
                     "Tainted Remedy"
                   ],
                   "name": "Instead",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Kalitas, Traitor of Ghet",
-                    "Tainted Remedy"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 },
                 {
@@ -1567,7 +1815,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 7,
@@ -1586,14 +1834,6 @@
                     "Slaughter Games"
                   ],
                   "name": "Exile",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Slaughter Games",
-                    "Supreme Verdict"
-                  ],
-                  "name": "Restrict",
                   "occurrences": 2
                 },
                 {
@@ -1629,13 +1869,6 @@
                     "Searing Blood"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Temur Battle Rage"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -1757,6 +1990,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 20
     },
     {

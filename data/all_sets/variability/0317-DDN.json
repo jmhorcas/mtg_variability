@@ -170,6 +170,181 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1103,7 +1278,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 61,
+          "missing_observations": 58,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1127,7 +1302,7 @@
               "child_points": [
                 {
                   "category": "functional",
-                  "missing_observations": 0,
+                  "missing_observations": 1,
                   "name": "mana_value",
                   "source_attributes": [
                     "text"
@@ -1136,7 +1311,7 @@
                     "numeric_maximum": 7,
                     "numeric_minimum": 1
                   },
-                  "total_observations": 5,
+                  "total_observations": 6,
                   "variants": [
                     {
                       "name": "1",
@@ -1159,11 +1334,11 @@
               ],
               "examples": [
                 "Coral Trickster",
-                "Willbender",
-                "Echo Tracer"
+                "Fathom Seer",
+                "Willbender"
               ],
               "name": "Morph",
-              "occurrences": 5
+              "occurrences": 6
             },
             {
               "child_points": [
@@ -1226,6 +1401,35 @@
               "occurrences": 3
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 2,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 2
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Fiery Fall",
+                "Traumatic Visions"
+              ],
+              "name": "Cycling",
+              "occurrences": 2
+            },
+            {
               "examples": [
                 "Hussar Patrol",
                 "Lightning Angel"
@@ -1268,6 +1472,57 @@
               ],
               "name": "Raid",
               "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 60,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 81,
+          "variants": [
+            {
+              "examples": [
+                "Frenzied Goblin",
+                "Hell's Thunder",
+                "Kathari Bomber"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Arcanis the Omnipotent",
+                "Coral Trickster",
+                "Willbender"
+              ],
+              "name": "Blue",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Dregscape Zombie",
+                "Kathari Bomber",
+                "Shambling Remains"
+              ],
+              "name": "Black",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Nomad Outpost",
+                "Master Decoy",
+                "Arrow Volley Trap"
+              ],
+              "name": "White",
+              "occurrences": 4
             }
           ]
         },
@@ -1376,7 +1631,7 @@
                     "Echo Tracer"
                   ],
                   "name": "Return to hand",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -1549,14 +1804,6 @@
                 },
                 {
                   "examples": [
-                    "Willbender",
-                    "Thousand Winds"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Frenzied Goblin",
                     "Kor Hookmaster"
                   ],
@@ -1640,6 +1887,13 @@
                     "Lone Missionary"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Willbender"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1975,7 +2229,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 5
+              "total_observations": 10
             },
             {
               "category": "functional",
@@ -1988,8 +2242,26 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 5,
+              "total_observations": 10,
               "variants": [
+                {
+                  "examples": [
+                    "Reckless Abandon",
+                    "Bone Splinters",
+                    "Fury of the Horde"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Fury of the Horde",
+                    "Inferno Trap",
+                    "Whiplash Trap"
+                  ],
+                  "name": "Mana or lands",
+                  "occurrences": 4
+                },
                 {
                   "examples": [
                     "Zurgo Helmsmasher",
@@ -2002,17 +2274,9 @@
                 {
                   "examples": [
                     "Hellraiser Goblin",
-                    "Shambling Remains"
+                    "Whiplash Trap"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Hellraiser Goblin",
-                    "Goblin Warchief"
-                  ],
-                  "name": "Tribal lord",
                   "occurrences": 2
                 },
                 {
@@ -2059,22 +2323,22 @@
                 },
                 {
                   "examples": [
-                    "Fathom Seer"
+                    "Shambling Remains"
                   ],
-                  "name": "Other static",
+                  "name": "Restriction",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Shambling Remains"
+                    "Goblin Warchief"
                   ],
-                  "name": "Restriction",
+                  "name": "Tribal lord",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 76,
+          "missing_observations": 71,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2208,15 +2472,6 @@
                   "occurrences": 9
                 },
                 {
-                  "examples": [
-                    "Fiery Fall",
-                    "Inferno Trap",
-                    "Traumatic Visions"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 5
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2326,14 +2581,6 @@
                 },
                 {
                   "examples": [
-                    "Reckless Abandon",
-                    "Bone Splinters"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Steam Augury",
                     "Arrow Volley Trap"
                   ],
@@ -2350,18 +2597,18 @@
                 },
                 {
                   "examples": [
-                    "Impulse",
-                    "Steam Augury"
+                    "Whiplash Trap",
+                    "Repeal"
                   ],
-                  "name": "Reveal",
+                  "name": "Return to hand",
                   "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Reckless Abandon",
-                    "Bone Splinters"
+                    "Impulse",
+                    "Steam Augury"
                   ],
-                  "name": "Sacrifice",
+                  "name": "Reveal",
                   "occurrences": 2
                 },
                 {
@@ -2416,13 +2663,6 @@
                 },
                 {
                   "examples": [
-                    "Fury of the Horde"
-                  ],
-                  "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Act of Treason"
                   ],
                   "name": "Gain control",
@@ -2469,13 +2709,6 @@
                   ],
                   "name": "Restrict",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Repeal"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 1
                 }
               ]
             }
@@ -2493,6 +2726,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 6
+      },
       "total_observations": 81
     },
     {

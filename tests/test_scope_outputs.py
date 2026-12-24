@@ -51,7 +51,7 @@ def test_site_drops_trees_of_models_that_no_longer_exist(tmp_path, monkeypatch):
     analysis.mkdir()
     models.mkdir()
     (analysis / "data_dictionary.csv").write_text("a\n", encoding="utf-8")
-    study = {"configurationFrequency": [{}], "analyzability": [], "enumeration": []}
+    study = {"variants": [{}], "variantsBySet": [], "analyzability": [], "enumeration": []}
     monkeypatch.setattr(build_site.rq, "load_analysis", lambda folder: study if folder else None)
     monkeypatch.setattr(build_site, "site_data", lambda *args: {})
     for stem in ("0001-LEA", "0003-PLG"):

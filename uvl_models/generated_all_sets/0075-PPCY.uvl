@@ -37,16 +37,16 @@ features
 				mandatory
 					"Keyword Abilities" {abstract}
 						mandatory
-							Flying {rule '702.9', doc 'Flying is an evasion ability.'}
+							Flying {pattern 1, rule '702.9', doc 'Flying is an evasion ability.'}
 					"Static Abilities" {abstract}
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[2]
-									"Static Affects other permanents" 
-									"Static Cost modification" 
+									"Static Cost modification" {pattern 1}
 										mandatory
 											Integer "Static Cost modification Mana Value" 
+									"Static Other static" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 6) & ("Generic Mana" <= 6))
 	"White Mana" => (("White Mana" >= 2) & ("White Mana" <= 2))
@@ -62,4 +62,8 @@ constraints
 	PowerToughness => Creature
 	"Color White" => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => ("Color White" | ("White Mana" > 0))
+	("White Mana" > 0) => "Color White"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	("Static Abilities Count" + sum(pattern, "Keyword Abilities")) <= 3

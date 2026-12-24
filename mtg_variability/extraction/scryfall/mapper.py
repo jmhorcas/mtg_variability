@@ -13,7 +13,8 @@ working on one row per card:
   cost of its front face: adventurer, omen and preparation cards have only their
   normal characteristics (CR 716.4, 721.4, 723.4), although Scryfall joins the
   cost of the inset spell to theirs.
-* ``text``: the Oracle text of **all faces**, one face per line group.
+* ``text``: the Oracle text of **all faces**, separated by a ``//`` line (``utils.faces``).
+  Reversible cards have the same card on both sides: its text is written once.
 * ``name``: the combined name ("Fire // Ice").
 """
 
@@ -24,6 +25,7 @@ from typing import Any
 
 from mtg_variability.extraction.models import Expansion
 from mtg_variability.extraction.scryfall.options import ScryfallOptions
+from mtg_variability.utils.faces import join_faces
 
 # Objects that are not game cards (they are not part of any deck).
 NON_GAME_LAYOUTS = frozenset({"token", "double_faced_token", "emblem", "art_series"})
@@ -68,7 +70,9 @@ def _oracle_text(card: Mapping[str, Any]) -> str:
     faces = _faces(card)
     if faces:
         parts = [f.get("oracle_text") or "" for f in faces]
-        return "\n".join(p for p in parts if p)
+        if card.get("layout") == "reversible_card" and len(set(parts)) == 1:
+            return parts[0]
+        return join_faces(parts)
     return card.get("oracle_text") or ""
 
 

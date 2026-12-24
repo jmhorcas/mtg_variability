@@ -179,6 +179,149 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1181,6 +1324,51 @@
         },
         {
           "category": "functional",
+          "missing_observations": 24,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Fyndhorn Elves",
+                "Wall of Roots"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Kor Haven",
+                "Exalted Angel"
+              ],
+              "name": "White",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Vito, Thorn of the Dusk Rose"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Glen Elendra Archmage"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1203,7 +1391,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -1237,13 +1425,6 @@
                     "Ball Lightning"
                   ],
                   "name": "Beginning of end step",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Goblin Rabblemaster"
-                  ],
-                  "name": "Beginning of turn",
                   "occurrences": 1
                 },
                 {
@@ -1419,13 +1600,6 @@
                     "Exalted Angel"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Exalted Angel"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -1639,7 +1813,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 10,
@@ -1652,22 +1826,6 @@
                   ],
                   "name": "Add mana",
                   "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Wall of Roots",
-                    "Loyal Retainers",
-                    "Temple of the False God"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Path of Ancestry"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1743,7 +1901,7 @@
                   "examples": [
                     "Vito, Thorn of the Dusk Rose"
                   ],
-                  "name": "Other effect",
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -1812,7 +1970,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 3
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1822,10 +1980,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 3,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
@@ -1834,6 +1992,13 @@
                   ],
                   "name": "Affects other permanents",
                   "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Deadly Dispute"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -1891,15 +2056,15 @@
                 },
                 {
                   "examples": [
-                    "Urza, Prince of Kroog"
+                    "Dovin's Veto"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Restriction",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 27,
+          "missing_observations": 25,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1991,7 +2156,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 6
@@ -2004,7 +2169,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
@@ -2037,13 +2202,6 @@
                   ],
                   "name": "Draw",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Deadly Dispute"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2103,20 +2261,6 @@
                 },
                 {
                   "examples": [
-                    "Dovin's Veto"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Deadly Dispute"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Chord of Calling"
                   ],
                   "name": "Search",
@@ -2152,6 +2296,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 30
     },
     {

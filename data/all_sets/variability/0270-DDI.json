@@ -151,6 +151,275 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1251,7 +1520,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 56,
+          "missing_observations": 55,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1338,6 +1607,34 @@
               "occurrences": 2
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Chartooth Cougar"
+              ],
+              "name": "Cycling",
+              "occurrences": 1
+            },
+            {
               "examples": [
                 "Whitemane Lion"
               ],
@@ -1416,6 +1713,48 @@
               ],
               "name": "Landfall",
               "occurrences": 4
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 62,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 77,
+          "variants": [
+            {
+              "examples": [
+                "Koth of the Hammer",
+                "Pygmy Pyrosaur",
+                "Fiery Hellhound"
+              ],
+              "name": "Red",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Mistmeadow Witch",
+                "Windreaver",
+                "Azorius Chancery"
+              ],
+              "name": "Blue",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Mistmeadow Witch",
+                "Windreaver",
+                "Azorius Chancery"
+              ],
+              "name": "White",
+              "occurrences": 5
             }
           ]
         },
@@ -2131,13 +2470,6 @@
                 },
                 {
                   "examples": [
-                    "Venser, the Sojourner"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Stone Giant"
                   ],
                   "name": "Destroy",
@@ -2182,15 +2514,6 @@
               },
               "total_observations": 10,
               "variants": [
-                {
-                  "examples": [
-                    "Neurok Invisimancer",
-                    "Angelic Shield",
-                    "Pygmy Pyrosaur"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 8
-                },
                 {
                   "child_points": [
                     {
@@ -2271,6 +2594,14 @@
                 },
                 {
                   "examples": [
+                    "Angelic Shield",
+                    "Anger"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Vulshok Morningstar",
                     "Vulshok Battlegear"
                   ],
@@ -2287,24 +2618,24 @@
                 },
                 {
                   "examples": [
-                    "Angelic Shield",
+                    "Steel of the Godhead",
                     "Anger"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Grants abilities",
                   "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Anger"
+                    "Downhill Charge"
                   ],
-                  "name": "Grants abilities",
+                  "name": "Alternative or additional cost",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Chartooth Cougar"
+                    "Downhill Charge"
                   ],
-                  "name": "Other static",
+                  "name": "Mana or lands",
                   "occurrences": 1
                 }
               ]
@@ -2490,13 +2821,6 @@
                 },
                 {
                   "examples": [
-                    "Jaws of Stone"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Overrule"
                   ],
                   "name": "Counter",
@@ -2514,13 +2838,6 @@
                     "Overrule"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Overrule"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2563,13 +2880,6 @@
                     "Path to Exile"
                   ],
                   "name": "Put onto battlefield or library",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Downhill Charge"
-                  ],
-                  "name": "Sacrifice",
                   "occurrences": 1
                 },
                 {
@@ -2630,6 +2940,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 6
+      },
       "total_observations": 77
     },
     {

@@ -105,6 +105,164 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -464,6 +622,30 @@
         },
         {
           "category": "functional",
+          "missing_observations": 5,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 8,
+          "variants": [
+            {
+              "examples": [
+                "Chandra, Torch of Defiance",
+                "Past in Flames",
+                "Rite of Flame"
+              ],
+              "name": "Red",
+              "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -647,8 +829,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
-                "minimum_cardinality": 5
+                "maximum_cardinality": 4,
+                "minimum_cardinality": 4
               },
               "total_observations": 1,
               "variants": [
@@ -657,13 +839,6 @@
                     "Chandra, Torch of Defiance"
                   ],
                   "name": "Add mana",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Chandra, Torch of Defiance"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -724,12 +899,58 @@
             {
               "category": "functional",
               "missing_observations": 0,
+              "name": "static_abilities_count",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "numeric_maximum": 1,
+                "numeric_minimum": 1
+              },
+              "total_observations": 1
+            },
+            {
+              "category": "functional",
+              "missing_observations": 0,
+              "name": "static_pattern",
+              "source_attributes": [
+                "text"
+              ],
+              "statistics": {
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
+              },
+              "total_observations": 1,
+              "variants": [
+                {
+                  "examples": [
+                    "Cathartic Reunion"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                }
+              ]
+            }
+          ],
+          "missing_observations": 7,
+          "name": "static_abilities",
+          "source_attributes": [
+            "text"
+          ],
+          "total_observations": 8
+        },
+        {
+          "category": "functional",
+          "child_points": [
+            {
+              "category": "functional",
+              "missing_observations": 0,
               "name": "spell_abilities_count",
               "source_attributes": [
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 5
@@ -757,6 +978,14 @@
                 },
                 {
                   "examples": [
+                    "Fiery Confluence",
+                    "Pyroblast"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Rite of Flame"
                   ],
                   "name": "Add mana",
@@ -764,9 +993,9 @@
                 },
                 {
                   "examples": [
-                    "Cathartic Reunion"
+                    "Pyroblast"
                   ],
-                  "name": "Cast",
+                  "name": "Counter",
                   "occurrences": 1
                 },
                 {
@@ -792,9 +1021,9 @@
                     }
                   ],
                   "examples": [
-                    "Cathartic Reunion"
+                    "Fiery Confluence"
                   ],
-                  "name": "Discard",
+                  "name": "Deal damage",
                   "occurrences": 1
                 },
                 {
@@ -848,6 +1077,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 5
+      },
       "total_observations": 8
     },
     {

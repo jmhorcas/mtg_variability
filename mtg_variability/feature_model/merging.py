@@ -3,7 +3,10 @@
 Merge semantics (union of observed variability):
 
 * variants and child points are united by name;
-* numeric bounds and cardinalities widen (min of minima, max of maxima);
+* numeric bounds, cardinalities and the limits of abilities per card widen (min of
+  minima, max of maxima);
+* the combinations of card types seen on a card, and those that have each
+  characteristic, are united;
 * half values are admitted if any expansion has them;
 * ``occurrences`` keep the maximum, because the same Oracle card is printed
   in several expansions and summing would inflate counts;
@@ -58,7 +61,44 @@ def merge_specifications(
                 _merge_variation_point(points[name], source_point)
 
     merged["total_cards"] = total_cards
+    _merge_characteristics(merged, specifications)
     return merged
+
+
+def _card_types(specification: Mapping[str, Any]) -> dict[str, Any] | None:
+    for point in specification.get("variation_points", []):
+        if point["name"] == "type":
+            return next((c for c in point.get("child_points", []) if c["name"] == "card_types"), None)
+    return None
+
+
+def _characteristics(specification: Mapping[str, Any]) -> dict[str, list[list[str]]] | None:
+    """Combinations of card types with each characteristic; ``None`` if Phase 2 did not note them."""
+    card_types = _card_types(specification)
+    if card_types is not None:
+        return (card_types.get("statistics") or {}).get("characteristics")
+    # No card has a type: its characteristics belong to the empty combination.
+    names = []
+    for point in specification.get("variation_points", []):
+        text = point["name"] == "text_rules"
+        names += [c["name"] for c in point.get("child_points", [])] if text else [point["name"]]
+    return {name: [[]] for name in names}
+
+
+def _merge_characteristics(merged: dict[str, Any], specifications: Sequence[Mapping[str, Any]]) -> None:
+    card_types = _card_types(merged)
+    if card_types is None:
+        return
+    statistics = card_types.setdefault("statistics", {})
+    statistics.pop("characteristics", None)
+    found = [_characteristics(s) for s in specifications]
+    # Without the data of one expansion, the union would forbid some of its cards.
+    if any(f is None for f in found):
+        return
+    united: dict[str, set[tuple[str, ...]]] = {}
+    for name, combinations in (item for f in found for item in f.items()):
+        united.setdefault(name, set()).update(map(tuple, combinations))
+    statistics["characteristics"] = {name: sorted(c) for name, c in united.items()}
 
 
 def _merge_variation_point(
@@ -208,6 +248,8 @@ def _merge_statistics(
         ("numeric_maximum", max),
         ("minimum_cardinality", min),
         ("maximum_cardinality", max),
+        ("maximum_abilities", max),
+        ("maximum_patterns", max),
     ):
         source_value = source_statistics.get(key)
 
@@ -227,6 +269,12 @@ def _merge_statistics(
     # One expansion with halves (Un-sets) is enough for the union to admit them.
     if source_statistics.get("half_values"):
         target_statistics["half_values"] = True
+
+    # Without the combinations of one side, the union would forbid cards of that side.
+    combinations = [s.get("combinations") for s in (target_statistics, source_statistics)]
+    target_statistics.pop("combinations", None)
+    if all(combinations):
+        target_statistics["combinations"] = sorted({tuple(c) for side in combinations for c in side})
 
     target_special = target_statistics.setdefault("special_values", [])
     source_special = source_statistics.get("special_values", [])

@@ -179,6 +179,316 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1465,7 +1775,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 86,
+          "missing_observations": 81,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1484,6 +1794,36 @@
               ],
               "name": "Flying",
               "occurrences": 19
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 2,
+                    "numeric_minimum": 2
+                  },
+                  "total_observations": 7,
+                  "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 7
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Gleam of Resistance",
+                "Constricting Tendrils",
+                "Traumatic Visions"
+              ],
+              "name": "Cycling",
+              "occurrences": 7
             },
             {
               "examples": [
@@ -1597,35 +1937,6 @@
               ],
               "name": "Vigilance",
               "occurrences": 3
-            },
-            {
-              "child_points": [
-                {
-                  "category": "functional",
-                  "missing_observations": 0,
-                  "name": "mana_value",
-                  "source_attributes": [
-                    "text"
-                  ],
-                  "statistics": {
-                    "numeric_maximum": 2,
-                    "numeric_minimum": 2
-                  },
-                  "total_observations": 2,
-                  "variants": [
-                    {
-                      "name": "2",
-                      "occurrences": 2
-                    }
-                  ]
-                }
-              ],
-              "examples": [
-                "Constricting Tendrils",
-                "Molten Frame"
-              ],
-              "name": "Cycling",
-              "occurrences": 2
             },
             {
               "child_points": [
@@ -1753,6 +2064,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 102,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 145,
+          "variants": [
+            {
+              "examples": [
+                "Aerie Mystics",
+                "Paragon of the Amesha",
+                "Brackwater Elemental"
+              ],
+              "name": "Blue",
+              "occurrences": 18
+            },
+            {
+              "examples": [
+                "Nacatl Hunt-Pride",
+                "Paragon of the Amesha",
+                "Dreadwing"
+              ],
+              "name": "Red",
+              "occurrences": 18
+            },
+            {
+              "examples": [
+                "Darklit Gargoyle",
+                "Paragon of the Amesha",
+                "Ethersworn Adjudicator"
+              ],
+              "name": "Black",
+              "occurrences": 17
+            },
+            {
+              "examples": [
+                "Gleam of Resistance",
+                "Paragon of the Amesha",
+                "Scepter of Dominance"
+              ],
+              "name": "White",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Aerie Mystics",
+                "Nacatl Hunt-Pride",
+                "Paragon of the Amesha"
+              ],
+              "name": "Green",
+              "occurrences": 15
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1775,7 +2146,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 37,
@@ -1851,14 +2222,6 @@
                 },
                 {
                   "examples": [
-                    "Kederekt Parasite",
-                    "Font of Mythos"
-                  ],
-                  "name": "Draws a card",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Corrupted Roots"
                   ],
                   "name": "Becomes tapped",
@@ -1873,13 +2236,6 @@
                 },
                 {
                   "examples": [
-                    "Font of Mythos"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Sigil of the Empty Throne"
                   ],
                   "name": "Casts a spell",
@@ -1890,6 +2246,13 @@
                     "Maelstrom Archangel"
                   ],
                   "name": "Deals combat damage",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Kederekt Parasite"
+                  ],
+                  "name": "Draws a card",
                   "occurrences": 1
                 },
                 {
@@ -2209,13 +2572,6 @@
                   "examples": [
                     "Maelstrom Archangel"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Maelstrom Archangel"
-                  ],
                   "name": "Cast or play",
                   "occurrences": 1
                 },
@@ -2437,7 +2793,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 6,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 48,
@@ -2541,20 +2897,20 @@
                 },
                 {
                   "examples": [
-                    "Aerie Mystics",
-                    "Paragon of the Amesha",
-                    "Scornful Aether-Lich"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 10
-                },
-                {
-                  "examples": [
                     "Noble Hierarch",
                     "Knotvine Mystic",
                     "Kaleidostone"
                   ],
                   "name": "Add mana",
+                  "occurrences": 9
+                },
+                {
+                  "examples": [
+                    "Aerie Mystics",
+                    "Paragon of the Amesha",
+                    "Scornful Aether-Lich"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 9
                 },
                 {
@@ -2674,15 +3030,6 @@
                 },
                 {
                   "examples": [
-                    "Fleshformer",
-                    "Scepter of Fugue",
-                    "Viashino Slaughtermaster"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Ethersworn Adjudicator",
                     "Giltspire Avenger",
                     "Nicol Bolas, Planeswalker"
@@ -2761,13 +3108,6 @@
                   ],
                   "name": "Shuffle",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Ancient Ziggurat"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -2919,7 +3259,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 20
+              "total_observations": 21
             },
             {
               "category": "functional",
@@ -2929,20 +3269,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 21,
               "variants": [
-                {
-                  "examples": [
-                    "Asha's Favor",
-                    "Court Homunculus",
-                    "Controlled Instincts"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 16
-                },
                 {
                   "child_points": [
                     {
@@ -3040,20 +3371,20 @@
                 },
                 {
                   "examples": [
+                    "Controlled Instincts",
+                    "Maniacal Rage",
+                    "Volcanic Fallout"
+                  ],
+                  "name": "Restriction",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
                     "Court Homunculus",
                     "Toxic Iguanar",
                     "Cliffrunner Behemoth"
                   ],
                   "name": "Conditional",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Controlled Instincts",
-                    "Maniacal Rage",
-                    "Gwafa Hazid, Profiteer"
-                  ],
-                  "name": "Restriction",
                   "occurrences": 4
                 },
                 {
@@ -3067,22 +3398,22 @@
                 },
                 {
                   "examples": [
-                    "Matca Rioters"
+                    "Cumber Stone"
                   ],
-                  "name": "Characteristic-defining",
+                  "name": "Affects other permanents",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Controlled Instincts"
+                    "Matca Rioters"
                   ],
-                  "name": "Optional untap",
+                  "name": "Characteristic-defining",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 125,
+          "missing_observations": 124,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3113,7 +3444,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
@@ -3149,14 +3480,6 @@
                     "Apocalypse Hydra"
                   ],
                   "name": "Enters with counters",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Mark of Asylum",
-                    "Progenitus"
-                  ],
-                  "name": "Would event",
                   "occurrences": 2
                 },
                 {
@@ -3271,15 +3594,6 @@
                     "Dark Temper"
                   ],
                   "name": "Destroy",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Gleam of Resistance",
-                    "Traumatic Visions",
-                    "Absorb Vis"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 5
                 },
                 {
@@ -3538,14 +3852,6 @@
                 },
                 {
                   "examples": [
-                    "Banefire",
-                    "Volcanic Fallout"
-                  ],
-                  "name": "Restrict",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Unsummon",
                     "View from Above"
                   ],
@@ -3589,6 +3895,13 @@
                 },
                 {
                   "examples": [
+                    "Banefire"
+                  ],
+                  "name": "Restrict",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Gleam of Resistance"
                   ],
                   "name": "Untap",
@@ -3610,6 +3923,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 145
     },
     {

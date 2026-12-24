@@ -42,12 +42,12 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								[3]
-									"Static Modifies power and toughness" 
+									"Static Modifies power and toughness" {pattern 1}
 										mandatory
 											Integer "Static Modifies power and toughness Power Modifier" 
 											Integer "Static Modifies power and toughness Toughness Modifier" 
-									"Static Other static" 
-									"Static Tribal lord" 
+									"Static Other static" {pattern 1}
+									"Static Tribal lord" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 4) & ("Generic Mana" <= 4))
 	"Green Mana" => (("Green Mana" >= 2) & ("Green Mana" <= 2))
@@ -64,4 +64,8 @@ constraints
 	PowerToughness => Creature
 	"Color Green" => "Color Identity Green"
 	("Green Mana" > 0) => "Color Identity Green"
+	"Color Identity Green" => ("Color Green" | ("Green Mana" > 0))
+	("Green Mana" > 0) => "Color Green"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 3
+	"Static Abilities Count" <= 3

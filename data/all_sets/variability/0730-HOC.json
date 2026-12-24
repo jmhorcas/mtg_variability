@@ -179,6 +179,245 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Land"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Land"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1250,7 +1489,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 107,
+          "missing_observations": 103,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1354,6 +1593,45 @@
               "occurrences": 5
             },
             {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 1,
+                    "numeric_minimum": 1
+                  },
+                  "total_observations": 4,
+                  "variants": [
+                    {
+                      "name": "1",
+                      "occurrences": 4
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Eagles of the North",
+                "Lórien Revealed",
+                "Troll of Khazad-dûm"
+              ],
+              "name": "Cycling",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Saruman of Many Colors",
+                "Sauron, the Dark Lord",
+                "Saruman of Many Colors"
+              ],
+              "name": "Ward",
+              "occurrences": 4
+            },
+            {
               "examples": [
                 "Andúril, Narsil Reforged",
                 "Andúril, Narsil Reforged"
@@ -1408,14 +1686,6 @@
             },
             {
               "examples": [
-                "Sauron, the Dark Lord",
-                "Sauron, the Dark Lord"
-              ],
-              "name": "Ward",
-              "occurrences": 2
-            },
-            {
-              "examples": [
                 "Colossal Whale"
               ],
               "name": "Landwalk",
@@ -1465,6 +1735,66 @@
               ],
               "name": "Landfall",
               "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 127,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 3,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 158,
+          "variants": [
+            {
+              "examples": [
+                "Sauron, the Lidless Eye",
+                "Relic of Sauron",
+                "The Black Gate"
+              ],
+              "name": "Black",
+              "occurrences": 11
+            },
+            {
+              "examples": [
+                "Fíli and Kíli, Joyous",
+                "Dragon's Desire",
+                "Sauron, the Lidless Eye"
+              ],
+              "name": "Red",
+              "occurrences": 10
+            },
+            {
+              "examples": [
+                "Necklace of Girion",
+                "Galadriel, Light of Valinor",
+                "The Shire"
+              ],
+              "name": "Green",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Relic of Sauron",
+                "Rivendell",
+                "Relic of Sauron"
+              ],
+              "name": "Blue",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Galadriel's Dismissal",
+                "Minas Tirith",
+                "Galadriel's Dismissal"
+              ],
+              "name": "White",
+              "occurrences": 5
             }
           ]
         },
@@ -1594,13 +1924,6 @@
                 },
                 {
                   "examples": [
-                    "Gandalf, Party Guest"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Battle-Scarred Goblin"
                   ],
                   "name": "Blocks",
@@ -1648,11 +1971,11 @@
                         "numeric_maximum": 4,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 18,
+                      "total_observations": 20,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 16
+                          "occurrences": 18
                         },
                         {
                           "name": "4",
@@ -1664,10 +1987,44 @@
                   "examples": [
                     "Dawn of a New Age",
                     "The Gaffer",
-                    "Sauron, the Dark Lord"
+                    "Galadriel, Light of Valinor"
                   ],
                   "name": "Draw",
-                  "occurrences": 18
+                  "occurrences": 20
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 3,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 15,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 9
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 3
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Necklace of Girion",
+                    "Dawn of a New Age",
+                    "Aragorn and Arwen, Wed"
+                  ],
+                  "name": "Put counters",
+                  "occurrences": 15
                 },
                 {
                   "examples": [
@@ -1720,7 +2077,7 @@
                   "child_points": [
                     {
                       "category": "functional",
-                      "missing_observations": 3,
+                      "missing_observations": 0,
                       "name": "value",
                       "source_attributes": [
                         "text"
@@ -1733,74 +2090,22 @@
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 7
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 3
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Necklace of Girion",
-                    "Dawn of a New Age",
-                    "Aragorn and Arwen, Wed"
-                  ],
-                  "name": "Put counters",
-                  "occurrences": 13
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 11,
-                      "variants": [
-                        {
-                          "name": "1",
                           "occurrences": 4
                         },
                         {
                           "name": "2",
-                          "occurrences": 7
+                          "occurrences": 9
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Aragorn, the Uniter",
-                    "Palantír of Orthanc",
-                    "Aragorn, the Uniter"
+                    "Galadriel, Light of Valinor",
+                    "Palantír of Orthanc"
                   ],
                   "name": "Scry",
-                  "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Gandalf, Party Guest",
-                    "Gríma, Saruman's Footman",
-                    "Saruman of Many Colors"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 9
-                },
-                {
-                  "examples": [
-                    "Gandalf, Party Guest",
-                    "Gríma, Saruman's Footman",
-                    "Saruman of Many Colors"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 9
+                  "occurrences": 13
                 },
                 {
                   "child_points": [
@@ -1958,6 +2263,15 @@
                   "occurrences": 8
                 },
                 {
+                  "examples": [
+                    "Gandalf, Party Guest",
+                    "Gríma, Saruman's Footman",
+                    "Saruman of Many Colors"
+                  ],
+                  "name": "Cast or play",
+                  "occurrences": 7
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2084,6 +2398,14 @@
                 },
                 {
                   "examples": [
+                    "Galadriel, Light of Valinor",
+                    "Galadriel, Light of Valinor"
+                  ],
+                  "name": "Add mana",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Mithril Coat",
                     "Mithril Coat"
                   ],
@@ -2182,7 +2504,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 48
+              "total_observations": 45
             },
             {
               "category": "functional",
@@ -2195,7 +2517,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 48,
+              "total_observations": 45,
               "variants": [
                 {
                   "examples": [
@@ -2204,7 +2526,7 @@
                     "Dragon-Cursed Halls"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 36
+                  "occurrences": 33
                 },
                 {
                   "child_points": [
@@ -2357,10 +2679,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 48,
+              "total_observations": 45,
               "variants": [
                 {
                   "examples": [
@@ -2369,16 +2691,7 @@
                     "Dragon-Cursed Halls"
                   ],
                   "name": "Add mana",
-                  "occurrences": 30
-                },
-                {
-                  "examples": [
-                    "Minas Tirith",
-                    "Mount Doom",
-                    "Rivendell"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 9
+                  "occurrences": 27
                 },
                 {
                   "child_points": [
@@ -2529,15 +2842,6 @@
                   "occurrences": 5
                 },
                 {
-                  "examples": [
-                    "Fíli and Kíli, Joyous",
-                    "Delighted Halfling",
-                    "Delighted Halfling"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2577,14 +2881,18 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 1,
+                        "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 3,
+                      "total_observations": 4,
                       "variants": [
                         {
                           "name": "1",
                           "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
                         }
                       ]
                     }
@@ -2595,7 +2903,7 @@
                     "Mount Doom"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -2604,7 +2912,7 @@
                     "Westfold Rider"
                   ],
                   "name": "Destroy",
-                  "occurrences": 3
+                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -2695,13 +3003,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Thorin, Company's Leader"
-                  ],
-                  "name": "Double",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2760,7 +3061,7 @@
               ]
             }
           ],
-          "missing_observations": 110,
+          "missing_observations": 113,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2778,10 +3079,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 37
+              "total_observations": 38
             },
             {
               "category": "functional",
@@ -2791,20 +3092,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 37,
+              "total_observations": 38,
               "variants": [
-                {
-                  "examples": [
-                    "Long-Lost Lances",
-                    "Flowering of the White Tree",
-                    "Cavern-Hoard Dragon"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 20
-                },
                 {
                   "examples": [
                     "Long-Lost Lances",
@@ -2890,12 +3182,12 @@
                 },
                 {
                   "examples": [
+                    "Last March of the Ents",
                     "Gríma, Saruman's Footman",
-                    "Bilbo's Ring",
-                    "Gríma, Saruman's Footman"
+                    "Bilbo's Ring"
                   ],
                   "name": "Restriction",
-                  "occurrences": 8
+                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -2908,20 +3200,20 @@
                 },
                 {
                   "examples": [
+                    "Flowering of the White Tree",
+                    "Elven Chorus",
+                    "Flowering of the White Tree"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
                     "Long-Lost Lances",
                     "Tom Bombadil",
                     "Bilbo's Ring"
                   ],
                   "name": "Conditional",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "Saruman of Many Colors",
-                    "Saruman of Many Colors",
-                    "Chief of the Wilds"
-                  ],
-                  "name": "Other static",
                   "occurrences": 6
                 },
                 {
@@ -2934,11 +3226,41 @@
                   "occurrences": 4
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
                     "Cavern-Hoard Dragon",
-                    "Cavern-Hoard Dragon"
+                    "Cavern-Hoard Dragon",
+                    "Bitter Downfall"
                   ],
                   "name": "Cost modification",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Elven Chorus",
+                    "Elven Chorus"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 2
                 },
                 {
@@ -2959,15 +3281,29 @@
                 },
                 {
                   "examples": [
+                    "Improvised Club"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Minas Tirith Garrison"
                   ],
                   "name": "Characteristic-defining",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Chief of the Wilds"
+                  ],
+                  "name": "Other static",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 121,
+          "missing_observations": 120,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -3056,13 +3392,6 @@
                   ],
                   "name": "Instead",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Bilbo, Fellow Conspirator"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 1
                 }
               ]
             }
@@ -3098,20 +3427,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 24,
               "variants": [
-                {
-                  "examples": [
-                    "Call Forth the Tempest",
-                    "Flame of Anor",
-                    "Call Forth the Tempest"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 7
-                },
                 {
                   "child_points": [
                     {
@@ -3125,7 +3445,7 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 7,
+                      "total_observations": 9,
                       "variants": [
                         {
                           "name": "1",
@@ -3133,7 +3453,7 @@
                         },
                         {
                           "name": "2",
-                          "occurrences": 1
+                          "occurrences": 3
                         },
                         {
                           "name": "3",
@@ -3145,19 +3465,10 @@
                   "examples": [
                     "Reprieve",
                     "Last March of the Ents",
-                    "Reprieve"
+                    "Flame of Anor"
                   ],
                   "name": "Draw",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Raise the Palisade",
-                    "Flame of Anor",
-                    "Raise the Palisade"
-                  ],
-                  "name": "Choose",
-                  "occurrences": 4
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -3169,10 +3480,10 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 4,
+                        "numeric_maximum": 5,
                         "numeric_minimum": 3
                       },
-                      "total_observations": 4,
+                      "total_observations": 6,
                       "variants": [
                         {
                           "name": "3",
@@ -3181,34 +3492,48 @@
                         {
                           "name": "4",
                           "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 2
                         }
                       ]
                     }
                   ],
                   "examples": [
                     "Call Forth the Tempest",
-                    "Call Forth the Tempest",
-                    "Improvised Club"
+                    "Flame of Anor",
+                    "Call Forth the Tempest"
                   ],
                   "name": "Deal damage",
+                  "occurrences": 6
+                },
+                {
+                  "examples": [
+                    "Raise the Palisade",
+                    "Flame of Anor",
+                    "Raise the Palisade"
+                  ],
+                  "name": "Choose",
                   "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Last March of the Ents",
-                    "Last March of the Ents",
-                    "Fire of Orthanc"
+                    "Flame of Anor",
+                    "Flame of Anor",
+                    "Bitter Downfall"
                   ],
-                  "name": "Restrict",
-                  "occurrences": 3
+                  "name": "Destroy",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
-                    "Bitter Downfall",
-                    "Fire of Orthanc"
+                    "Reprieve",
+                    "Raise the Palisade",
+                    "Reprieve"
                   ],
-                  "name": "Destroy",
-                  "occurrences": 2
+                  "name": "Return to hand",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -3249,26 +3574,18 @@
                 },
                 {
                   "examples": [
+                    "Galadriel's Dismissal",
+                    "Galadriel's Dismissal"
+                  ],
+                  "name": "Phase out",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
                     "Last March of the Ents",
                     "Last March of the Ents"
                   ],
                   "name": "Put onto battlefield or library",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Reprieve",
-                    "Reprieve"
-                  ],
-                  "name": "Return to hand",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Galadriel's Dismissal",
-                    "Galadriel's Dismissal"
-                  ],
-                  "name": "Transform",
                   "occurrences": 2
                 },
                 {
@@ -3297,20 +3614,6 @@
                     "Bilbo's Burglaring"
                   ],
                   "name": "Gain control",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Bilbo's Burglaring"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Lórien Revealed"
-                  ],
-                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -3362,9 +3665,9 @@
                 },
                 {
                   "examples": [
-                    "Improvised Club"
+                    "Fire of Orthanc"
                   ],
-                  "name": "Sacrifice",
+                  "name": "Restrict",
                   "occurrences": 1
                 },
                 {
@@ -3418,6 +3721,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 8
+      },
       "total_observations": 158
     },
     {

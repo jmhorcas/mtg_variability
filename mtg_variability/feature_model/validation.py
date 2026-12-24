@@ -26,9 +26,10 @@ from flamapy.metamodels.fm_metamodel.models.feature_model import (
 from flamapy.metamodels.z3_metamodel.operations import (
     Z3SatisfiableConfiguration,
 )
-from flamapy.metamodels.z3_metamodel.transformations import FmToZ3
 
 from mtg_variability.feature_model import naming, uvl_text
+from mtg_variability.feature_model.z3_translation import to_z3
+from mtg_variability.utils.faces import full_type_line
 from mtg_variability.variability.extractors.mana_cost import ManaCostExtractor
 from mtg_variability.variability.legacy_types import canonical_card_type
 from mtg_variability.variability.numbers import split_number
@@ -38,6 +39,10 @@ from mtg_variability.variability.text_rules.quantities import Numbers, card_valu
 CardRecord = Mapping[str, str]
 
 _SUPERTYPES = {"Basic", "Legendary", "Ongoing", "Snow", "World"}
+# Card types that use the subtypes of another one (205.3) -> name of the shared group.
+_SUBTYPES_SHARED_WITH = {
+    "Kindred": "Creature", "Instant": "Spell", "Sorcery": "Spell", "Plane": "Planar", "Phenomenon": "Planar",
+}
 _MANA_SYMBOL = re.compile(r"\{([^}]*)\}")
 _EXACT_SYMBOLS = {
     "W": "White Mana", "U": "Blue Mana", "B": "Black Mana",
@@ -124,16 +129,34 @@ class CardConfigurationEncoder:
             return f"{name} ({owner})"
         return None
 
+    def _subtype(self, phrase: str, card_types: list[str]) -> str | None:
+        """Feature of a subtype, below one of the card types of the card.
+
+        The same word can be a subtype of two card types (``Spacecraft`` of artifacts and
+        ``Spacecraft (Planar)``), or be unknown as a subtype of this one.
+        """
+        name = uvl_text.feature_name(phrase)
+        for card_type in card_types:
+            owner = _SUBTYPES_SHARED_WITH.get(card_type, card_type)
+            for candidate in (name, f"{name} ({owner})"):
+                if self._hangs_from(candidate, f"{owner} subtypes"):
+                    return candidate
+        return None
+
+    def _hangs_from(self, name: str, group: str) -> bool:
+        feature = self._features.get(name)
+        return feature is not None and feature.parent is not None and feature.parent.name == group
+
     def _type_line(self, record: CardRecord, selected: set[str]) -> None:
         line = record.get("type") or ""
         left, _, _ = line.partition("—")
-        words = [canonical_card_type(w) for w in left.split()]
+        words = [canonical_card_type(w).capitalize() for w in left.split()]
         card_types = [w for w in words if w not in _SUPERTYPES]
 
         for word in words:
-            name = self._pick(word, "Card Type" if word not in _SUPERTYPES else "Supertypes")
-            if name:
-                selected.add(name)
+            group = "Supertypes" if word in _SUPERTYPES else "Card Types"
+            if self._hangs_from(word, group):
+                selected.add(word)
 
         # Subtypes come from the type line itself (the ``subtypes`` column is only
         # informational): greedy match of multi-word subtypes ("Time Lord").
@@ -142,9 +165,7 @@ class CardConfigurationEncoder:
         while index < len(tokens):
             for size in (3, 2, 1):
                 phrase = " ".join(tokens[index:index + size])
-                found = next(
-                    (n for n in (self._pick(phrase, owner) for owner in card_types) if n), None
-                )
+                found = self._subtype(phrase, card_types)
                 if found:
                     selected.add(found)
                     index += size
@@ -251,7 +272,7 @@ class CardConfigurationEncoder:
             return
 
         profile = self._classifier.classify(
-            text, record.get("name", ""), record.get("type", "")
+            text, record.get("name", ""), full_type_line(record)
         )
 
         def pick(name: str) -> str | None:
@@ -275,6 +296,9 @@ class CardConfigurationEncoder:
             select(variant, profile.keyword_values.get(variant, {}))
         for variant in profile.ability_words:
             select(variant, {})
+
+        for color in profile.mana_colors:
+            select(naming.text_variant_name("mana_symbols", color), {})
 
         for category, ability in profile.categories.items():
             category_feature = naming.text_point_name(category)
@@ -373,7 +397,7 @@ def check_coverage(
     classifier: TextRuleClassifier | None = None,
 ) -> CoverageReport:
     """Count how many cards are valid configurations of ``model``."""
-    z3_model = FmToZ3(model).transform()
+    z3_model = to_z3(model)
     encoder = CardConfigurationEncoder(model, classifier)
     report = CoverageReport()
 

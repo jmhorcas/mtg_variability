@@ -179,6 +179,258 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1735,6 +1987,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 299,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 351,
+          "variants": [
+            {
+              "examples": [
+                "Call of the Wild",
+                "Elder Druid",
+                "Fyndhorn Brownie"
+              ],
+              "name": "Green",
+              "occurrences": 17
+            },
+            {
+              "examples": [
+                "Abyssal Hunter",
+                "Blood Pet",
+                "Derelor"
+              ],
+              "name": "Black",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Anaba Shaman",
+                "Firebreathing",
+                "Flame Spirit"
+              ],
+              "name": "Red",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Browse",
+                "Harmattan Efreet",
+                "Sky Diamond"
+              ],
+              "name": "Blue",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Mesa Falcon",
+                "Pearl Dragon",
+                "Marble Diamond"
+              ],
+              "name": "White",
+              "occurrences": 6
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1757,7 +2069,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 41,
@@ -1826,26 +2138,10 @@
                 },
                 {
                   "examples": [
-                    "Howling Mine",
-                    "Teferi's Puzzle Box"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Spirit Link",
                     "Abyssal Specter"
                   ],
                   "name": "Deals damage",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Howling Mine",
-                    "Teferi's Puzzle Box"
-                  ],
-                  "name": "Draws a card",
                   "occurrences": 2
                 },
                 {
@@ -1860,20 +2156,6 @@
                     "Serenity"
                   ],
                   "name": "Beginning of upkeep",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Dingus Egg"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Dingus Egg"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -2131,13 +2413,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Spirit Link"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2236,7 +2511,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 107
+              "total_observations": 106
             },
             {
               "category": "functional",
@@ -2249,7 +2524,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 107,
+              "total_observations": 106,
               "variants": [
                 {
                   "examples": [
@@ -2273,11 +2548,11 @@
                         "numeric_maximum": 8,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 60,
+                      "total_observations": 59,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 25
+                          "occurrences": 24
                         },
                         {
                           "name": "2",
@@ -2308,7 +2583,7 @@
                     "Circle of Protection: Green"
                   ],
                   "name": "Mana payment",
-                  "occurrences": 60
+                  "occurrences": 59
                 },
                 {
                   "examples": [
@@ -2370,10 +2645,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 107,
+              "total_observations": 106,
               "variants": [
                 {
                   "child_points": [
@@ -2532,16 +2807,7 @@
                     "Kjeldoran Dead"
                   ],
                   "name": "Regenerate",
-                  "occurrences": 9
-                },
-                {
-                  "examples": [
-                    "Necrosavant",
-                    "Rag Man",
-                    "Hammer of Bogardan"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 6
+                  "occurrences": 8
                 },
                 {
                   "child_points": [
@@ -2799,13 +3065,6 @@
                 },
                 {
                   "examples": [
-                    "Grinning Totem"
-                  ],
-                  "name": "Play",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Call of the Wild"
                   ],
                   "name": "Put onto battlefield or library",
@@ -2842,7 +3101,7 @@
               ]
             }
           ],
-          "missing_observations": 244,
+          "missing_observations": 245,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2880,21 +3139,21 @@
               "variants": [
                 {
                   "examples": [
-                    "Castle",
-                    "Crusade",
-                    "Divine Transformation"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 30
-                },
-                {
-                  "examples": [
                     "Light of Day",
                     "Pacifism",
                     "Sunweb"
                   ],
                   "name": "Restriction",
                   "occurrences": 14
+                },
+                {
+                  "examples": [
+                    "Castle",
+                    "Crusade",
+                    "Light of Day"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 12
                 },
                 {
                   "examples": [
@@ -3013,20 +3272,20 @@
                 },
                 {
                   "examples": [
-                    "Castle",
-                    "Serra's Blessing",
-                    "Fervor"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Nightmare",
                     "Maro",
                     "Uktabi Wildcats"
                   ],
                   "name": "Characteristic-defining",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Celestial Dawn",
+                    "Zombie Master",
+                    "Living Lands"
+                  ],
+                  "name": "Other static",
                   "occurrences": 3
                 },
                 {
@@ -3097,22 +3356,6 @@
                 },
                 {
                   "examples": [
-                    "Amber Prison",
-                    "Meekstone"
-                  ],
-                  "name": "Optional untap",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Celestial Dawn",
-                    "Living Lands"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Zur's Weirding",
                     "Rowen"
                   ],
@@ -3124,6 +3367,13 @@
                     "Lure"
                   ],
                   "name": "Forced combat",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Amber Prison"
+                  ],
+                  "name": "Optional untap",
                   "occurrences": 1
                 }
               ]
@@ -3160,7 +3410,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 17,
@@ -3173,15 +3423,6 @@
                   ],
                   "name": "Enters tapped",
                   "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "Gaseous Form",
-                    "Zur's Weirding",
-                    "Forbidden Crypt"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 4
                 },
                 {
                   "examples": [
@@ -3341,10 +3582,10 @@
                   "examples": [
                     "Enlightened Tutor",
                     "Diminishing Returns",
-                    "Mystical Tutor"
+                    "Library of Lat-Nam"
                   ],
                   "name": "Shuffle",
-                  "occurrences": 8
+                  "occurrences": 9
                 },
                 {
                   "child_points": [
@@ -3359,7 +3600,7 @@
                         "numeric_maximum": 7,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 7,
+                      "total_observations": 8,
                       "variants": [
                         {
                           "name": "1",
@@ -3371,7 +3612,7 @@
                         },
                         {
                           "name": "3",
-                          "occurrences": 1
+                          "occurrences": 2
                         },
                         {
                           "name": "4",
@@ -3390,16 +3631,16 @@
                     "Forget"
                   ],
                   "name": "Draw",
-                  "occurrences": 7
+                  "occurrences": 8
                 },
                 {
                   "examples": [
                     "Enlightened Tutor",
-                    "Mystical Tutor",
-                    "Doomsday"
+                    "Library of Lat-Nam",
+                    "Mystical Tutor"
                   ],
                   "name": "Search",
-                  "occurrences": 7
+                  "occurrences": 8
                 },
                 {
                   "examples": [
@@ -3454,12 +3695,67 @@
                   "occurrences": 5
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 4,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 5,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
                     "Exile",
-                    "Reverse Damage",
-                    "Syphon Soul"
+                    "Healing Salve",
+                    "Reverse Damage"
                   ],
                   "name": "Gain life",
+                  "occurrences": 5
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 2,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 5,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Healing Salve",
+                    "Remedy",
+                    "Reverse Damage"
+                  ],
+                  "name": "Prevent damage",
                   "occurrences": 4
                 },
                 {
@@ -3543,45 +3839,6 @@
                 },
                 {
                   "examples": [
-                    "Fit of Rage",
-                    "Illicit Auction",
-                    "Stream of Life"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 2,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 5,
-                        "numeric_minimum": 5
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "5",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Remedy",
-                    "Reverse Damage",
-                    "Fog"
-                  ],
-                  "name": "Prevent damage",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Mana Short",
                     "Power Sink",
                     "Tidal Surge"
@@ -3648,14 +3905,6 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Juxtapose",
-                    "Illicit Auction"
-                  ],
-                  "name": "Gain control",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -3701,16 +3950,23 @@
                 },
                 {
                   "examples": [
-                    "Deflection"
+                    "Illicit Auction"
                   ],
-                  "name": "Other effect",
+                  "name": "Gain control",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Summer Bloom"
+                    "Fit of Rage"
                   ],
-                  "name": "Play",
+                  "name": "Grant abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Deflection"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 }
               ]
@@ -3729,6 +3985,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 7
+      },
       "total_observations": 351
     },
     {

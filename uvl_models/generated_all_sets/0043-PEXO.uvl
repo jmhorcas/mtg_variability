@@ -39,10 +39,9 @@ features
 						mandatory
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
-								[3]
-									"Static Affects other permanents" 
-									"Static Conditional" 
-									"Static Restriction" 
+								[2]
+									"Static Conditional" {pattern 1}
+									"Static Restriction" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 3) & ("Generic Mana" <= 3))
 	"Red Mana" => (("Red Mana" >= 1) & ("Red Mana" <= 1))
@@ -57,4 +56,8 @@ constraints
 	PowerToughness => Creature
 	"Color Red" => "Color Identity Red"
 	("Red Mana" > 0) => "Color Identity Red"
+	"Color Identity Red" => ("Color Red" | ("Red Mana" > 0))
+	("Red Mana" > 0) => "Color Red"
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 2
+	"Static Abilities Count" <= 2

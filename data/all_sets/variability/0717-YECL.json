@@ -179,6 +179,287 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Instant",
+                  "Kindred"
+                ],
+                [
+                  "Kindred",
+                  "Sorcery"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Kindred"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Kindred"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Instant",
+                "Kindred"
+              ],
+              [
+                "Kindred",
+                "Sorcery"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1235,7 +1516,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 22,
+          "missing_observations": 21,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1267,6 +1548,62 @@
                 "Gilt-Leaf Alchemist"
               ],
               "name": "Deathtouch",
+              "occurrences": 1
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 3,
+                    "numeric_minimum": 3
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "3",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Infestation"
+              ],
+              "name": "Evoke",
+              "occurrences": 1
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
+                  "missing_observations": 0,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 4,
+                    "numeric_minimum": 4
+                  },
+                  "total_observations": 1,
+                  "variants": [
+                    {
+                      "name": "4",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Echoing Cavern"
+              ],
+              "name": "Exhaust",
               "occurrences": 1
             },
             {
@@ -1362,6 +1699,42 @@
               ],
               "name": "Vivid",
               "occurrences": 3
+            }
+          ]
+        },
+        {
+          "category": "functional",
+          "missing_observations": 30,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 33,
+          "variants": [
+            {
+              "examples": [
+                "Infestation"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Topsoil Turner"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Rite of Flame"
+              ],
+              "name": "Red",
+              "occurrences": 1
             }
           ]
         },
@@ -1472,13 +1845,6 @@
                   ],
                   "name": "Counter is placed",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Putrid Hexhag"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
                 }
               ]
             },
@@ -1567,6 +1933,15 @@
                   "occurrences": 4
                 },
                 {
+                  "examples": [
+                    "Preponderant Pearl",
+                    "Kithkin Brinefarer",
+                    "Salacinder and Soot, Rascals"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 4
+                },
+                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -1607,28 +1982,18 @@
                 },
                 {
                   "examples": [
-                    "Tend to the Kiln",
-                    "Wildgrove Summoner",
-                    "Thorna and Twigtooth"
-                  ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Preponderant Pearl",
-                    "Kithkin Brinefarer",
-                    "Adherent's Heirloom"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "Reflective Rimekin",
                     "Providence of Night"
                   ],
                   "name": "Copy",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Tend to the Kiln",
+                    "Wildgrove Summoner"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 2
                 },
                 {
@@ -1680,13 +2045,6 @@
                     "Adaptive Armorer"
                   ],
                   "name": "Attach",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Reflective Rimekin"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1764,13 +2122,6 @@
                     "Thorna and Twigtooth"
                   ],
                   "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Pep, Raucous Raider"
-                  ],
-                  "name": "Play",
                   "occurrences": 1
                 },
                 {
@@ -1887,20 +2238,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 6,
               "variants": [
-                {
-                  "examples": [
-                    "Blighted Nightmare",
-                    "Gilt-Leaf Alchemist",
-                    "The Grand Goatnapper"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 3
-                },
                 {
                   "examples": [
                     "Pep, Raucous Raider",
@@ -1909,14 +2251,6 @@
                   ],
                   "name": "Add mana",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Adherent's Heirloom",
-                    "Echoing Cavern"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1977,7 +2311,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1990,7 +2324,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 5,
               "variants": [
                 {
                   "examples": [
@@ -1998,14 +2332,6 @@
                     "The Grand Goatnapper"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Thoughtsteal Sprites",
-                    "Infestation"
-                  ],
-                  "name": "Other static",
                   "occurrences": 2
                 },
                 {
@@ -2020,6 +2346,13 @@
                     "Oura, the Imitator"
                   ],
                   "name": "Conditional",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Thoughtsteal Sprites"
+                  ],
+                  "name": "Other static",
                   "occurrences": 1
                 },
                 {
@@ -2039,7 +2372,7 @@
               ]
             }
           ],
-          "missing_observations": 27,
+          "missing_observations": 28,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2151,18 +2484,59 @@
               "variants": [
                 {
                   "examples": [
-                    "Limitless Rekindling",
-                    "Circadian Struggle"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
+                    "Thoughtweft's Call",
                     "Aquatic Subtlety",
                     "Limitless Rekindling"
                   ],
                   "name": "Exile",
+                  "occurrences": 3
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Thoughtweft's Call",
+                    "Elvish Elegy"
+                  ],
+                  "name": "Pump",
                   "occurrences": 2
                 },
                 {
@@ -2191,6 +2565,34 @@
                     "Thoughtweft's Call"
                   ],
                   "name": "Choose",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Circadian Struggle"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 1
                 },
                 {
@@ -2278,53 +2680,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Elvish Elegy"
-                  ],
-                  "name": "Pump",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Aquatic Subtlety"
                   ],
@@ -2354,6 +2709,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 33
     },
     {

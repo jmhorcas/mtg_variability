@@ -44,10 +44,10 @@ features
 							Integer "Spell Abilities Count" 
 							"Spell Effect" {abstract}
 								[4]
-									"Spell Exile" 
-									"Spell Put onto battlefield or library" 
-									"Spell Search" {rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
-									"Spell Shuffle" {rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
+									"Spell Exile" {pattern 1}
+									"Spell Put onto battlefield or library" {pattern 1}
+									"Spell Search" {pattern 1, rule '701.23', doc 'To search for a card in a zone, look at all cards in that zone (even if its a hidden zone) and find a card that matches the given description.'}
+									"Spell Shuffle" {pattern 1, rule '701.24', doc 'To shuffle a library or a face-down pile of cards, randomize the cards within it so that no player knows their order.'}
 constraints
 	"White Mana" => (("White Mana" >= 1) & ("White Mana" <= 1))
 	"Mana Value" => (("Mana Value" >= 0) & ("Mana Value" <= 1))
@@ -58,4 +58,21 @@ constraints
 	Land => ! "Mana Cost"
 	Basic => Land
 	"Color White" => "Color Identity White"
+	Plains => "Color Identity White"
 	("White Mana" > 0) => "Color Identity White"
+	"Color Identity White" => (("Color White" | Plains) | ("White Mana" > 0))
+	Island => "Color Identity Blue"
+	"Color Identity Blue" => Island
+	Swamp => "Color Identity Black"
+	"Color Identity Black" => Swamp
+	Mountain => "Color Identity Red"
+	"Color Identity Red" => Mountain
+	Forest => "Color Identity Green"
+	"Color Identity Green" => Forest
+	("White Mana" > 0) => "Color White"
+	sum(pattern, "Text Rules") <= 4
+	"Spell Abilities Count" <= 1
+	Instant => ! Land
+	Colors => Instant
+	"Mana Cost" => Instant
+	"Spell Abilities" => Instant

@@ -143,6 +143,180 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Enchantment"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1028,7 +1202,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 3
+              "total_observations": 5
             },
             {
               "category": "functional",
@@ -1039,18 +1213,10 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 3
+                "minimum_cardinality": 1
               },
-              "total_observations": 3,
+              "total_observations": 5,
               "variants": [
-                {
-                  "examples": [
-                    "Kird Ape",
-                    "Skullclamp"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 2
-                },
                 {
                   "examples": [
                     "Kird Ape",
@@ -1113,6 +1279,13 @@
                 },
                 {
                   "examples": [
+                    "Tinker"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Skullclamp"
                   ],
                   "name": "Aura or equipment bonus",
@@ -1131,11 +1304,18 @@
                   ],
                   "name": "Mana or lands",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Berserk"
+                  ],
+                  "name": "Play restriction",
+                  "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 12,
+          "missing_observations": 10,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1199,7 +1379,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 6
@@ -1212,7 +1392,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 2
               },
               "total_observations": 6,
@@ -1237,14 +1417,6 @@
                 },
                 {
                   "examples": [
-                    "Berserk",
-                    "Tinker"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
                     "Balance",
                     "Gifts Ungiven"
                   ],
@@ -1257,14 +1429,6 @@
                     "Mystical Tutor"
                   ],
                   "name": "Reveal",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Balance",
-                    "Tinker"
-                  ],
-                  "name": "Sacrifice",
                   "occurrences": 2
                 },
                 {
@@ -1336,6 +1500,13 @@
                   ],
                   "name": "Put onto battlefield or library",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Balance"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 1
                 }
               ]
             }
@@ -1353,6 +1524,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 5
+      },
       "total_observations": 15
     }
   ]

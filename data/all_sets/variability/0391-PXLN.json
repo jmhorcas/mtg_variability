@@ -188,6 +188,249 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "loyalty": [
+                [
+                  "Planeswalker"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Planeswalker"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Planeswalker"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1382,6 +1625,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 97,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 120,
+          "variants": [
+            {
+              "examples": [
+                "Captivating Crew",
+                "Captivating Crew",
+                "Repeating Barrage"
+              ],
+              "name": "Red",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Arguel's Blood Fast // Temple of Aclazotz",
+                "Deadeye Tracker",
+                "Deadeye Tracker"
+              ],
+              "name": "Black",
+              "occurrences": 7
+            },
+            {
+              "examples": [
+                "Daring Saboteur",
+                "Search for Azcanta // Azcanta, the Sunken Ruin",
+                "Drowned Catacomb"
+              ],
+              "name": "Blue",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Growing Rites of Itlimoc // Itlimoc, Cradle of the Sun",
+                "Waker of the Wilds",
+                "Rootbound Crag"
+              ],
+              "name": "Green",
+              "occurrences": 6
+            },
+            {
+              "examples": [
+                "Legion's Landing // Adanto, the First Fort",
+                "Priest of the Wakening Sun",
+                "Glacial Fortress"
+              ],
+              "name": "White",
+              "occurrences": 6
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1513,7 +1816,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 63,
@@ -1674,24 +1977,6 @@
                 },
                 {
                   "examples": [
-                    "Wakening Sun's Avatar",
-                    "Sunbird's Invocation",
-                    "Sunbird's Invocation"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
-                    "Wakening Sun's Avatar",
-                    "Sunbird's Invocation",
-                    "Sunbird's Invocation"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 5
-                },
-                {
-                  "examples": [
                     "Vance's Blasting Cannons // Spitfire Bastion",
                     "Deathgorge Scavenger",
                     "Deathgorge Scavenger"
@@ -1710,11 +1995,11 @@
                 },
                 {
                   "examples": [
-                    "Axis of Mortality",
-                    "Goring Ceratops",
-                    "Search for Azcanta // Azcanta, the Sunken Ruin"
+                    "Sunbird's Invocation",
+                    "Sunbird's Invocation",
+                    "Vance's Blasting Cannons // Spitfire Bastion"
                   ],
-                  "name": "Grant abilities",
+                  "name": "Cast or play",
                   "occurrences": 4
                 },
                 {
@@ -1870,6 +2155,15 @@
                 },
                 {
                   "examples": [
+                    "Axis of Mortality",
+                    "Goring Ceratops",
+                    "Search for Azcanta // Azcanta, the Sunken Ruin"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
                     "Dire Fleet Ravager",
                     "Revel in Riches",
                     "Revel in Riches"
@@ -1904,13 +2198,6 @@
                     "Wakening Sun's Avatar"
                   ],
                   "name": "Destroy",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Goring Ceratops"
-                  ],
-                  "name": "Double",
                   "occurrences": 1
                 },
                 {
@@ -2203,15 +2490,6 @@
                 },
                 {
                   "examples": [
-                    "Captivating Crew",
-                    "Captivating Crew",
-                    "Repeating Barrage"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
                     "Jace, Cunning Castaway",
                     "Waker of the Wilds",
                     "Vraska, Relic Seeker"
@@ -2305,14 +2583,6 @@
                   ],
                   "name": "Untap",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Primal Amulet // Primal Wellspring",
-                    "Unclaimed Territory"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2572,7 +2842,7 @@
                     "Tocatli Honor Guard"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 9
+                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -2755,7 +3025,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
+                "maximum_cardinality": 1,
                 "minimum_cardinality": 1
               },
               "total_observations": 21,
@@ -2811,13 +3081,6 @@
                     "Angrath's Marauders"
                   ],
                   "name": "Instead",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Angrath's Marauders"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2918,15 +3181,6 @@
                     "Star of Extinction"
                   ],
                   "name": "Destroy",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Sanguine Sacrament",
-                    "Entrancing Melody",
-                    "Entrancing Melody"
-                  ],
-                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -3041,6 +3295,13 @@
                   ],
                   "name": "Draw",
                   "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Sanguine Sacrament"
+                  ],
+                  "name": "Grant abilities",
+                  "occurrences": 1
                 }
               ]
             }
@@ -3058,6 +3319,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 6,
+        "maximum_patterns": 10
+      },
       "total_observations": 120
     },
     {

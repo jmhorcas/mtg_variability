@@ -152,6 +152,202 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1074,7 +1270,7 @@
       "child_points": [
         {
           "category": "functional",
-          "missing_observations": 51,
+          "missing_observations": 50,
           "name": "keyword_abilities",
           "source_attributes": [
             "text"
@@ -1160,14 +1356,6 @@
               "occurrences": 3
             },
             {
-              "examples": [
-                "Anax and Cymede",
-                "Blood Ogre"
-              ],
-              "name": "First Strike",
-              "occurrences": 2
-            },
-            {
               "child_points": [
                 {
                   "category": "functional",
@@ -1178,10 +1366,14 @@
                   ],
                   "statistics": {
                     "numeric_maximum": 3,
-                    "numeric_minimum": 3
+                    "numeric_minimum": 2
                   },
-                  "total_observations": 1,
+                  "total_observations": 2,
                   "variants": [
+                    {
+                      "name": "2",
+                      "occurrences": 1
+                    },
                     {
                       "name": "3",
                       "occurrences": 1
@@ -1190,10 +1382,19 @@
                 }
               ],
               "examples": [
+                "Valley Rannet",
                 "Krosan Tusker"
               ],
               "name": "Cycling",
-              "occurrences": 1
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Anax and Cymede",
+                "Blood Ogre"
+              ],
+              "name": "First Strike",
+              "occurrences": 2
             },
             {
               "examples": [
@@ -1319,6 +1520,48 @@
         },
         {
           "category": "functional",
+          "missing_observations": 65,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 81,
+          "variants": [
+            {
+              "examples": [
+                "Figure of Destiny",
+                "Truefire Paladin",
+                "Boros Guildgate"
+              ],
+              "name": "Red",
+              "occurrences": 9
+            },
+            {
+              "examples": [
+                "Polukranos, World Eater",
+                "Orcish Lumberjack",
+                "Zhur-Taa Druid"
+              ],
+              "name": "Green",
+              "occurrences": 8
+            },
+            {
+              "examples": [
+                "Figure of Destiny",
+                "Truefire Paladin",
+                "Daily Regimen"
+              ],
+              "name": "White",
+              "occurrences": 5
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1341,7 +1584,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 18,
@@ -1382,13 +1625,6 @@
                 },
                 {
                   "examples": [
-                    "Undying Rage"
-                  ],
-                  "name": "Cards change zone",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Anax and Cymede"
                   ],
                   "name": "Casts a spell",
@@ -1406,13 +1642,6 @@
                     "Kavu Predator"
                   ],
                   "name": "Gains or loses life",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Undying Rage"
-                  ],
-                  "name": "Is put into a graveyard",
                   "occurrences": 1
                 },
                 {
@@ -1762,7 +1991,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 20
+              "total_observations": 19
             },
             {
               "category": "functional",
@@ -1775,7 +2004,7 @@
                 "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 19,
               "variants": [
                 {
                   "child_points": [
@@ -1822,11 +2051,11 @@
                 {
                   "examples": [
                     "Stun Sniper",
-                    "Freewind Equenaut",
-                    "Kamahl, Pit Fighter"
+                    "Kamahl, Pit Fighter",
+                    "Boros Guildgate"
                   ],
                   "name": "Tap this permanent",
-                  "occurrences": 11
+                  "occurrences": 10
                 },
                 {
                   "examples": [
@@ -1836,13 +2065,6 @@
                   ],
                   "name": "Sacrifice as a cost",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Freewind Equenaut"
-                  ],
-                  "name": "Other cost",
-                  "occurrences": 1
                 }
               ]
             },
@@ -1857,7 +2079,7 @@
                 "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 20,
+              "total_observations": 19,
               "variants": [
                 {
                   "examples": [
@@ -1881,14 +2103,10 @@
                         "numeric_maximum": 3,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 3,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 1
-                        },
-                        {
-                          "name": "2",
                           "occurrences": 1
                         },
                         {
@@ -1900,11 +2118,11 @@
                   ],
                   "examples": [
                     "Stun Sniper",
-                    "Freewind Equenaut",
-                    "Kamahl, Pit Fighter"
+                    "Kamahl, Pit Fighter",
+                    "Skarrgan Skybreaker"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 4
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2006,13 +2224,6 @@
                 },
                 {
                   "examples": [
-                    "Skarrgan Firebird"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Figure of Destiny"
                   ],
                   "name": "Becomes or animates",
@@ -2056,7 +2267,7 @@
               ]
             }
           ],
-          "missing_observations": 61,
+          "missing_observations": 62,
           "name": "activated_abilities",
           "source_attributes": [
             "text"
@@ -2077,7 +2288,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 9
+              "total_observations": 10
             },
             {
               "category": "functional",
@@ -2087,20 +2298,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 9,
+              "total_observations": 10,
               "variants": [
-                {
-                  "examples": [
-                    "Armory Guard",
-                    "Nobilis of War",
-                    "Bonds of Faith"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 7
-                },
                 {
                   "examples": [
                     "Armory Guard",
@@ -2174,10 +2376,19 @@
                 },
                 {
                   "examples": [
+                    "Freewind Equenaut",
                     "Armory Guard",
                     "Bonds of Faith"
                   ],
                   "name": "Conditional",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Nobilis of War",
+                    "Fires of Yavimaya"
+                  ],
+                  "name": "Affects other permanents",
                   "occurrences": 2
                 },
                 {
@@ -2190,23 +2401,22 @@
                 },
                 {
                   "examples": [
-                    "Nobilis of War",
-                    "Fires of Yavimaya"
+                    "Pyrokinesis"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 2
+                  "name": "Alternative or additional cost",
+                  "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Valley Rannet"
+                    "Pyrokinesis"
                   ],
-                  "name": "Other static",
+                  "name": "Mana or lands",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 72,
+          "missing_observations": 71,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2272,7 +2482,7 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 2,
+                "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
               "total_observations": 18
@@ -2285,7 +2495,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 18,
@@ -2488,13 +2698,6 @@
                 },
                 {
                   "examples": [
-                    "Pyrokinesis"
-                  ],
-                  "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Prey Upon"
                   ],
                   "name": "Fight",
@@ -2505,6 +2708,13 @@
                     "Condemn"
                   ],
                   "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Moment of Heroism"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -2579,6 +2789,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 7
+      },
       "total_observations": 81
     },
     {

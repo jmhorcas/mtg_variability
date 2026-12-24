@@ -186,6 +186,170 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1138,6 +1302,56 @@
         },
         {
           "category": "functional",
+          "missing_observations": 25,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 30,
+          "variants": [
+            {
+              "examples": [
+                "Jet Collector"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Sapphire Collector"
+              ],
+              "name": "Blue",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Emerald Collector"
+              ],
+              "name": "Green",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Ruby Collector"
+              ],
+              "name": "Red",
+              "occurrences": 1
+            },
+            {
+              "examples": [
+                "Pearl Collector"
+              ],
+              "name": "White",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1227,13 +1441,6 @@
                 },
                 {
                   "examples": [
-                    "Prairie Survivalist"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Grenzo, Crooked Jailer"
                   ],
                   "name": "Beginning of upkeep",
@@ -1283,15 +1490,6 @@
                   ],
                   "name": "Other effect",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Saint Elenda",
-                    "Stalwart Realmwarden",
-                    "Wagon Wrecker"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 4
                 },
                 {
                   "child_points": [
@@ -1421,6 +1619,39 @@
                     "Nashi, Illusion Gadgeteer"
                   ],
                   "name": "Choose",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "mana_value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Stalwart Realmwarden",
+                    "Blooming Cactusfolk"
+                  ],
+                  "name": "Cost modification",
                   "occurrences": 2
                 },
                 {
@@ -1711,18 +1942,11 @@
                 {
                   "examples": [
                     "Emerald Collector",
+                    "Pearl Collector",
                     "Sapphire Collector"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Pearl Collector",
-                    "Runecarved Obelisk"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 2
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -1755,16 +1979,16 @@
                 },
                 {
                   "examples": [
-                    "Jet Collector"
+                    "Runecarved Obelisk"
                   ],
-                  "name": "Activate",
+                  "name": "Add mana",
                   "occurrences": 1
                 },
                 {
                   "examples": [
                     "Runecarved Obelisk"
                   ],
-                  "name": "Add mana",
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1845,7 +2069,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 5
+              "total_observations": 4
             },
             {
               "category": "functional",
@@ -1856,9 +2080,9 @@
               ],
               "statistics": {
                 "maximum_cardinality": 3,
-                "minimum_cardinality": 1
+                "minimum_cardinality": 2
               },
-              "total_observations": 5,
+              "total_observations": 4,
               "variants": [
                 {
                   "examples": [
@@ -1866,6 +2090,14 @@
                     "Rankle, Pitiless Trickster"
                   ],
                   "name": "Conditional",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Solitary Defiance",
+                    "Rankle, Pitiless Trickster"
+                  ],
+                  "name": "Grants abilities",
                   "occurrences": 2
                 },
                 {
@@ -1880,13 +2112,6 @@
                     "Grenzo, Crooked Jailer"
                   ],
                   "name": "Alternative or additional cost",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Solitary Defiance"
-                  ],
-                  "name": "Grants abilities",
                   "occurrences": 1
                 },
                 {
@@ -1926,13 +2151,6 @@
                 },
                 {
                   "examples": [
-                    "Albiorix, Goose Tyrant // Wild Goose Chase"
-                  ],
-                  "name": "Other static",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Teysa of the Ghost Council"
                   ],
                   "name": "Tribal lord",
@@ -1941,7 +2159,7 @@
               ]
             }
           ],
-          "missing_observations": 25,
+          "missing_observations": 26,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1962,7 +2180,7 @@
                 "numeric_maximum": 2,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 7
             },
             {
               "category": "functional",
@@ -1972,10 +2190,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 7,
               "variants": [
                 {
                   "examples": [
@@ -1985,6 +2203,23 @@
                   ],
                   "name": "Choose",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Grave Expectations",
+                    "Silent Extraction",
+                    "Weave the Nightmare"
+                  ],
+                  "name": "Other effect",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Silent Extraction",
+                    "Weave the Nightmare"
+                  ],
+                  "name": "Counter",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2016,18 +2251,37 @@
                   "occurrences": 2
                 },
                 {
-                  "examples": [
-                    "Weave the Nightmare"
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
-                    "Silent Extraction"
+                    "Albiorix, Goose Tyrant // Wild Goose Chase",
+                    "Intruder's Inquisition"
                   ],
-                  "name": "Counter",
-                  "occurrences": 1
+                  "name": "Discard",
+                  "occurrences": 2
                 },
                 {
                   "child_points": [
@@ -2052,16 +2306,119 @@
                     }
                   ],
                   "examples": [
-                    "Intruder's Inquisition"
+                    "Albiorix, Goose Tyrant // Wild Goose Chase"
                   ],
-                  "name": "Discard",
+                  "name": "Create",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 2
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Albiorix, Goose Tyrant // Wild Goose Chase"
+                  ],
+                  "name": "Draw",
                   "occurrences": 1
                 },
                 {
                   "examples": [
-                    "Silent Extraction"
+                    "Grave Expectations"
                   ],
-                  "name": "Other effect",
+                  "name": "Exile",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Grave Expectations"
+                  ],
+                  "name": "Gain life",
+                  "occurrences": 1
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": -5,
+                        "numeric_minimum": -5
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "-5",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": -5,
+                        "numeric_minimum": -5
+                      },
+                      "total_observations": 1,
+                      "variants": [
+                        {
+                          "name": "-5",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Weave the Nightmare"
+                  ],
+                  "name": "Pump",
                   "occurrences": 1
                 },
                 {
@@ -2081,7 +2438,7 @@
               ]
             }
           ],
-          "missing_observations": 24,
+          "missing_observations": 23,
           "name": "spell_abilities",
           "source_attributes": [
             "text"
@@ -2094,6 +2451,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 9
+      },
       "total_observations": 30
     },
     {

@@ -35,6 +35,99 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [],
+                [
+                  "Plane"
+                ]
+              ],
+              "activated_abilities": [
+                [],
+                [
+                  "Plane"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Plane"
+                ]
+              ],
+              "layout": [
+                [],
+                [
+                  "Kindred",
+                  "Plane"
+                ],
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Plane"
+                ]
+              ],
+              "mana_value": [
+                [],
+                [
+                  "Kindred",
+                  "Plane"
+                ],
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "replacement_effects": [
+                [],
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "static_abilities": [
+                [],
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ],
+              "triggered_abilities": [
+                [],
+                [
+                  "Kindred",
+                  "Plane"
+                ],
+                [
+                  "Phenomenon"
+                ],
+                [
+                  "Plane"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Kindred",
+                "Plane"
+              ],
+              [
+                "Phenomenon"
+              ],
+              [
+                "Plane"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 0
           },
@@ -427,6 +520,61 @@
         },
         {
           "category": "functional",
+          "missing_observations": 114,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 5,
+            "minimum_cardinality": 5
+          },
+          "total_observations": 116,
+          "variants": [
+            {
+              "examples": [
+                "The Food Court",
+                "Neon Graveyard"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "The Food Court",
+                "Neon Graveyard"
+              ],
+              "name": "Blue",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "The Food Court",
+                "Neon Graveyard"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "The Food Court",
+                "Neon Graveyard"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "The Food Court",
+                "Neon Graveyard"
+              ],
+              "name": "White",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -573,13 +721,6 @@
                 },
                 {
                   "examples": [
-                    "Chief Engineer (Rank)"
-                  ],
-                  "name": "Beginning of turn",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "No Way Out"
                   ],
                   "name": "Counters change",
@@ -641,11 +782,11 @@
                         "numeric_maximum": 10,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 46,
+                      "total_observations": 47,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 32
+                          "occurrences": 33
                         },
                         {
                           "name": "2",
@@ -668,7 +809,7 @@
                     "Pin Collector's Booth"
                   ],
                   "name": "Create",
-                  "occurrences": 46
+                  "occurrences": 47
                 },
                 {
                   "child_points": [
@@ -680,14 +821,14 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
+                        "numeric_maximum": 4,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 26,
+                      "total_observations": 28,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 18
+                          "occurrences": 19
                         },
                         {
                           "name": "2",
@@ -696,6 +837,10 @@
                         {
                           "name": "3",
                           "occurrences": 3
+                        },
+                        {
+                          "name": "4",
+                          "occurrences": 1
                         }
                       ]
                     }
@@ -706,7 +851,7 @@
                     "Black Lotus Lounge"
                   ],
                   "name": "Draw",
-                  "occurrences": 26
+                  "occurrences": 28
                 },
                 {
                   "child_points": [
@@ -753,15 +898,6 @@
                     "The Command Zone"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 17
-                },
-                {
-                  "examples": [
-                    "The Art of Magic",
-                    "The Windy City",
-                    "The Art of Magic"
-                  ],
-                  "name": "Cast",
                   "occurrences": 16
                 },
                 {
@@ -798,6 +934,15 @@
                     "Team-Up!"
                   ],
                   "name": "Other effect",
+                  "occurrences": 13
+                },
+                {
+                  "examples": [
+                    "The Art of Magic",
+                    "The Windy City",
+                    "The Art of Magic"
+                  ],
+                  "name": "Cast or play",
                   "occurrences": 12
                 },
                 {
@@ -808,15 +953,6 @@
                   ],
                   "name": "Exile",
                   "occurrences": 11
-                },
-                {
-                  "examples": [
-                    "The Art of Magic",
-                    "The Windy City",
-                    "The Art of Magic"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 9
                 },
                 {
                   "examples": [
@@ -838,30 +974,21 @@
                 },
                 {
                   "examples": [
+                    "Sky Deck",
+                    "Event Horizon",
+                    "Jalira's Show"
+                  ],
+                  "name": "Destroy",
+                  "occurrences": 8
+                },
+                {
+                  "examples": [
                     "City Hall",
                     "Shy Town",
                     "Shrinking Plane"
                   ],
                   "name": "Restrict",
                   "occurrences": 8
-                },
-                {
-                  "examples": [
-                    "Sky Deck",
-                    "Jalira's Show",
-                    "Crime Scene"
-                  ],
-                  "name": "Destroy",
-                  "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "The Art of Magic",
-                    "Unknown Event",
-                    "The Art of Magic"
-                  ],
-                  "name": "Play",
-                  "occurrences": 7
                 },
                 {
                   "examples": [
@@ -992,6 +1119,15 @@
                 },
                 {
                   "examples": [
+                    "Event Horizon",
+                    "Multiversal High Council",
+                    "Alesha's Arena"
+                  ],
+                  "name": "Return from graveyard",
+                  "occurrences": 5
+                },
+                {
+                  "examples": [
                     "Mojave Desert",
                     "New Player's Journey",
                     "Secret Lair"
@@ -1027,15 +1163,6 @@
                     "Asmoranomardicadaistinaculdacar's Kitchen"
                   ],
                   "name": "Lose life",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Multiversal High Council",
-                    "Alesha's Arena",
-                    "Flamekin Village Square"
-                  ],
-                  "name": "Return from graveyard",
                   "occurrences": 4
                 },
                 {
@@ -1238,13 +1365,6 @@
                   ],
                   "name": "Gain control",
                   "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Crime Scene"
-                  ],
-                  "name": "Vote",
-                  "occurrences": 1
                 }
               ]
             }
@@ -1344,32 +1464,23 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 8,
               "variants": [
                 {
                   "examples": [
-                    "The Food Court",
-                    "Captain (Rank)",
-                    "Chief Engineer (Rank)"
+                    "First Officer (Rank)"
                   ],
                   "name": "Activate",
-                  "occurrences": 7
+                  "occurrences": 1
                 },
                 {
                   "examples": [
                     "The Food Court"
                   ],
                   "name": "Add mana",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Chief Engineer (Rank)"
-                  ],
-                  "name": "Cast",
                   "occurrences": 1
                 },
                 {
@@ -1398,6 +1509,13 @@
                     "Captain (Rank)"
                   ],
                   "name": "Grant abilities",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Head of Security (Rank)"
+                  ],
+                  "name": "Other effect",
                   "occurrences": 1
                 },
                 {
@@ -1480,7 +1598,7 @@
                 "numeric_maximum": 3,
                 "numeric_minimum": 1
               },
-              "total_observations": 45
+              "total_observations": 44
             },
             {
               "category": "functional",
@@ -1493,7 +1611,7 @@
                 "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
-              "total_observations": 45,
+              "total_observations": 44,
               "variants": [
                 {
                   "examples": [
@@ -1502,7 +1620,7 @@
                     "Stroopwafel Cafe"
                   ],
                   "name": "Other static",
-                  "occurrences": 19
+                  "occurrences": 17
                 },
                 {
                   "examples": [
@@ -1511,7 +1629,7 @@
                     "Stroopwafel Cafe"
                   ],
                   "name": "Grants abilities",
-                  "occurrences": 14
+                  "occurrences": 15
                 },
                 {
                   "examples": [
@@ -1521,24 +1639,6 @@
                   ],
                   "name": "Affects other permanents",
                   "occurrences": 7
-                },
-                {
-                  "examples": [
-                    "Bicycle Rack",
-                    "Game Knights Live",
-                    "Sorin's Remastered Manor"
-                  ],
-                  "name": "Tribal lord",
-                  "occurrences": 6
-                },
-                {
-                  "examples": [
-                    "The Pro Tour",
-                    "You Encounter a Beholder!",
-                    "Terminus, End of the Line"
-                  ],
-                  "name": "Mana or lands",
-                  "occurrences": 5
                 },
                 {
                   "child_points": [
@@ -1568,6 +1668,15 @@
                     "Georgia Technical Institute"
                   ],
                   "name": "Cost modification",
+                  "occurrences": 4
+                },
+                {
+                  "examples": [
+                    "The Pro Tour",
+                    "Terminus, End of the Line",
+                    "Flamekin Village Square"
+                  ],
+                  "name": "Mana or lands",
                   "occurrences": 4
                 },
                 {
@@ -1634,21 +1743,29 @@
                 },
                 {
                   "examples": [
-                    "Stroopwafel Cafe",
-                    "The Pro Tour",
-                    "You Encounter a Beholder!"
-                  ],
-                  "name": "Permission",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
                     "The Big Aquarium",
                     "Jace's Bloomburrow",
                     "Jace's Thuuuuunder Junction"
                   ],
                   "name": "Restriction",
                   "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Game Knights Live",
+                    "Sorin's Remastered Manor",
+                    "Game Knights Live"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Stroopwafel Cafe",
+                    "The Pro Tour"
+                  ],
+                  "name": "Permission",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -1668,7 +1785,7 @@
               ]
             }
           ],
-          "missing_observations": 71,
+          "missing_observations": 72,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -1699,7 +1816,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 3,
+                "maximum_cardinality": 2,
                 "minimum_cardinality": 1
               },
               "total_observations": 5,
@@ -1741,15 +1858,6 @@
                 {
                   "examples": [
                     "No Way Out",
-                    "Navigator (Rank)",
-                    "Neon Graveyard"
-                  ],
-                  "name": "Would event",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "No Way Out",
                     "Neon Graveyard"
                   ],
                   "name": "Instead",
@@ -1785,6 +1893,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 4,
+        "maximum_patterns": 10
+      },
       "total_observations": 116
     },
     {

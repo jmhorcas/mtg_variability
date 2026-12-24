@@ -170,6 +170,239 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1384,6 +1617,55 @@
         },
         {
           "category": "functional",
+          "missing_observations": 65,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 75,
+          "variants": [
+            {
+              "examples": [
+                "Beastbreaker of Bala Ged",
+                "Frontier Guide",
+                "Graypelt Refuge"
+              ],
+              "name": "Green",
+              "occurrences": 5
+            },
+            {
+              "examples": [
+                "Kabira Vindicator",
+                "Sheer Drop",
+                "Graypelt Refuge"
+              ],
+              "name": "White",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Heartstabber Mosquito",
+                "Akoum Refuge"
+              ],
+              "name": "Black",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Torch Slinger",
+                "Akoum Refuge"
+              ],
+              "name": "Red",
+              "occurrences": 2
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1486,11 +1768,11 @@
                         "numeric_maximum": 4,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         },
                         {
                           "name": "4",
@@ -1505,6 +1787,40 @@
                     "Khalni Heart Expedition"
                   ],
                   "name": "Put counters",
+                  "occurrences": 5
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 4,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 2
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 2
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Grazing Gladehart",
+                    "Retreat to Kazandu",
+                    "Graypelt Refuge"
+                  ],
+                  "name": "Gain life",
                   "occurrences": 4
                 },
                 {
@@ -1548,40 +1864,6 @@
                     "Emrakul's Hatcher"
                   ],
                   "name": "Create",
-                  "occurrences": 3
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 3,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 2
-                        },
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Grazing Gladehart",
-                    "Graypelt Refuge",
-                    "Akoum Refuge"
-                  ],
-                  "name": "Gain life",
                   "occurrences": 3
                 },
                 {
@@ -2083,13 +2365,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Eldrazi Temple"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2222,10 +2497,10 @@
                 "text"
               ],
               "statistics": {
-                "numeric_maximum": 6,
+                "numeric_maximum": 4,
                 "numeric_minimum": 1
               },
-              "total_observations": 6
+              "total_observations": 8
             },
             {
               "category": "functional",
@@ -2235,10 +2510,10 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 6,
+              "total_observations": 8,
               "variants": [
                 {
                   "examples": [
@@ -2251,11 +2526,18 @@
                 },
                 {
                   "examples": [
-                    "Kabira Vindicator",
-                    "Ulamog's Crusher"
+                    "Harrow",
+                    "Induce Despair"
+                  ],
+                  "name": "Alternative or additional cost",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Kabira Vindicator"
                   ],
                   "name": "Affects other permanents",
-                  "occurrences": 2
+                  "occurrences": 1
                 },
                 {
                   "examples": [
@@ -2320,15 +2602,15 @@
                 },
                 {
                   "examples": [
-                    "Kabira Vindicator"
+                    "Induce Despair"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Reveal or information",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 69,
+          "missing_observations": 67,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2407,7 +2689,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 6,
                 "minimum_cardinality": 1
               },
               "total_observations": 14,
@@ -2480,20 +2762,12 @@
                 },
                 {
                   "examples": [
+                    "Oust",
                     "Harrow",
-                    "Corpsehatch",
-                    "Hellion Eruption"
+                    "Primal Command"
                   ],
-                  "name": "Sacrifice",
+                  "name": "Put onto battlefield or library",
                   "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Harrow",
-                    "Induce Despair"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2566,11 +2840,36 @@
                   "occurrences": 2
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 7,
+                        "numeric_minimum": 3
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "7",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
                   "examples": [
                     "Oust",
-                    "Harrow"
+                    "Primal Command"
                   ],
-                  "name": "Put onto battlefield or library",
+                  "name": "Gain life",
                   "occurrences": 2
                 },
                 {
@@ -2579,6 +2878,30 @@
                     "Smother"
                   ],
                   "name": "Restrict",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Corpsehatch",
+                    "Hellion Eruption"
+                  ],
+                  "name": "Sacrifice",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Harrow",
+                    "Primal Command"
+                  ],
+                  "name": "Search",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Harrow",
+                    "Primal Command"
+                  ],
+                  "name": "Shuffle",
                   "occurrences": 2
                 },
                 {
@@ -2626,34 +2949,6 @@
                         "text"
                       ],
                       "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Oust"
-                  ],
-                  "name": "Gain life",
-                  "occurrences": 1
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
                         "numeric_maximum": 2,
                         "numeric_minimum": 2
                       },
@@ -2674,7 +2969,7 @@
                 },
                 {
                   "examples": [
-                    "Induce Despair"
+                    "Primal Command"
                   ],
                   "name": "Reveal",
                   "occurrences": 1
@@ -2709,20 +3004,6 @@
                 },
                 {
                   "examples": [
-                    "Harrow"
-                  ],
-                  "name": "Search",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Harrow"
-                  ],
-                  "name": "Shuffle",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Repel the Darkness"
                   ],
                   "name": "Tap",
@@ -2744,6 +3025,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 75
     },
     {

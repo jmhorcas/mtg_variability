@@ -126,8 +126,11 @@ configurar: el límite es de Scryfall, no una preferencia.
 
 Scryfall las modela como un objeto con `card_faces` (coste, texto y F/R por cara). Se conserva
 **una fila por carta**: `type`, `mana_cost`, F/R, lealtad, defensa y colores son los de la carta
-o, si faltan, los de la **cara frontal**; el texto Oracle une todas las caras y `type_line_full`
-conserva la línea completa. Limitación: el tipo de la cara trasera no se modela como tipo de
+o, si faltan, los de la **cara frontal**; el texto Oracle reúne todas las caras, separadas por una línea `//`, y
+`type_line_full` conserva la línea completa. El separador es necesario porque el texto de una cara
+instantáneo o conjuro se lee de otra forma (CR 113.3a): sin él, «Draw two cards» en la segunda cara de
+un artefacto pasaba por habilidad estática. En las reversibles, que son la misma carta por los dos
+lados, el texto se escribe una vez. Limitación: el tipo de la cara trasera no se modela como tipo de
 la carta. Alternativa descartada: una fila por cara; rompería los recuentos por carta y la
 noción de configuración de «una carta».
 
@@ -191,8 +194,8 @@ lealtad), **estáticas, de reemplazo y de hechizo**. Para cada una se extraen va
   (todas las caras, **primero el nombre más largo**: reemplazar «Karrthus» antes que
   «Karrthus, Tyrant of Jund» dejaba la coma y rompía el análisis; además dependía del orden de un
   `set`, es decir de la semilla de hash).
-* Un patrón no reconocido cae en `Other …` (el 8,0 % de las líneas de habilidad en el conjunto de los 746
-  sets; entre el 3,6 % y el 10,9 % según el año): preferible a descartar la línea, y es medible (auditoría, §4.4).
+* Un patrón no reconocido cae en `Other …` (el 6,5 % de las líneas de habilidad en el conjunto de los 746
+  sets; ningún año pasa del 11 %): preferible a descartar la línea, y es medible (auditoría, §4.4).
 * Cada categoría es opcional si alguna carta no la tiene y lleva un **contador** y grupos
   multivalor de patrones. Una habilidad puede coincidir con varios patrones (multietiqueta),
   por eso **no** se acota el número de patrones por el de habilidades (dejaría fuera cartas reales).
@@ -213,6 +216,19 @@ lealtad), **estáticas, de reemplazo y de hechizo**. Para cada una se extraen va
   * De los costes se guarda el **valor de maná**, no el desglose por colores: serían hasta una
     decena de Integer por cada palabra clave con coste.
   * El maná que se *produce* («Add {G}») no se cuantifica.
+* **Un hecho del texto es una variante.** La multietiqueta es para facetas distintas («enchanted creature
+  gets +2/+2» dice a *quién* afecta y *qué* hace), no para dos nombres de lo mismo, que inflan las
+  cardinalidades. Así, `Cast or play` cubre las acciones «Cast» y «Play»; `Dies` cubre «is put into a graveyard
+  from the battlefield» (CR 700.4); y «at the beginning of combat on your turn» es un solo disparador.
+* **Lo que no es efecto no cuenta como efecto**: las instrucciones de activación («Activate only as a
+  sorcery», CR 602.1b) se quitan, y cómo se lanza un hechizo («As an additional cost…», «This spell costs
+  {1} less…») es una habilidad estática suya (CR 113.3a), no algo que haga al resolverse.
+* **Una habilidad puede ocupar varias líneas.** Los modos («• …», `{P} — …`, `+ {2} — …`; CR 700.2) y las
+  filas de una tabla de dados («10—19 | …»; CR 706.3) añaden sus efectos a la habilidad que los
+  introduce y no suman en el contador. Tras «As ~ enters, choose Khans or Dragons», en cambio, cada
+  opción es una habilidad propia (CR 614.12c). La fuerza y resistencia de un símbolo de nivel es parte de él (711.2).
+* **Palabras clave con guion**: en «Escape—{2}{U}, Exile five other cards» todo lo que sigue es el coste. En
+  «Boast — {1}: Draw a card» se cuentan la palabra clave y la habilidad activada que introduce.
 * **Redacción actual de «enters»**: las reglas ya no dicen «enters the battlefield tapped/with…»
   sino «enters tapped/with…». Los patrones aceptan ambas; antes unas 850 cartas que entran giradas y
   600 que entran con contadores no se reconocían como efectos de reemplazo.
@@ -297,7 +313,9 @@ El builder valida unicidad.
   Integer. Los outliers se separan con otro criterio, `GapOutlierPolicy`: son extremos los valores
   situados tras el primer salto grande (más del doble del anterior y a 10 o más de distancia),
   mirando positivos y negativos por separado. Tukey no sirve aquí porque casi todo vale 1 o 2
-  (IQR = 0): dejaría «create 200 tokens» en un rango `1..200`. La habilidad sigue siendo concreta y
+  (IQR = 0): dejaría «create 200 tokens» en un rango `1..200`. El mismo criterio se aplica a las demás
+  características cuando Tukey no separa nada: UNH tiene dos cartas de coste 1 000 000 entre 168, más del
+  1 % admitido, y quedaba el rango `0..1000000`. Entre los 144 sets principales solo cambia ZNR. La habilidad sigue siendo concreta y
   no cuenta como punto de variación en la Fase 4.
 
 ### 5.6 Cardinalidades exactas
@@ -306,12 +324,20 @@ Los grupos multivalor usan la cardinalidad **observada** `[a..b]` (mínimo y má
 una misma carta), sea cual sea su tamaño. Un grupo `or` admitiría cartas con todos los subtipos o
 todas las palabras clave a la vez.
 
-Las versiones antiguas de flamapy-z3 traducían `[a..b]` en tiempo **exponencial** (12 hijos ≈ 30 s,
-24 no terminaba) y obligaban a relajar a `or` los grupos de más de 6 hijos, lo que inflaba el
-espacio en cientos de órdenes de magnitud. La versión instalada lo hace en ~0,01 s con 64 hijos
-(`scripts/benchmark_cardinality_groups.py`), así que la relajación está **desactivada**
-(`RELAX_LARGE_GROUPS = False` en `variation_points/cardinality.py`). El interruptor se conserva para
-quien use una versión antigua; en ese caso la cota original queda en `observed_cardinality`.
+El plugin flamapy-z3 (hasta 3.0.0.dev0) escribe una cláusula por cada combinación **prohibida** de
+hijos: 14 hijos ≈ 5 s, y el grupo `[0..6]` de 314 hijos del modelo global necesitaría ~10^94.
+`feature_model/z3_translation.py` sustituye solo esa parte por `AtLeast`/`AtMost`, las restricciones
+nativas de Z3, con tamaño lineal (300 hijos en 0,04 s; `scripts/benchmark_cardinality_groups.py`).
+Una suma de `If(hijo, 1, 0)` es equivalente, pero las features núcleo y muertas de LEA tardan unas 4
+veces más. Un test comprueba que el significado es el del plugin. La antigua relajación a `or`
+(`RELAX_LARGE_GROUPS`) sigue **desactivada**: inflaba el espacio cientos de órdenes de magnitud.
+
+La cardinalidad cuenta **variantes distintas de una carta**, sumando todas sus habilidades: no es
+el número de habilidades, que tiene su propio contador. `analysis/maxima.py` busca qué cartas alcanzan cada
+máximo contando las features que selecciona cada carta, un camino independiente del de la Fase 2. Sirve
+de comprobación (la Fase 4 avisa si no coinciden) y para leer los extremos: mirar esas cartas fue lo
+que destapó los errores de clasificación de §9. Lo muestran `scripts/cards_at_maximum.py`,
+`cardinality_maxima.csv` y la web. No va en el README ni como atributo del UVL porque cambia con los datos.
 
 ### 5.7 Subtipos compartidos
 
@@ -331,11 +357,85 @@ configuradas no dejan restricciones huérfanas):
 | Creature ⇒ PowerToughness y PowerToughness ⇒ Creature/Vehicle/Spacecraft | 208 | |
 | Land ⇒ no `Mana Cost` | 202.1b | |
 | Basic ⇒ Land | 205.4 | |
-| color / indicador / símbolo coloreado ⇒ identidad de color | 903.4, 204 | no a la inversa (la identidad depende del texto) |
+| color / indicador / símbolo de maná del coste o del texto / tipo de tierra básica ⇒ identidad de color | 903.4, 204, 305.6 | los símbolos del texto, salvo en `Vanguard` (sus cartas no tienen identidad) |
+| identidad de color ⇒ alguna de esas causas | 903.4 | o un layout con otra cara o parte (`transform`, `modal_dfc`, `meld`, `adventure`, `prepare`), cuyos datos no están en el modelo (903.4d-e); o un símbolo híbrido o pirexiano en una carta cuyo color define una habilidad |
+| símbolo coloreado en el coste ⇒ color de la carta | 202.2 | salvo Devoid (702.114) o una habilidad que define el color (604.3) |
 | Loyalty ⇔ Planeswalker | 209.1, 306.5 | «solo los planeswalkers tienen lealtad» |
 | Battle ⇔ Defense | 210.1, 310.4 | |
 | Vanguard ⇒ Hand/Life Modifier y viceversa | 211.1, 212.1 | |
 | `Spell subtypes` ⇒ Instant ∨ Sorcery; `Creature subtypes` ⇒ Creature ∨ Kindred | 205.3k/m | |
+
+**Color e identidad.** Antes solo se exigía «color ⇒ identidad»: una carta incolora y sin símbolos podía
+tener identidad de cinco colores, y una de coste `{G}` ser incolora. Para exigir una causa hacía falta un
+dato que el modelo no tenía: los colores de los **símbolos de maná del texto**. La Fase 2 los anota en
+`text_rules` (`mana_symbols`), sin el texto recordatorio (903.4c) y contando los dos colores de un híbrido,
+y la Fase 3 crea el grupo `Mana Symbols` (`Text Symbol White`...). La causa solo se exige si el modelo tiene
+layout, texto, colores y coste. No se exige que cada color de la carta venga de su coste: lo incumplen
+cartas como *Transguild Courier*.
+
+El espacio normalmente **sube**: el global, de 1,84 × 10^66 a 5,35 × 10^66, y el de un set, 1,4 veces (mediana; en
+105 de los 144 sube y en el resto baja, hasta 8 veces). No es que admita más cartas imposibles: distingue
+configuraciones que antes eran una (la misma carta con distintos símbolos en el texto). En el catálogo completo, las reglas nuevas rechazan 10 cartas, todas de
+sets humorísticos (`UNF`, `UNK`, `OUNK`): *Nearby Planet*, *The Waffle Restaurant* y ocho cuya identidad en Scryfall no
+incluye los símbolos de su texto. No se debilitan las reglas por ellas. Sí por *Ulalek, Fused Atrocity*, que
+cuesta `{C/W}{C/U}...` y tiene devoid: su identidad viene de símbolos híbridos cuyos colores no guarda el modelo.
+
+**Límite de habilidades por carta.** La cardinalidad `[a..b]` limita cada grupo por separado: una
+configuración podía tener a la vez el máximo de keywords, de disparadas, de activadas y de estáticas.
+La Fase 2 anota en `text_rules` dos máximos **de una sola carta**, y la Fase 3 los convierte en
+restricciones:
+
+| Restricción | Qué cuenta | Máximo global |
+|---|---|---|
+| `Σ contadores + sum(pattern, "Keyword Abilities") <= maximum_abilities` | keywords + habilidades | 9 |
+| `sum(pattern, "Text Rules") <= maximum_patterns` | keywords + condiciones, costes y efectos | 14 |
+
+No salen de las CR (que no ponen límite), sino de los datos, igual que los rangos y las
+cardinalidades: es la misma generalización, acotada por lo observado. Hacen falta las dos porque
+los patrones no se deducen del número de habilidades (una sola puede tener varios efectos). La segunda
+es la que más reduce. UVL no permite usar una feature booleana en una suma, de ahí el atributo
+`pattern 1`. Al fusionar se toma el máximo. Las palabras de habilidad no cuentan (§5.9).
+
+**Combinaciones de tipos de carta.** La cardinalidad del grupo dice cuántos tipos tiene una carta, no
+cuáles: admitía `Creature` y `Planeswalker` a la vez, que ninguna carta tiene y que estaba en el 98,5 %
+de las configuraciones globales, porque combina los valores de fuerza, resistencia y lealtad. La Fase 2
+anota en `card_types` las combinaciones observadas (`combinations`) y la Fase 3 admite **exactamente**
+esas, con tres clases de restricción:
+
+| Restricción | Qué excluye |
+|---|---|
+| `A => !(B \| C ...)` | pares que nunca aparecen juntos |
+| `!(A & B & C)` | tres o más tipos que aparecen por pares, pero nunca todos juntos |
+| `A => (B \| C ...)` | tipos que nunca aparecen solos (`Kindred`, CR 308.1) |
+
+Tampoco salen de las CR, sino de los datos. Es la restricción que más sigue a las cartas publicadas:
+una combinación nueva no cabe en los modelos anteriores a ella. Se acepta porque los tipos son pocos y
+sus combinaciones, estables: 19 en los 144 sets del estudio y 29 en el catálogo completo. Cada modelo
+usa las de su set, como con los rangos, y al fusionar se unen. El espacio global baja de 1,71 × 10^68 a
+2,12 × 10^66; el de un set, normalmente menos de 10 veces (`WAR`, con muchos planeswalkers, 50).
+
+**Qué tipos de carta tienen cada característica.** Con lo anterior, un modelo aún admitía una criatura con
+habilidades de hechizo, aunque en ese set solo las tuvieran instantáneos y conjuros. La Fase 2 agrupa las
+cartas por combinación de tipos, pasa los mismos extractores a cada grupo y anota en `card_types` qué
+combinaciones tienen cada característica (`characteristics`). La Fase 3 añade `Característica => (A \| B ...)`
+con los tipos que la tienen, salvo si todas las combinaciones la admiten o si ya lo dice una regla de las CR
+(fuerza y resistencia, lealtad, defensa). Si también la tiene alguna carta sin tipo reconocido, se añade
+`\| !(los demás tipos)`. Al fusionar se unen las combinaciones; si falta el dato de un set, no se restringe.
+
+Se midió hasta qué nivel llegar, minando con los sets 1..k y probando con las cartas nuevas del k+1 que
+solo usan características ya vistas (niveles acumulativos; la fuerza y resistencia cuenta como una más):
+
+| Nivel | Restricciones en LEA | Con < 5 cartas de apoyo | Reducción LEA / global | Cartas futuras rechazadas |
+|---|---|---|---|---|
+| **1. Características generales** | 9 | 0 | 23 / 1,2 | 0,2 % |
+| 2. + supertipos y layouts | 10 | 0 | 23 / 1,8 | 0,5 % |
+| 3. + cada keyword | 21 | 8 | 24 / 3 | 0,9 % |
+| 4. + cada condición, coste y efecto | 132 | 83 | 104 / 5,7 | 2,4 % |
+
+Se aplica solo el **nivel 1**: consigue casi toda la reducción de los niveles 1 a 3 en los sets, con unas 8
+restricciones cada uno. El nivel 4 reduce más, pero la mayoría de sus restricciones describen una o dos
+cartas (§1.1). El espacio de un set baja unas 10 veces (mediana) y el global, a 1,84 × 10^66 (antes de
+añadir los símbolos del texto).
 
 ### 5.9 Las palabras de habilidad no son funcionales
 
@@ -383,7 +483,8 @@ cuesta 10-40 ms por carta; los resultados se guardan en `reports/phase3_validati
 las 36 de los dos sets aún no publicados, que después se excluyeron, §1.4) son aceptadas por el
 modelo de su set. En el modelo global de esos sets se comprobó una muestra de 584 cartas, todas
 aceptadas. Ambas comprobaciones se repitieron tras añadir los números de las habilidades (§5.5), con una
-muestra global de 438 cartas y el mismo resultado. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
+muestra global de 438 cartas y el mismo resultado, y tras los límites de habilidades por carta (§5.8):
+42 291 de 42 291 en el modelo de su set y 635 de 635 en el global. En los otros 600 sets se comprobaron 2 121 (hasta 4 por set) y se rechazaron 3, de sets
 humorísticos o promocionales con líneas de tipo no estándar (*Atinlay Igpay*, *Byode, Inverse Sun*,
 *capital offense*). En ese conjunto hay 63 impresiones sin tipo de carta reconocible (sobre todo
 Stickers).
@@ -394,11 +495,10 @@ Stickers).
 
 ### 7.1 Qué se mide
 
-1. **Espacio del modelo**: número exacto de configuraciones permitidas por la estructura en
-   árbol y los dominios numéricos. Programación dinámica sobre el árbol con enteros grandes: el
-   número de formas de elegir k hijos es un polinomio simétrico elemental ponderado por el
-   tamaño de cada subárbol. Es una **cota superior**: contar con las restricciones transversales
-   es #SAT sobre enteros, intratable aquí.
+1. **Espacio del modelo**: número **exacto** de configuraciones con todas las restricciones,
+   booleanas y aritméticas (§7.3). Como dato secundario, la **cota superior** que da solo la
+   estructura en árbol y los dominios numéricos (`model_space_upper_bound`): la diferencia es lo
+   que eliminan las restricciones.
 2. **Espacio observado**: cada carta se codifica en el modelo **global** (mismo vocabulario en
    todas las expansiones) y se cuentan las configuraciones **distintas**: las cartas que el modelo
    no distingue (todas las Plains) cuentan una vez.
@@ -419,12 +519,49 @@ con estos tamaños solo se vería el valor mayor. El eje X de la evolución es l
 `dictionary.py`, usada por las figuras y por la web). Colores distinguibles con daltonismo y en
 orden fijo, los mismos en figuras y web; nunca dos ejes Y en una gráfica.
 
-### 7.3 Papel del plugin Z3 en el recuento
+### 7.3 Recuento exacto
 
-`Z3ConfigurationsNumber` *enumera* soluciones (~200/s): solo cuenta espacios pequeños. Se usa
-(a) para contar cada punto pequeño **con** sus restricciones internas, (b) para verificar el
-contador estructural (coincide exactamente en todos los casos medidos) y (c) para toda la validez
-(§6). El espacio completo (~10^126 en `core` + `expansion`, ~10^142 con el catálogo completo) solo admite el contador estructural.
+`analysis/exact_counting.py`. Programación dinámica sobre el árbol: las configuraciones de cada parte
+se agrupan por lo que las restricciones pendientes aún necesitan saber, y solo se guarda el tamaño de cada
+grupo. Las restricciones se escriben como cláusulas, y de cada grupo se guarda qué cláusulas pendientes
+cumple ya y el valor parcial de cada suma. Unir dos partes es combinar sus grupos; cuando una parte cubre
+todo lo que menciona una cláusula, se descartan los grupos que no la cumplen y la cláusula se olvida. El README lo explica paso a paso con un
+ejemplo y el artículo (§4, Phase 4) lo formaliza.
+
+| Alternativa | Por qué no basta |
+|---|---|
+| Solo estructura | Cota superior: 10^126 frente a 10^66 reales en el modelo global |
+| Enumerar con Z3 | ~200 configuraciones/s; el set más pequeño tiene 10^17 |
+| BDD (`BDDConfigurationsNumber`) | Solo cuenta la parte booleana: daría 10^85 en el global. Además, el plugin escribe una cláusula por combinación prohibida de cada grupo y no termina ni con LEA |
+
+El contador es genérico (no conoce nombres de features) y falla con una restricción que no sabe tratar,
+en vez de ignorarla. Decisiones que lo hacen rápido (2,4 s en el modelo global, incluida la elección del
+orden, y como mucho ~3 000 grupos en cualquier parte):
+
+* **Cláusulas cumplidas en vez de features seleccionadas.** Con las causas de la identidad, unas 40 features
+  quedaban pendientes hasta el final. Da igual cuál de ellas cumple la cláusula; solo importa si está cumplida.
+* **Orden de unión.** No cambia el resultado, pero sí el trabajo, más de 10 veces en la raíz. Ningún
+  criterio local acierta siempre, así que se prueba un orden por cada parte inicial, se corta en cuanto supera al
+  mejor y el elegido se reutiliza para todas las variantes.
+* **En la raíz, las cláusulas a las que les falta lo mismo son una.** Solo es correcto en una de las dos
+  tablas que se unen: aplicado a ambas, daba totales que dependían del orden. Lo vigila un test con modelos
+  aleatorios contra la enumeración completa.
+* Descartar las sumas que ya superan su límite y guardar cada grupo en un solo entero.
+
+El coste crece con el ancho de los rangos que participan en
+sumas, otra razón para separar los outliers (§5.5).
+
+**Verificación.** (a) Contra la enumeración de Z3: los puntos de variación con hasta 2 000
+configuraciones y 545 modelos aleatorios (40 en la suite). (b) Contra un BDD con una codificación propia de los
+grupos, por contador de hijos (`scripts/check_count_with_bdd.py`): los 145 modelos coinciden en la parte
+booleana. El BDD del global tiene ~51 000 nodos y tarda unos 2 s: con esa codificación, el plugin de
+flamapy podría contar la parte booleana de estos modelos.
+
+**Configuraciones con cada variante** (`ExactCounter.counts_with`). Son las del modelo menos las que
+quedan al prohibir la variante. Las uniones de la raíz se recorren una vez hacia atrás para saber de cuántas
+formas se completa cada grupo de cada parte; después solo se recalculan los antecesores de la variante, y las
+hermanas con la misma tabla comparten el resultado: unos 2 s para el modelo global y 1 s por set. Comprobado con Z3 forzando
+cada feature (modelos pequeños de la suite) y con el BDD forzando 1 650 variantes de 11 modelos completos.
 
 ### 7.4 Preguntas de investigación
 
@@ -434,14 +571,25 @@ datos (al regenerar no quedan cifras antiguas en el texto).
 
 | Pregunta | Qué se representa | Por qué |
 |----------|-------------------|---------|
-| RQ1 Complejidad | Espacio por característica y un nivel por debajo, features por característica, tamaño frente a espacio | Separa *muchas features* de *muchas configuraciones*: los subtipos son numerosos, pero el espacio lo domina el texto de reglas |
-| RQ2 Realización | Modelado frente a realizado por punto, cartas por configuración, tamaño de las configuraciones, uso de cada feature, repeticiones | El porcentaje global es casi cero y no dice nada por sí solo; lo informativo es cómo se reparten las cartas |
+| RQ1 Complejidad | Espacio por característica y un nivel por debajo, features por característica, tamaño frente a espacio. Encabeza una tabla con las cartas (publicadas y diferentes) y los modelos de los dos estudios | Separa *muchas features* de *muchas configuraciones*: los subtipos son numerosos, pero el espacio lo domina el texto de reglas |
+| RQ2 Realización | Modelado frente a realizado por punto, cartas por configuración, tamaño de las configuraciones, uso de cada feature, variantes de cada punto (cartas frente a modelos), repeticiones | El porcentaje global es casi cero y no dice nada por sí solo; lo informativo es cómo se reparten las cartas |
 | RQ3 Evolución | Espacio acumulado y realizado, proporción, tamaño del modelo acumulado, novedad y complejidad por carta | Lo acumulado no depende del tamaño de cada expansión (§7.1) |
-| RQ4 Analizabilidad | Tiempo de cada análisis, escalado con el tamaño del modelo y con la enumeración | Distingue lo que Z3 resuelve de lo que solo admite el recuento estructural |
+| RQ4 Analizabilidad | Tiempo de cada análisis, escalado con el tamaño del modelo y con la enumeración | Distingue lo que Z3 resuelve de lo que exige un algoritmo de recuento propio |
 | RQ5 Generalidad | Los dos estudios frente a frente, y complejidad por tipo de set | Mismas medidas y mismo código, solo cambia el alcance |
 
-**Reparto del espacio.** Como el espacio es un producto de los puntos de variación, su exponente
-es la suma de los exponentes: el "70 % del exponente" de un punto es su parte en esa suma.
+**Reparto del espacio.** Cada punto se cuenta por separado, con sus restricciones internas. El
+espacio total es aproximadamente el producto (algo menor, por las restricciones entre puntos), así que el
+porcentaje de un punto es su parte en la suma de los exponentes.
+
+**Variantes: cartas frente a modelos (RQ2).** `analysis/variants.py`. Cada variante se compara con
+dos porcentajes de la misma forma: cartas que la tienen entre las que usan el punto, y configuraciones
+que la tienen entre las que usan el punto. Se usan las cartas por nombre, para que las reimpresiones no
+pesen. El porcentaje del modelo equivale a dar la misma probabilidad a todas las configuraciones, no es
+una predicción: una variante con números pesa más porque cada valor es otra configuración
+(`Triggered Pump`: 85 % del modelo, 8 % de las cartas). El caso extremo es `Creature` en LEA: 32 % de las cartas y
+99,99996 % de las configuraciones, porque solo una criatura elige subtipos (47 971 formas) y fuerza y
+resistencia (100). Por eso los porcentajes cercanos a 100 no se redondean a 100. Las variantes sin números ni restricciones
+propias salen iguales entre sí (`Flying` y `Trample`): el modelo no contiene ninguna preferencia.
 
 **Tamaño del modelo acumulado.** Son las features del modelo construido con la unión de las
 expansiones 1..k, no la unión de las features de sus modelos: esta incluía los grupos
@@ -503,7 +651,7 @@ Línea de comandos > `config.toml` > valores por defecto; Fase 4 hereda el alcan
 
 ### 8.6 Pruebas
 
-Más de 350 pruebas unitarias y de integración. La Fase 1 se prueba con respuestas simuladas
+Más de 540 pruebas unitarias y de integración. La Fase 1 se prueba con respuestas simuladas
 (formas documentadas de la API); el pipeline completo se probó de extremo a extremo con datos
 sintéticos de Scryfall, lo que destapó errores reales (§9).
 
@@ -513,7 +661,16 @@ sintéticos de Scryfall, lo que destapó errores reales (§9).
 
 | Síntoma | Causa | Corrección |
 |---------|-------|------------|
-| Z3 no terminaba con el tipo de carta | `[a..b]` exponencial en versiones antiguas de flamapy-z3 | Relajación a `or`, ya desactivada con la versión actual (§5.6) |
+| `Activated Effect [1..10]` por una carta con 9 | «Cast or play», «Cast» y «Play» eran tres variantes | Un hecho, una variante (§4.3) |
+| «Activate» era un efecto frecuente | «Activate only as a sorcery» se leía como efecto | Se quitan las instrucciones de activación (§4.3) |
+| Las cartas modales solo tenían el efecto «Choose» | Las líneas «•» se descartaban | Los modos son parte de la habilidad (§4.3) |
+| Filas de dados y tamaños de nivel contados como habilidades | Una línea = una habilidad | Continuaciones (§4.3) |
+| Hechizos clasificados como habilidad estática | Se usaba el tipo de la cara frontal para todo el texto | Separador entre caras (§3.5) |
+| `Escape` o `Boast` no aparecían nunca | Costes con comas y prefijo «Palabra — » no reconocidos | §4.3 |
+| «This creature can't…» afectaba a «otros permanentes» | Expresión regular demasiado amplia | Se excluyen `this`, `enchanted` y `equipped` |
+| Z3 no termina de traducir los modelos | `[a..b]` exponencial en el plugin flamapy-z3 | Traducción propia con `AtLeast`/`AtMost` (§5.6) |
+| Espacios inflados por cartas con el máximo de todo | `[a..b]` limita cada grupo, no la carta | Límites de habilidades y patrones por carta (§5.8) |
+| UNH admitía un millón de costes | Dos cartas extremas superan el 1 % de Tukey en un set pequeño | Criterio del hueco si Tukey no separa nada (§5.5) |
 | Cartas de aventura y *preparation* rechazadas | Coste unido de las dos partes, mana value de una | Coste de la cara frontal salvo en *split* (§3.5) |
 | Mana value opcional por las cartas reversibles | Su `cmc` solo viene en las caras | Se toma el de la cara frontal (§3.5) |
 | El modelo global perdía las mitades | La fusión no trataba `half_values` | Unión de `half_values` (§5.11) |
@@ -541,15 +698,13 @@ sintéticos de Scryfall, lo que destapó errores reales (§9).
 El espacio admitido sigue siendo muchos órdenes de magnitud mayor que el observado. Es en parte
 deseable (el modelo generaliza), pero hay **palancas pendientes** para acotarlo mejor:
 
-1. **Contador consciente de las restricciones** (p. ej. coste de maná acotado por `Mana Value`),
-   por componentes conectados.
-2. **Más dependencias de la CR** (habilidades de hechizo solo en Instant/Sorcery, `Equip`⇒Equipment,
+1. **Más dependencias de la CR** (habilidades de hechizo solo en Instant/Sorcery, `Equip`⇒Equipment,
    `Enchant`⇒Aura…), extraíbles del texto de las reglas 702.
-3. **Restricciones minadas** con validación temporal (minar con ≤ t y comprobar en t+1) para
+2. **Restricciones minadas** con validación temporal (minar con ≤ t y comprobar en t+1) para
    controlar el sobreajuste.
-4. **Escalera de modelos** (estructural / cardinalidades / reglas / minado) con la razón
+3. **Escalera de modelos** (estructural / cardinalidades / reglas / minado) con la razón
    observado/modelo de cada nivel.
-5. **Grupos opcionales con cota inferior 0** (`Supertypes`, subtipos compartidos): «grupo ausente» y
+4. **Grupos opcionales con cota inferior 0** (`Supertypes`, subtipos compartidos): «grupo ausente» y
    «grupo presente y vacío» se cuentan como dos configuraciones. El efecto es pequeño (menos de un
    factor 1,5 en total).
 

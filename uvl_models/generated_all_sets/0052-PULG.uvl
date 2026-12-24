@@ -34,7 +34,7 @@ features
 							Integer "Static Abilities Count" 
 							"Static Pattern" {abstract}
 								mandatory
-									"Static Characteristic-defining" 
+									"Static Characteristic-defining" {pattern 1}
 constraints
 	"Generic Mana" => (("Generic Mana" >= 6) & ("Generic Mana" <= 6))
 	"Mana Value" => (("Mana Value" >= 6) & ("Mana Value" <= 6))
@@ -45,3 +45,7 @@ constraints
 	Creature => PowerToughness
 	PowerToughness => Creature
 	"Creature subtypes" => Creature
+	sum(pattern, "Text Rules") <= 1
+	"Static Abilities Count" <= 1
+	Artifact => Creature
+	Creature => Artifact

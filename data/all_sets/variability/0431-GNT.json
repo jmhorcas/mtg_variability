@@ -188,6 +188,229 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Artifact",
+                  "Creature"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Artifact",
+                "Creature"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 2,
             "minimum_cardinality": 1
           },
@@ -1264,6 +1487,54 @@
         },
         {
           "category": "functional",
+          "missing_observations": 58,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 1,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 68,
+          "variants": [
+            {
+              "examples": [
+                "Goblin Goliath",
+                "Captivating Crew",
+                "Siege-Gang Commander"
+              ],
+              "name": "Red",
+              "occurrences": 4
+            },
+            {
+              "examples": [
+                "Inspired Sphinx",
+                "Advanced Stitchwing",
+                "Zahid, Djinn of the Lamp"
+              ],
+              "name": "Blue",
+              "occurrences": 3
+            },
+            {
+              "examples": [
+                "Jungle Delver",
+                "Llanowar Elves"
+              ],
+              "name": "Green",
+              "occurrences": 2
+            },
+            {
+              "examples": [
+                "Lord of the Accursed"
+              ],
+              "name": "Black",
+              "occurrences": 1
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1551,16 +1822,17 @@
                 },
                 {
                   "examples": [
-                    "Rhonas's Monument"
+                    "Subjugator Angel",
+                    "Claustrophobia"
                   ],
-                  "name": "Grant abilities",
-                  "occurrences": 1
+                  "name": "Tap",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
-                    "Claustrophobia"
+                    "Rhonas's Monument"
                   ],
-                  "name": "Other effect",
+                  "name": "Grant abilities",
                   "occurrences": 1
                 },
                 {
@@ -1624,13 +1896,6 @@
                     "Eager Construct"
                   ],
                   "name": "Scry",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Subjugator Angel"
-                  ],
-                  "name": "Tap",
                   "occurrences": 1
                 }
               ]
@@ -1756,7 +2021,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
               "total_observations": 15,
@@ -1839,13 +2104,6 @@
                   ],
                   "name": "Grant abilities",
                   "occurrences": 2
-                },
-                {
-                  "examples": [
-                    "Captivating Crew"
-                  ],
-                  "name": "Activate",
-                  "occurrences": 1
                 },
                 {
                   "child_points": [
@@ -2004,7 +2262,7 @@
                 "numeric_maximum": 1,
                 "numeric_minimum": 1
               },
-              "total_observations": 10
+              "total_observations": 12
             },
             {
               "category": "functional",
@@ -2014,20 +2272,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 3,
                 "minimum_cardinality": 1
               },
-              "total_observations": 10,
+              "total_observations": 12,
               "variants": [
-                {
-                  "examples": [
-                    "Avatar of Growth",
-                    "Always Watching",
-                    "Benalish Marshal"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 5
-                },
                 {
                   "child_points": [
                     {
@@ -2079,12 +2328,12 @@
                 },
                 {
                   "examples": [
-                    "Always Watching",
-                    "Benalish Marshal",
-                    "Liliana's Mastery"
+                    "Zahid, Djinn of the Lamp",
+                    "Bone Splinters",
+                    "Tormenting Voice"
                   ],
-                  "name": "Tribal lord",
-                  "occurrences": 4
+                  "name": "Alternative or additional cost",
+                  "occurrences": 3
                 },
                 {
                   "child_points": [
@@ -2118,10 +2367,19 @@
                 },
                 {
                   "examples": [
-                    "Zahid, Djinn of the Lamp"
+                    "Always Watching",
+                    "Benalish Marshal"
                   ],
-                  "name": "Alternative or additional cost",
-                  "occurrences": 1
+                  "name": "Affects other permanents",
+                  "occurrences": 2
+                },
+                {
+                  "examples": [
+                    "Liliana's Mastery",
+                    "Lord of the Accursed"
+                  ],
+                  "name": "Tribal lord",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -2148,20 +2406,13 @@
                   "examples": [
                     "Claustrophobia"
                   ],
-                  "name": "Optional untap",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Claustrophobia"
-                  ],
                   "name": "Restriction",
                   "occurrences": 1
                 }
               ]
             }
           ],
-          "missing_observations": 58,
+          "missing_observations": 56,
           "name": "static_abilities",
           "source_attributes": [
             "text"
@@ -2192,8 +2443,8 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 2,
-                "minimum_cardinality": 2
+                "maximum_cardinality": 1,
+                "minimum_cardinality": 1
               },
               "total_observations": 1,
               "variants": [
@@ -2202,13 +2453,6 @@
                     "Everdawn Champion"
                   ],
                   "name": "Prevention",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
-                    "Everdawn Champion"
-                  ],
-                  "name": "Would event",
                   "occurrences": 1
                 }
               ]
@@ -2363,14 +2607,6 @@
                   "occurrences": 3
                 },
                 {
-                  "examples": [
-                    "Bone Splinters",
-                    "Tormenting Voice"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 2
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2444,34 +2680,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 1,
-                        "numeric_minimum": 1
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "1",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Tormenting Voice"
-                  ],
-                  "name": "Discard",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Nissa's Revelation"
                   ],
@@ -2542,13 +2750,6 @@
                   "occurrences": 1
                 },
                 {
-                  "examples": [
-                    "Bone Splinters"
-                  ],
-                  "name": "Sacrifice",
-                  "occurrences": 1
-                },
-                {
                   "child_points": [
                     {
                       "category": "functional",
@@ -2592,6 +2793,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 3,
+        "maximum_patterns": 6
+      },
       "total_observations": 68
     },
     {

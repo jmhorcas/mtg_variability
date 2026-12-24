@@ -188,6 +188,211 @@
             "type"
           ],
           "statistics": {
+            "characteristics": {
+              "ability_words": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "activated_abilities": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "color_identity": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "colors": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "keyword_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "layout": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_cost": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "mana_symbols": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "mana_value": [
+                [
+                  "Artifact"
+                ],
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Instant"
+                ],
+                [
+                  "Land"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "power": [
+                [
+                  "Creature"
+                ]
+              ],
+              "replacement_effects": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Land"
+                ]
+              ],
+              "spell_abilities": [
+                [
+                  "Instant"
+                ],
+                [
+                  "Sorcery"
+                ]
+              ],
+              "static_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ]
+              ],
+              "toughness": [
+                [
+                  "Creature"
+                ]
+              ],
+              "triggered_abilities": [
+                [
+                  "Creature"
+                ],
+                [
+                  "Enchantment"
+                ],
+                [
+                  "Land"
+                ]
+              ]
+            },
+            "combinations": [
+              [
+                "Artifact"
+              ],
+              [
+                "Creature"
+              ],
+              [
+                "Enchantment"
+              ],
+              [
+                "Instant"
+              ],
+              [
+                "Land"
+              ],
+              [
+                "Sorcery"
+              ]
+            ],
             "maximum_cardinality": 1,
             "minimum_cardinality": 1
           },
@@ -1771,6 +1976,35 @@
               "child_points": [
                 {
                   "category": "functional",
+                  "missing_observations": 1,
+                  "name": "mana_value",
+                  "source_attributes": [
+                    "text"
+                  ],
+                  "statistics": {
+                    "numeric_maximum": 4,
+                    "numeric_minimum": 4
+                  },
+                  "total_observations": 2,
+                  "variants": [
+                    {
+                      "name": "4",
+                      "occurrences": 1
+                    }
+                  ]
+                }
+              ],
+              "examples": [
+                "Pride of the Clouds",
+                "Sky Hussar"
+              ],
+              "name": "Forecast",
+              "occurrences": 2
+            },
+            {
+              "child_points": [
+                {
+                  "category": "functional",
                   "missing_observations": 0,
                   "name": "value",
                   "source_attributes": [
@@ -1882,6 +2116,66 @@
         },
         {
           "category": "functional",
+          "missing_observations": 95,
+          "name": "mana_symbols",
+          "source_attributes": [
+            "text"
+          ],
+          "statistics": {
+            "maximum_cardinality": 2,
+            "minimum_cardinality": 1
+          },
+          "total_observations": 133,
+          "variants": [
+            {
+              "examples": [
+                "Wasteland Viper",
+                "Wurmweaver Coil",
+                "Burning-Tree Emissary"
+              ],
+              "name": "Green",
+              "occurrences": 16
+            },
+            {
+              "examples": [
+                "Crypt Champion",
+                "Rakdos Pit Dragon",
+                "Rakdos Guildmage"
+              ],
+              "name": "Red",
+              "occurrences": 14
+            },
+            {
+              "examples": [
+                "Azorius Herald",
+                "Azorius Guildmage",
+                "Pride of the Clouds"
+              ],
+              "name": "Blue",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Court Hussar",
+                "Azorius Guildmage",
+                "Pride of the Clouds"
+              ],
+              "name": "White",
+              "occurrences": 12
+            },
+            {
+              "examples": [
+                "Plagued Rusalka",
+                "Skeletal Vampire",
+                "Deathpact Angel"
+              ],
+              "name": "Black",
+              "occurrences": 10
+            }
+          ]
+        },
+        {
+          "category": "functional",
           "child_points": [
             {
               "category": "functional",
@@ -1986,13 +2280,6 @@
                 },
                 {
                   "examples": [
-                    "Fathom Mage"
-                  ],
-                  "name": "Counters change",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Jagged Poppet"
                   ],
                   "name": "Is dealt damage",
@@ -2029,7 +2316,7 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 5,
+                "maximum_cardinality": 4,
                 "minimum_cardinality": 1
               },
               "total_observations": 52,
@@ -2176,24 +2463,6 @@
                   ],
                   "name": "Put counters",
                   "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Azorius Herald",
-                    "Court Hussar",
-                    "Crypt Champion"
-                  ],
-                  "name": "Cast",
-                  "occurrences": 3
-                },
-                {
-                  "examples": [
-                    "Azorius Herald",
-                    "Court Hussar",
-                    "Crypt Champion"
-                  ],
-                  "name": "Cast or play",
-                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2365,6 +2634,62 @@
                   "occurrences": 2
                 },
                 {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "power_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    },
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "toughness_modifier",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 1,
+                        "numeric_minimum": -2
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "-2",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Keening Banshee",
+                    "Orzhov Pontiff"
+                  ],
+                  "name": "Pump",
+                  "occurrences": 2
+                },
+                {
                   "examples": [
                     "Deathpact Angel",
                     "Treasury Thrull"
@@ -2412,53 +2737,6 @@
                     "Detention Sphere"
                   ],
                   "name": "Other effect",
-                  "occurrences": 1
-                },
-                {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "power_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": -2,
-                        "numeric_minimum": -2
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "-2",
-                          "occurrences": 1
-                        }
-                      ]
-                    },
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "toughness_modifier",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": -2,
-                        "numeric_minimum": -2
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "-2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Keening Banshee"
-                  ],
-                  "name": "Pump",
                   "occurrences": 1
                 },
                 {
@@ -2749,11 +3027,11 @@
                 {
                   "examples": [
                     "Windreaver",
-                    "Rakdos Pit Dragon",
-                    "Wasteland Viper"
+                    "Vizkopa Guildmage",
+                    "Rakdos Pit Dragon"
                   ],
                   "name": "Grant abilities",
-                  "occurrences": 5
+                  "occurrences": 6
                 },
                 {
                   "child_points": [
@@ -2768,11 +3046,11 @@
                         "numeric_maximum": 2,
                         "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 5,
                       "variants": [
                         {
                           "name": "1",
-                          "occurrences": 3
+                          "occurrences": 4
                         },
                         {
                           "name": "2",
@@ -2787,16 +3065,7 @@
                     "Rakdos Guildmage"
                   ],
                   "name": "Create",
-                  "occurrences": 4
-                },
-                {
-                  "examples": [
-                    "Windreaver",
-                    "Vizkopa Guildmage",
-                    "Cytoplast Root-Kin"
-                  ],
-                  "name": "Other effect",
-                  "occurrences": 4
+                  "occurrences": 5
                 },
                 {
                   "examples": [
@@ -2848,11 +3117,12 @@
                 },
                 {
                   "examples": [
-                    "Skarrgan Firebird",
-                    "Savageborn Hydra"
+                    "Windreaver",
+                    "Cytoplast Root-Kin",
+                    "Zameck Guildmage"
                   ],
-                  "name": "Activate",
-                  "occurrences": 2
+                  "name": "Other effect",
+                  "occurrences": 3
                 },
                 {
                   "examples": [
@@ -2860,6 +3130,39 @@
                     "Judge's Familiar"
                   ],
                   "name": "Counter",
+                  "occurrences": 2
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 0,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 2,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 2,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "2",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Lyzolda, the Blood Witch",
+                    "Ulasht, the Hate Seed"
+                  ],
+                  "name": "Deal damage",
                   "occurrences": 2
                 },
                 {
@@ -2943,34 +3246,6 @@
                   "occurrences": 1
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 0,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 2,
-                        "numeric_minimum": 2
-                      },
-                      "total_observations": 1,
-                      "variants": [
-                        {
-                          "name": "2",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
-                  "examples": [
-                    "Lyzolda, the Blood Witch"
-                  ],
-                  "name": "Deal damage",
-                  "occurrences": 1
-                },
-                {
                   "examples": [
                     "Vorel of the Hull Clade"
                   ],
@@ -3051,15 +3326,6 @@
               },
               "total_observations": 17,
               "variants": [
-                {
-                  "examples": [
-                    "Azorius Herald",
-                    "Pride of the Clouds",
-                    "Pontiff of Blight"
-                  ],
-                  "name": "Affects other permanents",
-                  "occurrences": 11
-                },
                 {
                   "examples": [
                     "Azorius Herald",
@@ -3170,6 +3436,13 @@
                 },
                 {
                   "examples": [
+                    "Pontiff of Blight"
+                  ],
+                  "name": "Affects other permanents",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
                     "Rubblehulk"
                   ],
                   "name": "Characteristic-defining",
@@ -3219,9 +3492,9 @@
                 },
                 {
                   "examples": [
-                    "Pontiff of Blight"
+                    "Master of Cruelties"
                   ],
-                  "name": "Tribal lord",
+                  "name": "Other static",
                   "occurrences": 1
                 }
               ]
@@ -3343,20 +3616,11 @@
                 "text"
               ],
               "statistics": {
-                "maximum_cardinality": 4,
+                "maximum_cardinality": 5,
                 "minimum_cardinality": 1
               },
               "total_observations": 20,
               "variants": [
-                {
-                  "examples": [
-                    "Azorius Charm",
-                    "Orzhov Charm",
-                    "Rakdos Charm"
-                  ],
-                  "name": "Choose",
-                  "occurrences": 4
-                },
                 {
                   "child_points": [
                     {
@@ -3368,10 +3632,18 @@
                       ],
                       "statistics": {
                         "numeric_maximum": 5,
-                        "numeric_minimum": 5
+                        "numeric_minimum": 1
                       },
-                      "total_observations": 4,
+                      "total_observations": 6,
                       "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        },
                         {
                           "name": "5",
                           "occurrences": 1
@@ -3382,36 +3654,79 @@
                   "examples": [
                     "Cackling Flames",
                     "Demonfire",
-                    "Rakdos's Return"
+                    "Rakdos Charm"
                   ],
                   "name": "Deal damage",
-                  "occurrences": 4
+                  "occurrences": 6
                 },
                 {
                   "examples": [
                     "Ultimate Price",
-                    "Dreadbore",
-                    "Wrecking Ball"
+                    "Orzhov Charm",
+                    "Dreadbore"
                   ],
                   "name": "Destroy",
-                  "occurrences": 4
+                  "occurrences": 6
                 },
                 {
                   "examples": [
-                    "Sphinx's Revelation",
-                    "Cackling Flames",
-                    "Demonfire"
+                    "Azorius Charm",
+                    "Orzhov Charm",
+                    "Rakdos Charm"
                   ],
-                  "name": "Grant abilities",
-                  "occurrences": 3
+                  "name": "Choose",
+                  "occurrences": 4
                 },
                 {
                   "examples": [
                     "Render Silent",
                     "Demonfire",
-                    "Rapid Hybridization"
+                    "Gruul Charm"
                   ],
                   "name": "Restrict",
+                  "occurrences": 4
+                },
+                {
+                  "child_points": [
+                    {
+                      "category": "functional",
+                      "missing_observations": 1,
+                      "name": "value",
+                      "source_attributes": [
+                        "text"
+                      ],
+                      "statistics": {
+                        "numeric_maximum": 3,
+                        "numeric_minimum": 1
+                      },
+                      "total_observations": 3,
+                      "variants": [
+                        {
+                          "name": "1",
+                          "occurrences": 1
+                        },
+                        {
+                          "name": "3",
+                          "occurrences": 1
+                        }
+                      ]
+                    }
+                  ],
+                  "examples": [
+                    "Azorius Charm",
+                    "Sphinx's Revelation",
+                    "Urban Evolution"
+                  ],
+                  "name": "Draw",
+                  "occurrences": 3
+                },
+                {
+                  "examples": [
+                    "Azorius Charm",
+                    "Cackling Flames",
+                    "Demonfire"
+                  ],
+                  "name": "Grant abilities",
                   "occurrences": 3
                 },
                 {
@@ -3452,32 +3767,11 @@
                   "occurrences": 2
                 },
                 {
-                  "child_points": [
-                    {
-                      "category": "functional",
-                      "missing_observations": 1,
-                      "name": "value",
-                      "source_attributes": [
-                        "text"
-                      ],
-                      "statistics": {
-                        "numeric_maximum": 3,
-                        "numeric_minimum": 3
-                      },
-                      "total_observations": 2,
-                      "variants": [
-                        {
-                          "name": "3",
-                          "occurrences": 1
-                        }
-                      ]
-                    }
-                  ],
                   "examples": [
-                    "Sphinx's Revelation",
-                    "Urban Evolution"
+                    "Demonfire",
+                    "Rakdos Charm"
                   ],
-                  "name": "Draw",
+                  "name": "Exile",
                   "occurrences": 2
                 },
                 {
@@ -3511,10 +3805,11 @@
                 },
                 {
                   "examples": [
-                    "Render Silent"
+                    "Dramatic Rescue",
+                    "Orzhov Charm"
                   ],
-                  "name": "Cast",
-                  "occurrences": 1
+                  "name": "Return to hand",
+                  "occurrences": 2
                 },
                 {
                   "examples": [
@@ -3532,13 +3827,6 @@
                 },
                 {
                   "examples": [
-                    "Demonfire"
-                  ],
-                  "name": "Exile",
-                  "occurrences": 1
-                },
-                {
-                  "examples": [
                     "Pit Fight"
                   ],
                   "name": "Fight",
@@ -3546,9 +3834,16 @@
                 },
                 {
                   "examples": [
-                    "Urban Evolution"
+                    "Gruul Charm"
                   ],
-                  "name": "Play",
+                  "name": "Gain control",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Orzhov Charm"
+                  ],
+                  "name": "Lose life",
                   "occurrences": 1
                 },
                 {
@@ -3600,9 +3895,16 @@
                 },
                 {
                   "examples": [
-                    "Dramatic Rescue"
+                    "Azorius Charm"
                   ],
-                  "name": "Return to hand",
+                  "name": "Put onto battlefield or library",
+                  "occurrences": 1
+                },
+                {
+                  "examples": [
+                    "Orzhov Charm"
+                  ],
+                  "name": "Return from graveyard",
                   "occurrences": 1
                 }
               ]
@@ -3621,6 +3923,10 @@
       "source_attributes": [
         "text"
       ],
+      "statistics": {
+        "maximum_abilities": 5,
+        "maximum_patterns": 7
+      },
       "total_observations": 133
     },
     {
